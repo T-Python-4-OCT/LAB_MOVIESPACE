@@ -947,3 +947,176 @@ button {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* ==============================
+   Movie Detail Page
+============================== */
+
+.movie-detail {
+    padding-bottom: 80px;
+}
+
+.movie-detail-hero {
+    display: grid;
+    grid-template-columns: minmax(280px, 380px) 1fr;
+    align-items: center;
+    gap: 65px;
+    padding: 90px 8%;
+    background:
+        radial-gradient(ellipse at 80% 50%, rgba(197, 161, 90, 0.09), transparent 55%),
+        var(--background);
+}
+
+.movie-detail-poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.45);
+}
+
+.movie-detail-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.movie-detail-info h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1.05;
+    color: var(--text-primary);
+    margin: 18px 0 25px;
+}
+
+.movie-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.movie-meta span {
+    padding: 8px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--gold);
+    font-size: 0.82rem;
+}
+
+.movie-description {
+    max-width: 700px;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+.movie-cast-preview {
+    margin-top: 35px;
+}
+
+.movie-cast-preview h3 {
+    color: var(--text-primary);
+    margin-bottom: 14px;
+    font-family: 'Outfit', sans-serif;
+}
+
+.cast-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.cast-list a {
+    color: var(--gold);
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.cast-list a:hover {
+    color: var(--gold-hover);
+}
+
+.detail-section {
+    padding: 65px 8%;
+}
+
+.detail-section .section-heading {
+    margin-bottom: 35px;
+}
+
+.detail-section .section-heading h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--text-primary);
+    margin-top: 10px;
+}
+
+.detail-section .section-heading h2 span {
+    color: var(--gold);
+}
+
+.movie-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 9px;
+    background: var(--surface);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.06);
+}
+
+/* Detail Page Responsive */
+
+@media (max-width: 900px) {
+    .movie-detail-hero {
+        grid-template-columns: 280px 1fr;
+        gap: 35px;
+        padding: 65px 5%;
+    }
+
+    .detail-section {
+        padding: 50px 5%;
+    }
+}
+
+@media (max-width: 650px) {
+    .movie-detail-hero {
+        grid-template-columns: 1fr;
+        padding: 50px 5%;
+    }
+
+    .movie-detail-poster {
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .movie-detail-info {
+        text-align: center;
+    }
+
+    .movie-meta,
+    .cast-list {
+        justify-content: center;
+    }
+
+    .movie-gallery {
+        grid-template-columns: 1fr;
+    }
+}
