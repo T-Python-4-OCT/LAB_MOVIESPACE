@@ -73,3 +73,17 @@ def home(request):
         'top_actors': top_actors,
         'latest_reviews': latest_reviews,
     })
+
+def movie_detail(request, movie_id):
+    movie = get_object_or_404(
+        Movie.objects.prefetch_related(
+            'cast',
+            'reviews',
+            'gallery_images'
+        ),
+        id=movie_id
+    )
+
+    return render(request, 'movies/movie_detail.html', {
+        'movie': movie,
+    })
