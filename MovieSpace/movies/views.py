@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Movie
-from .forms import MovieForm
+from .forms import MovieForm, ReviewForm
 from django.db.models import Count
 from actors.models import Actor
 from .models import Review
@@ -76,16 +76,25 @@ def home(request):
 
 def movie_detail(request, movie_id):
     movie = get_object_or_404(
-        Movie.objects.prefetch_related(
-            'cast',
-            'reviews',
-            'gallery_images'
-        ),
+        Movie.objects.prefetch_related('cast', 'reviews', 'gallery_images'),
         id=movie_id
     )
 
+    if request.method == 'POST':
+        review_form = ReviewForm(request.POST)
+
+        if review_form.is_valid():
+            review = review_form.save(commit=False)
+            review.movie = movie
+            review.save()
+
+            return redirect('movie_detail', movie_id=movie.id)
+    else:
+        review_form = ReviewForm()
+
     return render(request, 'movies/movie_detail.html', {
         'movie': movie,
+        'review_form': review_form,
     })
 
 def all_movies(request):
