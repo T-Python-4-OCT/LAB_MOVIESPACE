@@ -643,3 +643,138 @@ button {
         text-align: center;
     }
 }
+
+/* ==============================
+   Movie Form
+============================== */
+
+.form-section {
+    max-width: 1100px;
+}
+
+.form-heading {
+    margin-bottom: 40px;
+}
+
+.form-heading h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 3.8rem);
+    color: var(--text-primary);
+    margin: 12px 0;
+}
+
+.form-heading p {
+    color: var(--text-secondary);
+}
+
+.management-form-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 40px;
+}
+
+.management-form p {
+    margin-bottom: 24px;
+}
+
+.management-form label {
+    display: block;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.management-form input:not([type="checkbox"]):not([type="file"]),
+.management-form textarea,
+.management-form select {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.management-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.management-form select[multiple] {
+    min-height: 150px;
+}
+
+.management-form input:focus,
+.management-form textarea:focus,
+.management-form select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(197, 161, 90, 0.1);
+}
+
+.management-form input[type="file"] {
+    display: block;
+    width: 100%;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.management-form .helptext {
+    display: block;
+    margin-top: 8px;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.management-form ul.errorlist {
+    color: #e47c7c;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    list-style: none;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 25px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    transition: var(--transition);
+}
+
+.btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+@media (max-width: 650px) {
+    .management-form-container {
+        padding: 22px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions > * {
+        width: 100%;
+        text-align: center;
+    }
+}
