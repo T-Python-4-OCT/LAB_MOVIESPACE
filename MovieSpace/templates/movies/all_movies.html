@@ -1,0 +1,128 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Explore Movies | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="management-section all-movies-section">
+
+    <!-- Page Heading -->
+    <div class="management-header">
+        <div>
+            <span class="section-label">EXPLORE OUR COLLECTION</span>
+            <h1>Discover <span>Movies.</span></h1>
+            <p>Find your next cinematic experience.</p>
+        </div>
+    </div>
+
+    <!-- Search and Filters -->
+    <form method="GET" class="movie-filter-form">
+
+        <div class="filter-search">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search movies by title..."
+                value="{{ search_query }}"
+            >
+
+            <button type="submit" class="btn-primary">
+                Search
+            </button>
+        </div>
+
+        <div class="filter-options">
+
+            <select name="category">
+                <option value="">All Categories</option>
+
+                {% for value, label in categories %}
+                    <option
+                        value="{{ value }}"
+                        {% if selected_category == value %}selected{% endif %}
+                    >
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <select name="age_rating">
+                <option value="">All Age Ratings</option>
+
+                {% for value, label in age_ratings %}
+                    <option
+                        value="{{ value }}"
+                        {% if selected_age_rating == value %}selected{% endif %}
+                    >
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" class="btn-filter">
+                Apply Filters
+            </button>
+
+            <a href="{% url 'all_movies' %}" class="btn-reset">
+                Reset
+            </a>
+
+        </div>
+
+    </form>
+
+    <!-- Results Count -->
+    <div class="management-count">
+        <span>{{ movies|length }} Movies Found</span>
+    </div>
+
+    <!-- Movies Grid -->
+    <div class="movie-grid">
+
+        {% for movie in movies %}
+
+            <a href="{% url 'movie_detail' movie.id %}" class="movie-card">
+
+                <div class="movie-poster">
+
+                    {% if movie.featured_image %}
+                        <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
+                    {% endif %}
+
+                    <span class="movie-rating">
+                        {{ movie.age_rating }}
+                    </span>
+
+                </div>
+
+                <div class="movie-info">
+                    <h3>{{ movie.title }}</h3>
+
+                    <p>
+                        {{ movie.category }}
+                        <span>•</span>
+                        {{ movie.release_year }}
+                    </p>
+                </div>
+
+            </a>
+
+        {% empty %}
+
+            <div class="empty-state">
+                <h2>No Movies Found.</h2>
+                <p>Try another search or change your filters.</p>
+
+                <a href="{% url 'all_movies' %}" class="btn-primary">
+                    Clear Filters
+                </a>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
