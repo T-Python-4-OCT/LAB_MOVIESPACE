@@ -13,4 +13,6 @@ urlpatterns = [
     path('manage/movies/<int:movie_id>/delete/', views.delete_movie, name='delete_movie'),
 
     path('movies/<int:movie_id>/', views.movie_detail, name='movie_detail'),
+
+    path('movies/', views.all_movies, name='all_movies'),
 ]
