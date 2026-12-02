@@ -70,3 +70,16 @@ def actor_detail(request, actor_id):
     return render(request, 'actors/actor_detail.html', {
         'actor': actor,
     })
+
+def all_actors(request):
+    actors = Actor.objects.all().order_by('name')
+
+    search_query = request.GET.get('search', '')
+
+    if search_query:
+        actors = actors.filter(name__icontains=search_query)
+
+    return render(request, 'actors/all_actors.html', {
+        'actors': actors,
+        'search_query': search_query,
+    })
