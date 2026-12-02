@@ -1,0 +1,158 @@
+
+/* ==============================
+   MovieSpace - Global Design
+============================== */
+
+:root {
+    --background: #0b0d10;
+    --surface: #14171c;
+    --surface-light: #1b1f26;
+    --gold: #c5a15a;
+    --gold-hover: #dfbd79;
+    --text-primary: #f3f0e9;
+    --text-secondary: #9b9da3;
+    --border: rgba(255, 255, 255, 0.08);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* ==============================
+   Navigation
+============================== */
+
+.site-header {
+    width: 100%;
+    background: rgba(11, 13, 16, 0.94);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 10;
+}
+
+.navbar {
+    max-width: 1400px;
+    margin: auto;
+    padding: 22px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.logo i {
+    color: #e05b50;
+    font-style: normal;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+}
+
+.nav-links a {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+/* ==============================
+   Main Content
+============================== */
+
+.main-content {
+    min-height: 70vh;
+}
+
+/* ==============================
+   Footer
+============================== */
+
+.site-footer {
+    margin-top: 100px;
+    padding: 55px 6% 30px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 12px 0 20px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.site-footer small {
+    color: #686b72;
+    font-size: 12px;
+}
+
+/* ==============================
+   Responsive
+============================== */
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-links {
+        gap: 28px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .site-footer {
+        margin-top: 60px;
+    }
+}
