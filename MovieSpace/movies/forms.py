@@ -1,5 +1,6 @@
 from django import forms
-from .models import Movie
+from .models import Movie, Review
+
 
 class MovieForm(forms.ModelForm):
     class Meta:
@@ -23,4 +24,16 @@ class MovieForm(forms.ModelForm):
             'age_rating': forms.Select(),
             'cast': forms.SelectMultiple(),
             'featured_image': forms.ClearableFileInput(),
+        }
+
+class ReviewForm(forms.ModelForm):
+    class Meta:
+        model = Review
+        fields = ['text', 'score']
+        widgets = {
+            'text': forms.Textarea(attrs={
+                'rows': 4,
+                'placeholder': 'Write your review...'
+            }),
+            'score': forms.Select(),
         }
