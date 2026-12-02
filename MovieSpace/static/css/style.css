@@ -1372,3 +1372,62 @@ button {
         width: 100%;
     }
 }
+
+
+/* ==============================
+   All Actors - Search
+============================== */
+
+.actor-search-form {
+    display: flex;
+    gap: 12px;
+    margin: 35px 0 25px;
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.actor-search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 17px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.actor-search-form input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(197, 161, 90, 0.1);
+}
+
+.actor-search-form input::placeholder {
+    color: var(--text-secondary);
+}
+
+.actor-search-form .btn-primary {
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .actor-search-form {
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .actor-search-form input,
+    .actor-search-form button,
+    .actor-search-form a {
+        width: 100%;
+        text-align: center;
+    }
+}
+
