@@ -1,6 +1,9 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Movie
 from .forms import MovieForm
+from django.db.models import Count
+from actors.models import Actor
+from .models import Review
 
 # Create your views here.
 def manage_movies(request):
@@ -51,4 +54,22 @@ def delete_movie(request, movie_id):
 
     return render(request, 'movies/confirm_delete.html', {
         'movie': movie
+    })
+
+
+def home(request):
+    recent_movies = Movie.objects.order_by('-id')[:8]
+
+    top_actors = Actor.objects.annotate(
+        movie_count=Count('movies')
+    ).order_by('-movie_count', 'name')[:6]
+
+    latest_reviews = Review.objects.select_related(
+        'movie'
+    ).order_by('-created_at')[:6]
+
+    return render(request, 'home.html', {
+        'recent_movies': recent_movies,
+        'top_actors': top_actors,
+        'latest_reviews': latest_reviews,
     })
