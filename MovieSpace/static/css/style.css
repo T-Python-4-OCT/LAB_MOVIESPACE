@@ -778,3 +778,97 @@ button {
         text-align: center;
     }
 }
+
+/* ==============================
+   Delete Confirmation
+============================== */
+
+.delete-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 65vh;
+}
+
+.delete-card {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 50px 40px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.delete-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    background: rgba(220, 75, 75, 0.12);
+    border: 1px solid rgba(220, 75, 75, 0.3);
+    color: #e47c7c;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.delete-card h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    color: var(--text-primary);
+    margin: 15px 0;
+}
+
+.delete-card h1 span {
+    color: #e47c7c;
+}
+
+.delete-card p {
+    max-width: 480px;
+    margin: 0 auto;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+.delete-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 35px;
+}
+
+.btn-delete {
+    padding: 13px 24px;
+    border: 1px solid #c94b4b;
+    border-radius: 6px;
+    background: #c94b4b;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-delete:hover {
+    background: #a93636;
+    border-color: #a93636;
+}
+
+@media (max-width: 550px) {
+    .delete-card {
+        padding: 35px 22px;
+    }
+
+    .delete-actions {
+        flex-direction: column;
+    }
+
+    .delete-actions > * {
+        width: 100%;
+        text-align: center;
+    }
+}
