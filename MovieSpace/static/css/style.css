@@ -872,3 +872,78 @@ button {
         text-align: center;
     }
 }
+
+/* ==============================
+   Actor Management Page
+============================== */
+
+.actor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.actor-card {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+.actor-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(197, 161, 90, 0.4);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.actor-avatar {
+    width: 100%;
+    aspect-ratio: 4 / 4.5;
+    overflow: hidden;
+    background: var(--surface-light);
+}
+
+.actor-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.actor-card:hover .actor-avatar img {
+    transform: scale(1.05);
+}
+
+.actor-info {
+    padding: 22px;
+}
+
+.actor-info h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    margin-bottom: 7px;
+}
+
+.actor-info p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.actor-info .management-actions {
+    margin-top: 20px;
+}
+
+@media (max-width: 1000px) {
+    .actor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .actor-grid {
+        grid-template-columns: 1fr;
+    }
+}
