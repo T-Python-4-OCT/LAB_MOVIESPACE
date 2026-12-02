@@ -1,0 +1,36 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }} | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="management-section form-section">
+
+    <div class="form-heading">
+        <span class="section-label">MOVIES COLLECTION</span>
+        <h1>{{ page_title|default:"Movie Form" }}</h1>
+        <p>Add movie details and build your cinematic collection.</p>
+    </div>
+
+    <div class="management-form-container">
+        <form method="POST" enctype="multipart/form-data" class="management-form">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                    Save Movie
+                </button>
+
+                <a href="{% url 'manage_movies' %}" class="btn-secondary">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+
+</section>
+
+{% endblock %}
