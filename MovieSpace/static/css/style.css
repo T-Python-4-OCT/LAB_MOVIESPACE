@@ -1232,3 +1232,143 @@ button {
         margin-right: auto;
     }
 }
+
+
+/* ==============================
+   All Movies - Search & Filters
+============================== */
+
+.movie-filter-form {
+    margin: 35px 0 25px;
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.filter-search {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.filter-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 17px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.filter-search input:focus,
+.filter-options select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(197, 161, 90, 0.1);
+}
+
+.filter-search input::placeholder {
+    color: var(--text-secondary);
+}
+
+.filter-search .btn-primary {
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.filter-options {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.filter-options select {
+    flex: 1;
+    min-width: 180px;
+    padding: 13px 15px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.filter-options select option {
+    background: var(--surface);
+    color: var(--text-primary);
+}
+
+.btn-filter,
+.btn-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 20px;
+    border-radius: 7px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-filter {
+    background: var(--gold);
+    color: #0b0d10;
+    border: 1px solid var(--gold);
+}
+
+.btn-filter:hover {
+    background: var(--gold-hover);
+    border-color: var(--gold-hover);
+}
+
+.btn-reset {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+}
+
+.btn-reset:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+}
+
+@media (max-width: 650px) {
+    .movie-filter-form {
+        padding: 18px;
+    }
+
+    .filter-search {
+        flex-direction: column;
+    }
+
+    .filter-search .btn-primary {
+        width: 100%;
+    }
+
+    .filter-options {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-options select {
+        width: 100%;
+    }
+
+    .btn-filter,
+    .btn-reset {
+        width: 100%;
+    }
+}
