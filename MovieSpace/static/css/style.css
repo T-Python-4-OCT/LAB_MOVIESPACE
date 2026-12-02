@@ -156,3 +156,371 @@ button {
         margin-top: 60px;
     }
 }
+
+
+/* =================================
+   HOMEPAGE - CINEMATIC EXPERIENCE
+================================= */
+
+/* Hero */
+
+.home-hero {
+    min-height: 620px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 100px 10%;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 80% 50%, rgba(197, 161, 90, 0.13), transparent 35%),
+        linear-gradient(115deg, #0b0d10 15%, #171a20 65%, #101216);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+}
+
+.hero-label,
+.section-label {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.hero-content h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(48px, 6vw, 78px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+    margin: 25px 0;
+}
+
+.hero-content h1 span,
+.section-heading h2 span {
+    color: var(--gold);
+}
+
+.hero-content p {
+    max-width: 510px;
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 27px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: #111;
+}
+
+.btn-primary:hover {
+    background: var(--gold-hover);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--text-primary);
+}
+
+.btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+/* Homepage Sections */
+
+.home-section {
+    max-width: 1400px;
+    margin: auto;
+    padding: 85px 6%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 38px;
+}
+
+.section-heading h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 36px;
+    margin-top: 10px;
+    letter-spacing: -1px;
+}
+
+.view-all {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.view-all:hover {
+    color: var(--gold-hover);
+    transform: translateX(4px);
+}
+
+/* Movie Cards */
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.movie-card {
+    min-width: 0;
+    transition: var(--transition);
+}
+
+.movie-card:hover {
+    transform: translateY(-8px);
+}
+
+.movie-poster {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    background: var(--surface);
+    border-radius: 5px;
+}
+
+.movie-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.movie-card:hover .movie-poster img {
+    transform: scale(1.06);
+}
+
+.movie-rating {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    background: rgba(11, 13, 16, 0.88);
+    color: var(--gold);
+    padding: 6px 10px;
+    font-size: 11px;
+    border-radius: 3px;
+    font-weight: 700;
+}
+
+.movie-info {
+    padding: 16px 2px;
+}
+
+.movie-info h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.movie-info p {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.movie-info p span {
+    color: var(--gold);
+    margin: 0 5px;
+}
+
+/* Actors */
+
+.actors-section {
+    max-width: none;
+    background: #101317;
+    padding-left: max(6%, calc((100% - 1232px) / 2));
+    padding-right: max(6%, calc((100% - 1232px) / 2));
+}
+
+.actor-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.actor-card {
+    text-align: center;
+    transition: var(--transition);
+}
+
+.actor-card:hover {
+    transform: translateY(-6px);
+}
+
+.actor-avatar {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--surface-light);
+    margin-bottom: 17px;
+    border: 2px solid rgba(197, 161, 90, 0.15);
+    transition: var(--transition);
+}
+
+.actor-card:hover .actor-avatar {
+    border-color: var(--gold);
+}
+
+.actor-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.actor-card h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.actor-card p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* Reviews */
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.review-card {
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    transition: var(--transition);
+}
+
+.review-card:hover {
+    border-color: rgba(197, 161, 90, 0.4);
+    transform: translateY(-4px);
+}
+
+.review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.review-top h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+}
+
+.review-score {
+    color: var(--gold);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.review-card > p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.review-card small {
+    color: #737780;
+    font-size: 11px;
+}
+
+.empty-message {
+    color: var(--text-secondary);
+    font-size: 14px;
+    padding: 20px 0;
+    grid-column: 1 / -1;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .movie-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .actor-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 35px;
+    }
+
+    .reviews-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .home-hero {
+        min-height: 530px;
+        padding: 80px 7%;
+    }
+
+    .hero-content h1 {
+        font-size: 48px;
+    }
+
+    .home-section {
+        padding: 60px 6%;
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px;
+    }
+
+    .actor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+    }
+
+    .reviews-grid {
+        grid-template-columns: 1fr;
+    }
+}
