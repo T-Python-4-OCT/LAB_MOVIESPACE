@@ -12,4 +12,6 @@ urlpatterns = [
     path('manage/actors/<int:actor_id>/delete/', views.delete_actor, name='delete_actor'),
 
     path('actors/<int:actor_id>/', views.actor_detail, name='actor_detail'),
+
+    path('actors/', views.all_actors, name='all_actors'),
 ]
