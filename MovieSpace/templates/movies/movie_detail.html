@@ -1,0 +1,148 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ movie.title }} | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="movie-detail">
+
+    <!-- Movie Hero -->
+    <div class="movie-detail-hero">
+
+        <div class="movie-detail-poster">
+            {% if movie.featured_image %}
+                <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
+            {% endif %}
+        </div>
+
+        <div class="movie-detail-info">
+
+            <span class="section-label">MOVIESPACE PRESENTS</span>
+
+            <h1>{{ movie.title }}</h1>
+
+            <div class="movie-meta">
+                <span>{{ movie.release_year }}</span>
+                <span>{{ movie.category }}</span>
+                <span>{{ movie.age_rating }}</span>
+            </div>
+
+            <p class="movie-description">
+                {{ movie.description }}
+            </p>
+
+            <div class="movie-cast-preview">
+                <h3>Starring</h3>
+
+                <div class="cast-list">
+                    {% for actor in movie.cast.all %}
+                        <a href="{% url 'actor_detail' actor.id %}">
+                            {{ actor.name }}
+                        </a>
+                    {% empty %}
+                        <span>No cast information available.</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Cast -->
+    <section class="detail-section">
+        <div class="section-heading">
+            <div>
+                <span class="section-label">THE PEOPLE BEHIND THE STORY</span>
+                <h2>Meet the <span>Cast.</span></h2>
+            </div>
+        </div>
+
+        <div class="actor-grid">
+
+            {% for actor in movie.cast.all %}
+
+                <a href="{% url 'actor_detail' actor.id %}" class="actor-card">
+
+                    <div class="actor-avatar">
+                        {% if actor.avatar %}
+                            <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+                        {% endif %}
+                    </div>
+
+                    <div class="actor-info">
+                        <h3>{{ actor.name }}</h3>
+                        <p>View Actor Profile</p>
+                    </div>
+
+                </a>
+
+            {% empty %}
+                <p>No actors have been added to this movie yet.</p>
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="detail-section">
+        <div class="section-heading">
+            <div>
+                <span class="section-label">VISUAL EXPERIENCE</span>
+                <h2>Movie <span>Gallery.</span></h2>
+            </div>
+        </div>
+
+        <div class="movie-gallery">
+
+            {% for image in movie.gallery_images.all %}
+                <div class="gallery-item">
+                    <img src="{{ image.image.url }}" alt="{{ movie.title }} gallery image">
+                </div>
+            {% empty %}
+                <p>No gallery images available yet.</p>
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="detail-section reviews-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">WHAT PEOPLE THINK</span>
+                <h2>Audience <span>Reviews.</span></h2>
+            </div>
+        </div>
+
+        <div class="reviews-grid">
+
+            {% for review in movie.reviews.all %}
+
+                <article class="review-card">
+
+                    <div class="review-top">
+                        <span class="review-score">
+                            {{ review.score }}/5
+                        </span>
+
+                        <small>{{ review.created_at|date:"M d, Y" }}</small>
+                    </div>
+
+                    <p>{{ review.text }}</p>
+
+                </article>
+
+            {% empty %}
+                <p>No reviews for this movie yet.</p>
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</section>
+
+{% endblock %}
