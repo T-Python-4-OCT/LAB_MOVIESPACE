@@ -1,0 +1,89 @@
+
+
+{% extends 'base.html' %}
+
+{% block title %}Explore Actors | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="management-section all-actors-section">
+
+    <!-- Page Heading -->
+    <div class="management-header">
+        <div>
+            <span class="section-label">THE FACES OF CINEMA</span>
+            <h1>Discover <span>Actors.</span></h1>
+            <p>Explore the talented people behind your favorite movies.</p>
+        </div>
+    </div>
+
+    <!-- Search -->
+    <form method="GET" class="actor-search-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search actors by name..."
+            value="{{ search_query }}"
+        >
+
+        <button type="submit" class="btn-primary">
+            Search
+        </button>
+
+        <a href="{% url 'all_actors' %}" class="btn-reset">
+            Reset
+        </a>
+
+    </form>
+
+    <!-- Results Count -->
+    <div class="management-count">
+        <span>{{ actors|length }} Actors Found</span>
+    </div>
+
+    <!-- Actors Grid -->
+    <div class="actor-grid">
+
+        {% for actor in actors %}
+
+            <a href="{% url 'actor_detail' actor.id %}" class="actor-card">
+
+                <div class="actor-avatar">
+
+                    {% if actor.avatar %}
+                        <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+                    {% endif %}
+
+                </div>
+
+                <div class="actor-info">
+
+                    <h3>{{ actor.name }}</h3>
+
+                    <p>
+                        {{ actor.movies.count }} Movies
+                    </p>
+
+                </div>
+
+            </a>
+
+        {% empty %}
+
+            <div class="empty-state">
+                <h2>No Actors Found.</h2>
+                <p>Try searching with another name.</p>
+
+                <a href="{% url 'all_actors' %}" class="btn-primary">
+                    View All Actors
+                </a>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
