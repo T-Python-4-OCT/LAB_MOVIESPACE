@@ -87,3 +87,28 @@ def movie_detail(request, movie_id):
     return render(request, 'movies/movie_detail.html', {
         'movie': movie,
     })
+
+def all_movies(request):
+    movies = Movie.objects.all().order_by('-release_year')
+
+    search_query = request.GET.get('search', '')
+    selected_category = request.GET.get('category', '')
+    selected_age_rating = request.GET.get('age_rating', '')
+
+    if search_query:
+        movies = movies.filter(title__icontains=search_query)
+
+    if selected_category:
+        movies = movies.filter(category=selected_category)
+
+    if selected_age_rating:
+        movies = movies.filter(age_rating=selected_age_rating)
+
+    return render(request, 'movies/all_movies.html', {
+        'movies': movies,
+        'search_query': search_query,
+        'selected_category': selected_category,
+        'selected_age_rating': selected_age_rating,
+        'categories': Movie.CATEGORY_CHOICES,
+        'age_ratings': Movie.AGE_RATING_CHOICES,
+    })
