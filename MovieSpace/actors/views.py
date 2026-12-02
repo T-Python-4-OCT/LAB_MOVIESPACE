@@ -60,3 +60,13 @@ def delete_actor(request, actor_id):
     return render(request, 'actors/confirm_delete.html', {
         'actor': actor
     })
+
+def actor_detail(request, actor_id):
+    actor = get_object_or_404(
+        Actor.objects.prefetch_related('movies'),
+        id=actor_id
+    )
+
+    return render(request, 'actors/actor_detail.html', {
+        'actor': actor,
+    })
