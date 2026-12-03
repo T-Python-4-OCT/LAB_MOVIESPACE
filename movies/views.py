@@ -1,3 +1,46 @@
-from django.shortcuts import render
+# Handle movie listings and submissions.
+from django.shortcuts import redirect, render
+from .forms import MovieForm
 
-# Create your views here.
+
+
+from .models import Movie
+
+def all_movies(request):
+    search_query = request.GET.get("q", "").strip()
+    selected_category = request.GET.get("category", "")
+    selected_age_rating = request.GET.get("age_rating", "")
+
+    movies = Movie.objects.all().order_by("title")
+
+    if search_query:
+        movies = movies.filter(title__icontains=search_query)
+
+    if selected_category in Movie.Category.values:
+        movies = movies.filter(category=selected_category)
+
+    if selected_age_rating in Movie.AgeRating.values:
+        movies = movies.filter(age_rating=selected_age_rating)
+
+    context = {
+        "movies": movies,
+        "search_query": search_query,
+        "selected_category": selected_category,
+        "selected_age_rating": selected_age_rating,
+        "categories": Movie.Category.choices,
+        "age_ratings": Movie.AgeRating.choices,
+    }
+
+    return render(request, "movies/all_movies.html", context)
+
+
+def movie_create(request):
+    if request.method == "POST":
+        form = MovieForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect("all_movies")
+    else:
+        form = MovieForm()
+
+    return render(request, "movies/movie_form.html", {"form": form})

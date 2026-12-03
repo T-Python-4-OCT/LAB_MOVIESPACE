@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MovieSpace{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body>
+    <!-- Shared site navigation -->
+    <header class="site-header">
+        <a class="site-logo" href="/">Movie<span>Space</span></a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/movies/">Movies</a>
+            <a href="/actors/">Actors</a>
+        </nav>
+    </header>
+
+    <!-- Each page's content appears here -->
+    <main class="site-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Shared site footer -->
+    <footer class="site-footer">
+        <p>MovieSpace — Discover your next favorite movie.</p>
+    </footer>
+</body>
+</html>

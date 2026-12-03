@@ -1,0 +1,64 @@
+{% extends "core/base.html" %}
+
+{% block title %}Home | MovieSpace{% endblock %}
+
+{% block content %}
+<!-- Main sections of the home page -->
+<section class="home-hero">
+    <h1>Welcome to MovieSpace</h1>
+    <p>Discover movies, meet the cast, and share your reviews.</p>
+</section>
+
+<section class="home-section">
+    <h2>Recent Movies</h2>
+    <div class="movie-grid">
+        {% for movie in recent_movies %}
+            <article class="movie-card">
+                <a href="/movies/{{ movie.id }}/">
+                    {% if movie.featured_image %}
+                        <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
+                    {% endif %}
+                    <h3>{{ movie.title }}</h3>
+                </a>
+                <p>{{ movie.release_year }} · {{ movie.get_category_display }}</p>
+            </article>
+        {% empty %}
+            <p>No movies have been added yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="home-section">
+    <h2>Top Actors</h2>
+    <div class="actor-grid">
+        {% for actor in top_actors %}
+            <article class="actor-card">
+                <a href="/actors/{{ actor.id }}/">
+                    {% if actor.avatar %}
+                        <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+                    {% endif %}
+                    <h3>{{ actor.name }}</h3>
+                </a>
+                <p>{{ actor.movie_count }} movies</p>
+            </article>
+        {% empty %}
+            <p>No actors have been added yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="home-section">
+    <h2>Latest Reviews</h2>
+    <div class="review-list">
+        {% for review in latest_reviews %}
+            <article class="review-card">
+                <h3><a href="/movies/{{ review.movie.id }}/">{{ review.movie.title }}</a></h3>
+                <p>{{ review.text }}</p>
+                <p>Score: {{ review.score }} / 5</p>
+            </article>
+        {% empty %}
+            <p>No reviews have been posted yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

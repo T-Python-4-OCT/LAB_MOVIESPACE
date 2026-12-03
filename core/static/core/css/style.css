@@ -1,0 +1,292 @@
+/* MovieSpace theme colors */
+:root {
+    --bg: #f7f5ef;
+    --surface: #ffffff;
+    --surface-light: #f0ede5;
+    --text: #243044;
+    --muted: #687386;
+    --gold: #d5a13c;
+    --border: #e5e0d5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Main page layout and typography */
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+}
+
+/* Shared navigation bar */
+.site-header {
+    min-height: 76px;
+    padding: 0 clamp(20px, 6vw, 88px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.site-logo {
+    color: var(--text);
+    font-size: 1.45rem;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: -0.04em;
+}
+
+.site-logo span {
+    color: var(--gold);
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.site-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 160ms ease;
+}
+
+.site-nav a:hover {
+    color: var(--gold);
+}
+
+/* Centered content area used by every page */
+.site-main {
+    width: min(100% - 40px, 1280px);
+    flex: 1;
+    margin: 0 auto;
+    padding: 48px 0 72px;
+}
+
+/* Shared footer */
+.site-footer {
+    padding: 32px clamp(20px, 6vw, 88px);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+}
+
+.site-footer p {
+    margin: 8px 0;
+    color: var(--muted);
+}
+
+.site-footer small {
+    color: #7f8796;
+}
+
+/* Consistent form controls and buttons */
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--gold);
+    color: #17130b;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e4b95f;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+}
+
+/* Layout adjustments for smaller screens */
+@media (max-width: 600px) {
+    .site-header {
+        padding: 16px 20px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .site-nav {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .site-main {
+        width: min(100% - 32px, 1280px);
+        padding: 32px 0 48px;
+    }
+}
+
+/* Respect visitors who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* Home page sections and cards */
+.home-hero {
+    padding: clamp(32px, 6vw, 72px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ffffff, #f0ede5);
+}
+
+.home-hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.home-hero p {
+    max-width: 620px;
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+.home-section {
+    margin-top: 52px;
+}
+
+.home-section h2 {
+    margin-bottom: 22px;
+}
+
+.movie-grid,
+.actor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.movie-card,
+.actor-card,
+.review-card {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 8px 24px rgb(36 48 68 / 6%);
+}
+
+.movie-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.actor-card img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.movie-card a,
+.actor-card a,
+.review-card a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.movie-card h3,
+.actor-card h3 {
+    margin-bottom: 6px;
+}
+
+.movie-card p,
+.actor-card p,
+.review-card p {
+    color: var(--muted);
+}
+
+.review-list {
+    display: grid;
+    gap: 16px;
+}
+
+@media (max-width: 600px) {
+    .home-section {
+        margin-top: 36px;
+    }
+}
+.movies-page .movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+.movies-page .movie-card {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.movies-page .movie-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+}
+.movies-page .movie-grid {
+    grid-template-columns: repeat(auto-fill, minmax(210px, 240px));
+    justify-content: start;
+}
+
+.movies-page .movie-card img {
+    height: 100px;
+    aspect-ratio: auto;
+    object-fit: cover;object-position: center;
+    background: var(--surface-light);
+}
+
+.home-section .movie-grid {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 200px));
+    justify-content: start;
+}
+
+.home-section .movie-card img {
+    height: 100px;
+    aspect-ratio: auto;
+    object-fit: contain;
+    background: var(--surface-light);
+}

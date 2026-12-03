@@ -1,0 +1,66 @@
+{% extends "core/base.html" %}
+
+{% block title %}All Movies | MovieSpace{% endblock %}
+
+{% block content %}
+<!-- Movie search, filters, and results -->
+<section class="movies-page">
+    <h1>All Movies</h1>
+    <a href="{% url 'movie_create' %}">Add Movie</a>
+
+    <form class="movie-filters" method="get">
+        <div>
+            <label for="q">Search by title</label>
+            <input
+                id="q"
+                type="search"
+                name="q"
+                value="{{ search_query }}"
+                placeholder="Search movies..."
+            >
+        </div>
+
+        <div>
+            <label for="category">Category</label>
+            <select id="category" name="category">
+                <option value="">All categories</option>
+                {% for value, label in categories %}
+                    <option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label for="age_rating">Age rating</label>
+            <select id="age_rating" name="age_rating">
+                <option value="">All ratings</option>
+                {% for value, label in age_ratings %}
+                    <option value="{{ value }}" {% if selected_age_rating == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit">Search and filter</button>
+        <a href="{% url 'all_movies' %}">Reset</a>
+    </form>
+
+    <div class="movie-grid">
+        {% for movie in movies %}
+            <article class="movie-card">
+                {% if movie.featured_image %}
+                    <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
+                {% endif %}
+                <h2>{{ movie.title }}</h2>
+                <p>{{ movie.release_year }} · {{ movie.get_category_display }}</p>
+                <p>{{ movie.age_rating }}</p>
+            </article>
+        {% empty %}
+            <p>No movies match your search or filters.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
