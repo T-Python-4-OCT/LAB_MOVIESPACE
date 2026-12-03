@@ -46,6 +46,40 @@
                 </a>
             </div>
         </form>
+
+        {% if form.instance.pk %}
+        <div class="existing-gallery">
+            <div class="gallery-heading">
+                <span class="section-label">CURRENT COLLECTION</span>
+                <h2>Existing <span>Gallery.</span></h2>
+                <p>Manage the images currently attached to this movie.</p>
+            </div>
+    
+            <div class="existing-gallery-grid">
+                {% for gallery_image in form.instance.gallery_images.all %}
+                    <div class="existing-gallery-item">
+                        <img
+                            src="{{ gallery_image.image.url }}"
+                            alt="Movie gallery image"
+                        >
+    
+                        <form
+                            method="POST"
+                            action="{% url 'delete_movie_image' form.instance.id gallery_image.id %}"
+                        >
+                            {% csrf_token %}
+                            <button type="submit" class="action-delete">
+                                Delete Image
+                            </button>
+                        </form>
+                    </div>
+                {% empty %}
+                    <p class="empty-state">No gallery images have been added yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+    
     </div>
 
 </section>
