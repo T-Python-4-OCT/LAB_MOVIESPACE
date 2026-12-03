@@ -145,4 +145,35 @@
 
 </section>
 
+
+<!-- Add Review Section -->
+<section class="detail-section review-form-section">
+    <div class="section-heading">
+        <span class="section-label">SHARE YOUR THOUGHTS</span>
+        <h2>Write a <span>Review.</span></h2>
+        <p>Tell us what you think about this movie.</p>
+    </div>
+
+    <form method="POST" class="review-form">
+        {% csrf_token %}
+
+        <div class="form-field">
+            <label for="{{ review_form.score.id_for_label }}">Your Rating</label>
+            {{ review_form.score }}
+            {{ review_form.score.errors }}
+        </div>
+
+        <div class="form-field">
+            <label for="{{ review_form.text.id_for_label }}">Your Review</label>
+            {{ review_form.text }}
+            {{ review_form.text.errors }}
+        </div>
+
+        <button type="submit" class="btn-primary">
+            Submit Review
+        </button>
+    </form>
+</section>
+
+
 {% endblock %}
