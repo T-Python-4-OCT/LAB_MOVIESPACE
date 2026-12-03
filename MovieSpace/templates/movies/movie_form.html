@@ -19,6 +19,23 @@
 
             {{ form.as_p }}
 
+            <!-- Movie Gallery Upload -->
+            <div class="form-field gallery-upload-field">
+                <label for="gallery_images">Movie Gallery</label>
+
+                <input
+                    type="file"
+                    name="gallery_images"
+                    id="gallery_images"
+                    accept="image/*"
+                    multiple
+                >
+
+                <small>
+                    Select multiple images for the movie gallery.
+                </small>
+            </div>
+
             <div class="form-actions">
                 <button type="submit" class="btn-primary">
                     Save Movie
