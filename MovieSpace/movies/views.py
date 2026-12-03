@@ -3,6 +3,7 @@ from .models import Movie, Review, MovieImage
 from .forms import MovieForm, ReviewForm
 from django.db.models import Count
 from actors.models import Actor
+from django.views.decorators.http import require_POST
 
 # Create your views here.
 def manage_movies(request):
@@ -137,3 +138,15 @@ def all_movies(request):
         'categories': Movie.CATEGORY_CHOICES,
         'age_ratings': Movie.AGE_RATING_CHOICES,
     })
+
+@require_POST
+def delete_movie_image(request, movie_id, image_id):
+    gallery_image = get_object_or_404(
+        MovieImage,
+        id=image_id,
+        movie_id=movie_id
+    )
+
+    gallery_image.delete()
+
+    return redirect('edit_movie', movie_id=movie_id)
