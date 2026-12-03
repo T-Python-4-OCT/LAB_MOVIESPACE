@@ -1,9 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Movie
+from .models import Movie, Review, MovieImage
 from .forms import MovieForm, ReviewForm
 from django.db.models import Count
 from actors.models import Actor
-from .models import Review
 
 # Create your views here.
 def manage_movies(request):
@@ -16,7 +15,16 @@ def add_movie(request):
         form = MovieForm(request.POST, request.FILES)
 
         if form.is_valid():
-            form.save()
+            movie = form.save()
+
+            gallery_images = request.FILES.getlist('gallery_images')
+
+            for image in gallery_images:
+                MovieImage.objects.create(
+                    movie=movie,
+                    image=image
+                )
+
             return redirect('manage_movies')
     else:
         form = MovieForm()
@@ -26,7 +34,6 @@ def add_movie(request):
         'page_title': 'Add New Movie'
     })
 
-
 def edit_movie(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
 
@@ -34,7 +41,16 @@ def edit_movie(request, movie_id):
         form = MovieForm(request.POST, request.FILES, instance=movie)
 
         if form.is_valid():
-            form.save()
+            movie = form.save()
+
+            gallery_images = request.FILES.getlist('gallery_images')
+
+            for image in gallery_images:
+                MovieImage.objects.create(
+                    movie=movie,
+                    image=image
+                )
+
             return redirect('manage_movies')
     else:
         form = MovieForm(instance=movie)
