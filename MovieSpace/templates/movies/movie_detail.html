@@ -176,4 +176,46 @@
 </section>
 
 
+<!-- Movie Reviews -->
+<section class="detail-section reviews-section">
+    <div class="section-heading">
+        <span class="section-label">COMMUNITY FEEDBACK</span>
+        <h2>Movie <span>Reviews.</span></h2>
+    </div>
+
+    <div class="reviews-list">
+        {% for review in movie.reviews.all %}
+            <article class="review-card">
+                <div class="review-card-header">
+                    <div>
+                        <span class="review-label">VIEWER REVIEW</span>
+                        <div class="review-stars">
+                            {% for star in "12345" %}
+                                {% if forloop.counter <= review.score %}
+                                    <span class="star-filled">★</span>
+                                {% else %}
+                                    <span class="star-empty">★</span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <span class="review-date">
+                        {{ review.created_at|date:"M d, Y" }}
+                    </span>
+                </div>
+
+                <p class="review-text">{{ review.text|linebreaksbr }}</p>
+            </article>
+        {% empty %}
+            <div class="empty-state">
+                <h3>No Reviews Yet</h3>
+                <p>Be the first to share your thoughts about this movie.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+
+
 {% endblock %}
