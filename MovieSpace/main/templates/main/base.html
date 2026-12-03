@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}MovieSpace{% endblock %}</title>
+</head>
+
+<body>
+
+    <nav>
+        <h2>MovieSpace</h2>
+
+        <a href="/">Home</a>
+        <a href="/movies/">Movies</a>
+        <a href="/actors/">Actors</a>
+    </nav>
+
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+
+    <footer>
+        <p>MovieSpace - Discover Your Favorite Movies</p>
+    </footer>
+
+</body>
+
+</html>

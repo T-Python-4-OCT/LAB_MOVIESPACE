@@ -1,0 +1,79 @@
+
+{% extends 'main/base.html' %}
+
+{% block title %}All Movies | MovieSpace{% endblock %}
+
+{% block content %}
+
+<h1>All Movies</h1>
+
+<p>Explore our movie collection.</p>
+
+
+<form method="GET">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search movies..."
+        value="{{ search|default:'' }}"
+    >
+
+
+    <select name="category">
+
+        <option value="">All Categories</option>
+
+        {% for value, label in categories %}
+
+            <option
+                value="{{ value }}"
+                {% if selected_category == value %}selected{% endif %}
+            >
+                {{ label }}
+            </option>
+
+        {% endfor %}
+
+    </select>
+
+
+    <select name="age_rating">
+
+        <option value="">All Age Ratings</option>
+
+        {% for value, label in age_ratings %}
+
+            <option
+                value="{{ value }}"
+                {% if selected_age_rating == value %}selected{% endif %}
+            >
+                {{ label }}
+            </option>
+
+        {% endfor %}
+
+    </select>
+
+
+    <button type="submit">Search</button>
+
+    <a href="{% url 'all_movies' %}">Reset</a>
+
+</form>
+
+
+
+<h2>Movie Collection</h2>
+
+{% for movie in movies %}
+
+    {% include 'main/partials/movie_card.html' %}
+
+{% empty %}
+
+    <p>No movies found.</p>
+
+{% endfor %}
+
+{% endblock %}

@@ -1,3 +1,69 @@
-from django.shortcuts import render
+from django.shortcuts import render,redirect
+from .form import ActorForm
+from django.shortcuts import get_object_or_404
+from movies.models import Movie, Review
+from actors.models import Actor
 
-# Create your views here.
+
+def home(request):
+
+    movies = Movie.objects.all().order_by('-release_year')[:6]
+
+    actors = Actor.objects.all()[:6]
+
+    reviews = Review.objects.all().order_by('-created_at')[:5]
+
+    context = {
+        'movies': movies,
+        'actors': actors,
+        'reviews': reviews,
+    }
+
+    return render(request, 'main/home.html', context)
+
+
+def add_actor(request):
+
+    if request.method == 'POST':
+        form = ActorForm(request.POST, request.FILES)
+
+        if form.is_valid():
+            form.save()
+            return redirect('all_actors')
+
+    else:
+        form = ActorForm()
+
+    return render(request, 'actors/add_actor.html', {
+        'form': form
+    })
+    
+
+def all_actors(request):
+
+    actors = Actor.objects.all()
+
+    search = request.GET.get('search')
+
+    if search:
+        actors = actors.filter(name__icontains=search)
+
+    context = {
+        'actors': actors,
+        'search': search,
+    }
+
+    return render(request, 'actors/all_actors.html', context)
+
+def actor_detail(request, actor_id):
+
+    actor = get_object_or_404(Actor, id=actor_id)
+
+    movies = actor.movies.all()
+
+    context = {
+        'actor': actor,
+        'movies': movies,
+    }
+
+    return render(request, 'actors/actor_detail.html', context)

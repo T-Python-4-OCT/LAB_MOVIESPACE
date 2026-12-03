@@ -1,0 +1,21 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Add Actor | MovieSpace{% endblock %}
+
+{% block content %}
+
+<h1>Add New Actor</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Save Actor</button>
+
+</form>
+
+<a href="{% url 'all_actors' %}">Cancel</a>
+
+{% endblock %}

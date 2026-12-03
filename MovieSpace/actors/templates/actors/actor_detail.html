@@ -1,0 +1,39 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ actor.name }} | MovieSpace{% endblock %}
+
+{% block content %}
+
+<h1>{{ actor.name }}</h1>
+
+<img src="{{ actor.avatar.url }}" alt="{{ actor.name }}" width="250">
+
+<h2>Biography</h2>
+
+<p>{{ actor.bio }}</p>
+
+<a href="{% url 'all_actors' %}">Back to Actors</a>
+<h2>Movies</h2>
+
+{% for movie in movies %}
+
+    <div>
+        <img
+            src="{{ movie.featured_image.url }}"
+            alt="{{ movie.title }}"
+            width="200"
+        >
+
+        <h3>{{ movie.title }}</h3>
+
+        <p>{{ movie.release_year }}</p>
+        <p>{{ movie.category }}</p>
+    </div>
+
+{% empty %}
+
+    <p>This actor has no movies yet.</p>
+
+{% endfor %}
+
+{% endblock %}

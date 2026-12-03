@@ -1,0 +1,52 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Home | MovieSpace{% endblock %}
+
+{% block content %}
+
+<h1>Welcome to MovieSpace</h1>
+
+<h2>Latest Movies</h2>
+
+{% for movie in movies %}
+
+    {% include 'main/partials/movie_card.html' %}
+
+{% empty %}
+
+    <p>No movies available yet.</p>
+
+{% endfor %}
+
+
+
+<h2>Actors</h2>
+
+<h2>Actors</h2>
+
+{% for actor in actors %}
+
+    {% include 'main/partials/actor_card.html' %}
+
+{% empty %}
+
+    <p>No actors available yet.</p>
+
+{% endfor %}
+
+
+<h2>Latest Reviews</h2>
+
+{% for review in reviews %}
+
+    <p>{{ review.movie.title }}</p>
+    <p>{{ review.text }}</p>
+    <p>{{ review.score }}/5</p>
+
+{% empty %}
+
+    <p>No reviews available yet.</p>
+
+{% endfor %}
+
+{% endblock %}

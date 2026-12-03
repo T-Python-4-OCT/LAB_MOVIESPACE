@@ -1,0 +1,40 @@
+{% extends 'main/base.html' %}
+
+{% block title %}All Actors | MovieSpace{% endblock %}
+
+{% block content %}
+
+<h1>All Actors</h1>
+
+<p>Explore our actors collection.</p>
+
+<a href="{% url 'add_actor' %}">Add New Actor</a>
+
+<form method="GET">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search actors..."
+        value="{{ search|default:'' }}"
+    >
+
+    <button type="submit">Search</button>
+
+    <a href="{% url 'all_actors' %}">Reset</a>
+
+</form>
+
+<h2>Actors Collection</h2>
+
+{% for actor in actors %}
+
+    {% include 'main/partials/actor_card.html' %}
+
+{% empty %}
+
+    <p>No actors found.</p>
+
+{% endfor %}
+
+{% endblock %}

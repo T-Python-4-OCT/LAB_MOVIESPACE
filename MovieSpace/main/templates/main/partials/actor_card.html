@@ -1,0 +1,17 @@
+<div>
+
+    <img
+        src="{{ actor.avatar.url }}"
+        alt="{{ actor.name }}"
+        width="150"
+    >
+
+    <h3>
+        <a href="{% url 'actor_detail' actor.id %}">
+            {{ actor.name }}
+        </a>
+    </h3>
+
+    <p>{{ actor.bio|truncatewords:20 }}</p>
+
+</div>
