@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MovieSpace{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="{% url 'main:home' %}" class="logo">Movie<span>Space</span></a>
+            <nav class="nav-links">
+                <a href="{% url 'main:home' %}">Home</a>
+                <a href="#">Movies</a>
+                <a href="#">Actors</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p><strong>MovieSpace</strong> — Discover movies, explore casts, share reviews.</p>
+            <p class="muted">Built with Django · Tuwaiq Academy Lab</p>
+        </div>
+    </footer>
+
+</body>
+</html>
