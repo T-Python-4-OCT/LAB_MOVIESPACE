@@ -1514,3 +1514,93 @@ button {
         width: 100%;
     }
 }
+
+
+/* ==============================
+   Movie Reviews Display
+============================== */
+
+.reviews-section {
+    margin-top: 65px;
+}
+
+.reviews-section .section-heading {
+    margin-bottom: 30px;
+}
+
+.reviews-section .section-heading h2 span {
+    color: var(--gold);
+}
+
+.reviews-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.review-card {
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+.review-card:hover {
+    border-color: rgba(197, 161, 90, 0.4);
+    transform: translateY(-3px);
+}
+
+.review-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.review-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+}
+
+.review-stars {
+    display: flex;
+    gap: 3px;
+    font-size: 1.15rem;
+}
+
+.star-filled {
+    color: var(--gold);
+}
+
+.star-empty {
+    color: #555960;
+}
+
+.review-date {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.review-text {
+    color: var(--text-primary);
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+    .reviews-list {
+        grid-template-columns: 1fr;
+    }
+
+    .review-card {
+        padding: 20px;
+    }
+}
+
