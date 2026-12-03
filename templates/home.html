@@ -1,10 +1,35 @@
+{% load static %}
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>MovieSpace</title></head>
+<head>
+    <meta charset="utf-8">
+    <title>MovieSpace</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
 <body>
-  <main>
-    <h1>MovieSpace</h1>
-    <p>The project is ready for its first movies.</p>
-  </main>
+    <header>
+        <h1>MovieSpace</h1>
+        <p>A small collection of films and the people behind them.</p>
+    </header>
+    <main>
+        <h2>Films</h2>
+        <section class="movie-grid">
+            {% for movie in movies %}
+                <a class="movie-card" href="{% url 'movies:detail' movie.pk %}">
+                    {% if movie.image_url %}
+                        <img src="{{ movie.image_url }}" alt="{{ movie.title }} poster">
+                    {% else %}
+                        <div class="poster-placeholder">No poster yet</div>
+                    {% endif %}
+                    <h3>{{ movie.title }}</h3>
+                    <p>{{ movie.release_year }} · {{ movie.category }}</p>
+                    <p>Age rating: {{ movie.age_rating }}</p>
+                    <span class="card-link">View film →</span>
+                </a>
+            {% empty %}
+                <p>No films have been added yet.</p>
+            {% endfor %}
+        </section>
+    </main>
 </body>
 </html>

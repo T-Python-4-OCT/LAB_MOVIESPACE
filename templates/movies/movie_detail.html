@@ -1,0 +1,50 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{{ movie.title }} — MovieSpace</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+    <header>
+        <h1><a href="{% url 'movies:home' %}">MovieSpace</a></h1>
+        <p>A small collection of films and the people behind them.</p>
+    </header>
+    <main>
+        <p class="back-link"><a href="{% url 'movies:home' %}">← Back to films</a></p>
+        <section class="detail-layout">
+            <div class="detail-poster">
+                {% if movie.image_url %}
+                    <img src="{{ movie.image_url }}" alt="{{ movie.title }} poster">
+                {% else %}
+                    <div class="poster-placeholder">No poster yet</div>
+                {% endif %}
+            </div>
+            <div class="detail-info">
+                <p class="film-meta">{{ movie.release_year }} · {{ movie.category }} · {{ movie.age_rating }}</p>
+                <h2>{{ movie.title }}</h2>
+                <p class="description">{{ movie.description }}</p>
+
+                <section class="detail-section">
+                    <h3>Film crew</h3>
+                    {% for credit in movie.credits.all %}
+                        <p><strong>{{ credit.role }}:</strong> {{ credit.person_name }}</p>
+                    {% empty %}
+                        <p>Film credits will be added soon.</p>
+                    {% endfor %}
+                </section>
+
+                <section class="detail-section">
+                    <h3>Cast</h3>
+                    {% for actor in movie.cast.all %}
+                        <span class="cast-name">{{ actor.name }}</span>
+                    {% empty %}
+                        <p>Cast details will be added soon.</p>
+                    {% endfor %}
+                </section>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
