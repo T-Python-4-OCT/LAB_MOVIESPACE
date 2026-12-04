@@ -7,4 +7,73 @@
     <h1>Welcome to MovieSpace</h1>
     <p>Discover movies, explore their casts, and share your reviews.</p>
 </section>
+
+<!-- Top Rated Movies -->
+<section class="section">
+    <div class="section-header">
+        <h2 class="section-title">Top Rated Movies</h2>
+        <a href="{% url 'movies:movie_list' %}">View all movies →</a>
+    </div>
+
+    <div class="grid">
+        {% for movie in top_movies %}
+            <a href="{% url 'movies:movie_detail' movie.id %}" class="card">
+                <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
+                <div class="card-body">
+                    <h3>{{ movie.title }}</h3>
+                    <p class="muted">{{ movie.release_year }} · {{ movie.category }}</p>
+                    {% if movie.avg_score %}
+                        <p class="score">★ {{ movie.avg_score|floatformat:1 }} / 5</p>
+                    {% else %}
+                        <p class="muted">No reviews yet</p>
+                    {% endif %}
+                </div>
+            </a>
+        {% empty %}
+            <p class="empty">No movies yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Top Actors -->
+<section class="section">
+    <div class="section-header">
+        <h2 class="section-title">Top Actors</h2>
+        <a href="{% url 'actors:actor_list' %}">View all actors →</a>
+    </div>
+
+    <div class="grid">
+        {% for actor in top_actors %}
+            <a href="{% url 'actors:actor_detail' actor.id %}" class="card actor">
+                <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+                <div class="card-body">
+                    <h3>{{ actor.name }}</h3>
+                    <p class="muted">{{ actor.movie_count }} movie{{ actor.movie_count|pluralize }}</p>
+                </div>
+            </a>
+        {% empty %}
+            <p class="empty">No actors yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Latest Reviews -->
+<section class="section">
+    <h2 class="section-title">Latest Reviews</h2>
+
+    <div class="reviews">
+        {% for review in latest_reviews %}
+            <article class="review">
+                <div class="review-header">
+                    <span class="score">★ {{ review.score }}/5</span>
+                    <span class="muted">{{ review.created_at|date:"M d, Y" }}</span>
+                </div>
+                <p>{{ review.text|linebreaksbr }}</p>
+                <p class="muted">on <a href="{% url 'movies:movie_detail' review.movie.id %}">{{ review.movie.title }}</a></p>
+            </article>
+        {% empty %}
+            <p class="empty">No reviews yet.</p>
+        {% endfor %}
+    </div>
+</section>
 {% endblock %}
