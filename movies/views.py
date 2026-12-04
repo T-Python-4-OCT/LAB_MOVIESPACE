@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Movie
-from .forms import MovieForm, ReviewForm
+from .models import Movie, MovieImage
+from .forms import MovieForm, ReviewForm, MovieImageForm
 
 
 def movie_list(request):
@@ -42,11 +42,13 @@ def movie_detail(request, movie_id):
 
     cast = movie.cast.all().order_by('name')
     reviews = movie.reviews.all().order_by('-created_at')
+    images = movie.images.all()
 
     return render(request, 'movies/movie_detail.html', {
         'movie': movie,
         'cast': cast,
         'reviews': reviews,
+        'images': images,
         'review_form': review_form,
     })
 
@@ -81,6 +83,8 @@ def movie_update(request, movie_id):
         'form': form,
         'title': 'Edit Movie',
         'movie': movie,
+        'images': movie.images.all(),
+        'image_form': MovieImageForm(),
     })
 
 
@@ -92,3 +96,37 @@ def movie_delete(request, movie_id):
         return redirect('movies:movie_list')
 
     return render(request, 'movies/movie_confirm_delete.html', {'movie': movie})
+
+
+def gallery_add(request, movie_id):
+    movie = get_object_or_404(Movie, id=movie_id)
+
+    if request.method != 'POST':
+        return redirect('movies:movie_update', movie_id=movie.id)
+
+    image_form = MovieImageForm(request.POST, request.FILES)
+    if image_form.is_valid():
+        movie_image = image_form.save(commit=False)
+        movie_image.movie = movie
+        movie_image.save()
+        return redirect('movies:movie_update', movie_id=movie.id)
+
+    # Invalid upload: show the edit page again with the error
+    return render(request, 'movies/movie_form.html', {
+        'form': MovieForm(instance=movie),
+        'title': 'Edit Movie',
+        'movie': movie,
+        'images': movie.images.all(),
+        'image_form': image_form,
+    })
+
+
+def gallery_delete(request, image_id):
+    movie_image = get_object_or_404(MovieImage, id=image_id)
+    movie_id = movie_image.movie.id
+
+    if request.method == 'POST':
+        movie_image.image.delete(save=False)
+        movie_image.delete()
+
+    return redirect('movies:movie_update', movie_id=movie_id)

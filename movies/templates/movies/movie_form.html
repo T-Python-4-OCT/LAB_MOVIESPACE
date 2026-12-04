@@ -19,5 +19,30 @@
     </div>
 </form>
 
-{# Gallery management: Stage 7 #}
+{% if movie %}
+<section class="section gallery-manage">
+    <h2 class="section-title">Gallery</h2>
+
+    <div class="gallery">
+        {% for img in images %}
+            <div class="gallery-item">
+                <img src="{{ img.image.url }}" alt="Gallery image for {{ movie.title }}">
+                <form method="post" action="{% url 'movies:gallery_delete' img.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger btn-small">Remove</button>
+                </form>
+            </div>
+        {% empty %}
+            <p class="muted">No gallery images yet.</p>
+        {% endfor %}
+    </div>
+
+    <form method="post" action="{% url 'movies:gallery_add' movie.id %}"
+          enctype="multipart/form-data" class="form-box">
+        {% csrf_token %}
+        {{ image_form.as_p }}
+        <button type="submit" class="btn btn-primary">Upload Image</button>
+    </form>
+</section>
+{% endif %}
 {% endblock %}
