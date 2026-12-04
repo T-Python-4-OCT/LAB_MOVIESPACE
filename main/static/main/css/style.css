@@ -113,3 +113,12 @@ select[multiple] { min-height: 140px; }
 /* ===== Checkbox list (cast selection) ===== */
 .form-box input[type="checkbox"] { margin-right: 6px; }
 .form-box div > div label { color: var(--text); }
+
+/* ===== Reviews ===== */
+.review-form { margin-bottom: 24px; }
+.review-form h3 { margin-bottom: 12px; }
+
+.reviews { display: flex; flex-direction: column; gap: 14px; }
+.review { background: var(--surface); padding: 16px; border-radius: var(--radius); border-left: 3px solid var(--accent); }
+.review-header { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.score { color: var(--accent); font-weight: bold; }

@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Movie
-from .forms import MovieForm
+from .forms import MovieForm, ReviewForm
 
 
 def movie_list(request):
@@ -29,11 +29,25 @@ def movie_list(request):
 
 def movie_detail(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
+
+    if request.method == 'POST':
+        review_form = ReviewForm(request.POST)
+        if review_form.is_valid():
+            review = review_form.save(commit=False)
+            review.movie = movie
+            review.save()
+            return redirect('movies:movie_detail', movie_id=movie.id)
+    else:
+        review_form = ReviewForm()
+
     cast = movie.cast.all().order_by('name')
+    reviews = movie.reviews.all().order_by('-created_at')
 
     return render(request, 'movies/movie_detail.html', {
         'movie': movie,
         'cast': cast,
+        'reviews': reviews,
+        'review_form': review_form,
     })
 
 

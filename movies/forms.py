@@ -1,6 +1,6 @@
 import datetime
 from django import forms
-from .models import Movie
+from .models import Movie, Review
 
 
 class MovieForm(forms.ModelForm):
@@ -18,3 +18,13 @@ class MovieForm(forms.ModelForm):
         if year < 1888 or year > current_year:
             raise forms.ValidationError(f'Enter a year between 1888 and {current_year}.')
         return year
+
+
+class ReviewForm(forms.ModelForm):
+    class Meta:
+        model = Review
+        fields = ['score', 'text']
+        labels = {
+            'score': 'Score (1-5)',
+            'text': 'Your review',
+        }

@@ -39,5 +39,29 @@
 </section>
 
 {# Gallery: Stage 7 #}
-{# Reviews: Stage 6 #}
+
+<section class="section">
+    <h2 class="section-title">Reviews ({{ reviews|length }})</h2>
+
+    <form method="post" class="form-box review-form">
+        {% csrf_token %}
+        <h3>Write a review</h3>
+        {{ review_form.as_p }}
+        <button type="submit" class="btn btn-primary">Submit Review</button>
+    </form>
+
+    <div class="reviews">
+        {% for review in reviews %}
+            <article class="review">
+                <div class="review-header">
+                    <span class="score">★ {{ review.score }}/5</span>
+                    <span class="muted">{{ review.created_at|date:"M d, Y H:i" }}</span>
+                </div>
+                <p>{{ review.text|linebreaksbr }}</p>
+            </article>
+        {% empty %}
+            <p class="empty">No reviews yet. Be the first to review this movie!</p>
+        {% endfor %}
+    </div>
+</section>
 {% endblock %}
