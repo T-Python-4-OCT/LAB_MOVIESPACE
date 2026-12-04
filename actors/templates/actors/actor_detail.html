@@ -1,0 +1,29 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ actor.name }} | MovieSpace{% endblock %}
+
+{% block content %}
+<section class="detail">
+    <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}" class="detail-image">
+
+    <div class="detail-info">
+        <h1>{{ actor.name }}</h1>
+        <p>{{ actor.bio|linebreaks }}</p>
+
+        <h2>Movies</h2>
+        <ul class="link-list">
+            {% for movie in movies %}
+                {# TODO: link to movie detail in Stage 4 #}
+                <li><a href="#">{{ movie.title }}</a> ({{ movie.release_year }})</li>
+            {% empty %}
+                <li class="muted">This actor has no movies yet.</li>
+            {% endfor %}
+        </ul>
+
+        <div class="actions">
+            <a href="{% url 'actors:actor_update' actor.id %}" class="btn btn-secondary">Edit</a>
+            <a href="{% url 'actors:actor_delete' actor.id %}" class="btn btn-danger">Delete</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
