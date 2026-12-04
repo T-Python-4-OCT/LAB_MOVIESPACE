@@ -1,0 +1,149 @@
+{% extends 'main/base.html' %}
+
+{% block title %}MovieSpace | Add Movie{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="movie-form-container">
+
+        <div class="form-heading">
+            <span class="section-label">EXPAND YOUR COLLECTION</span>
+
+            <h1>Add New Movie</h1>
+
+            <p>Add a new movie to the MovieSpace collection.</p>
+        </div>
+
+        {% if error %}
+            <div class="alert alert-danger">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label>Movie Title</label>
+                <input type="text" name="title"
+                       class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Description</label>
+                <textarea name="description"
+                          class="form-control"
+                          rows="4" required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label>Release Year</label>
+                <input type="number" name="release_year"
+                       class="form-control"
+                       min="1888" required>
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label>Category</label>
+
+                    <select name="category"
+                            class="form-select" required>
+
+                        <option value="">Select Category</option>
+
+                        {% for value, label in categories %}
+                            <option value="{{ value }}">
+                                {{ label }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Age Rating</label>
+
+                    <select name="age_rating"
+                            class="form-select" required>
+
+                        <option value="">Select Age Rating</option>
+
+                        {% for value, label in age_ratings %}
+                            <option value="{{ value }}">
+                                {{ label }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label>Select Cast</label>
+
+                <div class="actors-selection">
+
+                    {% for actor in actors %}
+
+                        <label class="actor-checkbox">
+
+                            <input type="checkbox"
+                                   name="cast"
+                                   value="{{ actor.id }}">
+
+                            {{ actor.name }}
+
+                        </label>
+
+                    {% empty %}
+
+                        <p class="text-secondary">
+                            No actors available yet.
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label>Featured Image</label>
+
+                <input type="file"
+                       name="featured_image"
+                       class="form-control"
+                       accept="image/*"
+                       required>
+
+            </div>
+
+            <div class="form-actions">
+
+                <a href="{% url 'all_movies' %}"
+                   class="btn btn-outline-light">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-yellow">
+                    <i class="bi bi-plus-lg"></i>
+                    Add Movie
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

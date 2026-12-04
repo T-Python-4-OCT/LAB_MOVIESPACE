@@ -1,0 +1,169 @@
+{% extends 'main/base.html' %}
+
+{% block title %}MovieSpace | All Movies{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Heading -->
+
+    <div class="movies-heading">
+
+        <div>
+            <span class="section-label">DISCOVER YOUR NEXT FAVORITE</span>
+
+            <h1 class="section-title">Explore Movies</h1>
+
+            <p class="section-description">
+                Discover your favorite movies and explore amazing stories.
+            </p>
+        </div>
+
+        <a href="{% url 'add_movie' %}" class="btn btn-yellow add-movie-btn">
+            <i class="bi bi-plus-lg"></i>
+            Add Movie
+        </a>
+
+    </div>
+
+
+    <!-- Search and Filters -->
+
+    <form method="GET" class="row g-3 mb-5 movie-filter-form">
+
+        <div class="col-md-4">
+
+            <input type="text"
+                   name="search"
+                   class="form-control"
+                   placeholder="Search movies..."
+                   value="{{ search }}">
+
+        </div>
+
+
+        <div class="col-md-3">
+
+            <select name="category" class="form-select">
+
+                <option value="">All Categories</option>
+
+                {% for value, label in categories %}
+
+                    <option value="{{ value }}"
+                        {% if category == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <div class="col-md-3">
+
+            <select name="age_rating" class="form-select">
+
+                <option value="">All Age Ratings</option>
+
+                {% for value, label in age_ratings %}
+
+                    <option value="{{ value }}"
+                        {% if age_rating == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <div class="col-md-2 d-flex gap-2">
+
+            <button type="submit" class="btn btn-yellow w-100">
+                Search
+            </button>
+
+            <a href="{% url 'all_movies' %}"
+               class="btn btn-outline-light">
+                Reset
+            </a>
+
+        </div>
+
+    </form>
+
+
+    <!-- Movies Count -->
+
+    <h4 class="movies-count">
+        Movies ({{ movies|length }})
+    </h4>
+
+
+    <!-- Movies Cards -->
+
+    <div class="row g-4">
+
+        {% for movie in movies %}
+
+            <div class="col-12 col-sm-6 col-lg-3">
+
+                <a href="{% url 'movie_detail' movie.id %}"
+                   class="movie-card movie-card-link">
+
+                    {% if movie.featured_image %}
+
+                        <img src="{{ movie.featured_image.url }}"
+                             alt="{{ movie.title }}">
+
+                    {% endif %}
+
+                    <div class="movie-info">
+
+                        <h5>{{ movie.title }}</h5>
+
+                        <p class="text-secondary mb-2">
+                            {{ movie.release_year }}
+                        </p>
+
+                        <p>
+                            {{ movie.get_category_display }}
+                        </p>
+
+                        <span class="badge bg-warning text-dark">
+                            {{ movie.get_age_rating_display }}
+                        </span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <div class="col-12 text-center py-5 empty-movies">
+
+                <i class="bi bi-film"></i>
+
+                <h3>No Movies Found</h3>
+
+                <p class="text-secondary">
+                    Try searching with different keywords or filters.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
