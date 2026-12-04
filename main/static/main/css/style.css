@@ -87,3 +87,16 @@ select[multiple] { min-height: 140px; }
 
 /* ===== Messages ===== */
 .empty { background: var(--surface); padding: 20px; border-radius: var(--radius); text-align: center; color: var(--muted); }
+
+/* ===== Movie Detail ===== */
+.badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.badges span { background: var(--surface-2); padding: 3px 10px; border-radius: 20px; font-size: 0.85rem; }
+
+.cast-list { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; }
+.cast-list a { display: flex; align-items: center; gap: 8px; background: var(--surface); padding: 6px 12px 6px 6px; border-radius: 30px; color: var(--text); }
+.cast-list a:hover { text-decoration: none; background: var(--surface-2); }
+.cast-list img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+
+/* ===== Checkbox list (cast selection) ===== */
+.form-box input[type="checkbox"] { margin-right: 6px; }
+.form-box div > div label { color: var(--text); }

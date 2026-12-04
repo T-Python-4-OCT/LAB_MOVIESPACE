@@ -13,8 +13,7 @@
         <h2>Movies</h2>
         <ul class="link-list">
             {% for movie in movies %}
-                {# TODO: link to movie detail in Stage 4 #}
-                <li><a href="#">{{ movie.title }}</a> ({{ movie.release_year }})</li>
+                <li><a href="{% url 'movies:movie_detail' movie.id %}">{{ movie.title }}</a> ({{ movie.release_year }})</li>
             {% empty %}
                 <li class="muted">This actor has no movies yet.</li>
             {% endfor %}

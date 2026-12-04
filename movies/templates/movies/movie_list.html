@@ -1,0 +1,26 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Movies | MovieSpace{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="section-header">
+        <h1 class="section-title">All Movies</h1>
+        <a href="{% url 'movies:movie_create' %}" class="btn btn-primary">+ Add Movie</a>
+    </div>
+
+    <div class="grid">
+        {% for movie in movies %}
+            <a href="{% url 'movies:movie_detail' movie.id %}" class="card">
+                <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
+                <div class="card-body">
+                    <h3>{{ movie.title }}</h3>
+                    <p class="muted">{{ movie.release_year }} · {{ movie.category }} · {{ movie.age_rating }}</p>
+                </div>
+            </a>
+        {% empty %}
+            <p class="empty">No movies yet. Add the first one!</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
