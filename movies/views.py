@@ -4,9 +4,27 @@ from .forms import MovieForm
 
 
 def movie_list(request):
+    query = request.GET.get('q', '').strip()
+    category = request.GET.get('category', '')
+    age_rating = request.GET.get('age_rating', '')
+
     movies = Movie.objects.all().order_by('-release_year')
 
-    return render(request, 'movies/movie_list.html', {'movies': movies})
+    if query:
+        movies = movies.filter(title__icontains=query)
+    if category:
+        movies = movies.filter(category=category)
+    if age_rating:
+        movies = movies.filter(age_rating=age_rating)
+
+    return render(request, 'movies/movie_list.html', {
+        'movies': movies,
+        'query': query,
+        'category': category,
+        'age_rating': age_rating,
+        'categories': Movie.CATEGORY_CHOICES,
+        'age_ratings': Movie.AGE_RATING_CHOICES,
+    })
 
 
 def movie_detail(request, movie_id):
