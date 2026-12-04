@@ -1,7 +1,6 @@
 # Handle movie listings and submissions.
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from .forms import MovieForm
-
 
 
 from .models import Movie
@@ -44,3 +43,29 @@ def movie_create(request):
         form = MovieForm()
 
     return render(request, "movies/movie_form.html", {"form": form})
+
+def movie_edit(request, movie_id):
+    movie = get_object_or_404(Movie, id=movie_id)
+
+    if request.method == "POST":
+        form = MovieForm(request.POST, request.FILES, instance=movie)
+        if form.is_valid():
+            form.save()
+            return redirect("all_movies")
+    else:
+        form = MovieForm(instance=movie)
+
+    return render(
+        request,
+        "movies/movie_form.html",
+        {"form": form, "movie": movie},
+    )
+
+
+def movie_detail(request, movie_id):
+    movie = get_object_or_404(
+        Movie.objects.prefetch_related("cast", "gallery", "reviews"),
+        pk=movie_id,
+    )
+
+    return render(request, "movies/movie_detail.html", {"movie": movie})

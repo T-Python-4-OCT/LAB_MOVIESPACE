@@ -1,18 +1,35 @@
 {% extends "core/base.html" %}
 
-{% block title %}Add Movie | MovieSpace{% endblock %}
+{% block title %}
+    {% if movie %}Edit {{ movie.title }} | MovieSpace{% else %}Add Movie | MovieSpace{% endif %}
+{% endblock %}
 
 {% block content %}
-<!-- Movie creation form -->
+<!-- Movie form -->
 <section class="movie-form-page">
-    <h1>Add a Movie</h1>
-    <p>Add the movie details, cast, and featured image.</p>
+    <h1>
+        {% if movie %}
+            Edit {{ movie.title }}
+        {% else %}
+            Add a Movie
+        {% endif %}
+    </h1>
+
+    <p>
+        {% if movie %}
+            Update the movie details or upload a replacement image.
+        {% else %}
+            Add the movie details, cast, and featured image.
+        {% endif %}
+    </p>
 
     <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
         {{ form.as_p }}
 
-        <button type="submit">Save Movie</button>
+        <button type="submit">
+            {% if movie %}Save Changes{% else %}Save Movie{% endif %}
+        </button>
         <a href="{% url 'all_movies' %}">Cancel</a>
     </form>
 </section>

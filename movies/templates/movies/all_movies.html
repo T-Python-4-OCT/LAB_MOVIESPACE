@@ -51,12 +51,15 @@
     <div class="movie-grid">
         {% for movie in movies %}
             <article class="movie-card">
-                {% if movie.featured_image %}
-                    <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
-                {% endif %}
-                <h2>{{ movie.title }}</h2>
+                <a href="{% url 'movie_detail' movie.id %}">
+                    {% if movie.featured_image %}
+                        <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
+                    {% endif %}
+                    <h2>{{ movie.title }}</h2>
+                </a>
                 <p>{{ movie.release_year }} · {{ movie.get_category_display }}</p>
                 <p>{{ movie.age_rating }}</p>
+                <a href="{% url 'movie_edit' movie.id %}">Edit</a>
             </article>
         {% empty %}
             <p>No movies match your search or filters.</p>
