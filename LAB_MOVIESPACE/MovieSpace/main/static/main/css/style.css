@@ -1,0 +1,1903 @@
+/* MovieSpace styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+/* Variables */
+:root {
+    --bg: #0a0d14;
+    --bg-soft: #10141f;
+    --surface: #161c2a;
+    --border: rgba(255, 255, 255, 0.08);
+    --gold: #f5c518;
+    --gold-dark: #dcae0b;
+    --text: #f3f4f6;
+    --muted: #9aa3b5;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(245, 197, 24, 0.45);
+    --ease: 0.3s ease;
+}
+
+/* General */
+body {
+    background:
+        radial-gradient(circle at 15% 0%, rgba(245, 197, 24, 0.07), transparent 35%),
+        var(--bg);
+    color: var(--text);
+    font-family: 'Cairo', Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main { flex: 1; }
+
+::selection { background: var(--gold); color: #111; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* Navigation */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 14px 0;
+    background: rgba(8, 11, 18, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar-brand {
+    color: var(--gold) !important;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.nav-link {
+    position: relative;
+    color: var(--text) !important;
+    margin-left: 20px;
+    font-weight: 600;
+    transition: color var(--ease);
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform var(--ease);
+}
+
+.nav-link:hover,
+.nav-link.active { color: var(--gold) !important; }
+
+.nav-link:hover::after,
+.nav-link.active::after { transform: scaleX(1); }
+
+/* Footer */
+footer {
+    background: #06080d;
+    border-top: 1px solid var(--border);
+    padding: 30px;
+    text-align: center;
+    color: var(--muted);
+    margin-top: 60px;
+}
+
+/* Buttons */
+.btn { border-radius: var(--radius-sm); transition: var(--ease); }
+
+.btn-yellow {
+    background: linear-gradient(135deg, #ffd84d, var(--gold-dark));
+    color: #111;
+    border: none;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(245, 197, 24, 0.22);
+}
+
+.btn-yellow:hover,
+.btn-yellow:focus {
+    background: linear-gradient(135deg, #ffe27a, var(--gold));
+    color: #111;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(245, 197, 24, 0.35);
+}
+
+/* Headings */
+.movies-heading,
+.actors-heading,
+.home-section-heading,
+.reviews-heading,
+.gallery-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.movies-heading,
+.actors-heading { margin-bottom: 35px; }
+
+.home-section-heading { margin-bottom: 28px; }
+
+.reviews-heading,
+.gallery-heading { margin-bottom: 25px; }
+
+.section-label {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.section-title {
+    color: var(--text);
+    font-size: 34px;
+    font-weight: 800;
+    margin-top: 6px;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin-top: 8px;
+    border-radius: 4px;
+    background: var(--gold);
+}
+
+.section-description,
+.review-count { color: var(--muted); }
+
+.add-movie-btn {
+    padding: 12px 22px;
+    white-space: nowrap;
+}
+
+/* Home Hero */
+.home-hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    background:
+        radial-gradient(circle at 80% 40%, rgba(245, 197, 24, 0.18), transparent 40%),
+        radial-gradient(circle at 65% 90%, rgba(190, 40, 60, 0.2), transparent 40%),
+        linear-gradient(100deg, #06080d 20%, #1a2133 100%);
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-content { position: relative; max-width: 700px; }
+
+.hero-content h1 {
+    font-size: clamp(34px, 5vw, 62px);
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 20px 0;
+}
+
+.hero-content h1 span { color: var(--gold); }
+
+.hero-content p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.hero-buttons .btn { padding: 12px 26px; }
+
+.home-section {
+    padding-top: 65px;
+    padding-bottom: 20px;
+}
+
+.view-all-link {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.view-all-link:hover { color: var(--text); }
+
+/* Shared Surfaces */
+.movie-filter-form,
+.actor-search-form,
+.movie-form-container,
+.actor-form-container,
+.actor-detail-card,
+.movie-detail-card,
+.review-card,
+.add-review-form,
+.gallery-upload-form,
+.delete-confirmation {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* Inputs, Search, Filters */
+.movie-filter-form { padding: 22px; }
+
+.actor-search-form {
+    display: flex;
+    gap: 12px;
+    padding: 22px;
+}
+
+.actor-search-form input { flex: 1; }
+
+.form-control,
+.form-select {
+    background-color: var(--bg-soft);
+    color: var(--text);
+    border: 1px solid #313a50;
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+}
+
+.form-control::placeholder { color: #6f7890; }
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--bg-soft);
+    color: var(--text);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.18);
+}
+
+.form-select option {
+    background: var(--surface);
+    color: var(--text);
+}
+
+/* Movie and Actor Cards */
+.movies-count {
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.movie-card-link,
+.movie-card-link:hover {
+    display: block;
+    height: 100%;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.movie-card,
+.actor-card {
+    height: 100%;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: var(--ease);
+}
+
+.movie-card:hover,
+.actor-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.movie-card img,
+.actor-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.actor-card img { aspect-ratio: 4 / 5; }
+
+.movie-card:hover img,
+.actor-card:hover img { transform: scale(1.05); }
+
+/* keeps the zoomed image behind the text */
+.movie-info,
+.actor-info {
+    position: relative;
+    z-index: 1;
+    padding: 18px;
+    background: var(--surface);
+}
+
+.movie-info h5,
+.actor-info h5 {
+    color: var(--text);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.actor-info p {
+    color: var(--muted);
+    min-height: 45px;
+}
+
+/* Empty States */
+.empty-movies,
+.empty-actors {
+    padding: 60px 20px;
+    border: 1px dashed #313a50;
+    border-radius: var(--radius);
+}
+
+.empty-movies i,
+.empty-actors i {
+    font-size: 50px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.empty-movies h3 { color: var(--text); }
+
+/* Forms */
+.movie-form-container,
+.actor-form-container {
+    max-width: 850px;
+    margin: 40px auto 0;
+    padding: 35px;
+    border-top: 4px solid var(--gold);
+}
+
+.actor-form-container { max-width: 750px; }
+
+.form-heading { margin-bottom: 30px; }
+
+.form-heading h1 {
+    color: var(--gold);
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.form-heading p { color: var(--muted); }
+
+.movie-form-container label,
+.actor-form-container label,
+.add-review-form label {
+    display: block;
+    margin-bottom: 9px;
+    font-weight: 700;
+}
+
+.movie-form-container textarea,
+.actor-form-container textarea { resize: vertical; }
+
+.actors-selection {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.actor-checkbox {
+    display: flex !important;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 18px;
+    background: var(--bg-soft);
+    border: 1px solid #313a50;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: var(--ease);
+}
+
+.actor-checkbox:hover { border-color: var(--gold); }
+
+.actor-checkbox:has(input:checked) {
+    border-color: var(--gold);
+    background: rgba(245, 197, 24, 0.12);
+}
+
+.actor-checkbox input { accent-color: var(--gold); }
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.current-actor-image img,
+.current-movie-image img {
+    display: block;
+    width: 150px;
+    height: 150px;
+    margin-top: 12px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--border);
+}
+
+.current-movie-image img {
+    width: 160px;
+    height: 220px;
+}
+
+/* Detail Pages */
+.movie-detail-card,
+.actor-detail-card {
+    display: grid;
+    grid-template-columns: 330px minmax(0, 1fr);
+    align-items: start;
+    gap: 38px;
+    padding: 30px;
+    margin-top: 40px;
+    background: linear-gradient(135deg, #1b2234, #121724);
+}
+
+.actor-detail-card { grid-template-columns: 300px minmax(0, 1fr); }
+
+.movie-detail-image img,
+.actor-detail-image img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.actor-detail-image img { aspect-ratio: 4 / 5; }
+
+.movie-detail-info h1,
+.actor-detail-info h1 {
+    color: var(--gold);
+    font-size: 38px;
+    font-weight: 800;
+    margin: 12px 0 18px;
+}
+
+.movie-detail-info h3,
+.actor-detail-info h4 {
+    margin-top: 28px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.movie-detail-info p,
+.actor-detail-info p {
+    color: #bcc3d1;
+    line-height: 1.9;
+}
+
+.movie-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.movie-meta span {
+    padding: 7px 16px;
+    font-size: 14px;
+    color: var(--gold);
+    background: rgba(245, 197, 24, 0.1);
+    border: 1px solid rgba(245, 197, 24, 0.3);
+    border-radius: 30px;
+}
+
+.movie-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.movie-actions a { padding: 11px 20px; }
+
+/* Cast */
+.cast-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.cast-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px 8px 8px;
+    color: var(--text);
+    text-decoration: none;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    transition: var(--ease);
+}
+
+.cast-item:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.cast-item img {
+    width: 45px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Gallery cards are still used by the update page */
+
+.gallery-grid {
+    display: flex;
+    gap: 16px;
+    margin-top: 20px;
+    padding: 10px 4px 18px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--gold) var(--surface);
+    scrollbar-width: thin;
+}
+
+.gallery-card,
+.gallery-item {
+    position: relative;
+    flex: 0 0 240px;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    scroll-snap-align: start;
+    transition: var(--ease);
+}
+
+.gallery-card:hover,
+.gallery-item:hover { border-color: var(--gold); }
+
+.gallery-card a { display: block; overflow: hidden; }
+
+.gallery-card img,
+.gallery-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.gallery-card:hover img { transform: scale(1.07); }
+
+.gallery-upload-form {
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.gallery-upload-form h3,
+.add-review-form h3 {
+    color: var(--gold);
+    margin-bottom: 22px;
+}
+
+.gallery-delete-form {
+    padding: 10px;
+    text-align: center;
+}
+
+.gallery-delete-form button { width: 100%; }
+
+/* Reviews */
+.reviews-section { margin-top: 60px; }
+
+.review-card {
+    padding: 22px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--gold);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.review-header small { color: var(--muted); }
+
+.review-score {
+    color: var(--gold);
+    font-weight: 800;
+}
+
+.review-card p {
+    color: #c8ceda;
+    line-height: 1.8;
+}
+
+.add-review-form {
+    padding: 30px;
+    margin-top: 30px;
+}
+
+/* Delete Confirmation */
+.delete-confirmation {
+    max-width: 550px;
+    margin: 60px auto;
+    padding: 40px;
+    text-align: center;
+    border-top: 4px solid #e5484d;
+}
+
+.delete-confirmation > i {
+    font-size: 55px;
+    color: #e5484d;
+}
+
+.delete-confirmation h1 {
+    color: var(--text);
+    margin: 20px 0;
+}
+
+.delete-confirmation p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.delete-confirmation .form-actions { justify-content: center; }
+
+/* Latest movies on the home page */
+.home-latest-section {
+    margin-top: 55px;
+    margin-bottom: 35px;
+}
+
+.home-latest-panel {
+    padding: 25px;
+    background: #252830;
+    border: 1px solid #343842;
+    border-radius: 18px;
+}
+
+.home-latest-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #3c414b;
+}
+
+.home-latest-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.home-latest-title i {
+    color: var(--gold);
+    font-size: 27px;
+}
+
+.home-latest-title h2 {
+    color: #fff;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.home-view-all {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 20px;
+    border: 1px solid var(--gold);
+    border-radius: 25px;
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: var(--ease);
+}
+
+.home-view-all:hover {
+    background: var(--gold);
+    color: #111;
+}
+
+/* Keep the movie posters in English order (left to right). */
+.home-latest-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+    direction: ltr;
+}
+
+.home-poster-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    background: #131722;
+    border: 1px solid #373b45;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+}
+
+.home-poster-card > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* Dark gradient so the title is easy to read. */
+.home-poster-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.35) 0%,
+        transparent 38%,
+        rgba(0, 0, 0, 0.35) 65%,
+        rgba(0, 0, 0, 0.95) 100%
+    );
+    pointer-events: none;
+}
+
+.home-poster-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+}
+
+.home-poster-card:hover > img { transform: scale(1.07); }
+
+.home-poster-category {
+    position: absolute;
+    top: 10px;
+    right: 9px;
+    z-index: 2;
+    padding: 5px 11px;
+    background: var(--gold);
+    color: #111;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.home-poster-year {
+    position: absolute;
+    top: 46px;
+    right: 9px;
+    z-index: 2;
+    padding: 4px 10px;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    border-radius: 15px;
+    font-size: 11px;
+}
+
+.home-poster-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    padding: 12px 9px;
+    text-align: center;
+}
+
+.home-poster-info h3 {
+    margin-bottom: 8px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.home-poster-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.home-poster-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 7px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #e5e5e5;
+    border-radius: 12px;
+    font-size: 10px;
+}
+
+/* Average review score in the corner of each poster. */
+.home-poster-rating {
+    position: absolute;
+    top: 10px;
+    left: 9px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px 9px;
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    border: 1px solid rgba(245, 197, 24, 0.3);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.rating-star {
+    color: var(--gold);
+    font-size: 15px;
+    line-height: 1;
+}
+
+.home-poster-rating.no-rating {
+    color: #aaa;
+    font-size: 10px;
+}
+
+.home-poster-card:hover .home-poster-rating {
+    border-color: var(--gold);
+    box-shadow: 0 0 10px rgba(245, 197, 24, 0.15);
+}
+
+.home-movies-empty {
+    grid-column: 1 / -1;
+    padding: 60px 20px;
+    text-align: center;
+    color: #aaa;
+}
+
+.home-movies-empty i {
+    display: block;
+    margin-bottom: 15px;
+    color: var(--gold);
+    font-size: 45px;
+}
+
+/* Home actors: one background, no separate cards. */
+.home-actors-panel {
+    width: 100%;
+    padding: 40px 25px;
+    background: #171c28;
+    border: 1px solid #293143;
+    border-radius: 18px;
+}
+
+.home-actors-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: start;
+    justify-items: center;
+    gap: 35px 20px;
+    direction: ltr;
+}
+
+.home-actor-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    text-align: center;
+    text-decoration: none;
+    transition: transform var(--ease);
+}
+
+/* Circle images for every actor. */
+.home-actor-photo {
+    width: 145px;
+    height: 145px;
+    max-width: 100%;
+    flex-shrink: 0;
+    padding: 4px;
+    overflow: hidden;
+    background: #111722;
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+    transition: var(--ease);
+}
+
+.home-actor-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+}
+
+.home-actor-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: #252d3e;
+    color: var(--gold);
+    border-radius: 50%;
+    font-size: 50px;
+    font-weight: 700;
+}
+
+.home-actor-name {
+    margin: 16px 0 6px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.home-actor-count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    color: #929aaa;
+    font-size: 13px;
+}
+
+.home-actor-count i { color: var(--gold); }
+.home-actor-item:hover { transform: translateY(-6px); }
+.home-actor-item:hover .home-actor-photo {
+    border-color: #fff;
+    box-shadow: 0 0 20px rgba(245, 197, 24, 0.35);
+}
+.home-actor-item:hover .home-actor-name { color: var(--gold); }
+
+.home-actors-empty {
+    grid-column: 1 / -1;
+    padding: 30px;
+    text-align: center;
+    color: #929aaa;
+}
+
+/* Movie details: image and info at the top, gallery below. */
+.movie-detail-card {
+    grid-template-columns: minmax(220px, 28%) minmax(0, 1fr);
+    column-gap: 42px;
+    row-gap: 35px;
+}
+
+.movie-detail-card > .movie-detail-image,
+.movie-detail-card > .movie-detail-info {
+    width: 100%;
+    min-width: 0;
+}
+
+.movie-detail-card > .movie-detail-image img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px;
+}
+
+/* Gallery stays inside the main movie card. */
+.movie-detail-gallery.steam-gallery {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    margin-top: 5px;
+    padding-top: 15px;
+    border: 0;
+}
+
+.steam-gallery-stage {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* Show 3 images at a time on desktop. */
+.steam-gallery .movie-gallery-slider {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 32px) / 3);
+    gap: 16px;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    direction: ltr;
+}
+
+.steam-gallery .movie-gallery-slider::-webkit-scrollbar { display: none; }
+
+.steam-gallery .movie-gallery-slide {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #0d111c;
+    border: 1px solid #354052;
+    border-radius: 12px;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+/* The include file still handles each image card. */
+.steam-gallery .movie-gallery-slide > * {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+.steam-gallery .movie-gallery-slide .gallery-card,
+.steam-gallery .movie-gallery-slide .gallery-item {
+    flex: none;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+}
+
+.steam-gallery .movie-gallery-slide .gallery-card a {
+    width: 100%;
+    height: 100%;
+}
+
+.steam-gallery .movie-gallery-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    border-radius: 0;
+    transition: transform 0.3s ease;
+}
+
+.steam-gallery .movie-gallery-slide:hover { border-color: var(--gold); }
+.steam-gallery .movie-gallery-slide:hover img { transform: scale(1.04); }
+
+/* Dark blur on both sides like Steam. */
+.steam-gallery-stage::before,
+.steam-gallery-stage::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 5;
+    width: 115px;
+    pointer-events: none;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.steam-gallery-stage::before {
+    left: 0;
+    background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.85),
+        rgba(0, 0, 0, 0.55) 45%,
+        transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 35%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 35%, transparent 100%);
+}
+
+.steam-gallery-stage::after {
+    right: 0;
+    background: linear-gradient(
+        to left,
+        rgba(0, 0, 0, 0.85),
+        rgba(0, 0, 0, 0.55) 45%,
+        transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 35%, transparent 100%);
+    mask-image: linear-gradient(to left, #000 0%, #000 35%, transparent 100%);
+}
+
+/* Gallery arrows without JavaScript (modern Chrome / Edge). */
+.steam-gallery .movie-gallery-slider::scroll-button(left),
+.steam-gallery .movie-gallery-slider::scroll-button(right) {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 70px;
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    font-size: 24px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background var(--ease), color var(--ease);
+}
+
+.steam-gallery .movie-gallery-slider::scroll-button(left) {
+    content: "❮" / "Previous images";
+    left: 8px;
+}
+
+.steam-gallery .movie-gallery-slider::scroll-button(right) {
+    content: "❯" / "Next images";
+    right: 8px;
+}
+
+.steam-gallery .movie-gallery-slider::scroll-button(left):hover,
+.steam-gallery .movie-gallery-slider::scroll-button(right):hover {
+    background: var(--gold);
+    color: #111;
+}
+
+.steam-gallery .movie-gallery-slider::scroll-button(left):disabled,
+.steam-gallery .movie-gallery-slider::scroll-button(right):disabled {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Fallback: people can still scroll the images on older browsers. */
+@supports not selector(::scroll-button(left)) {
+    .steam-gallery .movie-gallery-slider { scrollbar-width: thin; }
+    .steam-gallery .movie-gallery-slider::-webkit-scrollbar { display: block; height: 6px; }
+}
+
+/* Responsive sizes */
+@media (max-width: 1100px) {
+    .home-latest-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 992px) {
+    .home-actors-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .home-actor-photo { width: 125px; height: 125px; }
+
+    .movie-detail-card {
+        grid-template-columns: minmax(200px, 35%) minmax(0, 1fr);
+        column-gap: 25px;
+    }
+
+    .steam-gallery .movie-gallery-slider {
+        grid-auto-columns: calc((100% - 16px) / 2);
+    }
+}
+
+@media (max-width: 768px) {
+    .movies-heading,
+    .actors-heading,
+    .home-section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .section-title { font-size: 28px; }
+    .add-movie-btn { width: 100%; text-align: center; }
+    .actor-search-form { flex-direction: column; }
+    .actor-form-container { padding: 20px; }
+
+    .movie-detail-card,
+    .actor-detail-card {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 20px;
+    }
+
+    .movie-detail-card { row-gap: 25px; }
+    .movie-detail-image,
+    .actor-detail-image {
+        width: 100%;
+        max-width: 300px;
+        margin: auto;
+    }
+
+    .movie-detail-info h1,
+    .actor-detail-info h1 { font-size: 28px; }
+
+    .home-hero { min-height: 420px; padding: 55px 25px; }
+
+    .home-latest-panel { padding: 18px; }
+    .home-latest-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .home-latest-title h2 { font-size: 19px; }
+
+    .home-actors-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 30px 12px;
+    }
+    .home-actors-panel { padding: 25px 15px; }
+    .home-actor-photo { width: 110px; height: 110px; }
+    .home-actor-name { font-size: 14px; }
+
+    .movie-detail-gallery.steam-gallery { grid-column: 1; }
+}
+
+@media (max-width: 600px) {
+    .steam-gallery .movie-gallery-slider { grid-auto-columns: 85%; gap: 12px; }
+    .steam-gallery-stage::before,
+    .steam-gallery-stage::after {
+        width: 65px;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
+
+    .steam-gallery .movie-gallery-slider::scroll-button(left),
+    .steam-gallery .movie-gallery-slider::scroll-button(right) {
+        width: 35px;
+        height: 56px;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 576px) {
+    .movie-form-container,
+    .gallery-upload-form { padding: 20px; }
+
+    .form-actions { flex-direction: column; }
+    .form-actions button,
+    .form-actions a { width: 100%; text-align: center; }
+
+    .gallery-card,
+    .gallery-item { flex-basis: 200px; }
+}
+
+@media (max-width: 480px) {
+    .home-latest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .home-latest-heading { gap: 10px; }
+    .home-latest-title h2 { font-size: 16px; }
+    .home-view-all { padding: 7px 12px; font-size: 12px; }
+    .home-poster-info h3 { font-size: 12px; }
+
+    .home-actors-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .home-actor-photo { width: 120px; height: 120px; }
+}
+
+/* Less animation for people who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+/* =====================================
+   Home Hero Posters
+===================================== */
+
+/* Keep text and posters side by side */
+.home-hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    align-items: center;
+    gap: 45px;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+/* Poster area */
+.hero-posters {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    perspective: 1000px;
+}
+
+/* Shared poster style */
+.hero-poster {
+    position: absolute;
+    display: block;
+    width: 48%;
+    height: 75%;
+    overflow: hidden;
+    border-radius: 15px;
+    border: 2px solid rgba(245, 197, 24, 0.35);
+    background: #10141f;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    transition: border-color 0.3s ease;
+}
+
+.hero-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Left poster */
+.hero-poster-1 {
+    left: 0;
+    top: 15%;
+    z-index: 1;
+    filter: brightness(0.7);
+    animation: floatLeft 5s ease-in-out infinite;
+}
+
+/* Center poster */
+.hero-poster-2 {
+    left: 25%;
+    top: 3%;
+    width: 50%;
+    height: 94%;
+    z-index: 3;
+    border-color: var(--gold);
+    animation: floatCenter 6s ease-in-out infinite;
+}
+
+/* Right poster */
+.hero-poster-3 {
+    right: 0;
+    top: 15%;
+    z-index: 2;
+    filter: brightness(0.7);
+    animation: floatRight 5.5s ease-in-out infinite;
+}
+
+/* Bring posters forward on hover */
+.hero-poster:hover {
+    z-index: 5;
+    filter: brightness(1);
+    border-color: var(--gold);
+}
+
+/* =====================================
+   Floating Animations
+===================================== */
+
+@keyframes floatLeft {
+    0%, 100% {
+        transform: translateY(0) rotate(-12deg);
+    }
+
+    50% {
+        transform: translateY(-14px) rotate(-12deg);
+    }
+}
+
+@keyframes floatCenter {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+@keyframes floatRight {
+    0%, 100% {
+        transform: translateY(0) rotate(12deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(12deg);
+    }
+}
+
+/* =====================================
+   Responsive Hero Posters
+===================================== */
+
+@media (max-width: 1100px) {
+    .home-hero-layout {
+        grid-template-columns: minmax(0, 1fr) 330px;
+        gap: 25px;
+    }
+
+    .hero-posters {
+        height: 360px;
+    }
+}
+
+@media (max-width: 850px) {
+    .home-hero-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .hero-posters {
+        width: 100%;
+        max-width: 380px;
+        height: 330px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-posters {
+        max-width: 290px;
+        height: 270px;
+    }
+}
+
+/* Reduce movement when requested */
+@media (prefers-reduced-motion: reduce) {
+    .hero-poster {
+        animation: none;
+    }
+
+    .hero-poster-1 {
+        transform: rotate(-12deg);
+    }
+
+    .hero-poster-3 {
+        transform: rotate(12deg);
+    }
+}
+/* =====================================
+   Movie Details - Cinematic Design
+===================================== */
+
+/* Main movie card */
+
+.movie-detail-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    padding: 38px;
+
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(245, 197, 24, 0.09),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 10% 90%,
+            rgba(41, 70, 130, 0.16),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #1b2233 0%,
+            #121824 55%,
+            #10141f 100%
+        );
+
+    border: 1px solid rgba(180, 194, 225, 0.16);
+    border-radius: 24px;
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+
+/* Soft light behind the movie information */
+
+.movie-detail-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: -150px;
+    right: -130px;
+
+    width: 550px;
+    height: 550px;
+
+    background: radial-gradient(
+        circle,
+        rgba(245, 197, 24, 0.1),
+        transparent 70%
+    );
+
+    filter: blur(45px);
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+
+/* Keep content above the light */
+
+.movie-detail-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =====================================
+   Movie Poster
+===================================== */
+
+.movie-detail-card > .movie-detail-image {
+    position: relative;
+    min-width: 0;
+}
+
+
+.movie-detail-card > .movie-detail-image img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    border-radius: 18px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    box-shadow:
+        0 22px 45px rgba(0, 0, 0, 0.55),
+        0 0 30px rgba(245, 197, 24, 0.08);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+
+/* Small hover effect on poster */
+
+.movie-detail-image img:hover {
+    transform: translateY(-5px) scale(1.01);
+
+    box-shadow:
+        0 28px 55px rgba(0, 0, 0, 0.65),
+        0 0 35px rgba(245, 197, 24, 0.18);
+}
+
+
+/* =====================================
+   Movie Information
+===================================== */
+
+.movie-detail-card > .movie-detail-info {
+    min-width: 0;
+    padding-top: 10px;
+}
+
+
+/* Collection label */
+
+.movie-detail-info .section-label {
+    display: inline-block;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+    color: #f5c518;
+}
+
+
+/* Movie title */
+
+.movie-detail-info h1 {
+    margin: 18px 0 25px;
+
+    font-size: clamp(34px, 3.5vw, 58px);
+    font-weight: 800;
+
+    line-height: 1.2;
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+
+    background: linear-gradient(
+        120deg,
+        #ffe17a,
+        #f5c518 55%,
+        #e7aa18
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* =====================================
+   Movie Metadata
+===================================== */
+
+.movie-detail-info .movie-meta {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 35px;
+}
+
+
+.movie-detail-info .movie-meta span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 9px 19px;
+
+    background: rgba(255, 255, 255, 0.045);
+
+    color: #f5c518;
+
+    border: 1px solid rgba(245, 197, 24, 0.25);
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: 0.3s ease;
+}
+
+
+.movie-detail-info .movie-meta span:hover {
+    background: rgba(245, 197, 24, 0.12);
+    border-color: #f5c518;
+}
+
+
+/* =====================================
+   Description and Cast Headings
+===================================== */
+
+.movie-detail-info > h3 {
+    position: relative;
+
+    margin-top: 30px;
+    margin-bottom: 16px;
+
+    padding-left: 14px;
+
+    color: #ffffff;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    border-left: 3px solid #f5c518;
+}
+
+
+/* Movie description */
+
+.movie-detail-info > p {
+    max-width: 850px;
+
+    color: #bbc5d7;
+
+    font-size: 15px;
+    line-height: 2;
+
+    margin-bottom: 25px;
+}
+
+
+/* =====================================
+   Cast
+===================================== */
+
+.movie-detail-info .cast-list {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+
+.movie-detail-info .cast-item {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 7px 18px 7px 7px;
+
+    background: rgba(8, 12, 22, 0.65);
+
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 40px;
+
+    color: #f3f4f6;
+
+    text-decoration: none;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease;
+}
+
+
+/* Actor photo */
+
+.movie-detail-info .cast-item img {
+    width: 46px;
+    height: 46px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+    border: 2px solid rgba(245, 197, 24, 0.35);
+}
+
+
+/* Actor hover */
+
+.movie-detail-info .cast-item:hover {
+    transform: translateY(-3px);
+
+    background: rgba(245, 197, 24, 0.08);
+
+    border-color: #f5c518;
+    color: #f5c518;
+}
+
+
+/* =====================================
+   Movie Action Buttons
+===================================== */
+
+.movie-detail-info .movie-actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    margin-top: 38px;
+}
+
+
+.movie-detail-info .movie-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-height: 48px;
+    padding: 12px 24px;
+
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.movie-detail-info .movie-actions .btn:hover {
+    transform: translateY(-3px);
+}
+
+
+/* Update button */
+
+.movie-detail-info .movie-actions .btn-yellow {
+    box-shadow:
+        0 8px 25px rgba(245, 197, 24, 0.2);
+}
+
+
+/* Delete button */
+
+.movie-detail-info .movie-actions .btn-danger {
+    background: #db3046;
+    border-color: #db3046;
+
+    box-shadow:
+        0 8px 25px rgba(219, 48, 70, 0.12);
+}
+
+
+/* =====================================
+   Gallery Separator
+===================================== */
+
+.movie-detail-card > .movie-detail-gallery.steam-gallery {
+    padding-top: 28px;
+    margin-top: 4px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+/* =====================================
+   Responsive Design
+===================================== */
+
+@media (max-width: 992px) {
+
+    .movie-detail-card {
+        padding: 25px;
+    }
+
+    .movie-detail-info h1 {
+        font-size: 36px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .movie-detail-card {
+        grid-template-columns: minmax(0, 1fr);
+
+        padding: 20px;
+        gap: 25px;
+
+        border-radius: 18px;
+    }
+
+    .movie-detail-info h1 {
+        font-size: 32px;
+    }
+
+    .movie-detail-info .movie-actions {
+        margin-top: 28px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .movie-detail-info .movie-actions .btn {
+        width: 100%;
+    }
+
+    .movie-detail-info .movie-meta span {
+        padding: 7px 12px;
+        font-size: 12px;
+    }
+
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .movie-detail-image img,
+    .movie-detail-info .cast-item,
+    .movie-detail-info .movie-actions .btn {
+        transition: none;
+    }
+
+}
