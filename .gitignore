@@ -220,4 +220,4 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-db.sqlite3
+movies/fixtures/sample_data.json

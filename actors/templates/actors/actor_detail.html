@@ -3,25 +3,51 @@
 {% block title %}{{ actor.name }} | MovieSpace{% endblock %}
 
 {% block content %}
-<section class="actor-detail">
-    <h1>{{ actor.name }}</h1>
+<section class="actor-detail-page">
+    <div class="actor-profile">
+        <div class="actor-profile-image">
+            {% if actor.avatar %}
+                <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+            {% endif %}
+        </div>
+        <div class="actor-profile-copy">
+            <p class="eyebrow">Meet the cast</p>
+            <h1>{{ actor.name }}</h1>
+            <p class="actor-bio">{{ actor.bio }}</p>
+            <p class="actor-film-count">{{ movies.count }} {% if movies.count == 1 %}film{% else %}films{% endif %} in MovieSpace</p>
+            <div class="detail-actions">
+                <a class="button button-gold" href="{% url 'actor_update' actor.id %}">Edit Actor</a>
+                <a class="button button-outline-dark" href="{% url 'actor_delete' actor.id %}">Delete Actor</a>
+            </div>
+        </div>
+    </div>
 
-    {% if actor.avatar %}
-        <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
-    {% endif %}
+    <section class="home-section actor-films-section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">On screen</p>
+                <h2>Films featuring {{ actor.name }}</h2>
+            </div>
+        </div>
+        <div class="movie-grid">
+            {% for movie in movies %}
+                <article class="movie-card">
+                    <a class="movie-card-image" href="{% url 'movie_detail' movie.id %}">
+                        {% if movie.featured_image %}
+                            <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }} poster">
+                        {% endif %}
+                    </a>
+                    <div class="movie-card-content">
+                        <h3><a href="{% url 'movie_detail' movie.id %}">{{ movie.title }}</a></h3>
+                        <p class="card-meta">{{ movie.release_year }} <span>·</span> {{ movie.get_category_display }}</p>
+                    </div>
+                </article>
+            {% empty %}
+                <p class="empty-state">This actor has not been added to any movies yet.</p>
+            {% endfor %}
+        </div>
+    </section>
 
-    <p>{{ actor.bio }}</p>
-
-    <h2>Movies</h2>
-    {% for movie in movies %}
-        <p>
-            <a href="/movies/{{ movie.id }}/detail/">{{ movie.title }}</a>
-        </p>
-    {% empty %}
-        <p>This actor has not been added to any movies yet.</p>
-    {% endfor %}
-    <a href="{% url 'actor_update' actor.id %}">Edit Actor</a>
-    <a href="{% url 'actor_delete' actor.id %}">Delete Actor</a>
-    <a href="{% url 'all_actors' %}">Back to Actors</a>
+    <a class="text-link back-link" href="{% url 'all_actors' %}">← Back to Actors</a>
 </section>
 {% endblock %}

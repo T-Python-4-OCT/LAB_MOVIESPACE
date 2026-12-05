@@ -4,67 +4,96 @@
 
 {% block content %}
 <section class="movie-detail-page">
-    <div class="movie-featured">
-        {% if movie.featured_image %}
-            <img class="movie-featured-image" src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
-        {% endif %}
+    <div class="movie-detail-hero">
+        <div class="movie-featured">
+            {% if movie.featured_image %}
+                <img class="movie-featured-image" src="{{ movie.featured_image.url }}" alt="{{ movie.title }} poster">
+            {% endif %}
+        </div>
+
+        <article class="movie-detail-info"{% if movie.background_image %} style="--movie-background: url('{{ movie.background_image.url }}')"{% endif %}>
+            <p class="eyebrow">{{ movie.get_category_display }}</p>
+            <h1>{{ movie.title }}</h1>
+            <div class="movie-detail-meta">
+                <span>{{ movie.release_year }}</span>
+                <span>{{ movie.age_rating }}</span>
+            </div>
+            <h2>Story</h2>
+            <p>{{ movie.description }}</p>
+            <div class="movie-detail-actions">
+                <a class="button button-gold" href="{% url 'movie_edit' movie.id %}">Edit Movie</a>
+                <a class="button button-outline-dark" href="{% url 'movie_delete' movie.id %}">Delete Movie</a>
+            </div>
+        </article>
     </div>
 
-    <section class="movie-gallery">
-        <h2>More Images</h2>
+    <section class="detail-section movie-gallery">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Behind the scenes</p>
+                
+            </div>
+        </div>
         <div class="movie-gallery-grid">
             {% for gallery_image in movie.gallery.all %}
                 <img src="{{ gallery_image.image.url }}" alt="{{ movie.title }} gallery image">
             {% empty %}
-                <p>No additional images have been added yet.</p>
+                <p class="empty-state">No additional images have been added yet.</p>
             {% endfor %}
         </div>
     </section>
 
-    <article class="movie-detail-info">
-        <p class="movie-detail-category">{{ movie.get_category_display }}</p>
-        <h1>{{ movie.title }}</h1>
-        <div class="movie-detail-meta">
-            <span>{{ movie.release_year }}</span>
-            <span>{{ movie.age_rating }}</span>
+    <section class="detail-section movie-detail-cast">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">The people in the film</p>
+                <h2>Cast</h2>
+            </div>
         </div>
-
-        <h2>Story</h2>
-        <p>{{ movie.description }}</p>
-    </article>
-
-    <section class="movie-detail-cast">
-        <h2>Cast</h2>
-        <div class="movie-cast-list">
+        <div class="cast-grid">
             {% for actor in movie.cast.all %}
-                <span>{{ actor.name }}</span>
+                <a class="cast-card" href="{% url 'actor_detail' actor.id %}">
+                    {% if actor.avatar %}
+                        <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+                    {% endif %}
+                    <span>{{ actor.name }}</span>
+                </a>
             {% empty %}
-                <p>No cast members have been added yet.</p>
+                <p class="empty-state">No cast members have been added yet.</p>
             {% endfor %}
         </div>
     </section>
 
-    <section class="movie-detail-reviews">
-        <h2>Reviews</h2>
+    <section class="detail-section movie-detail-reviews">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">From movie fans</p>
+                <h2>Reviews</h2>
+            </div>
+        </div>
         <div class="review-list">
             {% for review in movie.reviews.all %}
                 <article class="review-card">
                     <div class="review-card-heading">
-                        <strong>{{ review.score }} / 5</strong>
+                        <span class="review-score">★ {{ review.score }} / 5</span>
                         <time>{{ review.created_at|date:"M d, Y" }}</time>
                     </div>
                     <p>{{ review.text }}</p>
                 </article>
             {% empty %}
-                <p>No reviews have been posted yet.</p>
+                <p class="empty-state">No reviews have been posted yet.</p>
             {% endfor %}
+        </div>
+        <div class="review-form-panel">
+            <h3>Write a Review</h3>
+            <form method="post">
+                {% csrf_token %}
+                {{ review_form.as_p }}
+                <button type="submit">Submit Review</button>
+            </form>
         </div>
     </section>
 
-    <div class="movie-detail-actions">
-        <a href="{% url 'movie_edit' movie.id %}">Edit Movie</a>
-        <a href="{% url 'movie_delete' movie.id %}">Delete Movie</a>
-        <a href="{% url 'all_movies' %}">Back to All Movies</a>
-    </div>
+    <a class="text-link back-link" href="{% url 'all_movies' %}">← Back to All Movies</a>
 </section>
 {% endblock %}

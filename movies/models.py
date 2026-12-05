@@ -14,6 +14,11 @@ class Movie(models.Model):
         SCI_FI = "sci_fi", "Sci-Fi"
         THRILLER = "thriller", "Thriller"
         OTHER = "other", "Other"
+    background_image = models.ImageField(
+    upload_to="movies/backgrounds/",
+    blank=True,
+    null=True,
+)
 
     class AgeRating(models.TextChoices):
         G = "G", "G"

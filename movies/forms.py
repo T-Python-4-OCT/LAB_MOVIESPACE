@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Movie
+from .models import Movie, MovieImage
 
 
 # Validate movie details and its featured image.
@@ -15,4 +15,11 @@ class MovieForm(forms.ModelForm):
             "age_rating",
             "cast",
             "featured_image",
+            "background_image",
         ]
+
+
+class MovieImageForm(forms.ModelForm):
+    class Meta:
+        model = MovieImage
+        fields = ["image"]

@@ -5,28 +5,114 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}MovieSpace{% endblock %}</title>
+    <script>
+        try {
+            const savedTheme = localStorage.getItem("moviespace-theme");
+            if (savedTheme === "dark" || savedTheme === "light") {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch (error) {
+            document.documentElement.dataset.theme = "light";
+        }
+    </script>
     <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
 </head>
 <body>
-    <!-- Shared site navigation -->
     <header class="site-header">
-        <a class="site-logo" href="/">Movie<span>Space</span></a>
-
-        <nav class="site-nav" aria-label="Main navigation">
-            <a href="/">Home</a>
-            <a href="/movies/">Movies</a>
-            <a href="/actors/">Actors</a>
-        </nav>
+        <div class="site-header-inner">
+            <a class="site-logo" href="{% url 'home' %}">Movie<span>Space</span></a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'all_movies' %}">Movies</a>
+                <a href="{% url 'all_actors' %}">Actors</a>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+                    <span aria-hidden="true">☾</span>
+                </button>
+            </nav>
+        </div>
     </header>
 
-    <!-- Each page's content appears here -->
     <main class="site-main">
         {% block content %}{% endblock %}
     </main>
 
-    <!-- Shared site footer -->
     <footer class="site-footer">
-        <p>MovieSpace — Discover your next favorite movie.</p>
+        <div class="site-footer-inner">
+            <div class="footer-brand">
+                <a class="site-logo" href="{% url 'home' %}">Movie<span>Space</span></a>
+                <p>Discover movies, explore casts, and share your reviews.</p>
+            </div>
+            <span class="footer-divider" aria-hidden="true"></span>
+            <nav class="footer-nav" aria-label="Footer navigation">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'all_movies' %}">Movies</a>
+                <a href="{% url 'all_actors' %}">Actors</a>
+            </nav>
+            <span class="footer-divider" aria-hidden="true"></span>
+            <div class="footer-search">
+                <h2>Find your next story</h2>
+                <div class="footer-search-links">
+                    <a href="{% url 'all_movies' %}#q">Search Movies</a>
+                    <a href="{% url 'all_actors' %}#q">Search Actors</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-bottom-inner">
+                <p>© 2026 MovieSpace</p>
+                <p>Made for movie lovers</p>
+            </div>
+        </div>
     </footer>
+    <script>
+        const themeToggle = document.getElementById("theme-toggle");
+
+        function updateThemeButton(theme) {
+            const darkMode = theme === "dark";
+            themeToggle.setAttribute("aria-label", darkMode ? "Switch to light mode" : "Switch to dark mode");
+            themeToggle.setAttribute("aria-pressed", darkMode);
+            themeToggle.firstElementChild.textContent = darkMode ? "☀" : "☾";
+        }
+
+        updateThemeButton(document.documentElement.dataset.theme || "light");
+
+        themeToggle.addEventListener("click", function () {
+            const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+            document.documentElement.dataset.theme = nextTheme;
+            updateThemeButton(nextTheme);
+
+            try {
+                localStorage.setItem("moviespace-theme", nextTheme);
+            } catch (error) {}
+        });
+
+        document.querySelectorAll("[data-live-search]").forEach(function (form) {
+            const searchInput = form.querySelector('input[type="search"]');
+            const page = form.closest(".movies-page, .actors-page");
+            const results = page && page.querySelector(".movie-grid, .actor-grid");
+
+            if (!searchInput || !results) return;
+
+            const cards = Array.from(results.querySelectorAll(".movie-card, .actor-card"));
+            const emptyMessage = results.querySelector(".live-search-empty");
+
+            function filterCards() {
+                const query = searchInput.value.trim().toLocaleLowerCase();
+                let visibleCount = 0;
+
+                cards.forEach(function (card) {
+                    const title = card.querySelector("h2, h3").textContent.toLocaleLowerCase();
+                    const matches = title.includes(query);
+                    card.hidden = !matches;
+                    if (matches) visibleCount += 1;
+                });
+
+                if (emptyMessage) emptyMessage.hidden = visibleCount > 0;
+            }
+
+            searchInput.addEventListener("input", filterCards);
+            filterCards();
+        });
+    </script>
 </body>
 </html>

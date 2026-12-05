@@ -4,38 +4,46 @@
 
 {% block content %}
 <section class="actors-page">
-    <h1>All Actors</h1>
-    <a href="{% url 'actor_create' %}">Add Actor</a>
+    <div class="page-heading-row">
+        <div>
+            <p class="eyebrow">Meet the cast</p>
+            <h1>All Actors</h1>
+            <p class="page-intro">Explore the people behind the movies.</p>
+        </div>
+        <a class="button button-gold" href="{% url 'actor_create' %}">Add Actor <span aria-hidden="true">＋</span></a>
+    </div>
 
-    <form method="get">
-        <label for="q">Search by name</label>
-        <input
-            id="q"
-            type="search"
-            name="q"
-            value="{{ search_query }}"
-            placeholder="Search actors..."
-        >
+    <form class="actor-search-panel" method="get" data-live-search>
+        <div class="form-field">
+            <label for="q">Search by name</label>
+            <input
+                id="q"
+                type="search"
+                name="q"
+                value="{{ search_query }}"
+                placeholder="Search actors..."
+            >
+        </div>
         <button type="submit">Search</button>
-        <a href="/actors/">Reset</a>
+        <a class="text-link" href="{% url 'all_actors' %}">Reset</a>
     </form>
 
     <div class="actor-grid">
         {% for actor in actors %}
             <article class="actor-card">
-    <a href="{% url 'actor_detail' actor.id %}">
-        {% if actor.avatar %}
-            <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
-        {% endif %}
-        <h2>{{ actor.name }}</h2>
-    </a>
-
-    <p>{{ actor.bio|truncatewords:18 }}</p>
-    <p>{{ actor.movies.count }} movies</p>
-</article>
+                <a class="actor-card-link" href="{% url 'actor_detail' actor.id %}">
+                    {% if actor.avatar %}
+                        <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+                    {% endif %}
+                    <h2>{{ actor.name }}</h2>
+                </a>
+                <p>{{ actor.bio|truncatewords:18 }}</p>
+                <p class="card-meta">{{ actor.movies.count }} {% if actor.movies.count == 1 %}movie{% else %}movies{% endif %}</p>
+            </article>
         {% empty %}
-            <p>No actors match your search.</p>
+            <p class="empty-state">No actors match your search.</p>
         {% endfor %}
+        <p class="empty-state live-search-empty" hidden>No actors match your search.</p>
     </div>
 </section>
 {% endblock %}

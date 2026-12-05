@@ -8,7 +8,9 @@ from reviews.models import Review
 
 # Prepare the homepage sections from the database.
 def home(request):
-    recent_movies = Movie.objects.order_by("-release_year", "title")[:6]
+    movie_list = Movie.objects.order_by("-release_year", "title")
+    featured_movie = movie_list.first()
+    recent_movies = movie_list.exclude(pk=featured_movie.pk)[:12] if featured_movie else movie_list[:6]
 
     top_actors = Actor.objects.annotate(
         movie_count=Count("movies")
@@ -19,6 +21,7 @@ def home(request):
     ).order_by("-created_at")[:5]
 
     return render(request, "core/home.html", {
+        "featured_movie": featured_movie,
         "recent_movies": recent_movies,
         "top_actors": top_actors,
         "latest_reviews": latest_reviews,
