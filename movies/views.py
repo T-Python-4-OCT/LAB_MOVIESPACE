@@ -1,4 +1,5 @@
 from django.shortcuts import get_object_or_404, render
+from reviews.forms import ReviewForm
 from .models import Movie
 
 
@@ -12,4 +13,4 @@ def movie_detail(request, pk):
         Movie.objects.prefetch_related("cast", "credits", "gallery", "reviews"),
         pk=pk,
     )
-    return render(request, "movies/movie_detail.html", {"movie": movie})
+    return render(request, "movies/movie_detail.html", {"movie": movie, "review_form": ReviewForm()})

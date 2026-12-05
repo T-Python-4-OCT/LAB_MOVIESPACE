@@ -213,3 +213,42 @@ h2 {
     margin-left: auto;
     color: #b9573c;
 }
+
+.average-score,
+.review-score {
+    color: #a66b12;
+    font-weight: bold;
+}
+
+.reviews-section form button {
+    padding: 9px 16px;
+    border: 0;
+    background: #20312b;
+    color: #f7f1e8;
+    cursor: pointer;
+}
+
+.reviews-list {
+    display: grid;
+    gap: 14px;
+}
+
+.review-card {
+    padding: 18px 22px;
+    background: #fffdf8;
+    border: 1px solid #d7d0c3;
+}
+
+.review-card h3 {
+    margin: 0;
+    font: 23px Georgia, serif;
+}
+
+.review-card h3 a {
+    color: #20312b;
+    text-decoration: none;
+}
+
+.review-card small {
+    color: #687168;
+}

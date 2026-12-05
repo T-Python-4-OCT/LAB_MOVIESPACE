@@ -23,6 +23,7 @@
             </div>
             <div class="detail-info">
                 <p class="film-meta">{{ movie.release_year }} · {{ movie.category }} · {{ movie.age_rating }}</p>
+                <p class="average-score">{% if movie.average_score %}★ {{ movie.average_score }}/5 average rating{% else %}Not rated yet{% endif %}</p>
                 <h2>{{ movie.title }}</h2>
                 <p class="description">{{ movie.description }}</p>
 
@@ -42,6 +43,20 @@
                     {% empty %}
                         <p>Cast details will be added soon.</p>
                     {% endfor %}
+                </section>
+                <section class="detail-section reviews-section">
+                    <h3>Reviews</h3>
+                    {% for review in movie.reviews.all %}
+                        <article class="review-item"><strong>{{ review.score }}/5</strong><p>{{ review.text }}</p><small>{{ review.created_at|date:"M j, Y" }}</small></article>
+                    {% empty %}
+                        <p>No reviews yet. Be the first to review this film.</p>
+                    {% endfor %}
+                    <h4>Write a review</h4>
+                    <form method="post" action="{% url 'reviews:add' movie.pk %}">
+                        {% csrf_token %}
+                        {{ review_form.as_p }}
+                        <button type="submit">Submit review</button>
+                    </form>
                 </section>
             </div>
         </section>
