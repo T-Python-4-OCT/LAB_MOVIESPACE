@@ -63,6 +63,7 @@
 
     <div class="movie-detail-actions">
         <a href="{% url 'movie_edit' movie.id %}">Edit Movie</a>
+        <a href="{% url 'movie_delete' movie.id %}">Delete Movie</a>
         <a href="{% url 'all_movies' %}">Back to All Movies</a>
     </div>
 </section>

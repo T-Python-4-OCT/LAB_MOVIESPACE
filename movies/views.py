@@ -3,7 +3,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from .forms import MovieForm
 
 
-from .models import Movie
+from .models import Movie, MovieImage
 
 def all_movies(request):
     search_query = request.GET.get("q", "").strip()
@@ -48,6 +48,23 @@ def movie_edit(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
 
     if request.method == "POST":
+        action = request.POST.get("action", "update_movie")
+
+        if action == "add_gallery":
+            for image in request.FILES.getlist("gallery_images"):
+                MovieImage.objects.create(movie=movie, image=image)
+            return redirect("movie_edit", movie_id=movie.id)
+
+        if action == "delete_gallery":
+            gallery_image = get_object_or_404(
+                MovieImage,
+                pk=request.POST.get("image_id"),
+                movie=movie,
+            )
+            gallery_image.image.delete(save=False)
+            gallery_image.delete()
+            return redirect("movie_edit", movie_id=movie.id)
+
         form = MovieForm(request.POST, request.FILES, instance=movie)
         if form.is_valid():
             form.save()
@@ -58,7 +75,11 @@ def movie_edit(request, movie_id):
     return render(
         request,
         "movies/movie_form.html",
-        {"form": form, "movie": movie},
+        {
+            "form": form,
+            "movie": movie,
+            "gallery_images": movie.gallery.all(),
+        },
     )
 
 
@@ -69,3 +90,22 @@ def movie_detail(request, movie_id):
     )
 
     return render(request, "movies/movie_detail.html", {"movie": movie})
+
+def movie_delete(request, movie_id):
+    movie = get_object_or_404(Movie, pk=movie_id)
+
+    if request.method == "POST":
+        if movie.featured_image:
+            movie.featured_image.delete(save=False)
+
+        for gallery_image in movie.gallery.all():
+            gallery_image.image.delete(save=False)
+
+        movie.delete()
+        return redirect("all_movies")
+
+    return render(
+        request,
+        "movies/movie_confirm_delete.html",
+        {"movie": movie},
+    )

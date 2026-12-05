@@ -6,6 +6,7 @@ from django.urls import include, path
 urlpatterns = [
     path("", include("core.urls")),
     path("movies/", include("movies.urls")),
+    path("actors/", include("actors.urls")),
 ]
 
 # Serve uploaded images while developing locally.

@@ -32,5 +32,46 @@
         </button>
         <a href="{% url 'all_movies' %}">Cancel</a>
     </form>
+    {% if movie %}
+    <section class="gallery-manager">
+        <h2>Additional Images</h2>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="add_gallery">
+
+            <label for="gallery_images">Choose additional images</label>
+            <input
+                id="gallery_images"
+                type="file"
+                name="gallery_images"
+                accept="image/*"
+                multiple
+            >
+
+            <button type="submit">Add Images</button>
+        </form>
+
+        <div class="movie-gallery-grid">
+            {% for gallery_image in gallery_images %}
+                <article>
+                    <img
+                        src="{{ gallery_image.image.url }}"
+                        alt="{{ movie.title }} additional image"
+                    >
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="delete_gallery">
+                        <input type="hidden" name="image_id" value="{{ gallery_image.id }}">
+                        <button type="submit">Remove Image</button>
+                    </form>
+                </article>
+            {% empty %}
+                <p>No additional images yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endif %}
 </section>
 {% endblock %}

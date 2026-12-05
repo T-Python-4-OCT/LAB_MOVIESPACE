@@ -1,0 +1,41 @@
+{% extends "core/base.html" %}
+
+{% block title %}All Actors | MovieSpace{% endblock %}
+
+{% block content %}
+<section class="actors-page">
+    <h1>All Actors</h1>
+    <a href="{% url 'actor_create' %}">Add Actor</a>
+
+    <form method="get">
+        <label for="q">Search by name</label>
+        <input
+            id="q"
+            type="search"
+            name="q"
+            value="{{ search_query }}"
+            placeholder="Search actors..."
+        >
+        <button type="submit">Search</button>
+        <a href="/actors/">Reset</a>
+    </form>
+
+    <div class="actor-grid">
+        {% for actor in actors %}
+            <article class="actor-card">
+    <a href="{% url 'actor_detail' actor.id %}">
+        {% if actor.avatar %}
+            <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+        {% endif %}
+        <h2>{{ actor.name }}</h2>
+    </a>
+
+    <p>{{ actor.bio|truncatewords:18 }}</p>
+    <p>{{ actor.movies.count }} movies</p>
+</article>
+        {% empty %}
+            <p>No actors match your search.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

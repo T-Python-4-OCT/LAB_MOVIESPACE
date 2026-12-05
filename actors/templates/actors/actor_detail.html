@@ -1,0 +1,27 @@
+{% extends "core/base.html" %}
+
+{% block title %}{{ actor.name }} | MovieSpace{% endblock %}
+
+{% block content %}
+<section class="actor-detail">
+    <h1>{{ actor.name }}</h1>
+
+    {% if actor.avatar %}
+        <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+    {% endif %}
+
+    <p>{{ actor.bio }}</p>
+
+    <h2>Movies</h2>
+    {% for movie in movies %}
+        <p>
+            <a href="/movies/{{ movie.id }}/detail/">{{ movie.title }}</a>
+        </p>
+    {% empty %}
+        <p>This actor has not been added to any movies yet.</p>
+    {% endfor %}
+    <a href="{% url 'actor_update' actor.id %}">Edit Actor</a>
+    <a href="{% url 'actor_delete' actor.id %}">Delete Actor</a>
+    <a href="{% url 'all_actors' %}">Back to Actors</a>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "core/base.html" %}
+
+{% block title %}
+    {% if actor %}Edit {{ actor.name }}{% else %}Add Actor{% endif %} | MovieSpace
+{% endblock %}
+
+{% block content %}
+<section class="actor-form-page">
+    <h1>{% if actor %}Edit {{ actor.name }}{% else %}Add an Actor{% endif %}</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">
+            {% if actor %}Save Changes{% else %}Save Actor{% endif %}
+        </button>
+
+        {% if actor %}
+            <a href="{% url 'actor_detail' actor.id %}">Cancel</a>
+        {% else %}
+            <a href="{% url 'all_actors' %}">Cancel</a>
+        {% endif %}
+    </form>
+</section>
+{% endblock %}
