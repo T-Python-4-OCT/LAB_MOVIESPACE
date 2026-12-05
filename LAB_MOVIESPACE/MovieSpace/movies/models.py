@@ -61,7 +61,7 @@ class Review(models.Model):
         related_name='reviews'
     )
 
-    text = models.TextField()
+    text = models.TextField(blank=True)
 
     score = models.PositiveSmallIntegerField(
         choices=Score.choices

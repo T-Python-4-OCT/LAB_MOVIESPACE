@@ -119,10 +119,14 @@ def add_review(request, movie_id):
 
     if request.method == 'POST':
 
+        # Review text is optional
         text = request.POST.get('text', '').strip()
+
+        # Star rating is required
         score = request.POST.get('score', '')
 
-        if text and score in ['1', '2', '3', '4', '5']:
+        # Save rating even without a comment
+        if score in ['1', '2', '3', '4', '5']:
 
             Review.objects.create(
                 movie=movie,
@@ -155,7 +159,6 @@ def update_movie(request, movie_id):
         selected_actors = request.POST.getlist('cast')
 
         # Selected Gallery Images to Delete
-
         delete_image_ids = request.POST.getlist(
             'delete_gallery_images'
         )
@@ -167,7 +170,6 @@ def update_movie(request, movie_id):
         ):
 
             # Update Movie Information
-
             movie.title = title
             movie.description = description
             movie.release_year = int(release_year)
@@ -175,7 +177,6 @@ def update_movie(request, movie_id):
             movie.age_rating = age_rating
 
             # Update Featured Image
-
             image = request.FILES.get('featured_image')
 
             if image:
@@ -184,13 +185,11 @@ def update_movie(request, movie_id):
             movie.save()
 
             # Update Cast
-
             movie.cast.set(
                 Actor.objects.filter(id__in=selected_actors)
             )
 
             # Add New Gallery Images
-
             new_images = request.FILES.getlist('gallery_images')
 
             for image in new_images:
@@ -201,7 +200,6 @@ def update_movie(request, movie_id):
                 )
 
             # Delete Selected Gallery Images
-
             images_to_delete = movie.gallery.filter(
                 id__in=delete_image_ids
             )
@@ -209,12 +207,10 @@ def update_movie(request, movie_id):
             for gallery_image in images_to_delete:
 
                 # Delete Physical Image File
-
                 if gallery_image.image:
                     gallery_image.image.delete(save=False)
 
                 # Delete Database Record
-
                 gallery_image.delete()
 
             return redirect(
@@ -235,9 +231,7 @@ def update_movie(request, movie_id):
         'selected_actors': selected_actors,
 
         # Display Existing Gallery Images
-
         'gallery': movie.gallery.all()
-
     })
 
 
@@ -249,19 +243,16 @@ def delete_movie(request, movie_id):
     if request.method == 'POST':
 
         # Delete Gallery Image Files
-
         for gallery_image in movie.gallery.all():
 
             if gallery_image.image:
                 gallery_image.image.delete(save=False)
 
         # Delete Featured Image
-
         if movie.featured_image:
             movie.featured_image.delete(save=False)
 
         # Delete Movie and Related Database Records
-
         movie.delete()
 
         return redirect('all_movies')
@@ -306,12 +297,10 @@ def delete_gallery_image(request, image_id):
     if request.method == 'POST':
 
         # Delete Physical Image File
-
         if gallery_image.image:
             gallery_image.image.delete(save=False)
 
         # Delete Database Record
-
         gallery_image.delete()
 
     return redirect(

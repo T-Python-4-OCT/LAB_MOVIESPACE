@@ -149,7 +149,6 @@
 
         {% include 'movies/partials/movie_gallery.html' %}
 
-
     </section>
 
 
@@ -201,9 +200,23 @@
 
                     </div>
 
-                    <p>
-                        {{ review.text|linebreaksbr }}
-                    </p>
+
+                    <!-- Review Text or Rating Only -->
+
+                    {% if review.text %}
+
+                        <p>
+                            {{ review.text|linebreaksbr }}
+                        </p>
+
+                    {% else %}
+
+                        <p class="text-secondary">
+                            <i class="bi bi-star-fill"></i>
+                            Rating only
+                        </p>
+
+                    {% endif %}
 
                 </div>
 
@@ -224,7 +237,11 @@
 
         <div class="add-review-form">
 
-            <h3>Write a Review</h3>
+            <h3>Rate This Movie</h3>
+
+            <p class="text-secondary">
+                Choose your rating and optionally share your thoughts.
+            </p>
 
             <form method="POST"
                   action="{% url 'add_review' movie.id %}">
@@ -232,65 +249,71 @@
                 {% csrf_token %}
 
 
-                <!-- Review Text -->
+                <!-- Star Rating -->
+
+                <fieldset class="review-rating-field">
+
+                    <legend>Your Rating</legend>
+
+                    <div class="star-inputs">
+
+                        <input type="radio"
+                               id="star5"
+                               name="score"
+                               value="5"
+                               required>
+                        <label for="star5" title="5 Stars">★</label>
+
+                        <input type="radio"
+                               id="star4"
+                               name="score"
+                               value="4">
+                        <label for="star4" title="4 Stars">★</label>
+
+                        <input type="radio"
+                               id="star3"
+                               name="score"
+                               value="3">
+                        <label for="star3" title="3 Stars">★</label>
+
+                        <input type="radio"
+                               id="star2"
+                               name="score"
+                               value="2">
+                        <label for="star2" title="2 Stars">★</label>
+
+                        <input type="radio"
+                               id="star1"
+                               name="score"
+                               value="1">
+                        <label for="star1" title="1 Star">★</label>
+
+                    </div>
+
+                </fieldset>
+
+
+                <!-- Optional Review -->
 
                 <label for="text">
                     Your Review
+                    <span class="text-secondary">(Optional)</span>
                 </label>
 
                 <textarea id="text"
                           name="text"
                           class="form-control"
-                          rows="4"
-                          placeholder="Share your opinion..."
-                          required></textarea>
+                          rows="3"
+                          placeholder="Share your thoughts about the movie..."></textarea>
 
 
-                <!-- Review Score -->
-
-                <label for="score" class="mt-3">
-                    Your Score
-                </label>
-
-                <select id="score"
-                        name="score"
-                        class="form-select"
-                        required>
-
-                    <option value="">
-                        Select Score
-                    </option>
-
-                    <option value="1">
-                        1 - Poor
-                    </option>
-
-                    <option value="2">
-                        2 - Fair
-                    </option>
-
-                    <option value="3">
-                        3 - Good
-                    </option>
-
-                    <option value="4">
-                        4 - Very Good
-                    </option>
-
-                    <option value="5">
-                        5 - Excellent
-                    </option>
-
-                </select>
-
-
-                <!-- Submit Review -->
+                <!-- Submit -->
 
                 <button type="submit"
                         class="btn btn-yellow mt-4">
 
-                    <i class="bi bi-send"></i>
-                    Submit Review
+                    <i class="bi bi-star-fill"></i>
+                    Submit Rating
 
                 </button>
 

@@ -1901,3 +1901,566 @@ footer {
     }
 
 }
+/* =====================================
+   Home - Latest Reviews
+===================================== */
+
+/* Reviews section */
+
+.home-reviews-section {
+    margin-bottom: 50px;
+}
+
+/* Review card */
+
+.home-review-card {
+    display: grid;
+    grid-template-columns: 105px minmax(0, 1fr);
+    align-items: stretch;
+    gap: 20px;
+
+    width: 100%;
+    min-height: 175px;
+    height: 100%;
+
+    padding: 18px;
+
+    background: linear-gradient(
+        135deg,
+        #1b2233,
+        #141a27
+    );
+
+    border: 1px solid #30384a;
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+
+    transition: 0.3s ease;
+}
+
+/* Card hover */
+
+.home-review-card:hover {
+    transform: translateY(-4px);
+    border-color: #f5c518;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =====================================
+   Movie Poster
+===================================== */
+
+.home-review-card .home-review-poster {
+    display: block;
+
+    width: 105px;
+    height: 155px;
+
+    overflow: hidden;
+
+    border-radius: 10px;
+    background: #10141f;
+}
+
+/* Keep the poster inside the card */
+
+.home-review-card .home-review-poster img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: 100%;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+
+    transition: transform 0.3s ease;
+}
+
+.home-review-card:hover .home-review-poster img {
+    transform: scale(1.05);
+}
+
+/* Placeholder */
+
+.home-review-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    background: #10141f;
+    color: #f5c518;
+
+    font-size: 30px;
+}
+
+
+/* =====================================
+   Review Information
+===================================== */
+
+.home-review-content {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    width: 100%;
+}
+
+/* Movie title and date */
+
+.home-review-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+/* Movie name */
+
+.home-review-card .home-review-title {
+    color: #f5c518;
+    text-decoration: none;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+.home-review-card .home-review-title:hover {
+    color: #ffe17a;
+}
+
+.home-review-title i {
+    font-size: 12px;
+    margin-left: 4px;
+}
+
+/* Date */
+
+.home-review-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #929aaa;
+    font-size: 12px;
+
+    white-space: nowrap;
+}
+
+/* Review text */
+
+.home-review-text {
+    flex: 1;
+
+    margin: 16px 0;
+
+    color: #d2d8e3;
+    font-size: 14px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================
+   Star Rating
+===================================== */
+
+.home-review-rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding-top: 12px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Stars */
+
+.home-review-stars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    color: #f5c518;
+    font-size: 15px;
+}
+
+/* Score */
+
+.home-review-score {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* =====================================
+   Responsive
+===================================== */
+
+@media (max-width: 576px) {
+
+    .home-review-card {
+        grid-template-columns: 80px minmax(0, 1fr);
+        gap: 12px;
+        padding: 12px;
+        min-height: 140px;
+    }
+
+    .home-review-card .home-review-poster {
+        width: 80px;
+        height: 120px;
+    }
+
+    .home-review-card .home-review-title {
+        font-size: 14px;
+    }
+
+    .home-review-text {
+        font-size: 12px;
+        margin: 10px 0;
+    }
+
+    .home-review-date {
+        font-size: 11px;
+    }
+
+    .home-review-stars {
+        font-size: 12px;
+    }
+}
+/* =====================================
+   Home Reviews - Small Improvements
+===================================== */
+
+/* Make review cards more compact */
+.home-review-card {
+    grid-template-columns: 95px minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px;
+    min-height: 0;
+    align-items: center;
+}
+
+
+/* Keep all movie posters the same size */
+.home-review-card .home-review-poster {
+    width: 95px;
+    min-width: 95px;
+    height: 135px;
+    align-self: center;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.home-review-card .home-review-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* Reduce space between review and rating */
+.home-review-content {
+    justify-content: center;
+}
+
+.home-review-text {
+    flex: 0 0 auto;
+    margin: 10px 0 14px;
+}
+
+
+/* Keep stars close to the review */
+.home-review-rating {
+    margin-top: 0;
+    padding-top: 10px;
+}
+
+
+/* Softer gold border on hover */
+.home-review-card:hover {
+    transform: translateY(-3px);
+
+    border-color: rgba(245, 197, 24, 0.35);
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Mobile adjustments */
+@media (max-width: 576px) {
+
+    .home-review-card {
+        grid-template-columns: 80px minmax(0, 1fr);
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .home-review-card .home-review-poster {
+        width: 80px;
+        min-width: 80px;
+        height: 115px;
+    }
+
+    .home-review-text {
+        margin: 8px 0 10px;
+    }
+
+    .home-review-rating {
+        padding-top: 8px;
+    }
+
+}
+/* =========================
+   Interactive Star Rating
+========================= */
+
+.review-rating-field {
+    border: none;
+    padding: 0;
+    margin: 25px 0;
+}
+
+.review-rating-field legend {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.star-inputs {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+/* Hide radio buttons */
+
+.star-inputs input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+/* Stars */
+
+.star-inputs label {
+    font-size: 38px;
+    color: #626b7c;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+/* Selected stars */
+
+.star-inputs input:checked ~ label {
+    color: #f5c518;
+}
+
+/* Hover effect */
+
+.star-inputs label:hover,
+.star-inputs label:hover ~ label {
+    color: #f5c518;
+}
+
+/* Keyboard focus */
+
+.star-inputs input:focus-visible + label {
+    outline: 2px solid #f5c518;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+/* =====================================
+   Update Movie - Manage Gallery
+===================================== */
+
+/* Gallery Grid */
+
+.manage-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+
+/* Gallery Card */
+
+.manage-gallery-grid .manage-gallery-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    overflow: hidden;
+
+    background: #171d2b;
+    border: 1px solid #30384a;
+    border-radius: 14px;
+
+    transition: 0.3s ease;
+}
+
+
+/* Gallery Image */
+
+.manage-gallery-grid .manage-gallery-card > img {
+    display: block;
+
+    width: 100%;
+    height: 150px;
+    max-width: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 0;
+
+    transition: transform 0.3s ease;
+}
+
+
+/* Hover Effect */
+
+.manage-gallery-grid .manage-gallery-card:hover {
+    border-color: rgba(245, 197, 24, 0.5);
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Delete Image Option */
+
+.manage-gallery-grid .delete-gallery-option {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 12px;
+
+    cursor: pointer;
+
+    color: #cbd2df;
+    font-size: 13px;
+
+    background: #171d2b;
+}
+
+
+/* Checkbox */
+
+.manage-gallery-grid .delete-gallery-option input {
+    width: 16px;
+    height: 16px;
+
+    margin: 0;
+    accent-color: #f5c518;
+
+    cursor: pointer;
+}
+
+
+/* Delete Text */
+
+.manage-gallery-grid .delete-gallery-option span {
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    transition: color 0.2s ease;
+}
+
+
+/* Hover Delete */
+
+.manage-gallery-grid .delete-gallery-option:hover span {
+    color: #ff6b6b;
+}
+
+
+/* Selected Image */
+
+.manage-gallery-grid .manage-gallery-card:has(.delete-gallery-option input:checked) {
+    border-color: #ff6b6b;
+    background: #2a1b24;
+}
+
+
+/* Empty Gallery */
+
+.manage-gallery-grid .gallery-empty {
+    grid-column: 1 / -1;
+}
+
+
+/* =====================================
+   Responsive Design
+===================================== */
+
+/* Tablets */
+
+@media (max-width: 992px) {
+
+    .manage-gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* Small Tablets */
+
+@media (max-width: 768px) {
+
+    .manage-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 480px) {
+
+    .manage-gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .manage-gallery-grid .manage-gallery-card > img {
+        height: 110px;
+    }
+
+    .manage-gallery-grid .delete-gallery-option {
+        padding: 8px;
+        font-size: 11px;
+    }
+
+}

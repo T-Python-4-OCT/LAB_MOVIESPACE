@@ -355,7 +355,7 @@
 <!-- Latest Reviews            -->
 <!-- ========================= -->
 
-<section class="container home-section">
+<section class="container home-section home-reviews-section">
 
     <div class="home-section-heading">
 
@@ -370,7 +370,7 @@
             </h2>
 
             <p class="section-description">
-                Read the latest opinions from movie viewers.
+                Discover what viewers think about our movies.
             </p>
 
         </div>
@@ -378,43 +378,48 @@
     </div>
 
 
+    <!-- Reviews Grid -->
+
     <div class="row g-4">
 
         {% for review in latest_reviews %}
 
-            <div class="col-12 col-md-6">
+        <div class="col-12 col-lg-6">
 
-                <div class="review-card h-100">
+            <article class="home-review-card">
 
-                    <div class="review-header">
+                <!-- Movie Poster -->
 
-                        <span class="review-score">
+                <a href="{% url 'movie_detail' review.movie.id %}"
+                   class="home-review-poster">
 
-                            <i class="bi bi-star-fill"></i>
+                    {% if review.movie.featured_image %}
 
-                            {{ review.score }}/5
+                    <img src="{{ review.movie.featured_image.url }}"
+                         alt="{{ review.movie.title }}"
+                         loading="lazy">
 
-                        </span>
+                    {% else %}
 
-                        <small>
-                            {{ review.created_at|date:"d M Y" }}
-                        </small>
-
+                    <div class="home-review-placeholder">
+                        <i class="bi bi-film"></i>
                     </div>
 
+                    {% endif %}
 
-                    <p>
-                        {{ review.text|truncatewords:25 }}
-                    </p>
+                </a>
 
 
-                    <div class="home-review-movie">
+                <!-- Review Information -->
 
-                        <span class="text-secondary">
-                            Movie:
-                        </span>
+                <div class="home-review-content">
 
-                        <a href="{% url 'movie_detail' review.movie.id %}">
+                    <!-- Movie Name and Date -->
+
+                    <div class="home-review-header">
+
+                        <a href="{% url 'movie_detail' review.movie.id %}"
+                           class="home-review-title">
 
                             {{ review.movie.title }}
 
@@ -422,35 +427,94 @@
 
                         </a>
 
+                        <span class="home-review-date">
+
+                            <i class="bi bi-calendar3"></i>
+
+                            {{ review.created_at|date:"d M Y" }}
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- Review Text -->
+
+                    {% if review.text %}
+
+                        <p class="home-review-text">
+                            {{ review.text|truncatewords:30 }}
+                        </p>
+
+                    {% else %}
+
+                        <p class="home-review-text text-secondary">
+                            <i class="bi bi-star-fill"></i>
+                            Rating only
+                        </p>
+
+                    {% endif %}
+
+
+                    <!-- Stars and Score -->
+
+                    <div class="home-review-rating">
+
+                        <div class="home-review-stars"
+                             aria-label="Rated {{ review.score }} out of 5 stars">
+
+                            {% for star in "12345" %}
+
+                                {% if forloop.counter <= review.score %}
+
+                                <i class="bi bi-star-fill"></i>
+
+                                {% else %}
+
+                                <i class="bi bi-star"></i>
+
+                                {% endif %}
+
+                            {% endfor %}
+
+                        </div>
+
+                        <span class="home-review-score">
+
+                            {{ review.score }}/5
+
+                        </span>
+
                     </div>
 
                 </div>
 
-            </div>
+            </article>
+
+        </div>
 
         {% empty %}
 
-            <div class="col-12">
+        <div class="col-12">
 
-                <div class="gallery-empty">
+            <div class="gallery-empty">
 
-                    <i class="bi bi-chat-square-text"></i>
+                <i class="bi bi-chat-square-text"></i>
 
-                    <h3>No Reviews Yet</h3>
+                <h3>No Reviews Yet</h3>
 
-                    <p>
-                        Be the first to review a movie!
-                    </p>
-
-                </div>
+                <p>
+                    Be the first to review a movie!
+                </p>
 
             </div>
+
+        </div>
 
         {% endfor %}
 
     </div>
 
 </section>
-
 
 {% endblock %}
