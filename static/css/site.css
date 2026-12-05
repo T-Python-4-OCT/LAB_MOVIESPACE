@@ -137,3 +137,79 @@ h2 {
     background: #e8e3d8;
     font-size: 13px;
 }
+.cast-name {
+    display: inline-block;
+    margin: 0 8px 8px 0;
+    padding: 7px 10px;
+    background: #e8e3d8;
+    color: #202823;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.cast-name:hover,
+.actor-movie:hover {
+    color: #b9573c;
+}
+
+.actor-profile {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin: 28px 0 45px;
+    padding: 26px;
+    background: #fffdf8;
+    border: 1px solid #d7d0c3;
+}
+
+.actor-avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.avatar-placeholder {
+    display: grid;
+    place-items: center;
+    background: #20312b;
+    color: #e5b36d;
+    font: 54px Georgia, serif;
+}
+
+.actor-profile h2,
+.actor-films h2 {
+    margin: 0;
+    font: 32px Georgia, serif;
+}
+
+.actor-profile .description {
+    margin-bottom: 0;
+}
+
+.actor-movie-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.actor-movie {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    background: #fffdf8;
+    border: 1px solid #d7d0c3;
+    color: #202823;
+    text-decoration: none;
+}
+
+.actor-movie span {
+    color: #687168;
+    font-size: 12px;
+}
+
+.actor-movie b {
+    margin-left: auto;
+    color: #b9573c;
+}

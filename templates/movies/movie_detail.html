@@ -38,7 +38,7 @@
                 <section class="detail-section">
                     <h3>Cast</h3>
                     {% for actor in movie.cast.all %}
-                        <span class="cast-name">{{ actor.name }}</span>
+                        <a class="cast-name" href="{% url 'actors:detail' actor.pk %}">{{ actor.name }} ↗</a>
                     {% empty %}
                         <p>Cast details will be added soon.</p>
                     {% endfor %}
