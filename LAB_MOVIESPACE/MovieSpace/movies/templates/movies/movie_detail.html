@@ -1,0 +1,305 @@
+{% extends 'main/base.html' %}
+
+{% block title %}MovieSpace | {{ movie.title }}{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- ===================================== -->
+    <!-- Back Button                           -->
+    <!-- ===================================== -->
+
+    <a href="{% url 'all_movies' %}"
+       class="btn btn-outline-light mb-4">
+
+        <i class="bi bi-arrow-left"></i>
+        Back to Movies
+
+    </a>
+
+
+    <!-- ===================================== -->
+    <!-- MAIN MOVIE CARD                       -->
+    <!-- ===================================== -->
+
+    <section class="movie-detail-card">
+
+        <!-- Movie Poster -->
+
+        <div class="movie-detail-image">
+
+            {% if movie.featured_image %}
+
+                <img src="{{ movie.featured_image.url }}"
+                     alt="{{ movie.title }}">
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ===================================== -->
+        <!-- Movie Information                     -->
+        <!-- ===================================== -->
+
+        <div class="movie-detail-info">
+
+            <span class="section-label">
+                MOVIESPACE COLLECTION
+            </span>
+
+            <h1>{{ movie.title }}</h1>
+
+
+            <!-- Movie Metadata -->
+
+            <div class="movie-meta">
+
+                <span>
+                    {{ movie.release_year }}
+                </span>
+
+                <span>
+                    {{ movie.get_category_display }}
+                </span>
+
+                <span>
+                    {{ movie.get_age_rating_display }}
+                </span>
+
+            </div>
+
+
+            <!-- Description -->
+
+            <h3>About the Movie</h3>
+
+            <p>
+                {{ movie.description|linebreaksbr }}
+            </p>
+
+
+            <!-- ===================================== -->
+            <!-- Cast                                  -->
+            <!-- ===================================== -->
+
+            <h3 class="mt-4">Cast</h3>
+
+            <div class="cast-list">
+
+                {% for actor in cast %}
+
+                    <a href="{% url 'actor_detail' actor.id %}"
+                       class="cast-item">
+
+                        {% if actor.avatar %}
+
+                            <img src="{{ actor.avatar.url }}"
+                                 alt="{{ actor.name }}">
+
+                        {% endif %}
+
+                        <span>
+                            {{ actor.name }}
+                        </span>
+
+                    </a>
+
+                {% empty %}
+
+                    <p>No actors available.</p>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- ===================================== -->
+            <!-- Movie Actions                         -->
+            <!-- ===================================== -->
+
+            <div class="movie-actions">
+
+                <a href="{% url 'update_movie' movie.id %}"
+                   class="btn btn-yellow">
+
+                    <i class="bi bi-pencil"></i>
+                    Update Movie
+
+                </a>
+
+
+                <a href="{% url 'delete_movie' movie.id %}"
+                   class="btn btn-danger">
+
+                    <i class="bi bi-trash"></i>
+                    Delete Movie
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- ===================================== -->
+        <!-- MOVIE GALLERY USING INCLUDE           -->
+        <!-- ===================================== -->
+
+        {% include 'movies/partials/movie_gallery.html' %}
+
+
+    </section>
+
+
+
+    <!-- ===================================== -->
+    <!-- REVIEWS                               -->
+    <!-- ===================================== -->
+
+    <section class="reviews-section">
+
+        <!-- Reviews Heading -->
+
+        <div class="reviews-heading">
+
+            <h2 class="section-title">
+                Reviews
+            </h2>
+
+            <span class="review-count">
+                {{ reviews|length }} Reviews
+            </span>
+
+        </div>
+
+
+        <!-- ===================================== -->
+        <!-- Display Reviews                       -->
+        <!-- ===================================== -->
+
+        <div class="reviews-list">
+
+            {% for review in reviews %}
+
+                <div class="review-card">
+
+                    <div class="review-header">
+
+                        <span class="review-score">
+
+                            <i class="bi bi-star-fill"></i>
+
+                            {{ review.score }}/5
+
+                        </span>
+
+                        <small>
+                            {{ review.created_at|date:"d M Y" }}
+                        </small>
+
+                    </div>
+
+                    <p>
+                        {{ review.text|linebreaksbr }}
+                    </p>
+
+                </div>
+
+            {% empty %}
+
+                <p class="text-secondary">
+                    No reviews yet. Be the first to review!
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- ===================================== -->
+        <!-- Add Review                            -->
+        <!-- ===================================== -->
+
+        <div class="add-review-form">
+
+            <h3>Write a Review</h3>
+
+            <form method="POST"
+                  action="{% url 'add_review' movie.id %}">
+
+                {% csrf_token %}
+
+
+                <!-- Review Text -->
+
+                <label for="text">
+                    Your Review
+                </label>
+
+                <textarea id="text"
+                          name="text"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Share your opinion..."
+                          required></textarea>
+
+
+                <!-- Review Score -->
+
+                <label for="score" class="mt-3">
+                    Your Score
+                </label>
+
+                <select id="score"
+                        name="score"
+                        class="form-select"
+                        required>
+
+                    <option value="">
+                        Select Score
+                    </option>
+
+                    <option value="1">
+                        1 - Poor
+                    </option>
+
+                    <option value="2">
+                        2 - Fair
+                    </option>
+
+                    <option value="3">
+                        3 - Good
+                    </option>
+
+                    <option value="4">
+                        4 - Very Good
+                    </option>
+
+                    <option value="5">
+                        5 - Excellent
+                    </option>
+
+                </select>
+
+
+                <!-- Submit Review -->
+
+                <button type="submit"
+                        class="btn btn-yellow mt-4">
+
+                    <i class="bi bi-send"></i>
+                    Submit Review
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
