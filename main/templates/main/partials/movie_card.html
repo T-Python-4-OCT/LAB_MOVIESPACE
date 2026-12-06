@@ -1,0 +1,31 @@
+{% load i18n %}
+{% comment %}
+    IMDb-style movie card: {% include 'main/partials/movie_card.html' %}
+    Expects `movie` (optionally annotated with `avg_score`). Pass rank=N to show a ranking number.
+{% endcomment %}
+<article class="card movie-card">
+    <div class="movie-card-img">
+        <a href="{% url 'movies:movie_detail_view' movie.id %}">
+            <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}" loading="lazy">
+        </a>
+        {% include 'main/partials/watchlist_ribbon.html' %}
+        <span class="badge-age">{{ movie.age_rating }}</span>
+    </div>
+    <div class="card-body">
+        <div class="rating-line">
+            {% if movie.avg_score %}<span class="star">★</span> <strong>{{ movie.avg_score|floatformat:1 }}</strong>
+            {% else %}<span class="star-off">☆</span> <span class="muted small">{% translate "Not rated" %}</span>{% endif %}
+            {% include 'main/partials/like_button.html' %}
+        </div>
+        <h3 class="movie-card-title"><a href="{% url 'movies:movie_detail_view' movie.id %}">{% if rank %}{{ rank }}. {% endif %}{{ movie.title }}</a></h3>
+        <p class="muted small">{{ movie.release_year }} · {{ movie.get_category_display }}{% if movie.runtime %} · {{ movie.runtime_display }}{% endif %}</p>
+        {% if movie.youtube_id %}
+            <a href="{% url 'movies:movie_detail_view' movie.id %}#trailer" class="btn btn-ghost btn-sm btn-block">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+                {% translate "Trailer" %}
+            </a>
+        {% else %}
+            <a href="{% url 'movies:movie_detail_view' movie.id %}" class="btn btn-ghost btn-sm btn-block">{% translate "Details" %}</a>
+        {% endif %}
+    </div>
+</article>

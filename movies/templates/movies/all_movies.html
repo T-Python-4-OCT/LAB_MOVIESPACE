@@ -1,0 +1,67 @@
+{% extends 'main/base.html' %}
+{% load i18n %}
+
+{% block title %}{% translate "All Movies" %}{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="page-head">
+        <div>
+            <h1 class="page-title">{% translate "All Movies" %}</h1>
+            <p class="muted">{% blocktranslate count n=total %}{{ n }} movie found{% plural %}{{ n }} movies found{% endblocktranslate %}</p>
+        </div>
+        <a href="{% url 'movies:add_movie_view' %}" class="btn btn-accent">+ {% translate "Add Movie" %}</a>
+    </div>
+
+    <form method="get" class="filters" data-autosubmit>
+        <div class="filter-field filter-search">
+            <label for="f-search">{% translate "Title" %}</label>
+            <input type="search" id="f-search" name="search" value="{{ search }}" placeholder="{% translate 'Search by title…' %}">
+        </div>
+        <div class="filter-field">
+            <label for="f-category">{% translate "Category" %}</label>
+            <select name="category" id="f-category">
+                <option value="">{% translate "All categories" %}</option>
+                {% for value, label in categories %}
+                    <option value="{{ value }}" {% if value == selected_category %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="filter-field">
+            <label for="f-age">{% translate "Age rating" %}</label>
+            <select name="age_rating" id="f-age">
+                <option value="">{% translate "All age ratings" %}</option>
+                {% for value, label in age_ratings %}
+                    <option value="{{ value }}" {% if value == selected_age_rating %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="filter-field">
+            <label for="f-sort">{% translate "Sort by" %}</label>
+            <select name="sort" id="f-sort">
+                {% for value, label in sort_options %}
+                    <option value="{{ value }}" {% if value == selected_sort %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="filter-buttons">
+            <button type="submit" class="btn btn-accent">{% translate "Apply" %}</button>
+            <a href="{% url 'movies:all_movies_view' %}" class="btn btn-light">{% translate "Reset" %}</a>
+        </div>
+    </form>
+
+    <div class="grid grid-movies">
+        {% for movie in movies %}
+            {% include 'main/partials/movie_card.html' %}
+        {% empty %}
+            <div class="empty">
+                <div class="empty-icon" aria-hidden="true">🎬</div>
+                <p>{% if is_filtered %}{% translate "No movies match your search and filters." %}{% else %}{% translate "The library is empty." %}{% endif %}</p>
+                {% if is_filtered %}<a href="{% url 'movies:all_movies_view' %}" class="link">{% translate "Reset and show all movies" %}</a>{% endif %}
+            </div>
+        {% endfor %}
+    </div>
+
+    {% include 'main/partials/pagination.html' %}
+</section>
+{% endblock %}

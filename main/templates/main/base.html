@@ -1,0 +1,96 @@
+{% load static i18n %}
+{% get_current_language as LANG %}{% get_current_language_bidi as RTL %}
+<!DOCTYPE html>
+<html lang="{{ LANG }}" dir="{% if RTL %}rtl{% else %}ltr{% endif %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MovieSpace{% endblock %} | MovieSpace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}?v=9">
+    <script src="{% static 'main/js/app.js' %}?v=5" defer></script>
+</head>
+<body>
+    <header class="navbar-wrap">
+        <div class="navbar container">
+            <a href="{% url 'main:home_view' %}" class="logo" aria-label="MovieSpace">MovieSpace</a>
+            <form action="{% url 'movies:all_movies_view' %}" method="get" class="nav-search" data-suggest-url="{% url 'movies:search_suggestions_view' %}" role="search">
+                <input type="search" name="search" autocomplete="off" placeholder="{% translate 'Search movies by title' %}" aria-label="{% translate 'Search movies by title' %}">
+                <button type="submit" aria-label="{% translate 'Search' %}">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                </button>
+            </form>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Menu">☰</label>
+            <nav class="nav-links">
+                {% with app=request.resolver_match.app_name view=request.resolver_match.url_name %}
+                <a href="{% url 'main:home_view' %}" class="{% if app == 'main' %}active{% endif %}">{% translate "Home" %}</a>
+                <a href="{% url 'movies:all_movies_view' %}" class="{% if app == 'movies' and view != 'top_movies_view' and view != 'watchlist_view' %}active{% endif %}">{% translate "Movies" %}</a>
+                <a href="{% url 'movies:top_movies_view' %}" class="{% if view == 'top_movies_view' %}active{% endif %}">{% translate "Top 10" %}</a>
+                <a href="{% url 'actors:all_actors_view' %}" class="{% if app == 'actors' %}active{% endif %}">{% translate "Actors" %}</a>
+                <a href="{% url 'movies:watchlist_view' %}" class="nav-watchlist {% if view == 'watchlist_view' %}active{% endif %}">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+                    {% translate "Watchlist" %}
+                    <span class="count-pill" data-watchlist-count{% if not watchlist_count %} hidden{% endif %}>{{ watchlist_count }}</span>
+                </a>
+                {% endwith %}
+                <form action="{% url 'set_language' %}" method="post" class="lang-switch">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    {% if LANG == 'ar' %}
+                        <button type="submit" name="language" value="en" lang="en">EN</button>
+                    {% else %}
+                        <button type="submit" name="language" value="ar" lang="ar">عربي</button>
+                    {% endif %}
+                </form>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="{% url 'main:home_view' %}" class="logo logo-sm">MovieSpace</a>
+            <div class="footer-links">
+                <a href="{% url 'main:home_view' %}">{% translate "Home" %}</a>
+                <a href="{% url 'movies:all_movies_view' %}">{% translate "Movies" %}</a>
+                <a href="{% url 'movies:top_movies_view' %}">{% translate "Top 10" %}</a>
+                <a href="{% url 'actors:all_actors_view' %}">{% translate "Actors" %}</a>
+                <a href="{% url 'movies:watchlist_view' %}">{% translate "Watchlist" %}</a>
+                <a href="{% url 'movies:add_movie_view' %}">{% translate "Add Movie" %}</a>
+                <a href="{% url 'actors:add_actor_view' %}">{% translate "Add Actor" %}</a>
+            </div>
+            <p class="muted small">&copy; {% now "Y" %} MovieSpace · {% translate "A Django lab project inspired by IMDb. Posters and photos via Wikipedia, trailers via YouTube." %}</p>
+        </div>
+    </footer>
+
+    <div class="toast-stack" aria-live="polite"></div>
+
+    {# Translated text used by main/js/app.js #}
+    <script type="application/json" id="js-i18n">{
+        "movies": "{% translate 'Movies'|escapejs %}",
+        "actors": "{% translate 'Actors'|escapejs %}",
+        "noResults": "{% translate 'No matches found'|escapejs %}",
+        "seeAll": "{% translate 'See all results for'|escapejs %}",
+        "added": "{% translate 'Added to your Watchlist'|escapejs %}",
+        "removed": "{% translate 'Removed from your Watchlist'|escapejs %}",
+        "addToWatchlist": "{% translate 'Add to Watchlist'|escapejs %}",
+        "removeFromWatchlist": "{% translate 'Remove from Watchlist'|escapejs %}",
+        "inWatchlist": "{% translate 'In Watchlist'|escapejs %}",
+        "error": "{% translate 'Something went wrong. Please try again.'|escapejs %}",
+        "readMore": "{% translate 'Read more'|escapejs %}",
+        "readLess": "{% translate 'Show less'|escapejs %}",
+        "close": "{% translate 'Close'|escapejs %}",
+        "previous": "{% translate 'Previous'|escapejs %}",
+        "next": "{% translate 'Next'|escapejs %}",
+        "backToTop": "{% translate 'Back to top'|escapejs %}",
+        "like": "{% translate 'Like'|escapejs %}",
+        "unlike": "{% translate 'Unlike'|escapejs %}",
+        "charsLeft": "{% translate 'characters'|escapejs %}"
+    }</script>
+</body>
+</html>

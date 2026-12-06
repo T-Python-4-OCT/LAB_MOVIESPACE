@@ -1,0 +1,124 @@
+{% extends 'main/base.html' %}
+{% load i18n %}
+
+{% block title %}{% translate "Home" %}{% endblock %}
+
+{% block content %}
+{% if featured %}
+<section class="hero" data-hero>
+    <div class="hero-media">
+        <img src="{{ featured.backdrop }}" alt="" class="hero-backdrop" data-hero-backdrop>
+        <iframe id="hero-iframe" tabindex="-1" aria-hidden="true"
+                src="https://www.youtube-nocookie.com/embed/{{ featured.youtube_id }}?enablejsapi=1&amp;autoplay=1&amp;mute=1&amp;controls=0&amp;disablekb=1&amp;fs=0&amp;iv_load_policy=3&amp;modestbranding=1&amp;playsinline=1&amp;rel=0&amp;origin={{ request.scheme }}://{{ request.get_host }}"
+                title="{{ featured.title }} trailer"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
+
+    <div class="hero-content container">
+        <div class="hero-text" data-hero-info>
+            <p class="hero-eyebrow">
+                <span class="hero-live" aria-hidden="true"></span>
+                {% translate "Now playing" %}
+            </p>
+            <h1 class="hero-title"><a href="{% url 'movies:movie_detail_view' featured.id %}" data-hero-link data-hero-title>{{ featured.title }}</a></h1>
+            <p class="hero-meta">
+                <span class="hero-score" data-hero-score {% if not featured.avg_score %}hidden{% endif %}><span class="star">★</span> <strong>{{ featured.avg_score|floatformat:1 }}</strong>/5</span>
+                <span data-hero-meta>{{ featured.release_year }}{% if featured.runtime %} · {{ featured.runtime_display }}{% endif %} · {{ featured.get_category_display }}</span>
+                <span class="hero-age" data-hero-age>{{ featured.age_rating }}</span>
+            </p>
+            <p class="hero-plot" dir="auto" data-hero-plot>{{ featured.description }}</p>
+            <div class="hero-actions">
+                <a href="{% url 'movies:movie_detail_view' featured.id %}" class="btn btn-accent hero-btn" data-hero-link>
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg>
+                    {% translate "View details" %}
+                </a>
+                <a href="{% url 'movies:movie_detail_view' featured.id %}#trailer" class="btn hero-btn hero-btn-glass" data-hero-link data-hero-trailer-link>
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+                    {% translate "Watch the trailer" %}
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-side">
+            <button type="button" class="hero-sound" data-hero-sound hidden
+                    aria-label="{% translate 'Tap to unmute' %}" title="{% translate 'Tap to unmute' %}">
+                <svg class="icon-muted" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>
+                <svg class="icon-sound" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.47 4.47 0 0 0 16.5 12zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            </button>
+            {% if trailers|length > 1 %}
+            <div class="hero-steps" role="tablist" aria-label="{% translate 'Trailers' %}">
+                {% for movie in trailers %}
+                    <button type="button" class="hero-step{% if forloop.first %} active{% endif %}" data-hero-index="{{ forloop.counter0 }}"
+                            title="{{ movie.title }}" aria-label="{{ movie.title }}"><span></span></button>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {{ trailer_data|json_script:"hero-data" }}
+</section>
+{% endif %}
+
+<section class="stats-strip">
+    <div><strong>{{ stats.movies }}</strong><span>{% translate "Movies" %}</span></div>
+    <div><strong>{{ stats.actors }}</strong><span>{% translate "Actors" %}</span></div>
+    <div><strong>{{ stats.reviews }}</strong><span>{% translate "Reviews" %}</span></div>
+</section>
+
+<section class="section">
+    <div class="section-head">
+        <h2 class="section-title">{% translate "Top Rated Movies" %}</h2>
+        <a href="{% url 'movies:top_movies_view' %}" class="link-more">{% translate "See Top 10" %} ›</a>
+    </div>
+    <div class="grid grid-movies">
+        {% for movie in top_movies %}
+            {% include 'main/partials/movie_card.html' %}
+        {% empty %}
+            <p class="muted">{% translate "No movies yet." %}</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-head">
+        <h2 class="section-title">{% translate "Recently Released" %}</h2>
+        <a href="{% url 'movies:all_movies_view' %}" class="link-more">{% translate "See all" %} ›</a>
+    </div>
+    <div class="grid grid-movies">
+        {% for movie in recent_movies %}
+            {% include 'main/partials/movie_card.html' %}
+        {% empty %}
+            <p class="muted">{% translate "No movies yet." %}</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-head">
+        <h2 class="section-title">{% translate "Top Actors" %}</h2>
+        <a href="{% url 'actors:all_actors_view' %}" class="link-more">{% translate "See all" %} ›</a>
+    </div>
+    <div class="grid grid-actors">
+        {% for actor in top_actors %}
+            {% include 'main/partials/actor_card.html' %}
+        {% empty %}
+            <p class="muted">{% translate "No actors yet." %}</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-head">
+        <h2 class="section-title">{% translate "Latest Reviews" %}</h2>
+    </div>
+    <div class="review-grid">
+        {% for review in latest_reviews %}
+            {% include 'main/partials/review.html' with show_movie=True %}
+        {% empty %}
+            <p class="muted">{% translate "No reviews yet. Open a movie and be the first to write one!" %}</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

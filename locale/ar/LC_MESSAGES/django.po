@@ -1,0 +1,563 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+msgid "A Django lab project inspired by IMDb. Posters and photos via Wikipedia, trailers via YouTube."
+msgstr "مشروع Django تعليمي مستوحى من IMDb. البوسترات والصور من ويكيبيديا، والتريلرات من يوتيوب."
+
+msgid "A YouTube link to the trailer"
+msgstr "رابط التريلر على يوتيوب"
+
+msgid "A short biography"
+msgstr "نبذة قصيرة"
+
+msgid "A short summary of the movie"
+msgstr "ملخص قصير عن الفيلم"
+
+msgid "Action"
+msgstr "أكشن"
+
+msgid "Actor"
+msgstr "ممثل"
+
+msgid "Actors"
+msgstr "الممثلون"
+
+msgid "Add Actor"
+msgstr "إضافة ممثل"
+
+msgid "Add Movie"
+msgstr "إضافة فيلم"
+
+msgid "Add a gallery image"
+msgstr "إضافة صورة للمعرض"
+
+msgid "Add one"
+msgstr "أضف واحدًا"
+
+msgid "Add some from Edit Movie."
+msgstr "أضف صورًا من صفحة تعديل الفيلم."
+
+msgid "Add to Watchlist"
+msgstr "أضف لقائمة المشاهدة"
+
+msgid "Adventure"
+msgstr "مغامرة"
+
+msgid "Age"
+msgstr "العمر"
+
+msgid "Age rating"
+msgstr "التصنيف العمري"
+
+msgid "All Actors"
+msgstr "كل الممثلين"
+
+msgid "All Movies"
+msgstr "كل الأفلام"
+
+msgid "All age ratings"
+msgstr "كل التصنيفات العمرية"
+
+msgid "All categories"
+msgstr "كل التصنيفات"
+
+msgid "All of this movie's reviews and gallery images will be deleted too."
+msgstr "سيتم حذف كل مراجعات الفيلم وصور معرضه أيضًا."
+
+msgid "Animation"
+msgstr "رسوم متحركة"
+
+msgid "Anonymous"
+msgstr "مجهول"
+
+msgid "Apply"
+msgstr "تطبيق"
+
+msgid "Are you sure you want to delete <strong>“%(item_name)s”</strong>? This cannot be undone."
+msgstr "هل أنت متأكد من حذف <strong>«%(item_name)s»</strong>؟ لا يمكن التراجع عن ذلك."
+
+msgid "Avatar"
+msgstr "الصورة الشخصية"
+
+msgid "Avg. rating"
+msgstr "متوسط التقييم"
+
+msgid "Basic information"
+msgstr "المعلومات الأساسية"
+
+msgid "Bio"
+msgstr "النبذة"
+
+msgid "Biography"
+msgstr "سيرة ذاتية"
+
+msgid "Birth date"
+msgstr "تاريخ الميلاد"
+
+msgid "Born"
+msgstr "تاريخ الميلاد"
+
+msgid "Browse by Genre"
+msgstr "تصفح حسب النوع"
+
+msgid "Browse movies"
+msgstr "تصفح الأفلام"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Cast"
+msgstr "طاقم التمثيل"
+
+msgid "Category"
+msgstr "التصنيف"
+
+msgid "Charts"
+msgstr "القوائم"
+
+msgid "Comedy"
+msgstr "كوميديا"
+
+msgid "Crime"
+msgstr "جريمة"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Delete actor?"
+msgstr "حذف الممثل؟"
+
+msgid "Delete movie?"
+msgstr "حذف الفيلم؟"
+
+msgid "Description"
+msgstr "الوصف"
+
+msgid "Details"
+msgstr "التفاصيل"
+
+msgid "Director"
+msgstr "المخرج"
+
+msgid "Drama"
+msgstr "دراما"
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Edit Actor"
+msgstr "تعديل الممثل"
+
+msgid "Edit Movie"
+msgstr "تعديل الفيلم"
+
+msgid "Enter a year between 1888 and %(max)s."
+msgstr "أدخل سنة بين 1888 و %(max)s."
+
+msgid "Excellent"
+msgstr "ممتاز"
+
+msgid "Fair"
+msgstr "مقبول"
+
+msgid "Fantasy"
+msgstr "فانتازيا"
+
+msgid "Featured image"
+msgstr "الصورة الرئيسية"
+
+msgid "Featured today"
+msgstr "مميز اليوم"
+
+msgid "Filmography"
+msgstr "الأعمال"
+
+msgid "Frequently works with"
+msgstr "يعمل كثيرًا مع"
+
+msgid "G (All ages)"
+msgstr "G (لكل الأعمار)"
+
+msgid "Gallery Images"
+msgstr "صور المعرض"
+
+msgid "Good"
+msgstr "جيد"
+
+msgid "Headline"
+msgstr "العنوان"
+
+msgid "Highest rated"
+msgstr "الأعلى تقييمًا"
+
+msgid "Home"
+msgstr "الرئيسية"
+
+msgid "Horror"
+msgstr "رعب"
+
+msgid "In Watchlist"
+msgstr "في قائمة المشاهدة"
+
+msgid "Known For"
+msgstr "اشتهر بـ"
+
+msgid "Latest Reviews"
+msgstr "أحدث المراجعات"
+
+msgid "Manage"
+msgstr "إدارة"
+
+msgid "Media"
+msgstr "الوسائط"
+
+msgid "More like this"
+msgstr "أفلام مشابهة"
+
+msgid "Most reviewed"
+msgstr "الأكثر مراجعة"
+
+msgid "MovieSpace rating"
+msgstr "تقييم MovieSpace"
+
+msgid "Movies"
+msgstr "الأفلام"
+
+msgid "Movies you saved to watch later. Saved in this browser — no account needed."
+msgstr "الأفلام التي حفظتها لمشاهدتها لاحقًا. محفوظة في هذا المتصفح — بدون حساب."
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "New actor"
+msgstr "ممثل جديد"
+
+msgid "New movie"
+msgstr "فيلم جديد"
+
+msgid "Newest first"
+msgstr "الأحدث أولًا"
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "No actors match “%(search)s”. Try another name."
+msgstr "لا يوجد ممثلون يطابقون «%(search)s». جرّب اسمًا آخر."
+
+msgid "No actors yet."
+msgstr "لا يوجد ممثلون بعد."
+
+msgid "No cast added yet."
+msgstr "لم يُضف طاقم التمثيل بعد."
+
+msgid "No movies match your search and filters."
+msgstr "لا توجد أفلام تطابق البحث والفلاتر."
+
+msgid "No movies yet."
+msgstr "لا توجد أفلام بعد."
+
+msgid "No photos yet."
+msgstr "لا توجد صور بعد."
+
+msgid "No rated movies yet. Write a review to start the chart!"
+msgstr "لا توجد أفلام مقيّمة بعد. اكتب مراجعة لتبدأ القائمة!"
+
+msgid "No reviews yet. Be the first to review this movie!"
+msgstr "لا توجد مراجعات بعد. كن أول من يراجع هذا الفيلم!"
+
+msgid "No reviews yet. Open a movie and be the first to write one!"
+msgstr "لا توجد مراجعات بعد. افتح فيلمًا وكن أول من يكتب مراجعة!"
+
+msgid "No trailer yet."
+msgstr "لا يوجد تريلر بعد."
+
+msgid "Not rated"
+msgstr "بدون تقييم"
+
+msgid "Not rated yet"
+msgstr "لم يُقيّم بعد"
+
+msgid "Oldest first"
+msgstr "الأقدم أولًا"
+
+msgid "Optional — shown as Anonymous if empty"
+msgstr "اختياري — يظهر «مجهول» إذا تُرك فارغًا"
+
+msgid "Pages"
+msgstr "الصفحات"
+
+msgid "Photos"
+msgstr "الصور"
+
+msgid "Please enter a valid YouTube link."
+msgstr "الرجاء إدخال رابط يوتيوب صحيح."
+
+msgid "Poor"
+msgstr "ضعيف"
+
+msgid "Post Review"
+msgstr "نشر المراجعة"
+
+msgid "Previous"
+msgstr "السابق"
+
+msgid "Ranked by the average score of visitor reviews."
+msgstr "مرتبة حسب متوسط تقييمات الزوار."
+
+msgid "Rate"
+msgstr "قيّم"
+
+msgid "Rate & review"
+msgstr "قيّم واكتب مراجعة"
+
+msgid "Recently Released"
+msgstr "صدر حديثًا"
+
+msgid "Release year"
+msgstr "سنة الإصدار"
+
+msgid "Remove"
+msgstr "إزالة"
+
+msgid "Remove from Watchlist"
+msgstr "إزالة من قائمة المشاهدة"
+
+msgid "Reset"
+msgstr "إعادة تعيين"
+
+msgid "Reset and show all movies"
+msgstr "إعادة التعيين وعرض كل الأفلام"
+
+msgid "Reviews"
+msgstr "المراجعات"
+
+msgid "Romance"
+msgstr "رومانسي"
+
+msgid "Runtime (minutes)"
+msgstr "المدة (بالدقائق)"
+
+msgid "Save Changes"
+msgstr "حفظ التغييرات"
+
+msgid "Sci-Fi"
+msgstr "خيال علمي"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Search by name…"
+msgstr "ابحث بالاسم…"
+
+msgid "Search by title…"
+msgstr "ابحث بالعنوان…"
+
+msgid "Search movies by title"
+msgstr "ابحث عن فيلم بالعنوان"
+
+msgid "See Top 10"
+msgstr "عرض أفضل 10"
+
+msgid "See all"
+msgstr "عرض الكل"
+
+msgid "Show all actors"
+msgstr "عرض كل الممثلين"
+
+msgid "Sort by"
+msgstr "ترتيب حسب"
+
+msgid "Stars"
+msgstr "البطولة"
+
+msgid "Sum up your review in a few words"
+msgstr "لخّص مراجعتك في كلمات قليلة"
+
+msgid "Tap the + ribbon on any poster to save a movie here."
+msgstr "اضغط على شريط + فوق أي بوستر لحفظ الفيلم هنا."
+
+msgid "The actor will be removed from the cast of every movie they appear in."
+msgstr "سيُزال الممثل من طاقم كل فيلم يظهر فيه."
+
+msgid "The library is empty."
+msgstr "المكتبة فارغة."
+
+msgid "This actor isn't in any movies on MovieSpace yet."
+msgstr "هذا الممثل ليس في أي فيلم على MovieSpace بعد."
+
+msgid "This movie has no gallery images yet."
+msgstr "لا توجد صور في معرض هذا الفيلم بعد."
+
+msgid "Thriller"
+msgstr "إثارة"
+
+msgid "Title"
+msgstr "العنوان"
+
+msgid "Title (A–Z)"
+msgstr "العنوان (A–Z)"
+
+msgid "Top 10"
+msgstr "أفضل 10"
+
+msgid "Top 10 Movies"
+msgstr "أفضل 10 أفلام"
+
+msgid "Top Actors"
+msgstr "أبرز الممثلين"
+
+msgid "Top Cast"
+msgstr "طاقم التمثيل"
+
+msgid "Top Rated Movies"
+msgstr "الأعلى تقييمًا"
+
+msgid "Trailer"
+msgstr "التريلر"
+
+msgid "Trailer URL"
+msgstr "رابط التريلر"
+
+msgid "Upload Image"
+msgstr "رفع الصورة"
+
+msgid "User Reviews"
+msgstr "مراجعات الزوار"
+
+msgid "Very good"
+msgstr "جيد جدًا"
+
+msgid "View details"
+msgstr "عرض التفاصيل"
+
+msgid "Watchlist"
+msgstr "قائمة المشاهدة"
+
+msgid "What did you think of this movie?"
+msgstr "ما رأيك في هذا الفيلم؟"
+
+msgid "Yes, delete"
+msgstr "نعم، احذف"
+
+msgid "You can add gallery images after saving the movie, from its Edit page."
+msgstr "يمكنك إضافة صور المعرض بعد حفظ الفيلم، من صفحة التعديل."
+
+msgid "Your Watchlist"
+msgstr "قائمة مشاهدتك"
+
+msgid "Your name"
+msgstr "اسمك"
+
+msgid "Your rating"
+msgstr "تقييمك"
+
+msgid "Your review"
+msgstr "مراجعتك"
+
+msgid "Your watchlist is empty."
+msgstr "قائمة المشاهدة فارغة."
+
+msgid "%(n)s actor found"
+msgid_plural "%(n)s actors found"
+msgstr[0] "لا يوجد ممثلون"
+msgstr[1] "ممثل واحد"
+msgstr[2] "ممثلان"
+msgstr[3] "%(n)s ممثلين"
+msgstr[4] "%(n)s ممثلًا"
+msgstr[5] "%(n)s ممثل"
+
+msgid "%(n)s movie"
+msgid_plural "%(n)s movies"
+msgstr[0] "لا أفلام"
+msgstr[1] "فيلم واحد"
+msgstr[2] "فيلمان"
+msgstr[3] "%(n)s أفلام"
+msgstr[4] "%(n)s فيلمًا"
+msgstr[5] "%(n)s فيلم"
+
+msgid "%(n)s movie found"
+msgid_plural "%(n)s movies found"
+msgstr[0] "لا توجد أفلام"
+msgstr[1] "فيلم واحد"
+msgstr[2] "فيلمان"
+msgstr[3] "%(n)s أفلام"
+msgstr[4] "%(n)s فيلمًا"
+msgstr[5] "%(n)s فيلم"
+
+msgid "%(n)s review"
+msgid_plural "%(n)s reviews"
+msgstr[0] "لا مراجعات"
+msgstr[1] "مراجعة واحدة"
+msgstr[2] "مراجعتان"
+msgstr[3] "%(n)s مراجعات"
+msgstr[4] "%(n)s مراجعة"
+msgstr[5] "%(n)s مراجعة"
+
+msgid "%(n)s shared movie"
+msgid_plural "%(n)s shared movies"
+msgstr[0] "لا أفلام مشتركة"
+msgstr[1] "فيلم مشترك"
+msgstr[2] "فيلمان مشتركان"
+msgstr[3] "%(n)s أفلام مشتركة"
+msgstr[4] "%(n)s فيلمًا مشتركًا"
+msgstr[5] "%(n)s فيلم مشترك"
+
+msgid "No matches found"
+msgstr "لا توجد نتائج مطابقة"
+
+msgid "See all results for"
+msgstr "عرض كل النتائج لـ"
+
+msgid "Added to your Watchlist"
+msgstr "تمت الإضافة إلى قائمة المشاهدة"
+
+msgid "Removed from your Watchlist"
+msgstr "تمت الإزالة من قائمة المشاهدة"
+
+msgid "Something went wrong. Please try again."
+msgstr "حدث خطأ ما. حاول مرة أخرى."
+
+msgid "Read more"
+msgstr "اقرأ المزيد"
+
+msgid "Show less"
+msgstr "عرض أقل"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Back to top"
+msgstr "العودة للأعلى"
+
+msgid "characters"
+msgstr "حرفًا متبقيًا"
+
+msgid "Keep your review under 1500 characters."
+msgstr "اجعل مراجعتك أقل من 1500 حرف."
+
+msgid "Like"
+msgstr "إعجاب"
+
+msgid "Unlike"
+msgstr "إلغاء الإعجاب"
+
+msgid "Most liked"
+msgstr "الأكثر إعجابًا"
+
+msgid "Tap to unmute"
+msgstr "اضغط لتشغيل الصوت"
+
+msgid "Now playing"
+msgstr "يُعرض الآن"
+
+msgid "Up next"
+msgstr "التالي"
+
+msgid "Watch the trailer"
+msgstr "شاهد الإعلان"
+
+msgid "Trailers"
+msgstr "الإعلانات"

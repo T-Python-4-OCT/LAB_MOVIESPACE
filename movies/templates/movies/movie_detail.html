@@ -1,0 +1,184 @@
+{% extends 'main/base.html' %}
+{% load i18n %}
+
+{% block title %}{{ movie.title }} ({{ movie.release_year }}){% endblock %}
+
+{% block content %}
+<section class="title-hero" style="--backdrop: url('{% if gallery %}{{ gallery.0.image.url }}{% else %}{{ movie.featured_image.url }}{% endif %}')">
+    <div class="title-top">
+        <div>
+            <h1 class="title-name" dir="auto">{{ movie.title }}</h1>
+            <p class="title-meta">
+                <span>{{ movie.release_year }}</span>
+                <a href="{% url 'movies:all_movies_view' %}?age_rating={{ movie.age_rating|urlencode }}" class="age-box">{{ movie.age_rating }}</a>
+                {% if movie.runtime %}<span>{{ movie.runtime_display }}</span>{% endif %}
+            </p>
+        </div>
+        <div class="title-ratings">
+            <div class="rating-block">
+                <p class="eyebrow">{% translate "MovieSpace rating" %}</p>
+                {% if avg_score %}
+                    <p class="big-rating"><span class="star">★</span> <strong>{{ avg_score|floatformat:1 }}</strong><span class="muted">/5</span></p>
+                    <p class="muted small">{% blocktranslate count n=reviews|length %}{{ n }} review{% plural %}{{ n }} reviews{% endblocktranslate %}</p>
+                {% else %}
+                    <p class="big-rating"><span class="star-off">☆</span> <span class="muted small">{% translate "Not rated yet" %}</span></p>
+                {% endif %}
+            </div>
+            <div class="rating-block">
+                <p class="eyebrow">{% translate "Your rating" %}</p>
+                <a href="#review-form" class="big-rating rate-link"><span class="star-outline">☆</span> {% translate "Rate" %}</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="title-media" id="trailer">
+        <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}" class="title-poster">
+        <div class="title-player">
+            {% if movie.youtube_id %}
+                <iframe src="https://www.youtube-nocookie.com/embed/{{ movie.youtube_id }}?rel=0" title="{{ movie.title }} trailer"
+                        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            {% elif gallery %}
+                <img src="{{ gallery.0.image.url }}" alt="{{ movie.title }}">
+            {% else %}
+                <div class="no-trailer">{% translate "No trailer yet." %} <a href="{% url 'movies:update_movie_view' movie.id %}" class="link">{% translate "Add one" %}</a></div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="title-body">
+        <div class="title-main">
+            <div class="genres">
+                <a href="{% url 'movies:all_movies_view' %}?category={{ movie.category }}" class="chip">{{ movie.get_category_display }}</a>
+            </div>
+            <p class="plot" dir="auto">{{ movie.description|linebreaksbr }}</p>
+            <dl class="credits">
+                {% if movie.director %}
+                    <div><dt>{% translate "Director" %}</dt><dd>{{ movie.director }}</dd></div>
+                {% endif %}
+                <div>
+                    <dt>{% translate "Stars" %}</dt>
+                    <dd>
+                        {% for actor in cast|slice:":3" %}
+                            <a href="{% url 'actors:actor_detail_view' actor.id %}" class="link">{{ actor.name }}</a>{% if not forloop.last %} · {% endif %}
+                        {% empty %}<span class="muted">—</span>{% endfor %}
+                    </dd>
+                </div>
+            </dl>
+        </div>
+        <aside class="title-side">
+            <div class="side-row">
+            {% include 'main/partials/like_button.html' with size='lg' %}
+            <form action="{% url 'movies:toggle_watchlist_view' movie.id %}" method="post" class="side-watch" data-watchlist="{{ movie.id }}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                {% if in_watchlist %}
+                    <button type="submit" class="btn btn-watchlist in-list btn-block">✓ {% translate "In Watchlist" %}</button>
+                {% else %}
+                    <button type="submit" class="btn btn-watchlist btn-block">+ {% translate "Add to Watchlist" %}</button>
+                {% endif %}
+            </form>
+            </div>
+            <ul class="side-links">
+                <li><a href="#reviews"><strong>{{ reviews|length }}</strong> {% translate "User Reviews" %}</a></li>
+                <li><a href="#gallery"><strong>{{ gallery|length }}</strong> {% translate "Photos" %}</a></li>
+            </ul>
+            <div class="side-actions">
+                <a href="{% url 'movies:update_movie_view' movie.id %}" class="btn btn-light btn-sm">✎ {% translate "Edit" %}</a>
+                <a href="{% url 'movies:delete_movie_view' movie.id %}" class="btn btn-danger btn-sm">🗑 {% translate "Delete" %}</a>
+            </div>
+        </aside>
+    </div>
+</section>
+
+<section class="section" id="gallery">
+    <div class="section-head">
+        <h2 class="section-title">{% translate "Photos" %} <span class="count">{{ gallery|length }}</span></h2>
+        <a href="{% url 'movies:update_movie_view' movie.id %}#gallery" class="link-more">{% translate "Manage" %} ›</a>
+    </div>
+    <div class="gallery" data-lightbox>
+        {% for item in gallery %}
+            <a href="{{ item.image.url }}" target="_blank" rel="noopener"><img src="{{ item.image.url }}" alt="{{ movie.title }} {{ forloop.counter }}" loading="lazy"></a>
+        {% empty %}
+            <p class="muted">{% translate "No photos yet." %} <a href="{% url 'movies:update_movie_view' movie.id %}#gallery" class="link">{% translate "Add some from Edit Movie." %}</a></p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">{% translate "Top Cast" %} <span class="count">{{ cast|length }}</span></h2>
+    <ul class="cast-list">
+        {% for actor in cast %}
+            <li>
+                <a href="{% url 'actors:actor_detail_view' actor.id %}" class="cast-item">
+                    <img src="{{ actor.avatar.url }}" alt="" class="avatar avatar-md">
+                    <span>{{ actor.name }}</span>
+                </a>
+            </li>
+        {% empty %}
+            <li class="muted">{% translate "No cast added yet." %}</li>
+        {% endfor %}
+    </ul>
+</section>
+
+<section class="section reviews" id="reviews">
+    <h2 class="section-title">{% translate "User Reviews" %} <span class="count">{{ reviews|length }}</span></h2>
+    <div class="review-layout">
+        <div class="review-side">
+            <div class="breakdown">
+                <div class="breakdown-score">
+                    <strong>{% if avg_score %}{{ avg_score|floatformat:1 }}{% else %}–{% endif %}</strong>
+                    <span class="stars-static" style="--rating: {{ avg_score|default:0 }}" aria-hidden="true"></span>
+                    <span class="muted small">{% blocktranslate count n=reviews|length %}{{ n }} review{% plural %}{{ n }} reviews{% endblocktranslate %}</span>
+                </div>
+                <ul class="breakdown-bars">
+                    {% for score, count, percent in breakdown %}
+                        <li>
+                            <span class="bar-label">{{ score }} <span class="star">★</span></span>
+                            <span class="bar"><span class="bar-fill" style="width: {{ percent }}%"></span></span>
+                            <span class="bar-count muted">{{ count }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <form method="post" class="form form-card" id="review-form" novalidate>
+                {% csrf_token %}
+                <h3>{% translate "Rate & review" %}</h3>
+                <div class="field{% if review_form.score.errors %} has-error{% endif %}">
+                    <span class="label">{{ review_form.score.label }} <span class="req">*</span></span>
+                    <div class="star-input" data-star-input>
+                        {% for value, label in review_form.fields.score.choices reversed %}{% if value %}
+                            <input type="radio" name="score" value="{{ value }}" id="score-{{ value }}" {% if review_form.score.value|stringformat:"s" == value|stringformat:"s" %}checked{% endif %}>
+                            <label for="score-{{ value }}" title="{{ value }} – {{ label }}">★</label>
+                        {% endif %}{% endfor %}
+                    </div>
+                    <span class="star-caption muted small" data-star-caption aria-live="polite"></span>
+                    {% for error in review_form.score.errors %}<p class="error">{{ error }}</p>{% endfor %}
+                </div>
+                {% include 'main/partials/field.html' with field=review_form.title %}
+                {% include 'main/partials/field.html' with field=review_form.text %}
+                {% include 'main/partials/field.html' with field=review_form.name %}
+                <button type="submit" class="btn btn-accent">{% translate "Post Review" %}</button>
+            </form>
+        </div>
+        <div class="review-list">
+            {% for review in reviews %}
+                {% include 'main/partials/review.html' %}
+            {% empty %}
+                <div class="empty"><p>{% translate "No reviews yet. Be the first to review this movie!" %}</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% if similar_movies %}
+<section class="section">
+    <h2 class="section-title">{% translate "More like this" %}</h2>
+    <div class="grid grid-movies">
+        {% for movie in similar_movies %}
+            {% include 'main/partials/movie_card.html' %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

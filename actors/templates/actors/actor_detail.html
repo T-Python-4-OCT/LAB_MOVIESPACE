@@ -1,0 +1,65 @@
+{% extends 'main/base.html' %}
+{% load i18n %}
+
+{% block title %}{{ actor.name }}{% endblock %}
+
+{% block content %}
+<section class="actor-hero">
+    <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}" class="actor-photo">
+    <div class="actor-info">
+        <p class="eyebrow">{% translate "Actor" %}</p>
+        <h1 dir="auto">{{ actor.name }}</h1>
+        <ul class="facts">
+            {% if actor.birth_date %}
+                <li><span class="muted">{% translate "Born" %}</span><strong>{{ actor.birth_date|date:"j F Y" }}</strong></li>
+                <li><span class="muted">{% translate "Age" %}</span><strong>{{ actor.age }}</strong></li>
+            {% endif %}
+            <li><span class="muted">{% translate "Movies" %}</span><strong>{{ movies|length }}</strong></li>
+            {% if avg_score %}<li><span class="muted">{% translate "Avg. rating" %}</span><strong><span class="star">★</span> {{ avg_score|floatformat:1 }}</strong></li>{% endif %}
+        </ul>
+        <p class="bio" dir="auto">{{ actor.bio|linebreaksbr }}</p>
+        <div class="actions">
+            <a href="{% url 'actors:update_actor_view' actor.id %}" class="btn btn-light btn-sm">✎ {% translate "Edit" %}</a>
+            <a href="{% url 'actors:delete_actor_view' actor.id %}" class="btn btn-danger btn-sm">{% translate "Delete" %}</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">{% translate "Known For" %} <span class="count">{{ movies|length }}</span></h2>
+    <div class="grid grid-movies">
+        {% for movie in movies %}
+            {% include 'main/partials/movie_card.html' %}
+        {% empty %}
+            <p class="muted">{% translate "This actor isn't in any movies on MovieSpace yet." %}</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% if movies %}
+<section class="section">
+    <h2 class="section-title">{% translate "Filmography" %}</h2>
+    <ul class="filmography">
+        {% for movie in movies %}
+            <li>
+                <span class="film-year">{{ movie.release_year }}</span>
+                <a href="{% url 'movies:movie_detail_view' movie.id %}" class="link">{{ movie.title }}</a>
+                <span class="muted small">{{ movie.get_category_display }}</span>
+                {% if movie.avg_score %}<span class="film-rating"><span class="star">★</span> {{ movie.avg_score|floatformat:1 }}</span>{% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+{% if co_stars %}
+<section class="section">
+    <h2 class="section-title">{% translate "Frequently works with" %}</h2>
+    <div class="grid grid-actors">
+        {% for actor in co_stars %}
+            {% include 'main/partials/actor_card.html' %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

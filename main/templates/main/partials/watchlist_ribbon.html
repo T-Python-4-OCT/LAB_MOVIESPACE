@@ -1,0 +1,11 @@
+{% load i18n %}
+{# Bookmark ribbon on a poster that adds/removes the movie from the session watchlist #}
+<form action="{% url 'movies:toggle_watchlist_view' movie.id %}" method="post" class="ribbon-form" data-watchlist="{{ movie.id }}">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    {% if movie.id in watchlist_ids %}
+        <button type="submit" class="ribbon in-list" title="{% translate 'Remove from Watchlist' %}" aria-label="{% translate 'Remove from Watchlist' %}">✓</button>
+    {% else %}
+        <button type="submit" class="ribbon" title="{% translate 'Add to Watchlist' %}" aria-label="{% translate 'Add to Watchlist' %}">+</button>
+    {% endif %}
+</form>

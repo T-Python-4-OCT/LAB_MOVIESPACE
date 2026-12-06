@@ -1,0 +1,1463 @@
+[
+  {
+    "model": "movies.movie",
+    "pk": 1,
+    "fields": {
+      "title": "Inception",
+      "description": "A thief who steals corporate secrets by entering people's dreams is offered a chance to have his past erased — if he can plant an idea in a target's mind instead of stealing one.",
+      "release_year": 2010,
+      "category": "sci_fi",
+      "age_rating": "PG-13",
+      "director": "Christopher Nolan",
+      "runtime": 148,
+      "trailer_url": "https://www.youtube.com/watch?v=YoHD9XEInc0",
+      "featured_image": "movies/inception.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 1,
+    "fields": {
+      "movie": 1,
+      "image": "movies/gallery/inception_maxres1.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 2,
+    "fields": {
+      "movie": 1,
+      "image": "movies/gallery/inception_maxres2.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 3,
+    "fields": {
+      "movie": 1,
+      "image": "movies/gallery/inception_maxres3.jpg"
+    }
+  },
+  {
+    "model": "movies.movie",
+    "pk": 2,
+    "fields": {
+      "title": "The Dark Knight",
+      "description": "Batman, Lieutenant Gordon and District Attorney Harvey Dent set out to dismantle Gotham's organised crime, until a chaotic criminal mastermind known as the Joker pushes the city to the edge.",
+      "release_year": 2008,
+      "category": "action",
+      "age_rating": "PG-13",
+      "director": "Christopher Nolan",
+      "runtime": 152,
+      "trailer_url": "https://www.youtube.com/watch?v=EXeTwQWrcwY",
+      "featured_image": "movies/the_dark_knight.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 4,
+    "fields": {
+      "movie": 2,
+      "image": "movies/gallery/the_dark_knight_maxres1.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 5,
+    "fields": {
+      "movie": 2,
+      "image": "movies/gallery/the_dark_knight_maxres2.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 6,
+    "fields": {
+      "movie": 2,
+      "image": "movies/gallery/the_dark_knight_maxres3.jpg"
+    }
+  },
+  {
+    "model": "movies.movie",
+    "pk": 3,
+    "fields": {
+      "title": "Interstellar",
+      "description": "With Earth becoming uninhabitable, a former pilot leads a team of explorers through a wormhole near Saturn in search of a new home for humanity.",
+      "release_year": 2014,
+      "category": "sci_fi",
+      "age_rating": "PG-13",
+      "director": "Christopher Nolan",
+      "runtime": 169,
+      "trailer_url": "https://www.youtube.com/watch?v=zSWdZVtXT7E",
+      "featured_image": "movies/interstellar.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 7,
+    "fields": {
+      "movie": 3,
+      "image": "movies/gallery/interstellar_maxres1.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 8,
+    "fields": {
+      "movie": 3,
+      "image": "movies/gallery/interstellar_maxres2.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 9,
+    "fields": {
+      "movie": 3,
+      "image": "movies/gallery/interstellar_maxres3.jpg"
+    }
+  },
+  {
+    "model": "movies.movie",
+    "pk": 4,
+    "fields": {
+      "title": "A Nightmare on Elm Street",
+      "description": "Teenagers on Elm Street are stalked in their dreams by Freddy Krueger, a burned killer with a bladed glove — and if he gets you in your sleep, you never wake up.",
+      "release_year": 1984,
+      "category": "horror",
+      "age_rating": "16+",
+      "director": "Wes Craven",
+      "runtime": 91,
+      "trailer_url": "https://www.youtube.com/watch?v=dCVh4lBfW-c",
+      "featured_image": "movies/a_nightmare_on_elm_street.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 10,
+    "fields": {
+      "movie": 4,
+      "image": "movies/gallery/a_nightmare_on_elm_street_maxres1.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 11,
+    "fields": {
+      "movie": 4,
+      "image": "movies/gallery/a_nightmare_on_elm_street_maxres2.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 12,
+    "fields": {
+      "movie": 4,
+      "image": "movies/gallery/a_nightmare_on_elm_street_maxres3.jpg"
+    }
+  },
+  {
+    "model": "movies.movie",
+    "pk": 5,
+    "fields": {
+      "title": "The Conjuring",
+      "description": "Paranormal investigators Ed and Lorraine Warren help a family terrorised by a dark presence in their isolated Rhode Island farmhouse.",
+      "release_year": 2013,
+      "category": "horror",
+      "age_rating": "R",
+      "director": "James Wan",
+      "runtime": 112,
+      "trailer_url": "https://www.youtube.com/watch?v=ejMMn0t58Lc",
+      "featured_image": "movies/the_conjuring.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 13,
+    "fields": {
+      "movie": 5,
+      "image": "movies/gallery/the_conjuring_maxres1.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 14,
+    "fields": {
+      "movie": 5,
+      "image": "movies/gallery/the_conjuring_maxres2.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 15,
+    "fields": {
+      "movie": 5,
+      "image": "movies/gallery/the_conjuring_maxres3.jpg"
+    }
+  },
+  {
+    "model": "movies.movie",
+    "pk": 6,
+    "fields": {
+      "title": "Night at the Museum",
+      "description": "A newly hired night guard at the Museum of Natural History discovers that an ancient curse brings the exhibits to life every night.",
+      "release_year": 2006,
+      "category": "comedy",
+      "age_rating": "PG",
+      "director": "Shawn Levy",
+      "runtime": 108,
+      "trailer_url": "https://www.youtube.com/watch?v=Ltba1_-tRT4",
+      "featured_image": "movies/night_at_the_museum.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 16,
+    "fields": {
+      "movie": 6,
+      "image": "movies/gallery/night_at_the_museum_maxres1.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 17,
+    "fields": {
+      "movie": 6,
+      "image": "movies/gallery/night_at_the_museum_maxres2.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 18,
+    "fields": {
+      "movie": 6,
+      "image": "movies/gallery/night_at_the_museum_maxres3.jpg"
+    }
+  },
+  {
+    "model": "movies.movie",
+    "pk": 8,
+    "fields": {
+      "title": "Toy Story",
+      "description": "A cowboy doll feels threatened when a flashy new space-ranger action figure becomes his owner's favourite toy.",
+      "release_year": 1995,
+      "category": "animation",
+      "age_rating": "G",
+      "director": "John Lasseter",
+      "runtime": 81,
+      "trailer_url": "https://www.youtube.com/watch?v=v-PjgYDrg70",
+      "featured_image": "movies/toy_story.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 22,
+    "fields": {
+      "movie": 8,
+      "image": "movies/gallery/toy_story_maxres1.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 23,
+    "fields": {
+      "movie": 8,
+      "image": "movies/gallery/toy_story_maxres2.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 24,
+    "fields": {
+      "movie": 8,
+      "image": "movies/gallery/toy_story_maxres3.jpg"
+    }
+  },
+  {
+    "model": "movies.movie",
+    "pk": 9,
+    "fields": {
+      "title": "Forrest Gump",
+      "description": "The life of a kind-hearted man from Alabama who unknowingly witnesses and influences several defining moments of 20th-century American history.",
+      "release_year": 1994,
+      "category": "drama",
+      "age_rating": "PG-13",
+      "director": "Robert Zemeckis",
+      "runtime": 142,
+      "trailer_url": "https://www.youtube.com/watch?v=bLvqoHBptjg",
+      "featured_image": "movies/forrest_gump.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 25,
+    "fields": {
+      "movie": 9,
+      "image": "movies/gallery/forrest_gump_maxres1.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 26,
+    "fields": {
+      "movie": 9,
+      "image": "movies/gallery/forrest_gump_maxres2.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 27,
+    "fields": {
+      "movie": 9,
+      "image": "movies/gallery/forrest_gump_maxres3.jpg"
+    }
+  },
+  {
+    "model": "movies.movie",
+    "pk": 10,
+    "fields": {
+      "title": "The Wolf of Wall Street",
+      "description": "The true story of stockbroker Jordan Belfort, from his rise to a wealthy life of excess to his fall involving crime, corruption and the federal government.",
+      "release_year": 2013,
+      "category": "crime",
+      "age_rating": "18+",
+      "director": "Martin Scorsese",
+      "runtime": 180,
+      "trailer_url": "https://www.youtube.com/watch?v=iszwuX1AK6A",
+      "featured_image": "movies/the_wolf_of_wall_street.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 28,
+    "fields": {
+      "movie": 10,
+      "image": "movies/gallery/the_wolf_of_wall_street_maxres1.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 29,
+    "fields": {
+      "movie": 10,
+      "image": "movies/gallery/the_wolf_of_wall_street_maxres2.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 30,
+    "fields": {
+      "movie": 10,
+      "image": "movies/gallery/the_wolf_of_wall_street_maxres3.jpg"
+    }
+  },
+  {
+    "model": "movies.movie",
+    "pk": 11,
+    "fields": {
+      "title": "Mad Max: Fury Road",
+      "description": "In a post-apocalyptic wasteland, Max teams up with the rebel warrior Furiosa to flee a tyrant and his army across the desert.",
+      "release_year": 2015,
+      "category": "action",
+      "age_rating": "R",
+      "director": "George Miller",
+      "runtime": 120,
+      "trailer_url": "https://www.youtube.com/watch?v=hEJnMQG9ev8",
+      "featured_image": "movies/mad_max_fury_road.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 31,
+    "fields": {
+      "movie": 11,
+      "image": "movies/gallery/mad_max_fury_road_maxres1.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 32,
+    "fields": {
+      "movie": 11,
+      "image": "movies/gallery/mad_max_fury_road_maxres2.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 33,
+    "fields": {
+      "movie": 11,
+      "image": "movies/gallery/mad_max_fury_road_maxres3.jpg"
+    }
+  },
+  {
+    "model": "movies.movie",
+    "pk": 12,
+    "fields": {
+      "title": "La La Land",
+      "description": "A jazz pianist and an aspiring actress fall in love in Los Angeles while chasing their dreams — and discover that success has a price.",
+      "release_year": 2016,
+      "category": "romance",
+      "age_rating": "PG-13",
+      "director": "Damien Chazelle",
+      "runtime": 128,
+      "trailer_url": "https://www.youtube.com/watch?v=0pdqf4P9MB8",
+      "featured_image": "movies/la_la_land.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 34,
+    "fields": {
+      "movie": 12,
+      "image": "movies/gallery/la_la_land_maxres1.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 35,
+    "fields": {
+      "movie": 12,
+      "image": "movies/gallery/la_la_land_maxres2.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 36,
+    "fields": {
+      "movie": 12,
+      "image": "movies/gallery/la_la_land_maxres3.jpg"
+    }
+  },
+  {
+    "model": "movies.movie",
+    "pk": 13,
+    "fields": {
+      "title": "Superbad",
+      "description": "Two co-dependent high-school seniors try to make the most of their last weeks together by throwing the party of the year.",
+      "release_year": 2007,
+      "category": "comedy",
+      "age_rating": "R",
+      "director": "Greg Mottola",
+      "runtime": 113,
+      "trailer_url": "https://www.youtube.com/watch?v=4eaZ_48ZYog",
+      "featured_image": "movies/superbad.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 37,
+    "fields": {
+      "movie": 13,
+      "image": "movies/gallery/superbad_maxres1.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 38,
+    "fields": {
+      "movie": 13,
+      "image": "movies/gallery/superbad_maxres2.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 39,
+    "fields": {
+      "movie": 13,
+      "image": "movies/gallery/superbad_maxres3.jpg"
+    }
+  },
+  {
+    "model": "movies.movie",
+    "pk": 14,
+    "fields": {
+      "title": "Get Out",
+      "description": "A young man visits his girlfriend's family estate for the weekend, where their unsettling hospitality hides something far more sinister.",
+      "release_year": 2017,
+      "category": "horror",
+      "age_rating": "R",
+      "director": "Jordan Peele",
+      "runtime": 104,
+      "trailer_url": "https://www.youtube.com/watch?v=DzfpyUB60YY",
+      "featured_image": "movies/get_out.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 40,
+    "fields": {
+      "movie": 14,
+      "image": "movies/gallery/get_out_maxres1.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 41,
+    "fields": {
+      "movie": 14,
+      "image": "movies/gallery/get_out_maxres2.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 42,
+    "fields": {
+      "movie": 14,
+      "image": "movies/gallery/get_out_maxres3.jpg"
+    }
+  },
+  {
+    "model": "movies.movie",
+    "pk": 16,
+    "fields": {
+      "title": "Oppenheimer",
+      "description": "The story of J. Robert Oppenheimer, the physicist who led the Manhattan Project and the development of the atomic bomb.",
+      "release_year": 2023,
+      "category": "biography",
+      "age_rating": "R",
+      "director": "Christopher Nolan",
+      "runtime": 180,
+      "trailer_url": "https://www.youtube.com/watch?v=bK6ldnjE3Y0",
+      "featured_image": "movies/oppenheimer.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 46,
+    "fields": {
+      "movie": 16,
+      "image": "movies/gallery/oppenheimer_maxres1.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 47,
+    "fields": {
+      "movie": 16,
+      "image": "movies/gallery/oppenheimer_maxres2.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 48,
+    "fields": {
+      "movie": 16,
+      "image": "movies/gallery/oppenheimer_maxres3.jpg"
+    }
+  },
+  {
+    "model": "movies.movie",
+    "pk": 17,
+    "fields": {
+      "title": "The Martian",
+      "description": "An astronaut presumed dead and left behind on Mars must use his wits to survive while NASA races to bring him home.",
+      "release_year": 2015,
+      "category": "sci_fi",
+      "age_rating": "PG-13",
+      "director": "Ridley Scott",
+      "runtime": 144,
+      "trailer_url": "https://www.youtube.com/watch?v=ej3ioOneTy8",
+      "featured_image": "movies/the_martian.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 49,
+    "fields": {
+      "movie": 17,
+      "image": "movies/gallery/the_martian_maxres1.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 50,
+    "fields": {
+      "movie": 17,
+      "image": "movies/gallery/the_martian_maxres2.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 51,
+    "fields": {
+      "movie": 17,
+      "image": "movies/gallery/the_martian_maxres3.jpg"
+    }
+  },
+  {
+    "model": "movies.movie",
+    "pk": 18,
+    "fields": {
+      "title": "Dune",
+      "description": "Paul Atreides, a gifted young man born into a great destiny, must travel to the most dangerous planet in the universe to secure his people's future.",
+      "release_year": 2021,
+      "category": "adventure",
+      "age_rating": "PG-13",
+      "director": "Denis Villeneuve",
+      "runtime": 155,
+      "trailer_url": "https://www.youtube.com/watch?v=n9xhJrPXop4",
+      "featured_image": "movies/dune.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 52,
+    "fields": {
+      "movie": 18,
+      "image": "movies/gallery/dune_maxres1.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 53,
+    "fields": {
+      "movie": 18,
+      "image": "movies/gallery/dune_maxres2.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 54,
+    "fields": {
+      "movie": 18,
+      "image": "movies/gallery/dune_maxres3.jpg"
+    }
+  },
+  {
+    "model": "movies.movie",
+    "pk": 19,
+    "fields": {
+      "title": "The Shining",
+      "description": "A writer takes a job as the winter caretaker of an isolated hotel, where a sinister presence drives him towards violence against his family.",
+      "release_year": 1980,
+      "category": "horror",
+      "age_rating": "16+",
+      "director": "Stanley Kubrick",
+      "runtime": 146,
+      "trailer_url": "https://www.youtube.com/watch?v=S014oGZiSdI",
+      "featured_image": "movies/the_shining.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 55,
+    "fields": {
+      "movie": 19,
+      "image": "movies/gallery/the_shining_maxres1.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 56,
+    "fields": {
+      "movie": 19,
+      "image": "movies/gallery/the_shining_maxres2.jpg"
+    }
+  },
+  {
+    "model": "movies.movieimage",
+    "pk": 57,
+    "fields": {
+      "movie": 19,
+      "image": "movies/gallery/the_shining_maxres3.jpg"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 1,
+    "fields": {
+      "movie": 1,
+      "score": 5,
+      "name": "Sara",
+      "title": "A masterpiece of ideas",
+      "text": "Mind-bending from start to finish. The hallway fight scene is incredible.",
+      "created_at": "2026-11-18T20:10:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 2,
+    "fields": {
+      "movie": 1,
+      "score": 4,
+      "name": "Khalid",
+      "title": "Needs a second watch",
+      "text": "Smart and stylish, you will catch new details every time.",
+      "created_at": "2026-11-19T18:00:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 3,
+    "fields": {
+      "movie": 1,
+      "score": 5,
+      "name": "Noura",
+      "title": "",
+      "text": "The ending still has people arguing. Brilliant soundtrack.",
+      "created_at": "2026-11-26T21:00:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 4,
+    "fields": {
+      "movie": 2,
+      "score": 5,
+      "name": "Faisal",
+      "title": "Best superhero movie ever",
+      "text": "Heath Ledger's Joker is unforgettable.",
+      "created_at": "2026-11-21T22:30:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 5,
+    "fields": {
+      "movie": 2,
+      "score": 5,
+      "name": "Reem",
+      "title": "",
+      "text": "Dark, tense and incredibly well made.",
+      "created_at": "2026-11-29T23:10:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 6,
+    "fields": {
+      "movie": 2,
+      "score": 4,
+      "name": "Omar",
+      "title": "Great but long",
+      "text": "Amazing performances, the last act drags a little.",
+      "created_at": "2026-12-02T17:45:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 7,
+    "fields": {
+      "movie": 3,
+      "score": 5,
+      "name": "Lama",
+      "title": "Made me cry",
+      "text": "The docking scene and the soundtrack gave me chills.",
+      "created_at": "2026-11-22T21:45:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 8,
+    "fields": {
+      "movie": 3,
+      "score": 4,
+      "name": "Turki",
+      "title": "",
+      "text": "Huge ideas, some science went over my head.",
+      "created_at": "2026-11-30T20:00:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 9,
+    "fields": {
+      "movie": 4,
+      "score": 4,
+      "name": "Hessa",
+      "title": "Classic horror",
+      "text": "Still creepy after all these years. Never sleeping again.",
+      "created_at": "2026-11-24T23:15:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 10,
+    "fields": {
+      "movie": 4,
+      "score": 3,
+      "name": "Majed",
+      "title": "",
+      "text": "Dated effects but Freddy is iconic.",
+      "created_at": "2026-12-03T22:10:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 11,
+    "fields": {
+      "movie": 5,
+      "score": 4,
+      "name": "Dana",
+      "title": "Genuinely scary",
+      "text": "Real jump scares, watched it with the lights on.",
+      "created_at": "2026-11-23T23:40:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 12,
+    "fields": {
+      "movie": 6,
+      "score": 4,
+      "name": "Yousef",
+      "title": "Family fun",
+      "text": "Fun for the whole family, Robin Williams is great.",
+      "created_at": "2026-11-25T16:20:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 13,
+    "fields": {
+      "movie": 6,
+      "score": 3,
+      "name": "Abeer",
+      "title": "",
+      "text": "Cute idea, the kids loved it more than I did.",
+      "created_at": "2026-12-01T15:00:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 15,
+    "fields": {
+      "movie": 8,
+      "score": 5,
+      "name": "Nasser",
+      "title": "A true classic",
+      "text": "Still holds up perfectly after all these years.",
+      "created_at": "2026-11-27T10:05:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 16,
+    "fields": {
+      "movie": 9,
+      "score": 5,
+      "name": "Haya",
+      "title": "Beautiful",
+      "text": "Life is like a box of chocolates… a beautiful movie.",
+      "created_at": "2026-11-28T19:40:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 17,
+    "fields": {
+      "movie": 9,
+      "score": 4,
+      "name": "Saud",
+      "title": "",
+      "text": "Tom Hanks at his best.",
+      "created_at": "2026-12-04T18:20:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 18,
+    "fields": {
+      "movie": 10,
+      "score": 4,
+      "name": "Badr",
+      "title": "Wild ride",
+      "text": "Crazy energy from start to finish. Not for kids!",
+      "created_at": "2026-11-26T23:55:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 19,
+    "fields": {
+      "movie": 11,
+      "score": 5,
+      "name": "Ali",
+      "title": "Pure adrenaline",
+      "text": "Two hours of non-stop action, the practical effects are insane.",
+      "created_at": "2026-11-28T22:00:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 20,
+    "fields": {
+      "movie": 12,
+      "score": 4,
+      "name": "Jana",
+      "title": "Dreamy",
+      "text": "Gorgeous music and colours, the ending hurts.",
+      "created_at": "2026-11-27T21:15:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 21,
+    "fields": {
+      "movie": 13,
+      "score": 4,
+      "name": "Fahad",
+      "title": "",
+      "text": "Hilarious, quoted it for weeks.",
+      "created_at": "2026-11-30T23:30:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 22,
+    "fields": {
+      "movie": 14,
+      "score": 5,
+      "name": "Ruba",
+      "title": "Smart horror",
+      "text": "Clever, scary and full of meaning.",
+      "created_at": "2026-12-02T22:45:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 24,
+    "fields": {
+      "movie": 16,
+      "score": 4,
+      "name": "Hamad",
+      "title": "Powerful",
+      "text": "Long but powerful. Cillian Murphy is amazing.",
+      "created_at": "2026-11-30T22:40:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 25,
+    "fields": {
+      "movie": 16,
+      "score": 5,
+      "name": "Shahad",
+      "title": "",
+      "text": "That Trinity test scene… unforgettable in IMAX.",
+      "created_at": "2026-12-05T21:20:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 26,
+    "fields": {
+      "movie": 17,
+      "score": 4,
+      "name": "Waleed",
+      "title": "Funny survival story",
+      "text": "Matt Damon makes science fun.",
+      "created_at": "2026-12-03T19:00:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 27,
+    "fields": {
+      "movie": 18,
+      "score": 5,
+      "name": "Abdulaziz",
+      "title": "Epic",
+      "text": "Huge, beautiful and the sound design is unreal.",
+      "created_at": "2026-12-01T19:00:00Z"
+    }
+  },
+  {
+    "model": "movies.review",
+    "pk": 28,
+    "fields": {
+      "movie": 19,
+      "score": 3,
+      "name": "Ghada",
+      "title": "",
+      "text": "Atmospheric but slow in places.",
+      "created_at": "2026-12-02T20:30:00Z"
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 1,
+    "fields": {
+      "movie": 1,
+      "actor": 1,
+      "billing_order": 0
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 2,
+    "fields": {
+      "movie": 1,
+      "actor": 2,
+      "billing_order": 1
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 3,
+    "fields": {
+      "movie": 1,
+      "actor": 3,
+      "billing_order": 2
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 4,
+    "fields": {
+      "movie": 1,
+      "actor": 4,
+      "billing_order": 3
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 5,
+    "fields": {
+      "movie": 1,
+      "actor": 5,
+      "billing_order": 4
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 6,
+    "fields": {
+      "movie": 1,
+      "actor": 6,
+      "billing_order": 5
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 7,
+    "fields": {
+      "movie": 2,
+      "actor": 7,
+      "billing_order": 0
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 8,
+    "fields": {
+      "movie": 2,
+      "actor": 8,
+      "billing_order": 1
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 9,
+    "fields": {
+      "movie": 2,
+      "actor": 9,
+      "billing_order": 2
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 10,
+    "fields": {
+      "movie": 2,
+      "actor": 6,
+      "billing_order": 3
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 11,
+    "fields": {
+      "movie": 2,
+      "actor": 5,
+      "billing_order": 4
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 12,
+    "fields": {
+      "movie": 3,
+      "actor": 10,
+      "billing_order": 0
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 13,
+    "fields": {
+      "movie": 3,
+      "actor": 11,
+      "billing_order": 1
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 14,
+    "fields": {
+      "movie": 3,
+      "actor": 12,
+      "billing_order": 2
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 15,
+    "fields": {
+      "movie": 3,
+      "actor": 6,
+      "billing_order": 3
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 16,
+    "fields": {
+      "movie": 3,
+      "actor": 13,
+      "billing_order": 4
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 17,
+    "fields": {
+      "movie": 4,
+      "actor": 16,
+      "billing_order": 0
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 18,
+    "fields": {
+      "movie": 4,
+      "actor": 14,
+      "billing_order": 1
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 19,
+    "fields": {
+      "movie": 4,
+      "actor": 15,
+      "billing_order": 2
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 20,
+    "fields": {
+      "movie": 5,
+      "actor": 17,
+      "billing_order": 0
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 21,
+    "fields": {
+      "movie": 5,
+      "actor": 18,
+      "billing_order": 1
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 22,
+    "fields": {
+      "movie": 6,
+      "actor": 19,
+      "billing_order": 0
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 23,
+    "fields": {
+      "movie": 6,
+      "actor": 20,
+      "billing_order": 1
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 24,
+    "fields": {
+      "movie": 6,
+      "actor": 21,
+      "billing_order": 2
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 27,
+    "fields": {
+      "movie": 8,
+      "actor": 23,
+      "billing_order": 0
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 28,
+    "fields": {
+      "movie": 8,
+      "actor": 24,
+      "billing_order": 1
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 29,
+    "fields": {
+      "movie": 9,
+      "actor": 23,
+      "billing_order": 0
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 30,
+    "fields": {
+      "movie": 9,
+      "actor": 25,
+      "billing_order": 1
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 31,
+    "fields": {
+      "movie": 9,
+      "actor": 26,
+      "billing_order": 2
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 32,
+    "fields": {
+      "movie": 10,
+      "actor": 1,
+      "billing_order": 0
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 33,
+    "fields": {
+      "movie": 10,
+      "actor": 28,
+      "billing_order": 1
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 34,
+    "fields": {
+      "movie": 10,
+      "actor": 27,
+      "billing_order": 2
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 35,
+    "fields": {
+      "movie": 10,
+      "actor": 10,
+      "billing_order": 3
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 36,
+    "fields": {
+      "movie": 11,
+      "actor": 4,
+      "billing_order": 0
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 37,
+    "fields": {
+      "movie": 11,
+      "actor": 29,
+      "billing_order": 1
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 38,
+    "fields": {
+      "movie": 12,
+      "actor": 30,
+      "billing_order": 0
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 39,
+    "fields": {
+      "movie": 12,
+      "actor": 31,
+      "billing_order": 1
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 40,
+    "fields": {
+      "movie": 13,
+      "actor": 28,
+      "billing_order": 0
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 41,
+    "fields": {
+      "movie": 13,
+      "actor": 32,
+      "billing_order": 1
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 42,
+    "fields": {
+      "movie": 13,
+      "actor": 31,
+      "billing_order": 2
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 43,
+    "fields": {
+      "movie": 14,
+      "actor": 33,
+      "billing_order": 0
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 44,
+    "fields": {
+      "movie": 14,
+      "actor": 34,
+      "billing_order": 1
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 47,
+    "fields": {
+      "movie": 16,
+      "actor": 5,
+      "billing_order": 0
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 48,
+    "fields": {
+      "movie": 16,
+      "actor": 35,
+      "billing_order": 1
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 49,
+    "fields": {
+      "movie": 16,
+      "actor": 13,
+      "billing_order": 2
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 50,
+    "fields": {
+      "movie": 16,
+      "actor": 36,
+      "billing_order": 3
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 51,
+    "fields": {
+      "movie": 16,
+      "actor": 37,
+      "billing_order": 4
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 52,
+    "fields": {
+      "movie": 17,
+      "actor": 13,
+      "billing_order": 0
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 53,
+    "fields": {
+      "movie": 17,
+      "actor": 12,
+      "billing_order": 1
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 54,
+    "fields": {
+      "movie": 18,
+      "actor": 38,
+      "billing_order": 0
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 55,
+    "fields": {
+      "movie": 18,
+      "actor": 39,
+      "billing_order": 1
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 56,
+    "fields": {
+      "movie": 18,
+      "actor": 40,
+      "billing_order": 2
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 57,
+    "fields": {
+      "movie": 19,
+      "actor": 41,
+      "billing_order": 0
+    }
+  },
+  {
+    "model": "movies.casting",
+    "pk": 58,
+    "fields": {
+      "movie": 19,
+      "actor": 42,
+      "billing_order": 1
+    }
+  }
+]
