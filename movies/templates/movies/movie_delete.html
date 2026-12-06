@@ -1,0 +1,19 @@
+{% extends "main/base.html" %}
+
+{% block title %}Delete {{ movie.title }}{% endblock %}
+
+{% block content %}
+
+<section class="form-page text-center">
+    <i class="bi bi-exclamation-triangle delete-icon"></i>
+    <h1 class="page-title">Delete Movie</h1>
+    <p class="mb-4">Are you sure you want to delete <strong>{{ movie.title }}</strong>? Its reviews and gallery images will be deleted too. This cannot be undone.</p>
+
+    <form method="post" class="d-flex justify-content-center gap-2">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger px-4">Yes, Delete</button>
+        <a href="{% url 'movies:movie_detail_view' movie.id %}" class="btn btn-outline-gold px-4">Cancel</a>
+    </form>
+</section>
+
+{% endblock %}

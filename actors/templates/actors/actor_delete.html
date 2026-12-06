@@ -1,0 +1,19 @@
+{% extends "main/base.html" %}
+
+{% block title %}Delete {{ actor.name }}{% endblock %}
+
+{% block content %}
+
+<section class="form-page text-center">
+    <i class="bi bi-exclamation-triangle delete-icon"></i>
+    <h1 class="page-title">Delete Actor</h1>
+    <p class="mb-4">Are you sure you want to delete <strong>{{ actor.name }}</strong>? This cannot be undone.</p>
+
+    <form method="post" class="d-flex justify-content-center gap-2">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger px-4">Yes, Delete</button>
+        <a href="{% url 'actors:actor_detail_view' actor.id %}" class="btn btn-outline-gold px-4">Cancel</a>
+    </form>
+</section>
+
+{% endblock %}

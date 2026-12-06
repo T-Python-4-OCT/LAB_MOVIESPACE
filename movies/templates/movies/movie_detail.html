@@ -1,0 +1,145 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ movie.title }}{% endblock %}
+
+{% block content %}
+
+<div class="row g-4 g-lg-5 movie-detail">
+    <div class="col-md-4">
+        <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}" class="movie-detail-poster">
+    </div>
+
+    <div class="col-md-8">
+        <h1 class="page-title mb-2">{{ movie.title }}</h1>
+
+        <div class="movie-tags">
+            <span class="tag"><i class="bi bi-calendar3"></i> {{ movie.release_year }}</span>
+            <span class="tag"><i class="bi bi-film"></i> {{ movie.get_category_display }}</span>
+            <span class="tag tag-age">{{ movie.age_rating }}</span>
+            {% if average_score %}
+                <span class="tag tag-score"><i class="bi bi-star-fill"></i> {{ average_score|floatformat:1 }} / 5</span>
+            {% endif %}
+        </div>
+
+        <p class="movie-description">{{ movie.description }}</p>
+
+        <div class="d-flex gap-2">
+            <a href="{% url 'movies:update_movie_view' movie.id %}" class="btn btn-outline-gold px-4"><i class="bi bi-pencil"></i> Edit</a>
+            <a href="{% url 'movies:delete_movie_view' movie.id %}" class="btn btn-outline-danger px-4"><i class="bi bi-trash"></i> Delete</a>
+        </div>
+    </div>
+</div>
+
+<section class="mt-5">
+    <h2 class="section-title">Gallery</h2>
+    {% if gallery %}
+        <div class="row row-cols-2 row-cols-md-4 g-3">
+            {% for item in gallery %}
+                <div class="col">
+                    <button type="button" class="gallery-thumb" data-bs-toggle="modal" data-bs-target="#galleryModal" data-index="{{ forloop.counter0 }}">
+                        <img src="{{ item.image.url }}" alt="{{ movie.title }} image {{ forloop.counter }}" class="gallery-img">
+                    </button>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="modal fade gallery-modal" id="galleryModal" tabindex="-1" aria-label="{{ movie.title }} gallery" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-xl">
+                <div class="modal-content">
+                    <button type="button" class="btn-close btn-close-white gallery-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <div id="galleryCarousel" class="carousel slide" data-bs-interval="false" data-bs-keyboard="false">
+                        <div class="carousel-inner">
+                            {% for item in gallery %}
+                                <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                    <img src="{{ item.image.url }}" alt="{{ movie.title }} image {{ forloop.counter }}" class="gallery-full">
+                                    <div class="gallery-counter">{{ forloop.counter }} / {{ gallery|length }}</div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        {% if gallery|length > 1 %}
+                            <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev" aria-label="Previous image">
+                                <span class="carousel-control-prev-icon"></span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next" aria-label="Next image">
+                                <span class="carousel-control-next-icon"></span>
+                            </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const modal = document.getElementById("galleryModal");
+                const carouselEl = document.getElementById("galleryCarousel");
+                const carousel = bootstrap.Carousel.getOrCreateInstance(carouselEl, { interval: false, ride: false });
+
+                modal.addEventListener("show.bs.modal", function (event) {
+                    const index = parseInt(event.relatedTarget.dataset.index, 10) || 0;
+                    carouselEl.classList.remove("slide");
+                    carousel.to(index);
+                    carouselEl.classList.add("slide");
+                });
+
+                document.addEventListener("keydown", function (event) {
+                    if (!modal.classList.contains("show")) return;
+                    if (event.key === "ArrowRight") carousel.next();
+                    if (event.key === "ArrowLeft") carousel.prev();
+                });
+            });
+        </script>
+    {% else %}
+        <p class="text-secondary">No gallery images yet. Add some from <a href="{% url 'movies:update_movie_view' movie.id %}" class="link-gold">Edit Movie</a>.</p>
+    {% endif %}
+</section>
+
+<section class="mt-5">
+    <h2 class="section-title">Cast</h2>
+    <div class="cast-list">
+        {% for actor in cast %}
+            <a href="{% url 'actors:actor_detail_view' actor.id %}" class="cast-item">
+                <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+                <span>{{ actor.name }}</span>
+            </a>
+        {% empty %}
+            <p class="text-secondary">No cast added yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="mt-5" id="reviews">
+    <h2 class="section-title">Reviews ({{ reviews|length }})</h2>
+
+    <form method="post" action="{% url 'movies:movie_detail_view' movie.id %}#reviews" class="review-form mb-4">
+        {% csrf_token %}
+        <h3 class="review-form-title">Write a Review</h3>
+        <div class="row g-3">
+            <div class="col-sm-4">
+                <label for="{{ review_form.score.id_for_label }}" class="form-label">Score</label>
+                {{ review_form.score }}
+                {% for error in review_form.score.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-sm-8">
+                <label for="{{ review_form.text.id_for_label }}" class="form-label">Your Review</label>
+                {{ review_form.text }}
+                {% for error in review_form.text.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+            </div>
+        </div>
+        <button type="submit" class="btn btn-gold px-4 mt-3">Post Review</button>
+    </form>
+
+    {% for review in reviews %}
+        <div class="review">
+            <div class="review-head">
+                <span class="review-score">{% for i in "12345" %}<i class="bi {% if forloop.counter <= review.score %}bi-star-fill{% else %}bi-star{% endif %}"></i>{% endfor %}</span>
+                <span class="review-date">{{ review.created_at|date:"M j, Y" }}</span>
+            </div>
+            <p class="mb-0">{{ review.text }}</p>
+        </div>
+    {% empty %}
+        <p class="text-secondary">No reviews yet. Be the first to write one!</p>
+    {% endfor %}
+</section>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "main/base.html" %}
+
+{% block title %}Movies{% endblock %}
+
+{% block content %}
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <h1 class="page-title mb-0">Movies</h1>
+    <a href="{% url 'movies:new_movie_view' %}" class="btn btn-gold"><i class="bi bi-plus-lg"></i> Add Movie</a>
+</div>
+
+<form method="get" action="{% url 'movies:all_movies_view' %}" class="filter-bar mb-3">
+    <input type="text" name="search" value="{{ search }}" class="form-control" placeholder="Search movies by title...">
+
+    <select name="category" class="form-select" aria-label="Category">
+        <option value="">All categories</option>
+        {% for value, label in categories %}
+            <option value="{{ value }}" {% if value == selected_category %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+
+    <select name="age_rating" class="form-select" aria-label="Age rating">
+        <option value="">All age ratings</option>
+        {% for value, label in age_ratings %}
+            <option value="{{ value }}" {% if value == selected_age_rating %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit" class="btn btn-gold"><i class="bi bi-search"></i> Search</button>
+    <a href="{% url 'movies:all_movies_view' %}" class="btn btn-outline-gold">Reset</a>
+</form>
+
+<p class="results-count">{{ movies|length }} movie{{ movies|length|pluralize }}</p>
+
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4">
+    {% for movie in movies %}
+        <div class="col">
+            {% include "movies/partials/movie_card.html" %}
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="empty-state">
+                <i class="bi bi-camera-reels"></i>
+                <p>No movies match your search. Try different words or filters.</p>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
