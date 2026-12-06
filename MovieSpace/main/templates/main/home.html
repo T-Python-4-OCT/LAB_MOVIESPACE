@@ -1,0 +1,63 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="welcome">
+    <h1>Welcome to MovieSpace</h1>
+    <p>Discover movies, explore their casts, and share what you think.</p>
+</div>
+
+<h2 class="section-title">Recent Movies</h2>
+{% if marquee_movies %}
+<div class="marquee">
+    <div class="marquee-track">
+        {% for movie in marquee_movies %}
+        <div class="marquee-item">
+            {% include 'movies/movie_card.html' %}
+        </div>
+        {% endfor %}
+        {% for movie in marquee_movies %}
+        <div class="marquee-item" aria-hidden="true">
+            {% include 'movies/movie_card.html' %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+<p class="section-link"><a href="{% url 'movies:list' %}">View all movies &rarr;</a></p>
+{% else %}
+<p class="empty-state">No movies yet.</p>
+{% endif %}
+
+<h2 class="section-title">Top Actors</h2>
+{% if top_actors %}
+<div class="grid">
+    {% for actor in top_actors %}
+    <div class="card actor-card">
+        <a href="{% url 'actors:detail' actor.id %}">
+            <img class="avatar" src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+            <p class="card-title">{{ actor.name }}</p>
+            <p class="card-meta">{{ actor.num_movies }} movie{{ actor.num_movies|pluralize }}</p>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+<p class="section-link"><a href="{% url 'actors:list' %}">View all actors &rarr;</a></p>
+{% else %}
+<p class="empty-state">No actors yet.</p>
+{% endif %}
+
+<h2 class="section-title">Latest Reviews</h2>
+{% for review in latest_reviews %}
+<div class="review-card">
+    <div class="review-head">
+        <span><span class="star">&#9733;</span> {{ review.score }} / 5</span>
+        <span class="review-date">{{ review.created_at|date:"M d, Y" }}</span>
+    </div>
+    <p>{{ review.text }}</p>
+    <p class="card-meta">on <a href="{% url 'movies:detail' review.movie.id %}">{{ review.movie.title }}</a></p>
+</div>
+{% empty %}
+<p class="empty-state">No reviews yet.</p>
+{% endfor %}
+{% endblock %}

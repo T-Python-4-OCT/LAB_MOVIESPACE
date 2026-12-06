@@ -1,0 +1,68 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ movie.title }}{% endblock %}
+
+{% block content %}
+<div class="details-header">
+    <img class="featured" src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
+    <div class="details-info">
+        <h1>{{ movie.title }}</h1>
+        <p>
+            <span class="badge">{{ movie.release_year }}</span>
+            <span class="badge">{{ movie.category }}</span>
+            <span class="badge">{{ movie.age_rating }}</span>
+        </p>
+        <p>{{ movie.description }}</p>
+        <div class="actions">
+            <a href="{% url 'movies:edit' movie.id %}" class="btn btn-outline">Edit</a>
+            <a href="{% url 'movies:delete' movie.id %}" class="btn btn-danger">Delete</a>
+        </div>
+    </div>
+</div>
+
+<h2 class="section-title">Cast</h2>
+{% if cast %}
+<div class="cast-list">
+    {% for actor in cast %}
+    <div class="cast-item">
+        <img class="avatar-sm" src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+        <a href="{% url 'actors:detail' actor.id %}">{{ actor.name }}</a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="card-meta">No cast listed.</p>
+{% endif %}
+
+{% if gallery %}
+<h2 class="section-title">Gallery</h2>
+<div class="gallery-grid">
+    {% for item in gallery %}
+    <div class="gallery-item">
+        <img src="{{ item.image.url }}" alt="{{ movie.title }} gallery image">
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<h2 class="section-title">Reviews</h2>
+{% for review in reviews %}
+<div class="review-card">
+    <div class="review-head">
+        <span><span class="star">&#9733;</span> {{ review.score }} / 5</span>
+        <span class="review-date">{{ review.created_at|date:"M d, Y" }}</span>
+    </div>
+    <p>{{ review.text }}</p>
+</div>
+{% empty %}
+<p class="card-meta">No reviews yet.</p>
+{% endfor %}
+<h2 class="section-title" id="review-form">Write a Review</h2>
+<div class="form-card review-form">
+    <form method="post" action="{% url 'movies:detail' movie.id %}#review-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Submit Review</button>
+    </form>
+</div>
+{% endblock %}

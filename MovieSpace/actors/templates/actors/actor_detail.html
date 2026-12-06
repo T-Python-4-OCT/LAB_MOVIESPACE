@@ -1,0 +1,26 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ actor.name }}{% endblock %}
+
+{% block content %}
+<div class="details-header">
+    <img class="avatar-lg" src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+    <div class="details-info">
+        <h1>{{ actor.name }}</h1>
+        <p>{{ actor.bio }}</p>
+        <div class="actions">
+            <a href="{% url 'actors:edit' actor.id %}" class="btn btn-outline">Edit</a>
+            <a href="{% url 'actors:delete' actor.id %}" class="btn btn-danger">Delete</a>
+        </div>
+    </div>
+</div>
+
+<h2 class="section-title">Movies</h2>
+<ul class="link-list">
+    {% for movie in actor.movies.all %}
+    <li><a href="{% url 'movies:detail' movie.id %}">{{ movie.title }}</a> ({{ movie.release_year }})</li>
+    {% empty %}
+    <li>No movies yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
