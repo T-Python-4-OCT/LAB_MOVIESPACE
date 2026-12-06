@@ -1,0 +1,2 @@
+{# Five stars for one visitor's score (1–5). Needs `score`. #}
+<span class="stars" role="img" aria-label="{{ score }} out of 5 stars">{% for i in "12345" %}<svg class="icon{% if forloop.counter <= score %} on{% endif %}" aria-hidden="true"><use href="#i-star"/></svg>{% endfor %}<b>{{ score }}.0</b></span>

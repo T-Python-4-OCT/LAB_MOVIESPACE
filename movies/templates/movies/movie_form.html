@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}{% if is_edit %}Edit {{ movie.title }}{% else %}Add Movie{% endif %}{% endblock %}
+
+{% block content %}
+<section class="container">
+  <div class="page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'core:home' %}">Home</a><span>/</span><a href="{% url 'movies:movie_list' %}">Movies</a><span>/</span>
+      {% if is_edit %}<a href="{{ movie.get_absolute_url }}">{{ movie.title }}</a><span>/</span><span aria-current="page">Edit</span>{% else %}<span aria-current="page">Add Movie</span>{% endif %}
+    </nav>
+    <h1>{% if is_edit %}Edit Movie{% else %}Add a New Movie{% endif %}</h1>
+    <p>{% if is_edit %}Update the details, poster and cast, and manage the gallery below.{% else %}Fill in the details. You can add gallery images right after saving.{% endif %}</p>
+  </div>
+
+  <form method="post" enctype="multipart/form-data" novalidate action="{% if is_edit %}{% url 'movies:movie_edit' movie.pk %}{% else %}{% url 'movies:movie_create' %}{% endif %}">
+    {% csrf_token %}
+    <div class="form-layout">
+      <div class="form-card form-grid">
+        {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+        {% include "partials/_field.html" with field=form.title %}
+        {% include "partials/_field.html" with field=form.description %}
+        <div class="form-row">
+          {% include "partials/_field.html" with field=form.release_year %}
+          {% include "partials/_field.html" with field=form.category %}
+          {% include "partials/_field.html" with field=form.age_rating %}
+        </div>
+        {% include "partials/_field.html" with field=form.director %}
+        <div class="field{% if form.cast.errors %} has-error{% endif %}">
+          <span class="label">Cast</span>
+          {% if form.cast.field.queryset.exists %}
+            <input type="search" class="checks-filter" placeholder="Filter actors…" aria-label="Filter the actor list" data-filter-checks="cast-checks">
+            <div class="checks" id="cast-checks">{% for checkbox in form.cast %}<label for="{{ checkbox.id_for_label }}">{{ checkbox.tag }}{{ checkbox.choice_label }}</label>{% endfor %}</div>
+            <p class="help">{{ form.cast.help_text }} Missing someone? <a class="view-all" href="{% url 'actors:actor_create' %}">Add an actor</a></p>
+          {% else %}
+            <p class="help">No actors yet. <a class="view-all" href="{% url 'actors:actor_create' %}">Add an actor</a> first, then come back.</p>
+          {% endif %}
+          {% for error in form.cast.errors %}<p class="error"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>{{ error }}</p>{% endfor %}
+        </div>
+      </div>
+
+      <div class="form-card form-grid">
+        <div class="field upload{% if form.featured_image.errors %} has-error{% endif %}">
+          <label for="{{ form.featured_image.id_for_label }}">Featured poster{% if not is_edit %} <span class="muted" aria-hidden="true">*</span>{% endif %}</label>
+          <div class="upload-preview poster" data-preview-target="poster">
+            {% if is_edit and movie.featured_image %}<img src="{{ movie.featured_image.url }}" alt="Current poster">{% else %}<span>Poster preview<br><small>2:3 portrait works best</small></span>{% endif %}
+          </div>
+          <input type="file" name="{{ form.featured_image.html_name }}" id="{{ form.featured_image.id_for_label }}" accept="image/*" data-preview="poster">
+          {% if is_edit %}<p class="help">Choose a new image only if you want to replace the current poster.</p>{% endif %}
+          {% for error in form.featured_image.errors %}<p class="error"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>{{ error }}</p>{% endfor %}
+        </div>
+        <div class="form-actions" style="flex-direction:column">
+          <button class="btn btn-primary btn-block" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{% if is_edit %}Save Changes{% else %}Add Movie{% endif %}</button>
+          <a class="btn btn-ghost btn-block" href="{% if is_edit %}{{ movie.get_absolute_url }}{% else %}{% url 'movies:movie_list' %}{% endif %}">Cancel</a>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  {% if is_edit %}
+  {# Gallery: managed only after the movie exists. Separate POST forms: upload many / remove one. #}
+  <section class="form-card" id="gallery-manager" style="margin-bottom:56px">
+    <h2 class="block-title"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>Gallery <span class="count">({{ gallery|length }})</span></h2>
+    <form class="gallery-upload" method="post" enctype="multipart/form-data" action="{% url 'movies:gallery_upload' movie.pk %}" novalidate>
+      {% csrf_token %}
+      <div class="field{% if gallery_form.images.errors %} has-error{% endif %}" style="margin:0">
+        <label class="sr-only" for="{{ gallery_form.images.id_for_label }}">{{ gallery_form.images.label }}</label>
+        {{ gallery_form.images }}
+        <p class="help" data-files-note>You can select several images at once.</p>
+        {% for error in gallery_form.images.errors %}<p class="error"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>{{ error }}</p>{% endfor %}
+      </div>
+      <button class="btn btn-gold" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>Upload Images</button>
+    </form>
+    {% if gallery %}
+      <div class="gallery-manage">
+        {% for item in gallery %}
+          <figure>
+            <img src="{{ item.image.url }}" alt="Gallery image {{ forloop.counter }}" loading="lazy">
+            <form method="post" action="{% url 'movies:gallery_image_delete' item.pk %}" data-confirm="Remove this image from the gallery?">
+              {% csrf_token %}
+              <button type="submit" aria-label="Remove gallery image {{ forloop.counter }}" title="Remove image"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></button>
+            </form>
+          </figure>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-inline" style="margin-top:16px">No gallery images yet.</p>
+    {% endif %}
+  </section>
+  {% endif %}
+</section>
+{% endblock %}

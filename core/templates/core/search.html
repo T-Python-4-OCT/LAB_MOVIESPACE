@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load hhmdb %}
+{% block title %}{% if q %}Search “{{ q }}”{% else %}Search{% endif %}{% endblock %}
+
+{% block content %}
+<section class="container list-page">
+  <div class="list-head">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span aria-current="page">Search</span></nav>
+      <h1 class="page-title">{% if q %}Search “{{ q }}”{% else %}Search H&amp;HMDb{% endif %}</h1>
+      {% if q %}<p>{{ total }} result{{ total|pluralize }}</p>{% else %}<p>Type a movie title, an actor or a director in the search box.</p>{% endif %}
+    </div>
+  </div>
+
+  <nav class="tabs" aria-label="Result type">
+    <a class="{% if type == 'all' %}is-on{% endif %}" href="?q={{ q|urlencode }}&amp;type=all">All</a>
+    <a class="{% if type == 'titles' %}is-on{% endif %}" href="?q={{ q|urlencode }}&amp;type=titles">Titles</a>
+    <a class="{% if type == 'people' %}is-on{% endif %}" href="?q={{ q|urlencode }}&amp;type=people">Celebs</a>
+  </nav>
+
+  {% if q %}
+    {% if type != 'people' %}
+      <section class="section">
+        <h2 class="ipc-title">Titles<span class="count">{{ movies|length }}</span></h2>
+        {% if movies %}
+          <ol class="result-list">{% for movie in movies %}{% include "partials/_list_item.html" %}{% endfor %}</ol>
+        {% else %}
+          <p class="empty-inline">No titles match “{{ q }}”.</p>
+        {% endif %}
+      </section>
+    {% endif %}
+    {% if type != 'titles' %}
+      <section class="section">
+        <h2 class="ipc-title">People<span class="count">{{ people_count }}</span></h2>
+        {% if actors or directors %}
+          <ol class="people-list">
+            {% for person in actors %}
+              <li class="people-item">
+                <a class="face" href="{{ person.get_absolute_url }}" tabindex="-1" aria-hidden="true">{% if person.avatar %}<img src="{{ person.avatar.url }}" alt="" loading="lazy">{% else %}<span class="initials">{{ person.name|initials }}</span>{% endif %}</a>
+                <div><a class="name" href="{{ person.get_absolute_url }}">{{ person.name }}</a><small>Actor · {{ person.movie_count }} movie{{ person.movie_count|pluralize }}</small></div>
+              </li>
+            {% endfor %}
+            {% for person in directors %}
+              <li class="people-item">
+                <a class="face" href="{{ person.get_absolute_url }}" tabindex="-1" aria-hidden="true">{% if person.avatar %}<img src="{{ person.avatar.url }}" alt="" loading="lazy">{% else %}<span class="initials">{{ person.name|initials }}</span>{% endif %}</a>
+                <div><a class="name" href="{{ person.get_absolute_url }}">{{ person.name }}</a><small>Director · {{ person.movie_count }} movie{{ person.movie_count|pluralize }}</small></div>
+              </li>
+            {% endfor %}
+          </ol>
+        {% else %}
+          <p class="empty-inline">No actors or directors match “{{ q }}”.</p>
+        {% endif %}
+      </section>
+    {% endif %}
+  {% else %}
+    <div class="empty" style="margin-top:20px">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <h3>What are you looking for?</h3>
+      <p>Search by movie title, actor or director.</p>
+      <a class="btn btn-primary" href="{% url 'movies:movie_list' %}">Browse all movies</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

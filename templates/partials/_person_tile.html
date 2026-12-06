@@ -1,0 +1,6 @@
+{% load hhmdb %}{# Round photo + name (carousels). Needs `person` and `url`; `show_count` shows person.movie_count. #}
+<a class="person-tile" href="{{ url }}">
+  <span class="face">{% if person.avatar %}<img src="{{ person.avatar.url }}" alt="{{ person.name }}" loading="lazy" width="240" height="240">{% else %}<span class="initials" aria-hidden="true">{{ person.name|initials }}</span>{% endif %}</span>
+  <strong>{{ person.name }}</strong>
+  {% if show_count %}<small>{{ person.movie_count }} movie{{ person.movie_count|pluralize }}</small>{% endif %}
+</a>

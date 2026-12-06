@@ -1,0 +1,6 @@
+{# Average visitor score (from the database) — or a clear "no reviews" label, never an invented number. #}
+{% if count %}
+  <span class="rating" title="Average of {{ count }} visitor review{{ count|pluralize }}"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><b>{{ avg|floatformat:1 }}</b><small>({{ count }})</small></span>
+{% else %}
+  <span class="rating none"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>No reviews yet</span>
+{% endif %}

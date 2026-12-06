@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Delete {{ movie.title }}{% endblock %}
+
+{% block content %}
+<section class="container">
+  <div class="confirm">
+    <div class="confirm-icon"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></div>
+    <h1>Delete this movie?</h1>
+    <p class="muted">This will permanently delete <strong>{{ movie.title }}</strong> with its gallery images and reviews. This can't be undone.</p>
+    <div class="item">
+      <img src="{{ movie.featured_image.url }}" alt="">
+      <div><strong>{{ movie.title }}</strong><div class="muted">{{ movie.release_year }} · {{ movie.get_category_display }} · {{ movie.age_rating }}</div></div>
+    </div>
+    {# Deleting only happens through this POST form — never through a GET link #}
+    <form method="post" action="{% url 'movies:movie_delete' movie.pk %}">
+      {% csrf_token %}
+      <div class="form-actions">
+        <button class="btn btn-danger" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Confirm Delete</button>
+        <a class="btn btn-ghost" href="{{ movie.get_absolute_url }}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

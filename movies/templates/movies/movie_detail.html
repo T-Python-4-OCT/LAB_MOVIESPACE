@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+{% load hhmdb %}
+{% block title %}{{ movie.title }} ({{ movie.release_year }}){% endblock %}
+{% block description %}{{ movie.description|truncatechars:155 }}{% endblock %}
+
+{% block content %}
+{# ---------- dark top: title, ratings, poster, main still, genres, plot, credits ---------- #}
+<section class="title-hero dark">
+  <div class="bg" style="background-image:url('{% if gallery %}{{ gallery.0.image.url }}{% else %}{{ movie.featured_image.url }}{% endif %}')" aria-hidden="true"></div>
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{% url 'core:home' %}">Home</a><span class="sep">/</span><a href="{% url 'movies:movie_list' %}">Movies</a><span class="sep">/</span><span aria-current="page">{{ movie.title }}</span>
+    </nav>
+
+    <div class="title-head">
+      <div>
+        <h1>{{ movie.title }}</h1>
+        <div class="title-sub">
+          <span>{{ movie.release_year }}</span><span class="dot"></span>
+          <span class="age" title="Age rating">{{ movie.age_rating }}</span><span class="dot"></span>
+          <a href="{% url 'movies:movie_list' %}?category={{ movie.category }}" style="color:inherit">{{ movie.get_category_display }}</a>
+        </div>
+      </div>
+      <div class="rating-blocks">
+        <div class="rating-block">
+          <span class="label">H&amp;HMDb rating</span>
+          {% if rating.count %}
+            <a class="value" href="#reviews">
+              <svg class="icon star" aria-hidden="true" style="fill:var(--yellow);stroke:none"><use href="#i-star"/></svg>
+              <span><span class="big">{{ rating.average|floatformat:1 }}<small>/5</small></span><span class="votes">{{ rating.count }} review{{ rating.count|pluralize }}</span></span>
+            </a>
+          {% else %}
+            <a class="value" href="#reviews"><span class="rating none" style="color:rgba(255,255,255,.7)"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>No reviews yet</span></a>
+          {% endif %}
+        </div>
+        <div class="rating-block">
+          <span class="label">Your rating</span>
+          <a class="value" href="#rate" data-open-rate><svg class="icon" aria-hidden="true" style="color:var(--blue-dark)"><use href="#i-star"/></svg><span class="rate-value">Rate</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="title-media">
+      <div class="title-poster">
+        {% include "partials/_ribbon.html" with size="lg" %}
+        <img src="{{ movie.featured_image.url }}" alt="Poster of {{ movie.title }}" width="276" height="414">
+      </div>
+      {% if gallery %}
+        <a class="title-still glightbox" href="{{ gallery.0.image.url }}" data-gallery="title-media" data-title="{{ movie.title }} — photo 1 of {{ gallery|length }}">
+          <img src="{{ gallery.0.image.url }}" alt="Still from {{ movie.title }}">
+          <span class="caption"><span class="circle"><svg class="icon" aria-hidden="true"><use href="#i-photos"/></svg></span>View photos</span>
+        </a>
+      {% else %}
+        <div class="title-still"><img src="{{ movie.featured_image.url }}" alt="" style="filter:blur(2px) brightness(.6)"><span class="caption">No photos yet</span></div>
+      {% endif %}
+      <div class="title-tiles">
+        <a class="media-tile" href="#photos"><svg class="icon" aria-hidden="true"><use href="#i-photos"/></svg>{{ gallery|length }} photo{{ gallery|length|pluralize }}</a>
+        <a class="media-tile" href="#reviews"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>{{ rating.count }} review{{ rating.count|pluralize }}</a>
+      </div>
+    </div>
+
+    <div class="title-body">
+      <div>
+        <div class="title-mobile-poster"><img src="{{ movie.featured_image.url }}" alt="" width="100" height="150"></div>
+        <div class="chips"><a class="chip" href="{% url 'movies:movie_list' %}?category={{ movie.category }}">{{ movie.get_category_display }}</a><a class="chip" href="{% url 'movies:movie_list' %}?age_rating={{ movie.age_rating|urlencode }}">Rated {{ movie.age_rating }}</a></div>
+        <p class="plot">{{ movie.description|linebreaksbr }}</p>
+        <div class="credits">
+          <div class="credit-row"><b>Director</b>
+            <span class="links">{% if movie.director %}<a href="{{ movie.director.get_absolute_url }}">{{ movie.director.name }}</a>{% else %}<span class="muted">Not added yet</span>{% endif %}</span>
+          </div>
+          <div class="credit-row"><b>Stars</b>
+            <span class="links">{% for actor in cast|slice:":3" %}<a href="{{ actor.get_absolute_url }}">{{ actor.name }}</a>{% empty %}<span class="muted">No cast added yet</span>{% endfor %}</span>
+          </div>
+        </div>
+      </div>
+      <div class="title-actions">
+        <button type="button" class="btn btn-primary btn-square" {% include "partials/_watch_data.html" %} data-watch-big aria-pressed="false">
+          <span class="lbl add"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to Watchlist</span>
+          <span class="lbl saved"><svg class="icon" aria-hidden="true"><use href="#i-check-mark"/></svg>In Watchlist</span>
+        </button>
+        <a class="btn btn-ghost btn-square" href="#rate" data-open-rate style="color:#fff;border-color:rgba(255,255,255,.3)"><svg class="icon" aria-hidden="true" style="color:var(--blue-dark)"><use href="#i-star"/></svg>Rate this movie</a>
+        <div class="stat-links"><a href="#reviews"><b>{{ rating.count }}</b> User review{{ rating.count|pluralize }}</a><a href="#photos"><b>{{ gallery|length }}</b> Photo{{ gallery|length|pluralize }}</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ---------- light content ---------- #}
+<div class="page-body">
+  <div class="container page-layout">
+    <div>
+      <section class="section" id="photos">
+        <h2 class="ipc-title">Photos{% if gallery %}<span class="count">{{ gallery|length }}</span>{% endif %}<span class="spacer"></span><a class="view-all" href="{% url 'movies:movie_edit' movie.pk %}#gallery-manager">Manage gallery<svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></a></h2>
+        {% if gallery %}
+          <div class="photo-grid">
+            {% for item in gallery %}
+              <a class="glightbox" href="{{ item.image.url }}" data-gallery="photos" data-title="{{ movie.title }} — photo {{ forloop.counter }} of {{ gallery|length }}"{% if forloop.counter > 7 %} hidden{% endif %}>
+                <img src="{{ item.image.url }}" alt="Still {{ forloop.counter }} from {{ movie.title }}" loading="lazy" width="480" height="300">
+                {% if forloop.counter == 7 and gallery|length > 7 %}<span class="more">+{{ gallery|length|add:"-7" }}</span>{% endif %}
+              </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="empty-inline">No gallery images yet. Upload some from the Edit Movie page.</p>
+        {% endif %}
+      </section>
+
+      <section class="section" id="cast">
+        <h2 class="ipc-title">Top cast{% if cast %}<span class="count">{{ cast|length }}</span>{% endif %}<span class="spacer"></span><a class="view-all" href="{% url 'movies:movie_edit' movie.pk %}">Edit<svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></a></h2>
+        {% if cast %}
+          <div class="cast-grid">
+            {% for actor in cast %}
+              <div class="cast-item">
+                <a class="face" href="{{ actor.get_absolute_url }}" tabindex="-1" aria-hidden="true">{% if actor.avatar %}<img src="{{ actor.avatar.url }}" alt="" loading="lazy" width="96" height="96">{% else %}<span class="initials">{{ actor.name|initials }}</span>{% endif %}</a>
+                <div><a class="name" href="{{ actor.get_absolute_url }}">{{ actor.name }}</a><small>{{ actor.movie_count }} movie{{ actor.movie_count|pluralize }} on H&amp;HMDb</small></div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="empty-inline">No cast added yet. <a href="{% url 'movies:movie_edit' movie.pk %}">Add actors</a></p>
+        {% endif %}
+      </section>
+
+      <section class="section" id="reviews">
+        <h2 class="ipc-title">User reviews<span class="count">{{ rating.count }}</span><span class="spacer"></span><a class="btn btn-secondary btn-sm" href="#rate" data-open-rate><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Review</a></h2>
+        {% if rating.count %}<p class="ipc-sub"><span class="rating"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><b>{{ rating.average|floatformat:1 }}</b>/5 average</span></p>{% endif %}
+        {% for review in reviews %}
+          <article class="user-review">
+            <div class="head">
+              <span class="who" aria-hidden="true">V</span>
+              <strong>Visitor</strong>
+              <span class="score-pill"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>{{ review.score }}<small>/5</small></span>
+              {% include "partials/_stars.html" with score=review.score %}
+              <time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|ago }}</time>
+            </div>
+            <p>{{ review.text|linebreaksbr }}</p>
+          </article>
+        {% empty %}
+          <p class="empty-inline">No reviews yet. Be the first to share what you think.</p>
+        {% endfor %}
+      </section>
+
+      <section class="section" id="details">
+        <h2 class="ipc-title">Details</h2>
+        <dl class="details-list">
+          <div><dt>Release year</dt><dd>{{ movie.release_year }}</dd></div>
+          <div><dt>Genre</dt><dd><a href="{% url 'movies:movie_list' %}?category={{ movie.category }}">{{ movie.get_category_display }}</a></dd></div>
+          <div><dt>Age rating</dt><dd>{{ movie.age_rating }}</dd></div>
+          <div><dt>Director</dt><dd>{% if movie.director %}<a href="{{ movie.director.get_absolute_url }}">{{ movie.director.name }}</a>{% else %}—{% endif %}</dd></div>
+          <div><dt>Added</dt><dd>{{ movie.created_at|date:"F j, Y" }}</dd></div>
+        </dl>
+      </section>
+
+      {% if more_movies %}
+        <section class="section">
+          <h2 class="ipc-title"><a href="{% url 'movies:movie_list' %}?category={{ movie.category }}">More like this<svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></a></h2>
+          <div class="shoveler" data-shoveler style="--per:4">
+            <button class="shov-btn prev" type="button" aria-label="Previous"><svg class="icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+            <div class="swiper"><div class="swiper-wrapper">
+              {% for movie in more_movies %}<div class="swiper-slide">{% include "partials/_movie_card.html" %}</div>{% endfor %}
+            </div></div>
+            <button class="shov-btn next" type="button" aria-label="Next"><svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+          </div>
+        </section>
+      {% endif %}
+    </div>
+
+    <aside>
+      <div class="side-box">
+        <h3>Contribute to this page</h3>
+        <a class="btn btn-primary btn-block" href="{% url 'movies:movie_edit' movie.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Edit Movie</a>
+        <a class="btn btn-secondary btn-block" href="{% url 'movies:movie_edit' movie.pk %}#gallery-manager"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>Manage gallery</a>
+        <a class="btn btn-danger-outline btn-block" href="{% url 'movies:movie_delete' movie.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Delete Movie</a>
+      </div>
+      {% if more_by_director %}
+        <div class="side-box">
+          <h3>More from {{ movie.director.name }}</h3>
+          <div class="side-list">
+            {% for other in more_by_director %}
+              <div class="side-item">
+                <img src="{{ other.featured_image.url }}" alt="" loading="lazy" width="54" height="81">
+                <div><a href="{{ other.get_absolute_url }}">{{ other.title }}</a><small>{{ other.release_year }} · {{ other.get_category_display }}</small>
+                  {% include "partials/_rating.html" with avg=other.avg_score count=other.review_count %}</div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+      <div class="side-box">
+        <h3>Your watchlist</h3>
+        <p class="muted" style="font-size:14px;margin-bottom:12px">Save movies to watch later. Your list stays in this browser — no account needed.</p>
+        <a class="btn btn-secondary btn-block" href="{% url 'core:watchlist' %}"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>Open watchlist</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+{# ---------- rate / review dialog (also opened from the "Rate" buttons) ---------- #}
+<dialog class="rate-dialog" id="rate" data-rate-dialog {% if review_form.errors %}open data-open-on-load{% endif %} aria-labelledby="rate-title">
+  <form id="review-form" method="post" action="{% url 'reviews:add_review' movie.pk %}" novalidate>
+    {% csrf_token %}
+    <span class="big-star" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg><b data-score-badge>?</b></span>
+    <button class="close-x" type="button" data-close-rate aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <span class="eyebrow">Rate this</span>
+    <h2 id="rate-title">Write a Review · {{ movie.title }}</h2>
+    <div class="field{% if review_form.score.errors %} has-error{% endif %}">
+      <span class="sr-only" id="score-label">{{ review_form.score.label }}</span>
+      <div class="star-picker" role="radiogroup" aria-labelledby="score-label" data-star-picker>
+        {% for radio in review_form.score %}
+          {{ radio.tag }}<label for="{{ radio.id_for_label }}" title="{{ radio.choice_label }}" data-label="{{ radio.choice_label }}"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="sr-only">{{ radio.choice_label }}</span></label>
+        {% endfor %}
+      </div>
+      <p class="score-caption" data-score-caption>Choose your score</p>
+      {% for error in review_form.score.errors %}<p class="error" style="justify-content:center"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>{{ error }}</p>{% endfor %}
+    </div>
+    {% include "partials/_field.html" with field=review_form.text %}
+    <button class="btn btn-primary btn-block" type="submit" style="margin-top:18px">Post Review</button>
+  </form>
+</dialog>
+{% endblock %}

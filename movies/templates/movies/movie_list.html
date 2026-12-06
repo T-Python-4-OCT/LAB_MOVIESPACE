@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}{% if q %}“{{ q }}” — {% endif %}All Movies{% endblock %}
+{% block description %}Browse, search, sort and filter every movie on H&amp;HMDb by title, genre and age rating.{% endblock %}
+
+{% block content %}
+<section class="container list-page">
+  <div class="list-head">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span aria-current="page">Movies</span></nav>
+      <h1 class="page-title">All Movies</h1>
+      <p>Browse, search, and filter movies.</p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'movies:movie_create' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add Movie</a>
+  </div>
+
+  <div class="list-layout">
+    {# GET form, so the search, filters and sort stay in the URL and in the fields after submitting #}
+    <form class="filter-panel" method="get" action="{% url 'movies:movie_list' %}" role="search">
+      <h2>Search &amp; filter</h2>
+      <div class="field">
+        <label for="q">Title</label>
+        <input type="search" id="q" name="q" value="{{ q }}" placeholder="Search by title…">
+      </div>
+      <div class="field">
+        <label for="category">Genre</label>
+        <select id="category" name="category">
+          <option value="">All Categories</option>
+          {% for value, label in categories %}<option value="{{ value }}" {% if value == category %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="age_rating">Age rating</label>
+        <select id="age_rating" name="age_rating">
+          <option value="">All Age Ratings</option>
+          {% for value, label in age_ratings %}<option value="{{ value }}" {% if value == age_rating %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="sort">Sort by</label>
+        <select id="sort" name="sort" data-autosubmit>
+          {% for value, label in sorts %}<option value="{{ value }}" {% if value == sort %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" type="submit">Apply Filters</button>
+        <a class="btn btn-gold" href="{% url 'movies:movie_list' %}">Reset</a>
+      </div>
+    </form>
+
+    <div>
+      <div class="chips quick-genres" aria-label="Genres">
+        <a class="chip{% if not category %} is-on{% endif %}" href="?{% if q %}q={{ q|urlencode }}&amp;{% endif %}sort={{ sort }}">All</a>
+        {% for value, label in categories %}
+          <a class="chip{% if value == category %} is-on{% endif %}" href="?category={{ value }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}&amp;sort={{ sort }}">{{ label }}</a>
+        {% endfor %}
+      </div>
+
+      <div class="results-bar">
+        {% if is_filtered %}
+          <p class="results-note"><strong>{{ movies|length }}</strong> of {{ total }} movie{{ total|pluralize }} match{% if movies|length == 1 %}es{% endif %} your search.</p>
+        {% else %}
+          <p class="results-note"><strong>{{ total }}</strong> movie{{ total|pluralize }}</p>
+        {% endif %}
+        <div class="view-toggle" role="group" aria-label="View">
+          <button type="button" data-view="list" aria-pressed="true" title="List view"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span class="sr-only">List view</span></button>
+          <button type="button" data-view="grid" aria-pressed="false" title="Grid view"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span class="sr-only">Grid view</span></button>
+        </div>
+      </div>
+
+      {% if movies %}
+        <ol class="result-list" data-results>
+          {% for movie in movies %}{% include "partials/_list_item.html" with num=forloop.counter %}{% endfor %}
+        </ol>
+      {% elif is_filtered %}
+        <div class="empty" style="margin-top:16px">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <h3>No movies match your filters</h3>
+          <p>Try a different title, or choose another genre or age rating.</p>
+          <a class="btn btn-gold" href="{% url 'movies:movie_list' %}">Reset filters</a>
+        </div>
+      {% else %}
+        <div class="empty" style="margin-top:16px">
+          <svg class="icon" aria-hidden="true"><use href="#i-film"/></svg>
+          <h3>No movies yet</h3>
+          <p>Be the first to add a movie to H&amp;HMDb.</p>
+          <a class="btn btn-primary" href="{% url 'movies:movie_create' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add Movie</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

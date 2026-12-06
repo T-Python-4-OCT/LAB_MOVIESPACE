@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% load hhmdb %}
+{% block title %}Movies, Actors & Reviews{% endblock %}
+{% block body_class %}theme-dark{% endblock %}
+
+{% block content %}
+<div class="container">
+{% if featured %}
+  {# 1) Featured movies — the best rated, as a slider with an "Up next" list (like IMDb's home page) #}
+  <section class="hero" aria-label="Featured movies">
+    <div class="hero-main" data-hero>
+      <div class="swiper"><div class="swiper-wrapper">
+        {% for movie in featured %}
+          <div class="swiper-slide hero-slide">
+            <a class="hero-media" href="{{ movie.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+              <img src="{{ movie.backdrop.url }}" alt="" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+            </a>
+            <div class="hero-info">
+              <div class="hero-poster">
+                {% include "partials/_ribbon.html" %}
+                <a href="{{ movie.get_absolute_url }}"><img src="{{ movie.featured_image.url }}" alt="Poster of {{ movie.title }}" width="168" height="252"></a>
+              </div>
+              <div class="hero-text">
+                <a class="hero-play" href="{{ movie.get_absolute_url }}" aria-label="Open {{ movie.title }}"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a>
+                <div style="min-width:0">
+                  <h2><a href="{{ movie.get_absolute_url }}">{{ movie.title }}</a></h2>
+                  <p>{{ movie.description|truncatechars:140 }}</p>
+                  <div class="hero-meta">
+                    {% include "partials/_rating.html" with avg=movie.avg_score count=movie.review_count %}
+                    <span class="age">{{ movie.age_rating }}</span>
+                    <span class="muted" style="font-size:14px">{{ movie.release_year }} · {{ movie.get_category_display }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div></div>
+      {% if featured|length > 1 %}
+        <button class="hero-nav prev" type="button" aria-label="Previous movie"><svg class="icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+        <button class="hero-nav next" type="button" aria-label="Next movie"><svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+        <div class="swiper-pagination"></div>
+      {% endif %}
+    </div>
+
+    <aside class="up-next" aria-label="Up next">
+      <h3>Up next</h3>
+      <div class="up-next-list">
+        {% for movie in featured %}
+          <button class="up-item" type="button" data-slide-to="{{ forloop.counter0 }}" {% if forloop.first %}hidden{% endif %}>
+            <img src="{{ movie.featured_image.url }}" alt="" loading="lazy" width="72" height="108">
+            <span>
+              <span class="play-sm"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>{% if movie.review_count %}{{ movie.avg_score|floatformat:1 }} / 5{% else %}New{% endif %}</span>
+              <strong>{{ movie.title }}</strong>
+              <small>{{ movie.description|truncatechars:90 }}</small>
+            </span>
+          </button>
+        {% endfor %}
+      </div>
+      <a class="view-all" href="{% url 'movies:movie_list' %}?sort=rating">Browse top rated<svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></a>
+    </aside>
+  </section>
+{% else %}
+  <section class="section">
+    <div class="empty">
+      <svg class="icon" aria-hidden="true"><use href="#i-film"/></svg>
+      <h3>No movies yet</h3>
+      <p>Add the first movie, or load the sample data with <code>python manage.py seed_hhmdb</code>.</p>
+      <a class="btn btn-primary" href="{% url 'movies:movie_create' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add Movie</a>
+    </div>
+  </section>
+{% endif %}
+
+  <h2 class="headline" style="margin-top:28px">What to watch</h2>
+
+{% if top_movies %}
+  {# 2) Top rated movies (average visitor score) #}
+  <section class="section reveal" style="padding-top:8px">
+    <h2 class="ipc-title"><a href="{% url 'movies:movie_list' %}?sort=rating">Top rated on H&amp;HMDb<svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></a></h2>
+    <p class="ipc-sub">Ranked by the average score of visitor reviews</p>
+    {% include "partials/_shoveler.html" with movies=top_movies %}
+  </section>
+{% endif %}
+
+  {# 3) Browse by genre #}
+  <section class="section reveal">
+    <h2 class="ipc-title"><a href="{% url 'movies:movie_list' %}">Browse by genre<svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></a></h2>
+    <div class="genre-grid">
+      {% for value, label, n, image in genres %}
+        <a class="genre-tile" href="{% url 'movies:movie_list' %}?category={{ value }}">
+          {% if image %}<img src="{{ image }}" alt="" loading="lazy">{% endif %}
+          <strong>{{ label }}</strong><small>{{ n }} title{{ n|pluralize }}</small>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+{% if top_actors %}
+  {# 4) Top actors — ranked by how many movies they appear in #}
+  <section class="section reveal">
+    <h2 class="ipc-title"><a href="{% url 'actors:actor_list' %}">Top cast<svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></a></h2>
+    <p class="ipc-sub">Actors with the most movies on H&amp;HMDb</p>
+    <div class="shoveler people" data-shoveler style="--btn-top:40%">
+      <button class="shov-btn prev" type="button" aria-label="Previous"><svg class="icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+      <div class="swiper"><div class="swiper-wrapper">
+        {% for actor in top_actors %}
+          <div class="swiper-slide">
+            {% url 'actors:actor_detail' actor.pk as actor_url %}
+            {% include "partials/_person_tile.html" with person=actor url=actor_url show_count=True %}
+          </div>
+        {% endfor %}
+      </div></div>
+      <button class="shov-btn next" type="button" aria-label="Next"><svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+    </div>
+  </section>
+{% endif %}
+
+{% if classics %}
+  <section class="section reveal">
+    <h2 class="ipc-title"><a href="{% url 'movies:movie_list' %}?sort=year">Timeless classics<svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></a></h2>
+    <p class="ipc-sub">Released before 2000</p>
+    {% include "partials/_shoveler.html" with movies=classics %}
+  </section>
+{% endif %}
+
+{% if top_directors %}
+  <section class="section reveal">
+    <h2 class="ipc-title"><a href="{% url 'actors:actor_list' %}#directors">Directors<svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></a></h2>
+    <div class="shoveler people" data-shoveler style="--btn-top:40%">
+      <button class="shov-btn prev" type="button" aria-label="Previous"><svg class="icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+      <div class="swiper"><div class="swiper-wrapper">
+        {% for director in top_directors %}
+          <div class="swiper-slide">
+            {% url 'actors:director_detail' director.pk as director_url %}
+            {% include "partials/_person_tile.html" with person=director url=director_url show_count=True %}
+          </div>
+        {% endfor %}
+      </div></div>
+      <button class="shov-btn next" type="button" aria-label="Next"><svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+    </div>
+  </section>
+{% endif %}
+
+  {# 5) Latest reviews — newest first #}
+  <section class="section reveal" style="padding-bottom:56px">
+    <h2 class="ipc-title">Latest user reviews</h2>
+    {% if latest_reviews %}
+      <div class="review-cards">
+        {% for review in latest_reviews %}
+          <article class="review-card">
+            <a href="{{ review.movie.get_absolute_url }}" tabindex="-1" aria-hidden="true"><img src="{{ review.movie.featured_image.url }}" alt="" loading="lazy" width="64" height="96"></a>
+            <div>
+              <h3><a href="{{ review.movie.get_absolute_url }}#reviews">{{ review.movie.title }}</a></h3>
+              {% include "partials/_stars.html" with score=review.score %}
+              <p>{{ review.text|truncatechars:140 }}</p>
+              <time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|ago }}</time>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-inline">No reviews yet — open a movie and be the first to write one.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

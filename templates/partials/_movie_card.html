@@ -1,0 +1,19 @@
+{# IMDb-style poster card. Needs `movie` (annotated with avg_score and review_count by the view). #}
+<article class="title-card">
+  <div class="poster">
+    {% include "partials/_ribbon.html" %}
+    <a href="{{ movie.get_absolute_url }}" tabindex="-1" aria-hidden="true"><img src="{{ movie.featured_image.url }}" alt="Poster of {{ movie.title }}" loading="lazy" width="400" height="600"></a>
+  </div>
+  <div class="card-body">
+    <div class="card-rating">
+      {% include "partials/_rating.html" with avg=movie.avg_score count=movie.review_count %}
+      <a class="rate-link" href="{{ movie.get_absolute_url }}#rate" aria-label="Rate {{ movie.title }}"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></a>
+    </div>
+    <a class="card-title" href="{{ movie.get_absolute_url }}">{{ movie.title }}</a>
+    <div class="card-meta"><span>{{ movie.release_year }}</span><span class="age">{{ movie.age_rating }}</span><span>{{ movie.get_category_display }}</span></div>
+    <div class="card-actions">
+      <button type="button" class="watch-btn" {% include "partials/_watch_data.html" %} aria-pressed="false"><span class="add"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="saved"><svg class="icon" aria-hidden="true"><use href="#i-check-mark"/></svg></span>Watchlist</button>
+      <a class="card-details" href="{{ movie.get_absolute_url }}"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Details</a>
+    </div>
+  </div>
+</article>

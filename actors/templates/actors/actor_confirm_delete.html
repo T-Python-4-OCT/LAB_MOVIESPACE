@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Delete {{ actor.name }}{% endblock %}
+
+{% block content %}
+<section class="container">
+  <div class="confirm">
+    <div class="confirm-icon"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></div>
+    <h1>Delete this actor?</h1>
+    <p class="muted">This will permanently delete <strong>{{ actor.name }}</strong>. {% if actor.movie_count %}They will be removed from the cast of {{ actor.movie_count }} movie{{ actor.movie_count|pluralize }} — the movies themselves stay.{% endif %}</p>
+    <div class="item">
+      {% if actor.avatar %}<img class="round" src="{{ actor.avatar.url }}" alt="">{% endif %}
+      <div><strong>{{ actor.name }}</strong><div class="muted">{{ actor.movie_count }} movie{{ actor.movie_count|pluralize }}</div></div>
+    </div>
+    <form method="post" action="{% url 'actors:actor_delete' actor.pk %}">
+      {% csrf_token %}
+      <div class="form-actions">
+        <button class="btn btn-danger" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Confirm Delete</button>
+        <a class="btn btn-ghost" href="{{ actor.get_absolute_url }}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

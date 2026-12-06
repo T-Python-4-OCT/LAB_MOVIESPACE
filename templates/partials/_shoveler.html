@@ -1,0 +1,8 @@
+{# Horizontal carousel of poster cards (Swiper). Needs `movies`; optional `extra` class. #}
+<div class="shoveler{% if extra %} {{ extra }}{% endif %}" data-shoveler>
+  <button class="shov-btn prev" type="button" aria-label="Previous"><svg class="icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+  <div class="swiper"><div class="swiper-wrapper">
+    {% for movie in movies %}<div class="swiper-slide">{% include "partials/_movie_card.html" %}</div>{% endfor %}
+  </div></div>
+  <button class="shov-btn next" type="button" aria-label="Next"><svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+</div>

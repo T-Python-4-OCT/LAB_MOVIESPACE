@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Page not found{% endblock %}
+{% block content %}
+<section class="container not-found">
+  <b>404</b>
+  <h1>This scene was cut.</h1>
+  <p class="muted">The page you're looking for doesn't exist or was deleted.</p>
+  <a class="btn btn-primary" href="{% url 'movies:movie_list' %}"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg>Browse movies</a>
+</section>
+{% endblock %}
