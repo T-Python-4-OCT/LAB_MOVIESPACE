@@ -10,6 +10,7 @@
     <header>
         <h1>MovieSpace</h1>
         <p>A small collection of films and the people behind them.</p>
+        <nav class="site-nav"><a href="{% url 'movies:list' %}">All Movies</a><a href="{% url 'actors:list' %}">All Actors</a><a href="{% url 'reviews:list' %}">Reviews</a></nav>
     </header>
     <main>
         <h2>Films</h2>
@@ -17,7 +18,7 @@
             {% for movie in movies %}
                 <a class="movie-card" href="{% url 'movies:detail' movie.pk %}">
                     {% if movie.image_url %}
-                        <img src="{{ movie.image_url }}" alt="{{ movie.title }} poster">
+                        <img src="{{ movie.image_url }}" alt="{{ movie.title }} poster" onerror="this.onerror=null;this.src='{% static 'images/poster-placeholder.svg' %}';">
                     {% else %}
                         <div class="poster-placeholder">No poster yet</div>
                     {% endif %}

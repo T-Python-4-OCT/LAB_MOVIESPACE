@@ -10,13 +10,14 @@
     <header>
         <h1><a href="{% url 'movies:home' %}">MovieSpace</a></h1>
         <p>A small collection of films and the people behind them.</p>
+        <nav class="site-nav"><a href="{% url 'movies:home' %}">Home</a><a href="{% url 'movies:list' %}">Movies</a><a href="{% url 'actors:list' %}">Actors</a><a href="{% url 'reviews:list' %}">Reviews</a></nav>
     </header>
     <main>
         <p class="back-link"><a href="{% url 'movies:home' %}">← Back to films</a></p>
         <section class="detail-layout">
             <div class="detail-poster">
                 {% if movie.image_url %}
-                    <img src="{{ movie.image_url }}" alt="{{ movie.title }} poster">
+                    <img src="{{ movie.image_url }}" alt="{{ movie.title }} poster" onerror="this.onerror=null;this.src='{% static 'images/poster-placeholder.svg' %}';">
                 {% else %}
                     <div class="poster-placeholder">No poster yet</div>
                 {% endif %}

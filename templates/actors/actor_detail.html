@@ -10,12 +10,13 @@
     <header>
         <h1><a href="{% url 'movies:home' %}">MovieSpace</a></h1>
         <p>A small collection of films and the people behind them.</p>
+        <nav class="site-nav"><a href="{% url 'movies:home' %}">Home</a><a href="{% url 'movies:list' %}">Movies</a><a href="{% url 'actors:list' %}">Actors</a><a href="{% url 'reviews:list' %}">Reviews</a></nav>
     </header>
     <main>
         <p class="back-link"><a href="{% url 'movies:home' %}">← Back to films</a></p>
         <section class="actor-profile">
             {% if actor.image_url %}
-                <img class="actor-avatar" src="{{ actor.image_url }}" alt="{{ actor.name }}">
+                <img class="actor-avatar" src="{{ actor.image_url }}" alt="{{ actor.name }}" onerror="this.onerror=null;this.src='{% static 'images/avatar-placeholder.svg' %}';">
             {% else %}
                 <div class="actor-avatar avatar-placeholder">{{ actor.name|first }}</div>
             {% endif %}

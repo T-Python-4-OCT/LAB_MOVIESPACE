@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <rect width="600" height="900" fill="#20312b"/>
+  <path d="M0 650 600 350v550H0z" fill="#31463c"/>
+  <circle cx="300" cy="340" r="100" fill="#e5b36d" opacity=".9"/>
+  <text x="300" y="760" text-anchor="middle" fill="#f7f1e8" font-family="Georgia,serif" font-size="38">MOVIESPACE</text>
+  <text x="300" y="810" text-anchor="middle" fill="#d2d8cf" font-family="Arial,sans-serif" font-size="22">POSTER UNAVAILABLE</text>
+</svg>
