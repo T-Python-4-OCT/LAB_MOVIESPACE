@@ -1,0 +1,12 @@
+<div class="row-wrap" data-row>
+  <button class="row-arrow prev" type="button" aria-label="Scroll left" data-row-prev>‹</button>
+  <div class="row-track{% if ranked %} ranked{% endif %}" data-row-track>
+    {% for movie in movies %}
+      <div class="row-item">
+        {% if ranked %}<span class="rank">{{ forloop.counter }}</span>{% endif %}
+        {% include "main/partials/movie_card.html" %}
+      </div>
+    {% endfor %}
+  </div>
+  <button class="row-arrow next" type="button" aria-label="Scroll right" data-row-next>›</button>
+</div>

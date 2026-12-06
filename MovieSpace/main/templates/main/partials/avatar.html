@@ -1,0 +1,5 @@
+{% if actor.avatar %}
+  <img class="avatar {{ size }}" src="{{ actor.avatar.url }}" alt="{{ actor.name }}" loading="lazy">
+{% else %}
+  <div class="avatar placeholder {{ size }}">{{ actor.name|slice:":1"|upper }}</div>
+{% endif %}

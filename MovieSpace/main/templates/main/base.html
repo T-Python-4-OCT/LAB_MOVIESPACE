@@ -1,0 +1,120 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}MovieSpace{% endblock %} · MovieSpace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=21">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      if (!sessionStorage.getItem("ms-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("intro-play");
+        sessionStorage.setItem("ms-intro", "1");
+      }
+    } catch (e) {}
+  </script>
+  <script src="{% static 'js/main.js' %}?v=21" defer></script>
+</head>
+<body class="{% block body_class %}{% endblock %}"{% block body_attrs %}{% endblock %}>
+  <div class="intro" aria-hidden="true">
+    <div class="intro-logo">
+      <span class="brand-mark">▶</span>
+      <span class="intro-word">Movie<em class="gold-text">Space</em></span>
+    </div>
+    <span class="intro-line"></span>
+    <span class="intro-sub">Every story deserves a front-row seat</span>
+  </div>
+  {% with section=request.resolver_match.app_name %}
+  <header class="navbar">
+    <nav class="container">
+      <a class="brand" href="{% url 'main:home' %}"><span class="brand-mark">▶</span><span>Movie<em class="gold-text">Space</em></span></a>
+      <ul class="nav-links">
+        <li><a href="{% url 'main:home' %}" class="{% if section == 'main' %}active{% endif %}">Home</a></li>
+        <li><a href="{% url 'movies:movie_list' %}" class="{% if section == 'movies' %}active{% endif %}">Movies</a></li>
+        <li><a href="{% url 'actors:actor_list' %}" class="{% if section == 'actors' %}active{% endif %}">Actors</a></li>
+      </ul>
+
+      <a class="nav-search" href="{% url 'movies:movie_list' %}" data-search-open aria-label="Search (Ctrl+K)">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="nav-search-text">Search</span><kbd>Ctrl K</kbd>
+      </a>
+    </nav>
+  </header>
+  {% endwith %}
+
+  {% if messages %}
+    <ul class="toasts">
+      {% for message in messages %}
+        <li class="toast {{ message.tags }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% block hero %}{% endblock %}
+
+  <main class="container page">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="{% url 'main:home' %}"><span class="brand-mark">▶</span><span>Movie<em class="gold-text">Space</em></span></a>
+          <p class="footer-tagline">Every story deserves a <span class="gold-text">front-row seat.</span></p>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <h4>Explore</h4>
+            <a href="{% url 'main:home' %}">Home</a>
+            <a href="{% url 'movies:movie_list' %}">Movies</a>
+            <a href="{% url 'actors:actor_list' %}">Actors</a>
+          </div>
+          <div>
+            <h4>Contribute</h4>
+            <a href="{% url 'movies:movie_create' %}">Add a movie</a>
+            <a href="{% url 'actors:actor_create' %}">Add an actor</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© {% now "Y" %} MovieSpace · Designed &amp; built by <strong class="signature gold-text">Morad Mosa</strong></span>
+        <span>Posters & photos: Wikipedia / Wikimedia Commons · Trailers: YouTube</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="trailer-dialog" aria-label="Trailer">
+    <div class="modal-head"><strong data-trailer-title>Trailer</strong><button class="modal-close" data-close aria-label="Close">×</button></div>
+    <div class="video-frame"><iframe src="" title="Trailer" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  </dialog>
+  <dialog class="palette" id="search-palette" aria-label="Search MovieSpace">
+
+    <form class="palette-form" method="get" action="{% url 'movies:movie_list' %}" role="search">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="search" name="q" placeholder="Search movies and actors…" autocomplete="off" aria-label="Search" data-search-input data-endpoint="{% url 'main:search' %}">
+      <kbd>Esc</kbd>
+    </form>
+    <div class="palette-results" data-search-results role="listbox"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></div>
+  </dialog>
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <div class="lb-top">
+      <span class="lb-title" data-lb-title></span>
+      <span class="lb-count" data-lb-count></span>
+      <button class="modal-close" type="button" data-lb-close aria-label="Close">×</button>
+    </div>
+    <div class="lb-stage">
+      <button class="lb-nav prev" type="button" data-lb-prev aria-label="Previous photo">‹</button>
+      <img src="" alt="" data-lb-image>
+      <button class="lb-nav next" type="button" data-lb-next aria-label="Next photo">›</button>
+    </div>
+    <div class="lb-thumbs" data-lb-thumbs></div>
+  </dialog>
+</body>
+</html>
