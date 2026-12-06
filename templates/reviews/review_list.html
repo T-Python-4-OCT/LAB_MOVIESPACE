@@ -5,12 +5,7 @@
         <h2>Latest reviews</h2>
         <section class="reviews-list">
             {% for review in reviews %}
-                <article class="review-card">
-                    <h3><a href="{% url 'movies:detail' review.movie.pk %}">{{ review.movie.title }}</a></h3>
-                    <p class="review-score">★ {{ review.score }}/5</p>
-                    <p>{{ review.text }}</p>
-                    <small>{{ review.created_at|date:"M j, Y" }}</small>
-                </article>
+                {% include 'partials/review_card.html' with review=review %}
             {% empty %}
                 <p>No reviews have been submitted yet.</p>
             {% endfor %}

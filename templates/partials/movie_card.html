@@ -1,0 +1,12 @@
+{% load static %}
+<a class="movie-card" href="{% url 'movies:detail' movie.pk %}">
+    {% if movie.image_url %}
+        <img src="{{ movie.image_url }}" alt="{{ movie.title }} poster" onerror="this.onerror=null;this.src='{% static 'images/poster-placeholder.svg' %}';">
+    {% else %}
+        <div class="poster-placeholder">{{ placeholder_text }}</div>
+    {% endif %}
+    <h3>{{ movie.title }}</h3>
+    <p>{{ movie.release_year }} · {{ movie.category }}</p>
+    <p>Age rating: {{ movie.age_rating }}</p>
+    <span class="card-link">View film →</span>
+</a>

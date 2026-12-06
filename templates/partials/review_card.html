@@ -1,0 +1,6 @@
+<article class="review-card">
+    <h3><a href="{% url 'movies:detail' review.movie.pk %}">{{ review.movie.title }}</a></h3>
+    <p class="review-score">★ {{ review.score }}/5</p>
+    <p>{{ review.text }}</p>
+    <small>{{ review.created_at|date:"M j, Y" }}</small>
+</article>

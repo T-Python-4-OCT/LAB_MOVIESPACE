@@ -1,0 +1,9 @@
+{% load static %}
+<a class="actor-card" href="{% url 'actors:detail' actor.pk %}">
+    {% if actor.image_url %}
+        <img src="{{ actor.image_url }}" alt="{{ actor.name }}" onerror="this.onerror=null;this.src='{% static 'images/avatar-placeholder.svg' %}';">
+    {% else %}
+        <div class="actor-placeholder">{{ actor.name|first }}</div>
+    {% endif %}
+    <span><strong>{{ actor.name }}</strong><small>{{ film_count }} film{{ film_count|pluralize }}</small></span>
+</a>

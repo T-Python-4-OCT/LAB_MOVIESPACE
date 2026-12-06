@@ -25,13 +25,7 @@
         </form>
         <section class="movie-grid">
             {% for movie in movies %}
-                <a class="movie-card" href="{% url 'movies:detail' movie.pk %}">
-                    {% if movie.image_url %}<img src="{{ movie.image_url }}" alt="{{ movie.title }} poster" onerror="this.onerror=null;this.src='{% static 'images/poster-placeholder.svg' %}';">{% else %}<div class="poster-placeholder">No poster</div>{% endif %}
-                    <h3>{{ movie.title }}</h3>
-                    <p>{{ movie.release_year }} · {{ movie.category }}</p>
-                    <p>Age rating: {{ movie.age_rating }}</p>
-                    <span class="card-link">View film →</span>
-                </a>
+                {% include 'partials/movie_card.html' with movie=movie placeholder_text="No poster" %}
             {% empty %}<p class="empty-message">No movies match your search and filters.</p>{% endfor %}
         </section>
 {% endblock %}
