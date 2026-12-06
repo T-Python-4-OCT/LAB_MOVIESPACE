@@ -1,13 +1,28 @@
-<div>
 
-    <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}" width="200">
+<article class="movie-card">
 
-    <h3>{{ movie.title }}</h3>
+    <a href="{% url 'movie_detail' movie.id %}" class="movie-image-link">
+        <img
+            src="{{ movie.featured_image.url }}"
+            alt="{{ movie.title }}"
+            class="movie-image"
+        >
+    </a>
 
-    <p>{{ movie.release_year }}</p>
+    <div class="movie-card-info">
 
-    <p>{{ movie.category }}</p>
+        <h3>
+            <a href="{% url 'movie_detail' movie.id %}">
+                {{ movie.title }}
+            </a>
+        </h3>
 
-    <p>{{ movie.age_rating }}</p>
+        <div class="movie-meta">
+            <span>{{ movie.release_year }}</span>
+            <span>{{ movie.category }}</span>
+            <span>{{ movie.age_rating }}</span>
+        </div>
 
-</div>
+    </div>
+
+</article>

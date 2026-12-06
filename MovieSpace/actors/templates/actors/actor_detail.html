@@ -1,39 +1,75 @@
+
 {% extends 'main/base.html' %}
 
 {% block title %}{{ actor.name }} | MovieSpace{% endblock %}
 
 {% block content %}
 
-<h1>{{ actor.name }}</h1>
+<section class="home-section">
 
-<img src="{{ actor.avatar.url }}" alt="{{ actor.name }}" width="250">
+    <div class="section-heading">
+        <div>
+            <p class="section-label">ACTOR PROFILE</p>
+            <h1>{{ actor.name }}</h1>
+        </div>
 
-<h2>Biography</h2>
+        <div>
+            <a href="{% url 'edit_actor' actor.id %}" class="btn-primary">
+                Edit Actor
+            </a>
 
-<p>{{ actor.bio }}</p>
-
-<a href="{% url 'all_actors' %}">Back to Actors</a>
-<h2>Movies</h2>
-
-{% for movie in movies %}
-
-    <div>
-        <img
-            src="{{ movie.featured_image.url }}"
-            alt="{{ movie.title }}"
-            width="200"
-        >
-
-        <h3>{{ movie.title }}</h3>
-
-        <p>{{ movie.release_year }}</p>
-        <p>{{ movie.category }}</p>
+            <a href="{% url 'delete_actor' actor.id %}" class="btn-secondary">
+                Delete Actor
+            </a>
+        </div>
     </div>
 
-{% empty %}
+    <div class="actor-profile">
+        <img
+            src="{{ actor.avatar.url }}"
+            alt="{{ actor.name }}"
+            class="actor-profile-image"
+        >
 
-    <p>This actor has no movies yet.</p>
+        <div class="actor-profile-info">
+            <h2>Biography</h2>
+            <p>{{ actor.bio }}</p>
 
-{% endfor %}
+            <a href="{% url 'all_actors' %}" class="btn-secondary">
+                Back to Actors
+            </a>
+        </div>
+    </div>
+
+</section>
+
+
+<section class="home-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-label">FILMOGRAPHY</p>
+            <h2>Movies</h2>
+            <p class="section-description">
+                Movies featuring {{ actor.name }}
+            </p>
+        </div>
+    </div>
+
+    <div class="movie-grid">
+
+        {% for movie in movies %}
+
+            {% include 'main/partials/movie_card.html' %}
+
+        {% empty %}
+
+            <p>This actor has no movies yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
 
 {% endblock %}

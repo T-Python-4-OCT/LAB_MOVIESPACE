@@ -1,0 +1,27 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Delete Gallery Image | MovieSpace{% endblock %}
+
+{% block content %}
+
+<h1>Delete Gallery Image</h1>
+
+<p>Are you sure you want to delete this image?</p>
+
+<img
+    src="{{ image.image.url }}"
+    alt="{{ movie.title }}"
+    width="200"
+>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <button type="submit">Yes, Delete</button>
+</form>
+
+<a href="{% url 'movie_detail' movie.id %}">
+    Cancel
+</a>
+
+{% endblock %}

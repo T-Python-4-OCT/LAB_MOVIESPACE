@@ -1,0 +1,212 @@
+
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}{{ movie.title }} | MovieSpace{% endblock %}
+
+{% block content %}
+
+<!-- Movie Header -->
+<section class="home-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-label">MOVIE DETAILS</p>
+            <h1>{{ movie.title }}</h1>
+        </div>
+
+        <div class="movie-actions">
+            <a href="{% url 'edit_movie' movie.id %}" class="btn-primary">
+                Edit Movie
+            </a>
+
+            <a href="{% url 'delete_movie' movie.id %}" class="btn-secondary">
+                Delete Movie
+            </a>
+        </div>
+    </div>
+
+    <div class="movie-details-layout">
+
+        <img
+            src="{{ movie.featured_image.url }}"
+            alt="{{ movie.title }}"
+            class="movie-details-image"
+        >
+
+        <div class="movie-details-info">
+
+            <h2>Movie Information</h2>
+
+            <p>{{ movie.description }}</p>
+
+            <div class="movie-information-list">
+                <p><strong>Release Year:</strong> {{ movie.release_year }}</p>
+                <p><strong>Category:</strong> {{ movie.category }}</p>
+                <p><strong>Age Rating:</strong> {{ movie.age_rating }}</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Movie Cast -->
+<section class="home-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-label">THE CAST</p>
+            <h2>Actors</h2>
+            <p class="section-description">
+                Meet the actors in {{ movie.title }}
+            </p>
+        </div>
+    </div>
+
+    <div class="actor-grid">
+
+        {% for actor in movie.cast.all %}
+
+            {% include 'main/partials/actor_card.html' %}
+
+        {% empty %}
+
+            <p>No actors available for this movie.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- Movie Gallery -->
+<section class="home-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-label">PHOTO COLLECTION</p>
+            <h2>Movie Gallery</h2>
+            <p class="section-description">
+                Explore more pictures from {{ movie.title }}.
+            </p>
+        </div>
+
+        <a href="{% url 'add_movie_image' movie.id %}" class="btn-primary">
+            + Add Image
+        </a>
+    </div>
+
+    <div class="gallery-slider">
+
+        <div class="gallery-track">
+
+            {% for image in movie.gallery.all %}
+
+                <div class="gallery-card">
+
+                    <img
+                        src="{{ image.image.url }}"
+                        alt="{{ movie.title }}"
+                    >
+
+                    <a
+                        href="{% url 'delete_movie_image' movie.id image.id %}"
+                        class="gallery-delete"
+                    >
+                        Delete Image
+                    </a>
+
+                </div>
+
+            {% empty %}
+
+                <p>No gallery images available.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Write a Review -->
+<section class="home-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-label">SHARE YOUR OPINION</p>
+            <h2>Write a Review</h2>
+        </div>
+    </div>
+
+    <div class="review-form-container">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn-primary">
+                Submit Review
+            </button>
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- Movie Reviews -->
+<section class="home-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-label">WHAT PEOPLE THINK</p>
+            <h2>Movie Reviews</h2>
+        </div>
+    </div>
+
+    <div class="movie-reviews">
+
+        {% for review in reviews %}
+
+            <div class="review-card">
+
+                <p>{{ review.text }}</p>
+
+                <div class="review-card-footer">
+                    <span>Rating: {{ review.score }}/5</span>
+                    <span>{{ review.created_at }}</span>
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p>
+                No reviews yet. Be the first to review this movie!
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<div class="back-link">
+    <a href="{% url 'all_movies' %}" class="btn-secondary">
+        ← Back to Movies
+    </a>
+</div>
+
+
+<script src="{% static 'movies/js/gallery.js' %}"></script>
+
+{% endblock %}

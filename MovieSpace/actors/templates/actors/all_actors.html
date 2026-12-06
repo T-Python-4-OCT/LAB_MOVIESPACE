@@ -1,40 +1,57 @@
+
 {% extends 'main/base.html' %}
 
 {% block title %}All Actors | MovieSpace{% endblock %}
 
 {% block content %}
 
-<h1>All Actors</h1>
+<section class="page-hero">
+    <p class="section-label">MEET THE STARS</p>
+    <h1>All Actors</h1>
+    <p>Discover talented actors and explore their movie collections.</p>
+</section>
 
-<p>Explore our actors collection.</p>
+<section class="home-section">
 
-<a href="{% url 'add_actor' %}">Add New Actor</a>
+    <div class="section-heading">
+        <div>
+            <p class="section-label">PEOPLE DATABASE</p>
+            <h2>Actors Collection</h2>
+        </div>
 
-<form method="GET">
+        <a href="{% url 'add_actor' %}" class="btn-primary">
+            + Add New Actor
+        </a>
+    </div>
 
-    <input
-        type="text"
-        name="search"
-        placeholder="Search actors..."
-        value="{{ search|default:'' }}"
-    >
+    <form method="GET" class="filter-form">
 
-    <button type="submit">Search</button>
+        <input
+            type="text"
+            name="search"
+            placeholder="Search actors..."
+            value="{{ search|default:'' }}"
+        >
 
-    <a href="{% url 'all_actors' %}">Reset</a>
+        <button type="submit">Search</button>
 
-</form>
+        <a href="{% url 'all_actors' %}" class="reset-link">Reset</a>
 
-<h2>Actors Collection</h2>
+    </form>
 
-{% for actor in actors %}
+    <div class="actor-grid">
 
-    {% include 'main/partials/actor_card.html' %}
+        {% for actor in actors %}
+            {% include 'main/partials/actor_card.html' %}
+        {% empty %}
+            <div class="empty-state">
+                <h3>No Actors Found</h3>
+                <p>Try another search or add a new actor.</p>
+            </div>
+        {% endfor %}
 
-{% empty %}
+    </div>
 
-    <p>No actors found.</p>
-
-{% endfor %}
+</section>
 
 {% endblock %}
