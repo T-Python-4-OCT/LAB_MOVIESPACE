@@ -1,0 +1,40 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Actors | MovieSpace{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="section-header">
+        <h1 class="section-title">All Actors</h1>
+        <a href="{% url 'actors:actor_create' %}" class="btn btn-primary">+ Add Actor</a>
+    </div>
+
+    <form method="get" class="search-form">
+        <div class="search-field">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" name="q" value="{{ query }}" placeholder="Search actors by name...">
+            <span class="search-kbd">/</span>
+            <button type="button" class="search-clear" aria-label="Clear search">✕</button>
+        </div>
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    <p class="results-info">
+        <span><strong>{{ actors|length }}</strong> actor{{ actors|length|pluralize }} {% if query %}found{% else %}on MovieSpace{% endif %}</span>
+    </p>
+
+    <div class="headshot-wall">
+        {% for actor in actors %}
+            {% include 'actors/_headshot.html' %}
+        {% empty %}
+            <p class="empty">
+                {% if query %}
+                    No actors found matching "{{ query }}".
+                {% else %}
+                    No actors yet. Add the first one!
+                {% endif %}
+            </p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

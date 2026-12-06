@@ -220,3 +220,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# MovieSpace
+venv/
+__pycache__/
+*.pyc
+db.sqlite3
+media/
+.idea/
+seed_images/
+sample_gallery/

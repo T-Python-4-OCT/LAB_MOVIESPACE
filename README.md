@@ -1,4 +1,172 @@
-# LAB_MOVIEWSPACE
+# 🎬 MovieSpace
+
+An IMDb-inspired movie website built with **Django** (MVT pattern, function-based views).
+Visitors can discover movies, explore their casts, write reviews, and manage movies and actors — no login required.
+
+> Tuwaiq Academy Bootcamp — Lab: `LAB_MOVIESPACE`
+
+![Home page](docs/screenshots/home.jpg)
+
+---
+
+## ✨ Features
+
+| Area | What it does |
+|---|---|
+| **Home** | Top rated movies (by average review score), top actors (by number of movies), and the latest reviews |
+| **All Movies** | Title search + **Category** and **Age rating** filters that work alone or together, a results count, and a **Reset** button |
+| **All Actors** | Name search (partial, case-insensitive) with a friendly "no results" message |
+| **Movie Details** | Featured image, info, average rating, cast with avatars, gallery, reviews, and a review form |
+| **Actor Details** | Avatar, bio, and links to the actor's movies |
+| **Manage** | Add, edit and delete movies and actors, with a confirmation page before deleting |
+| **Images** | Featured image per movie, a multi-image gallery (add/remove on Edit Movie), and an avatar per actor |
+| **Reviews** | Score from 1 to 5 (clickable stars) and text, newest first |
+| **Messages** | Success notifications after adding, editing or deleting (Django messages framework) |
+| **Clean storage** | Image files are removed from `media/` when an item is deleted or its image is replaced |
+
+### Interface: "Picture Palace"
+The design is built around an old movie theater instead of a generic dark template:
+velvet-curtain background, brass details, a **bulb-lit marquee** on the home page that spells each
+top-rated title in changeable letter tiles, movies shown as **paper tickets** with a tear-off stub,
+and actors shown as **signed headshots** on a lobby wall. Forms are printed on ticket paper.
+Fonts (Big Shoulders Display and Instrument Sans, SIL Open Font License) are bundled in `main/static/main/fonts/`,
+so the site needs no external requests. Plain CSS and JavaScript, no libraries.
+
+---
+
+## 🗂️ Models & Relationships
+
+```mermaid
+erDiagram
+    MOVIE }o--o{ ACTOR : "cast (ManyToMany)"
+    MOVIE ||--o{ REVIEW : "reviews (ForeignKey, CASCADE)"
+    MOVIE ||--o{ MOVIEIMAGE : "images (ForeignKey, CASCADE)"
+
+    MOVIE {
+        CharField title
+        TextField description
+        PositiveSmallIntegerField release_year
+        CharField category "choices"
+        CharField age_rating "choices"
+        ImageField featured_image
+    }
+    ACTOR {
+        CharField name
+        TextField bio
+        ImageField avatar
+    }
+    REVIEW {
+        TextField text
+        PositiveSmallIntegerField score "1-5"
+        DateTimeField created_at "auto_now_add"
+    }
+    MOVIEIMAGE {
+        ImageField image
+    }
+```
+
+| Relationship | Type | Used as |
+|---|---|---|
+| Movie ↔ Actor | `ManyToManyField` (`related_name='movies'`) | `movie.cast.all()` and `actor.movies.all()` |
+| Review → Movie | `ForeignKey`, `on_delete=CASCADE` (`related_name='reviews'`) | `movie.reviews.all()` |
+| MovieImage → Movie | `ForeignKey`, `on_delete=CASCADE` (`related_name='images'`) | `movie.images.all()` |
+
+---
+
+## 🧭 Pages & URLs
+
+| Page | URL |
+|---|---|
+| Home | `/` |
+| All Movies | `/movies/` |
+| Movie Details | `/movies/<id>/` |
+| Add / Edit / Delete Movie | `/movies/add/` · `/movies/<id>/edit/` · `/movies/<id>/delete/` |
+| Gallery add / remove | `/movies/<id>/gallery/add/` · `/movies/gallery/<image_id>/delete/` |
+| All Actors | `/actors/` |
+| Actor Details | `/actors/<id>/` |
+| Add / Edit / Delete Actor | `/actors/add/` · `/actors/<id>/edit/` · `/actors/<id>/delete/` |
+
+---
+
+## 📁 Project Structure
+
+```
+LAB_MOVIEWSPACE/
+├── moviespace/          # Project settings and main urls.py (MEDIA_URL / MEDIA_ROOT)
+├── main/                # Home page, base.html, CSS and JavaScript
+│   ├── templates/main/  # base.html, home.html
+│   └── static/main/     # css/style.css, js/main.js
+├── movies/              # Movie, Review, MovieImage — list, detail, forms, gallery
+│   └── templates/movies/
+├── actors/              # Actor — list, detail, forms
+│   └── templates/actors/
+├── docs/screenshots/    # Images used in this README
+├── seed_data.py         # Optional: adds sample actors, movies and reviews
+└── requirements.txt
+```
+
+---
+
+## 🚀 Getting Started (Git Bash)
+
+```bash
+git clone https://github.com/muathhhh/LAB_MOVIESPACE.git
+cd LAB_MOVIESPACE
+
+python -m venv venv
+source venv/Scripts/activate
+pip install -r requirements.txt
+
+python manage.py migrate
+python manage.py runserver
+```
+
+Open <http://127.0.0.1:8000/>.
+
+### Optional: sample data
+```bash
+python seed_data.py
+```
+Adds 12 actors, 10 movies and 6 reviews. Put your own images in `seed_images/actors/` and
+`seed_images/movies/` (file names like `tom_hardy.jpg`, `the_dark_knight.jpg`); missing images get a generated placeholder.
+
+### Run the tests
+```bash
+python manage.py test
+```
+24 automated tests cover search and filters, movie and actor create / edit / delete, reviews, the gallery,
+cascade deletes, and the home page rankings.
+
+---
+
+## 📸 Screenshots
+
+| All Movies (search + filters) | Movie Details |
+|---|---|
+| ![All Movies](docs/screenshots/movies.jpg) | ![Movie Details](docs/screenshots/movie-detail.jpg) |
+
+| All Actors | Actor Details |
+|---|---|
+| ![All Actors](docs/screenshots/actors.jpg) | ![Actor Details](docs/screenshots/actor-detail.jpg) |
+
+| Edit Movie (cast selection) |
+|---|
+| ![Edit Movie](docs/screenshots/edit-movie.jpg) |
+
+---
+
+## 🛠️ Tech Stack
+
+- Python · Django
+- Pillow (`ImageField` uploads)
+- SQLite
+- HTML templates with inheritance (`base.html` + `{% block content %}`)
+- Plain CSS and JavaScript
+
+---
+
+<details>
+<summary><strong>📋 Original lab requirements</strong></summary>
 
 # Build a Movie Website named "MovieSpace"
 
@@ -124,3 +292,5 @@ Use **template inheritance** so every page, including forms and delete confirmat
 4. Post a review and check that it appears on the right movie page and under **Latest reviews** on the home page.
 5. Upload two gallery images on **Edit Movie**. Check that both appear on **Movie Details**, then remove one and check the gallery again.
 6. Edit and delete a sample movie and actor. Check that the navigation and footer are visible throughout.
+
+</details>
