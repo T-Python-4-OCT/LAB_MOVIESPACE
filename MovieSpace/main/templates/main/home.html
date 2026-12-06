@@ -1,0 +1,74 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+
+<section class="hero">
+    <h1 class="hero-title">Welcome to MovieSpace</h1>
+    <p class="hero-text">Discover movies, meet their casts, and share your reviews.</p>
+    <div class="hero-actions">
+        <a href="{% url 'movies:all_movies_view' %}" class="btn">Browse movies</a>
+        <a href="{% url 'actors:all_actors_view' %}" class="btn btn-outline">Browse actors</a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-head">
+        <h2 class="section-title">Top Rated</h2>
+        <a href="{% url 'movies:all_movies_view' %}" class="see-all">See all movies</a>
+    </div>
+    <div class="movies-grid">
+        {% for movie in top_rated_movies %}
+            {% include 'movies/movie_card.html' %}
+        {% empty %}
+            <p class="empty">No rated movies yet. Write the first review.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-head">
+        <h2 class="section-title">Latest Movies</h2>
+        <a href="{% url 'movies:all_movies_view' %}" class="see-all">See all movies</a>
+    </div>
+    <div class="movies-grid">
+        {% for movie in latest_movies %}
+            {% include 'movies/movie_card.html' %}
+        {% empty %}
+            <p class="empty">No movies yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-head">
+        <h2 class="section-title">Top Actors</h2>
+        <a href="{% url 'actors:all_actors_view' %}" class="see-all">See all actors</a>
+    </div>
+    <div class="actors-grid">
+        {% for actor in top_actors %}
+            {% include 'actors/actor_card.html' %}
+        {% empty %}
+            <p class="empty">No actors yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">Latest Reviews</h2>
+    <div class="latest-reviews">
+        {% for review in latest_reviews %}
+            <article class="review">
+                <div class="review-head">
+                    <a href="{% url 'movies:movie_detail_view' review.movie.id %}" class="review-movie">{{ review.movie.title }}</a>
+                    {% include 'movies/stars.html' with score=review.score %}
+                </div>
+                <p class="review-text">{{ review.text|truncatewords:30 }}</p>
+                <time class="muted review-date" datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:"M j, Y" }}</time>
+            </article>
+        {% empty %}
+            <p class="empty">No reviews yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

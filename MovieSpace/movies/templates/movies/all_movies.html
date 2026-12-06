@@ -1,0 +1,47 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Movies | MovieSpace{% endblock %}
+
+{% block content %}
+
+<div class="page-head">
+    <h1 class="page-title">All Movies</h1>
+    <a href="{% url 'movies:add_movie_view' %}" class="btn">Add Movie</a>
+</div>
+
+<form method="get" class="filter-bar">
+    <input type="search" name="q" value="{{ query }}" placeholder="Search movies by title">
+
+    <select name="category" aria-label="Category">
+        <option value="">All categories</option>
+        {% for value, label in categories %}
+            <option value="{{ value }}" {% if category == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+
+    <select name="age_rating" aria-label="Age rating">
+        <option value="">All age ratings</option>
+        {% for value, label in age_ratings %}
+            <option value="{{ value }}" {% if age_rating == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit" class="btn">Search</button>
+    <a href="{% url 'movies:all_movies_view' %}" class="btn btn-outline">Reset</a>
+</form>
+
+<div class="movies-grid">
+    {% for movie in movies %}
+        {% include 'movies/movie_card.html' %}
+    {% empty %}
+        <p class="empty">
+            {% if query or category or age_rating %}
+                No movies match your search. Try other filters or press Reset.
+            {% else %}
+                No movies yet. Add the first one.
+            {% endif %}
+        </p>
+    {% endfor %}
+</div>
+
+{% endblock %}

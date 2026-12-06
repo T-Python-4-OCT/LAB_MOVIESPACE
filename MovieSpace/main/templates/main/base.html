@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MovieSpace{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/main.js' %}" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="{% url 'main:home_view' %}" class="logo">MovieSpace</a>
+            <nav class="nav-links">
+                <a href="{% url 'main:home_view' %}" class="nav-link {% if request.resolver_match.app_name == 'main' %}active{% endif %}">Home</a>
+                <a href="{% url 'movies:all_movies_view' %}" class="nav-link {% if request.resolver_match.app_name == 'movies' %}active{% endif %}">Movies</a>
+                <a href="{% url 'actors:all_actors_view' %}" class="nav-link {% if request.resolver_match.app_name == 'actors' %}active{% endif %}">Actors</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a href="{% url 'main:home_view' %}" class="footer-logo">MovieSpace</a>
+            <div class="footer-text">
+                <p>Discover movies, meet their casts, and share your reviews.</p>
+                <p class="footer-credit">Editor: Mohammed Alnsafi</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
