@@ -4,6 +4,8 @@ from .models import Movie, Review, MovieImage
 
 from MovieSpace.actors.models import Actor
 
+from django.db.models import Q
+
 
 # All Movies
 def all_movies(request):
@@ -15,7 +17,10 @@ def all_movies(request):
     age_rating = request.GET.get('age_rating', '')
 
     if search:
-        movies = movies.filter(title__icontains=search)
+        movies = movies.filter(
+            Q(title__icontains=search) |
+            Q(cast__name__icontains=search)
+        ).distinct()
 
     if category:
         movies = movies.filter(category=category)

@@ -2464,3 +2464,343 @@ footer {
     }
 
 }
+/* =====================================
+   Home Actors - Horizontal Slider
+===================================== */
+
+/* Actors Container */
+
+.home-actors-panel .home-actors-grid {
+
+    display: flex;
+    flex-wrap: nowrap;
+
+    align-items: stretch;
+    justify-content: flex-start;
+
+    gap: 35px;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 10px 15px 25px;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+
+    overscroll-behavior-x: contain;
+
+    scrollbar-width: thin;
+    scrollbar-color: #f5c518 #171d2b;
+
+    anchor-name: --actors-slider;
+}
+
+
+/* Each Actor */
+
+.home-actors-panel .home-actor-item {
+
+    flex: 0 0 250px;
+
+    width: 250px;
+    min-width: 250px;
+
+    text-align: center;
+
+    scroll-snap-align: start;
+}
+
+
+/* =====================================
+   Slider Navigation Buttons
+===================================== */
+
+.home-actors-grid::scroll-button(*) {
+
+    position: absolute;
+    position-anchor: --actors-slider;
+
+    align-self: anchor-center;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid #f5c518;
+    border-radius: 50%;
+
+    background: #171d2b;
+    color: #f5c518;
+
+    font-size: 24px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+
+/* Left Arrow */
+
+.home-actors-grid::scroll-button(left) {
+
+    content: "‹";
+
+    right: calc(anchor(left) - 48px);
+}
+
+
+/* Right Arrow */
+
+.home-actors-grid::scroll-button(right) {
+
+    content: "›";
+
+    left: calc(anchor(right) - 48px);
+}
+
+
+/* Hover */
+
+.home-actors-grid::scroll-button(*):hover {
+
+    background: #f5c518;
+    color: #10141f;
+}
+
+
+/* Disabled Arrow */
+
+.home-actors-grid::scroll-button(*):disabled {
+
+    opacity: 0.25;
+    cursor: default;
+}
+
+
+/* =====================================
+   Mobile Responsive
+===================================== */
+
+@media (max-width: 768px) {
+
+    .home-actors-panel .home-actors-grid {
+
+        gap: 15px;
+        padding: 10px 10px 20px;
+    }
+
+    .home-actors-panel .home-actor-item {
+
+        flex: 0 0 170px;
+
+        width: 170px;
+        min-width: 170px;
+    }
+
+}
+/* =====================================
+   Latest Movies - Horizontal Carousel
+===================================== */
+
+/* Force movies into one horizontal row */
+
+.home-latest-panel .home-latest-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+
+    grid-template-columns: none !important;
+
+    gap: 18px !important;
+
+    width: 100%;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+
+    padding: 15px 10px 25px;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+
+    scrollbar-width: thin;
+    scrollbar-color: #514725 transparent;
+}
+
+
+/* Movie Cards */
+
+.home-latest-panel .home-latest-grid .home-poster-card {
+    flex: 0 0 220px !important;
+
+    width: 220px !important;
+    min-width: 220px !important;
+
+    height: 330px !important;
+
+    grid-column: auto !important;
+
+    border-radius: 16px;
+    overflow: hidden;
+
+    scroll-snap-align: start;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* Poster Images */
+
+.home-latest-panel .home-poster-card > img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+
+/* Soft Hover */
+
+.home-latest-panel .home-poster-card:hover {
+    transform: translateY(-3px);
+
+    border-color: rgba(245, 197, 24, 0.3);
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .home-latest-panel .home-latest-grid {
+        gap: 14px !important;
+    }
+
+    .home-latest-panel .home-latest-grid .home-poster-card {
+        flex: 0 0 160px !important;
+
+        width: 160px !important;
+        min-width: 160px !important;
+
+        height: 240px !important;
+    }
+}
+/* =====================================
+   Latest Movies - Elegant Navigation
+===================================== */
+
+.home-latest-panel .home-latest-grid {
+    anchor-name: --movies-carousel;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+}
+
+/* Soft Navigation Buttons */
+
+.home-latest-panel .home-latest-grid::scroll-button(*) {
+    position: absolute;
+    position-anchor: --movies-carousel;
+
+    align-self: anchor-center;
+
+    z-index: 20;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(245, 197, 24, 0.35);
+
+    background: rgba(18, 23, 34, 0.88);
+
+    backdrop-filter: blur(12px);
+
+    color: #f5c518;
+
+    font-size: 26px;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        opacity 0.25s ease;
+}
+
+/* Left Arrow */
+
+.home-latest-panel .home-latest-grid::scroll-button(left) {
+    content: "‹";
+    right: calc(anchor(left) - 50px);
+}
+
+/* Right Arrow */
+
+.home-latest-panel .home-latest-grid::scroll-button(right) {
+    content: "›";
+    left: calc(anchor(right) - 50px);
+}
+
+/* Hover Effect */
+
+.home-latest-panel .home-latest-grid::scroll-button(*):hover {
+    background: #f5c518;
+    color: #111722;
+    border-color: #f5c518;
+}
+
+/* Hide Disabled Arrows */
+
+.home-latest-panel .home-latest-grid::scroll-button(*):disabled {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Keyboard Focus */
+
+.home-latest-panel .home-latest-grid::scroll-button(*):focus-visible {
+    outline: 2px solid #f5c518;
+    outline-offset: 3px;
+}
+
+/* Hide Scrollbar Only When Arrows Are Supported */
+
+@supports selector(::scroll-button(left)) {
+
+    .home-latest-panel .home-latest-grid {
+        scrollbar-width: none;
+    }
+
+    .home-latest-panel .home-latest-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-latest-panel .home-latest-grid {
+        scroll-behavior: auto;
+    }
+
+}
