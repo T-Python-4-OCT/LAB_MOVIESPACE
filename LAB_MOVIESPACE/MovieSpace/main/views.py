@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from django.db.models import Count, Avg
+from django.db.models import Count, Avg, Q
 
 from MovieSpace.movies.models import Movie, Review
 from MovieSpace.actors.models import Actor
@@ -8,14 +8,47 @@ from MovieSpace.actors.models import Actor
 # Home Page
 def home(request):
 
-    # Latest Movies with Average Rating
-    movies = Movie.objects.annotate(
+    # =====================================
+    # Search Movies and Actors
+    # =====================================
+
+    search = request.GET.get('search', '').strip()
+
+
+    # =====================================
+    # Hero Posters
+    # =====================================
+
+    # Always show the latest 3 movies
+    hero_movies = Movie.objects.order_by('-id')[:3]
+
+
+    # =====================================
+    # Latest Movies
+    # =====================================
+
+    movies_queryset = Movie.objects.all()
+
+    # Search by Movie Title or Actor Name
+    if search:
+
+        movies_queryset = movies_queryset.filter(
+            Q(title__icontains=search) |
+            Q(cast__name__icontains=search)
+        ).distinct()
+
+
+    # Movie Average Rating
+    movies = movies_queryset.annotate(
         average_rating=Avg('reviews__score'),
-        ratings_count=Count('reviews')
+        ratings_count=Count('reviews', distinct=True)
     ).order_by('-id')[:12]
 
 
-    # All Actors Ordered by Number of Movies
+    # =====================================
+    # All Actors
+    # =====================================
+
     actors = Actor.objects.annotate(
         movies_count=Count('movies', distinct=True)
     ).order_by(
@@ -23,14 +56,30 @@ def home(request):
     )
 
 
+    # =====================================
     # Latest Reviews
+    # =====================================
+
     latest_reviews = Review.objects.select_related(
         'movie'
     ).order_by('-created_at')[:4]
 
 
-    return render(request, 'main/home.html', {
+    # =====================================
+    # Context
+    # =====================================
+
+    context = {
         'movies': movies,
+        'hero_movies': hero_movies,
         'actors': actors,
-        'latest_reviews': latest_reviews
-    })
+        'latest_reviews': latest_reviews,
+        'search': search,
+    }
+
+
+    return render(
+        request,
+        'main/home.html',
+        context
+    )

@@ -2804,3 +2804,320 @@ footer {
     }
 
 }
+/* =====================================
+   MovieSpace - Home Search
+===================================== */
+
+.home-search-wrapper {
+    width: 100%;
+    max-width: 520px;
+    margin-top: 30px;
+}
+
+/* Search Container */
+
+.home-search-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 56px;
+
+    padding: 6px 7px 6px 18px;
+
+    background: rgba(24, 30, 44, 0.9);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Focus Effect */
+
+.home-search-form:focus-within {
+    border-color: rgba(245, 197, 24, 0.55);
+
+    box-shadow:
+        0 0 0 3px rgba(245, 197, 24, 0.06);
+}
+
+/* Search Icon */
+
+.home-search-icon {
+    color: #f5c518;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+/* Input */
+
+.home-search-form input {
+    flex: 1;
+    min-width: 0;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: #ffffff;
+    font-size: 14px;
+
+    box-shadow: none;
+}
+
+.home-search-form input::placeholder {
+    color: #929aaa;
+}
+
+/* Search Button */
+
+.home-search-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    flex-shrink: 0;
+
+    min-height: 42px;
+    padding: 0 18px;
+
+    background: #f5c518;
+    color: #151a25;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.home-search-btn:hover {
+    background: #ffda45;
+    transform: translateY(-1px);
+}
+
+.home-search-btn:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+/* Hint */
+
+.home-search-hint {
+    margin-top: 12px;
+    margin-bottom: 0;
+
+    color: #929aaa;
+    font-size: 12px;
+}
+
+/* Mobile */
+
+@media (max-width: 576px) {
+
+    .home-search-wrapper {
+        margin-top: 24px;
+    }
+
+    .home-search-form {
+        gap: 9px;
+        padding-left: 12px;
+    }
+
+    .home-search-btn {
+        padding: 0 12px;
+        font-size: 12px;
+    }
+
+    .home-search-form input {
+        font-size: 13px;
+    }
+}
+/* =====================================
+   Latest Movies - Elegant Search
+===================================== */
+
+/* Heading Layout */
+
+.home-latest-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Section Title */
+
+.home-latest-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    flex-shrink: 0;
+}
+
+/* =====================================
+   Search Container
+===================================== */
+
+.home-movies-search {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    flex: 1 1 260px;
+
+    max-width: 420px;
+    min-height: 44px;
+
+    margin: 0 auto;
+
+    padding: 5px 6px 5px 16px;
+
+    background: rgba(15, 20, 30, 0.6);
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 50px;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Focus */
+
+.home-movies-search:focus-within {
+    border-color: rgba(245, 197, 24, 0.5);
+
+    box-shadow:
+        0 0 0 3px rgba(245, 197, 24, 0.05);
+}
+
+/* Search Icon */
+
+.home-movies-search > i {
+    color: #f5c518;
+
+    font-size: 16px;
+
+    flex-shrink: 0;
+}
+
+/* Input */
+
+.home-movies-search input {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    box-shadow: none;
+
+    color: #ffffff;
+
+    font-size: 13px;
+}
+
+.home-movies-search input::placeholder {
+    color: #929aaa;
+}
+
+/* Remove Native Search Decorations */
+
+.home-movies-search input::-webkit-search-cancel-button {
+    display: none;
+}
+
+/* =====================================
+   Search Button
+===================================== */
+
+.home-movies-search button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(245, 197, 24, 0.12);
+
+    color: #f5c518;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+.home-movies-search button:hover {
+    background: #f5c518;
+    color: #10141f;
+}
+
+/* Clear Button */
+
+.home-movies-clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #929aaa;
+
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.home-movies-clear:hover {
+    color: #ffffff;
+}
+
+/* =====================================
+   Responsive
+===================================== */
+
+@media (max-width: 850px) {
+
+    .home-latest-heading {
+        gap: 15px;
+    }
+
+    .home-latest-heading .home-movies-search {
+        order: 3;
+
+        flex: 1 0 100%;
+
+        max-width: 100%;
+
+        margin: 0;
+    }
+
+    .home-latest-heading .home-view-all {
+        margin-left: auto;
+    }
+
+}

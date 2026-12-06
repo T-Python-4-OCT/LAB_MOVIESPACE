@@ -44,8 +44,8 @@
 
             </div>
 
-        </div>
 
+        </div>
 
         <!-- ========================= -->
         <!-- Animated Movie Posters    -->
@@ -53,7 +53,7 @@
 
         <div class="hero-posters">
 
-            {% for movie in movies|slice:":3" %}
+            {% for movie in hero_movies %}
 
                 {% if movie.featured_image %}
 
@@ -83,7 +83,7 @@
 <!-- Latest Movies             -->
 <!-- ========================= -->
 
-<section class="container home-latest-section">
+<section class="container home-latest-section" id="latest-movies">
 
     <div class="home-latest-panel">
 
@@ -98,6 +98,38 @@
                 <h2>Latest Movies</h2>
 
             </div>
+
+            <!-- Search movies or their actors without leaving Home -->
+            <form action="{% url 'home' %}#latest-movies"
+                  method="GET"
+                  class="home-movies-search"
+                  role="search">
+
+                <i class="bi bi-search" aria-hidden="true"></i>
+
+                <input type="search"
+                       name="search"
+                       value="{{ search }}"
+                       placeholder="Search movies or actors..."
+                       aria-label="Search movies or actors"
+                       autocomplete="off">
+
+                {% if search %}
+
+                    <a href="{% url 'home' %}#latest-movies"
+                       class="home-movies-clear"
+                       title="Clear search"
+                       aria-label="Clear search">
+                        <i class="bi bi-x-lg"></i>
+                    </a>
+
+                {% endif %}
+
+                <button type="submit" aria-label="Submit search">
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+
+            </form>
 
             <a href="{% url 'all_movies' %}"
                class="home-view-all">
@@ -209,13 +241,27 @@
 
                 <div class="home-movies-empty">
 
-                    <i class="bi bi-camera-reels"></i>
+                    {% if search %}
 
-                    <h3>No Movies Available</h3>
+                        <i class="bi bi-search"></i>
 
-                    <p>
-                        Start adding movies to your collection.
-                    </p>
+                        <h3>No Movies Found</h3>
+
+                        <p>
+                            No movies match "{{ search }}". Try another movie or actor name.
+                        </p>
+
+                    {% else %}
+
+                        <i class="bi bi-camera-reels"></i>
+
+                        <h3>No Movies Available</h3>
+
+                        <p>
+                            Start adding movies to your collection.
+                        </p>
+
+                    {% endif %}
 
                 </div>
 
