@@ -115,42 +115,6 @@
     <img id="lightbox-image" src="" alt="Enlarged movie image">
 </div>
 
-    <!-- Reviews -->
-    <section class="detail-section reviews-section">
-
-        <div class="section-heading">
-            <div>
-                <span class="section-label">WHAT PEOPLE THINK</span>
-                <h2>Audience <span>Reviews.</span></h2>
-            </div>
-        </div>
-
-        <div class="reviews-grid">
-
-            {% for review in movie.reviews.all %}
-
-                <article class="review-card">
-
-                    <div class="review-top">
-                        <span class="review-score">
-                            {{ review.score }}/5
-                        </span>
-
-                        <small>{{ review.created_at|date:"M d, Y" }}</small>
-                    </div>
-
-                    <p>{{ review.text }}</p>
-
-                </article>
-
-            {% empty %}
-                <p>No reviews for this movie yet.</p>
-            {% endfor %}
-
-        </div>
-
-    </section>
-
 </section>
 
 

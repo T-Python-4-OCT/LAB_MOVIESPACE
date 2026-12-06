@@ -135,8 +135,8 @@ def all_movies(request):
         'search_query': search_query,
         'selected_category': selected_category,
         'selected_age_rating': selected_age_rating,
-        'categories': Movie.CATEGORY_CHOICES,
-        'age_ratings': Movie.AGE_RATING_CHOICES,
+        'categories': Movie.Category_Choices,
+        'age_ratings': Movie.Age_Rating_Choices,
     })
 
 @require_POST

@@ -21,11 +21,11 @@
         </p>
 
         <div class="hero-actions">
-            <a href="{% url 'manage_movies' %}" class="btn-primary">
+            <a href="{% url 'all_movies' %}" class="btn-primary">
                 Explore Movies
             </a>
 
-            <a href="{% url 'manage_actors' %}" class="btn-outline">
+            <a href="{% url 'all_actors' %}" class="btn-outline">
                 Discover Actors
             </a>
         </div>
@@ -43,19 +43,22 @@
             <h2>Latest <span>Movies</span></h2>
         </div>
 
-        <a href="{% url 'manage_movies' %}" class="view-all">
+        <a href="{% url 'all_movies' %}" class="view-all">
             View All Movies →
         </a>
     </div>
 
     <div class="movie-grid">
         {% for movie in recent_movies %}
-            <article class="movie-card">
-                <div class="movie-poster">
-                    {% if movie.featured_image %}
-                        <img src="{{ movie.featured_image.url }}"
-                             alt="{{ movie.title }}">
-                    {% endif %}
+        <a href="{% url 'movie_detail' movie.id %}" class="movie-card">                <div class="movie-poster">
+                    {% if movie.feature_image %}
+                    <img src="{{ movie.feature_image.url }}"
+                         alt="{{ movie.title }}">
+                {% else %}
+                    <div class="movie-poster-placeholder">
+                        <span>No Poster Available</span>
+                    </div>
+                {% endif %}
 
                     <span class="movie-rating">
                         {{ movie.age_rating }}
@@ -66,7 +69,7 @@
                     <h3>{{ movie.title }}</h3>
                     <p>{{ movie.category }} <span>•</span> {{ movie.release_year }}</p>
                 </div>
-            </article>
+            </a>
         {% empty %}
             <p class="empty-message">
                 No movies have been added yet.
@@ -84,7 +87,7 @@
             <h2>Featured <span>Actors</span></h2>
         </div>
 
-        <a href="{% url 'manage_actors' %}" class="view-all">
+        <a href="{% url 'all_actors' %}" class="view-all">
             View All Actors →
         </a>
     </div>
