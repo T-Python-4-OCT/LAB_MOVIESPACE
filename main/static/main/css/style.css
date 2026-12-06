@@ -1,0 +1,1145 @@
+/* ===== الألوان والمتغيرات ===== */
+:root {
+  --bg: #0f1115;
+  --surface: #171a21;
+  --surface-2: #1c2028;
+  --nav: #14171d;
+  --line: #262a33;
+  --line-2: #2e333d;
+  --text: #eef0f4;
+  --text-soft: #c9cdd6;
+  --muted: #9aa0ad;
+  --accent: #e0243c;
+  --accent-hover: #c41d33;
+  --accent-text: #ff5a6e;
+  --star: #f5c518;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+/* ===== الأساسيات ===== */
+* { box-sizing: border-box; }
+
+html,
+body { overflow-x: clip; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.page {
+  flex: 1;
+  padding-top: 32px;
+  padding-bottom: 56px;
+}
+
+.muted { color: var(--muted); }
+
+/* ===== شريط التنقل ===== */
+.site-nav {
+  background: var(--nav);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.logo i {
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 20px;
+}
+
+.nav-links { display: flex; gap: 28px; }
+
+.nav-links a {
+  padding: 20px 0;
+  color: var(--muted);
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover { color: var(--text); }
+
+.nav-links a.active {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+/* ===== الفوتر ===== */
+.site-footer {
+  background: var(--nav);
+  border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.footer-inner strong { color: var(--text); font-weight: 600; }
+
+/* ===== العناوين ===== */
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.section { margin-bottom: 44px; }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.section-head a { color: var(--accent-text); font-size: 14px; }
+.section-head a:hover { text-decoration: underline; }
+
+.result-count {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ===== رابط الرجوع ===== */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.back-link:hover { color: var(--text); }
+
+/* ===== الأزرار ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn:hover { background: var(--accent-hover); }
+
+.btn-secondary {
+  background: var(--surface-2);
+  border-color: var(--line-2);
+  color: var(--text);
+}
+
+.btn-secondary:hover { background: var(--line); }
+
+.btn-danger-soft {
+  background: transparent;
+  border-color: var(--line-2);
+  color: var(--accent-text);
+}
+
+.btn-danger-soft:hover { background: rgba(224, 36, 60, 0.12); }
+
+.btn-sm { min-height: 36px; padding: 0 12px; font-size: 14px; }
+
+/* ===== الوسوم (Horror, 16+) ===== */
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+/* ===== بطاقة الفيلم ===== */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 20px;
+}
+
+.movie-card { display: block; }
+
+.poster {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.movie-card:hover .poster img { transform: scale(1.04); }
+
+.rating-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(15, 17, 21, 0.85);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rating-badge i { color: var(--star); }
+
+.movie-card-title {
+  margin: 10px 0 2px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.movie-card:hover .movie-card-title { color: var(--accent-text); }
+
+.movie-card-meta { margin: 0; color: var(--muted); font-size: 13px; }
+
+/* ===== بطاقة الممثل ===== */
+.actor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.actor-card {
+  display: block;
+  padding: 18px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+}
+
+.actor-card:hover { border-color: var(--line-2); background: var(--surface-2); }
+
+.avatar {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface-2);
+  outline: 2px solid var(--line);
+}
+
+.actor-card-name { margin: 0; font-weight: 600; }
+.actor-card-meta { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+
+/* ===== بطاقة المراجعة ===== */
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.review-card {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.stars { color: var(--star); letter-spacing: 2px; }
+.stars .off { color: #3a3f4a; }
+
+.review-text { margin: 8px 0 10px; color: var(--text-soft); }
+
+.review-meta { margin: 0; color: var(--muted); font-size: 13px; }
+.review-meta a { color: var(--accent-text); font-weight: 500; }
+
+/* ===== حالة "لا توجد نتائج" ===== */
+.empty {
+  padding: 48px 20px;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--radius);
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-title {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.empty a { color: var(--accent-text); }
+
+/* ===== الفورمات ===== */
+.form-card {
+  max-width: 720px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.form-title { margin-bottom: 20px; }
+
+.form-card-title {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.field { margin-bottom: 20px; }
+
+.field label,
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.field input[type="text"],
+.field input[type="number"],
+.field input[type="search"],
+.field select,
+.field textarea,
+.input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.field textarea { min-height: 120px; resize: vertical; }
+
+.field input[type="file"] { color: var(--muted); font-size: 14px; }
+
+.helptext,
+.field-hint { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; }
+
+.errorlist {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--accent-text);
+  font-size: 14px;
+}
+
+.form-alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border: 1px solid rgba(224, 36, 60, 0.4);
+  border-radius: var(--radius-sm);
+  background: rgba(224, 36, 60, 0.1);
+  color: var(--accent-text);
+  font-size: 14px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.link-cancel { color: var(--muted); }
+.link-cancel:hover { color: var(--text); }
+
+.current-image {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.current-image .avatar { margin: 0; width: 72px; height: 72px; }
+
+.poster-thumb {
+  width: 72px;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  background: var(--surface-2);
+}
+
+/* ===== اختيار الممثلين (قائمة منسدلة) ===== */
+.cast-dropdown { position: relative; }
+
+.cast-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.cast-summary::-webkit-details-marker { display: none; }
+
+.cast-summary-text {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cast-summary .picked + .picked::before { content: ", "; }
+.cast-summary .picked ~ .cast-placeholder { display: none; }
+.cast-placeholder { color: var(--muted); }
+
+.cast-summary i { color: var(--muted); transition: transform 0.2s ease; }
+.cast-dropdown[open] .cast-summary { border-color: var(--accent); }
+.cast-dropdown[open] .cast-summary i { transform: rotate(180deg); }
+
+.cast-options {
+  display: grid;
+  max-height: 260px;
+  margin-top: 6px;
+  padding: 6px;
+  overflow-y: auto;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.cast-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.field .cast-option { margin: 0; font-weight: 400; }
+.cast-option:hover { background: var(--surface-2); }
+.cast-option:has(input:checked) { color: var(--text); background: rgba(224, 36, 60, 0.1); }
+.cast-option input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+.cast-none { margin: 8px 10px; }
+
+/* ===== شريط البحث والفلاتر ===== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.filter-bar .field { flex: 1; min-width: 180px; margin: 0; }
+.filter-actions { display: flex; gap: 12px; }
+
+/* ===== صفحة الممثل ===== */
+.actor-profile {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  margin-bottom: 44px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.actor-profile-avatar {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  outline: 3px solid var(--line-2);
+}
+
+.actor-profile-info .page-title { margin-bottom: 4px; }
+
+.actor-bio {
+  max-width: 65ch;
+  margin: 16px 0 0;
+  color: var(--text-soft);
+}
+
+.profile-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.profile-actions { display: flex; gap: 8px; }
+
+/* ===== صفحة تأكيد الحذف ===== */
+.confirm-card {
+  max-width: 520px;
+  margin: 40px auto;
+  padding: 36px 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+}
+
+.confirm-card .page-title { margin-bottom: 10px; font-size: 24px; }
+
+.confirm-poster { width: 96px; margin: 0 auto 16px; }
+
+.confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* ===== صفحة الفيلم ===== */
+.movie-hero {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+  margin-bottom: 48px;
+}
+
+.movie-hero-poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius);
+  object-fit: cover;
+  background: var(--surface-2);
+}
+
+.movie-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  color: var(--muted);
+}
+
+.score-summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 18px;
+  font-size: 18px;
+}
+
+.score-summary i { color: var(--star); font-size: 22px; }
+.score-summary strong { font-weight: 600; }
+.score-summary .muted { font-size: 15px; }
+
+.movie-description {
+  max-width: 65ch;
+  margin: 0 0 28px;
+  color: var(--text-soft);
+}
+
+.info-label {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.cast-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cast-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--surface);
+  font-weight: 500;
+}
+
+.cast-chip:hover { border-color: var(--accent); color: var(--accent-text); }
+
+.cast-chip img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ===== معرض الصور في صفحة الفيلم (Bento) ===== */
+.photo-count { color: var(--muted); font-size: 14px; }
+
+.gallery-bento {
+  display: grid;
+  gap: 8px;
+  grid-template-rows: 210px 210px;
+}
+
+.bento-item {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.bento-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.bento-item:hover img,
+.bento-item:focus-visible img { transform: scale(1.05); }
+
+.bento-more {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 17, 21, 0.65);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.count-1 { grid-template-columns: 1fr; grid-template-rows: 420px; }
+
+.count-2 { grid-template-columns: 1fr 1fr; grid-template-rows: 340px; }
+
+.count-3 { grid-template-columns: 2fr 1fr; }
+.count-3 .bento-item:first-child { grid-row: 1 / 3; }
+
+.count-4 { grid-template-columns: 2fr 1fr 1fr; }
+.count-4 .bento-item:first-child { grid-row: 1 / 3; }
+.count-4 .bento-item:nth-child(2) { grid-column: 2 / 4; }
+
+.count-5 { grid-template-columns: 2fr 1fr 1fr; }
+.count-5 .bento-item:first-child { grid-row: 1 / 3; }
+
+.all-photos { margin-top: 14px; }
+
+.all-photos summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: 14px;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+
+.all-photos summary::-webkit-details-marker { display: none; }
+.all-photos summary:hover { background: var(--line); }
+.all-photos[open] summary i { transform: rotate(180deg); }
+
+.all-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.all-photos-grid .bento-item { aspect-ratio: 16 / 9; }
+
+/* ===== النجوم في فورم المراجعة ===== */
+.rating-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.star-rating {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  gap: 4px;
+}
+
+.star-rating input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.field .star-rating label {
+  margin: 0;
+  color: #3a3f4a;
+  font-size: 34px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.star-rating label:hover { transform: scale(1.15); }
+
+.star-rating input:checked ~ label { color: var(--star); }
+
+.star-rating:hover input:checked ~ label { color: #3a3f4a; }
+
+.star-rating:hover label:hover,
+.star-rating:hover label:hover ~ label { color: var(--star); }
+
+.star-rating input:focus-visible + label {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.star-meaning {
+  display: none;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.rating-box:not(:has(input:checked)) .m-0 { display: inline; color: var(--muted); font-weight: 400; }
+
+.rating-box:has(input[value="1"]:checked) .m-1,
+.rating-box:has(input[value="2"]:checked) .m-2,
+.rating-box:has(input[value="3"]:checked) .m-3,
+.rating-box:has(input[value="4"]:checked) .m-4,
+.rating-box:has(input[value="5"]:checked) .m-5 { display: inline; }
+
+.rating-box:has(.star-rating label:hover) .star-meaning { display: none; }
+
+.rating-box:has(label[for="star-1"]:hover) .m-1,
+.rating-box:has(label[for="star-2"]:hover) .m-2,
+.rating-box:has(label[for="star-3"]:hover) .m-3,
+.rating-box:has(label[for="star-4"]:hover) .m-4,
+.rating-box:has(label[for="star-5"]:hover) .m-5 { display: inline; color: var(--star); }
+
+/* ===== المراجعات ===== */
+.reviews-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+.review-list { display: grid; gap: 12px; }
+
+.review-form { max-width: none; padding: 22px; }
+
+/* ===== إدارة الـ gallery (صفحة Edit Movie) ===== */
+.gallery-manager { margin-top: 24px; }
+
+.gallery-intro { margin: -8px 0 18px; font-size: 14px; }
+
+.gallery-manage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery-item {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.gallery-item .btn { width: 100%; justify-content: center; }
+
+.gallery-empty {
+  margin: 0 0 20px;
+  padding: 20px;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  text-align: center;
+}
+
+.gallery-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.gallery-upload .field { flex: 1; min-width: 220px; margin: 0; }
+
+/* ===== الصفحة الرئيسية: خلفية الفيلم المميز ===== */
+.home-backdrop {
+  position: relative;
+  width: 100vw;
+  margin-top: -32px;
+  margin-bottom: 40px;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.home-backdrop-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(36px) brightness(0.5) saturate(1.3);
+  transform: scale(1.25);
+}
+
+.home-backdrop-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(15, 17, 21, 0.9) 0%, rgba(15, 17, 21, 0.55) 55%, rgba(15, 17, 21, 0.3) 100%),
+    linear-gradient(0deg, var(--bg) 0%, transparent 35%);
+}
+
+.home-backdrop-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 48px;
+  align-items: center;
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+.home-backdrop-text { max-width: 600px; }
+
+.home-backdrop-poster {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  outline: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.home-backdrop-poster img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.home-backdrop-poster:hover img { transform: scale(1.04); }
+
+.home-hero-label {
+  margin: 0;
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.home-hero-title {
+  margin: 6px 0 8px;
+  font-size: 46px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.hero-score { color: var(--text); font-weight: 600; }
+.hero-score i { color: var(--star); }
+
+.home-hero-text {
+  margin: 8px 0 22px;
+  color: var(--text-soft);
+}
+
+.home-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.home-welcome { margin-bottom: 48px; }
+
+/* ===== الصفحة الرئيسية: الصفوف اللي تنسحب ===== */
+.scroll-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 180px;
+  gap: 18px;
+  padding-bottom: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+
+.scroll-row > * { scroll-snap-align: start; }
+
+.scroll-row.actor-row { grid-auto-columns: 170px; gap: 14px; }
+
+.scroll-row::-webkit-scrollbar { height: 8px; }
+.scroll-row::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 999px; }
+.scroll-row::-webkit-scrollbar-track { background: transparent; }
+
+/* ===== الشاشات المتوسطة ===== */
+@media (max-width: 860px) {
+  .movie-hero { grid-template-columns: 1fr; }
+  .movie-hero-poster { max-width: 260px; }
+  .reviews-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .home-backdrop-content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+  .home-backdrop-poster { width: 160px; order: -1; }
+  .home-hero-title { font-size: 32px; }
+  .scroll-row { grid-auto-columns: 140px; gap: 12px; }
+  .scroll-row.actor-row { grid-auto-columns: 140px; }
+}
+
+/* ===== الجوال ===== */
+@media (max-width: 640px) {
+  .container { padding: 0 18px; }
+  .nav-links { gap: 18px; }
+  .page-title { font-size: 24px; }
+  .page-head { flex-wrap: wrap; }
+  .footer-inner { flex-direction: column; }
+  .movie-grid { grid-template-columns: repeat(2, 1fr); }
+  .form-card { padding: 20px; }
+
+  .actor-profile {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .actor-profile-avatar { width: 140px; height: 140px; }
+  .profile-head { justify-content: center; }
+  .gallery-bento {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+    grid-auto-rows: 120px;
+  }
+  .gallery-bento .bento-item:first-child { grid-column: 1 / -1; grid-row: span 2; }
+  .gallery-bento .bento-item:nth-child(2) { grid-column: auto; }
+}
+
+/* ===== خلفية سينمائية ===== */
+.site-nav,
+.page,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 35% at 50% 0%, rgba(224, 36, 60, 0.09), transparent 70%);
+}
+
+/* ===== النافذة المنبثقة للصور (Lightbox) ===== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 96px;
+}
+
+.lightbox:target {
+  display: flex;
+  animation: lightbox-in 0.2s ease;
+}
+
+@keyframes lightbox-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+body:has(.lightbox:target) { overflow: hidden; }
+body:has(.lightbox:target) .page { z-index: 50; }
+
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 6, 8, 0.92);
+  cursor: zoom-out;
+}
+
+.lightbox-figure {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: min(1100px, 100%);
+  margin: 0;
+}
+
+.lightbox-figure img {
+  max-width: 100%;
+  max-height: calc(100vh - 150px);
+  border-radius: var(--radius-sm);
+  object-fit: contain;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.lightbox-figure figcaption {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.lightbox-btn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  transition: background 0.2s ease;
+}
+
+.lightbox-btn:hover { background: var(--accent); }
+
+.lightbox-close {
+  top: 18px;
+  right: 22px;
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+}
+
+.lightbox-arrow {
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  font-size: 28px;
+  transform: translateY(-50%);
+}
+
+.lightbox-prev { left: 24px; }
+.lightbox-next { right: 24px; }
+
+.bento-item { cursor: zoom-in; }
+
+@media (max-width: 640px) {
+  .lightbox { padding: 64px 12px 96px; }
+  .lightbox-arrow { top: auto; bottom: 24px; transform: none; }
+  .lightbox-prev { left: calc(50% - 64px); }
+  .lightbox-next { right: calc(50% - 64px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

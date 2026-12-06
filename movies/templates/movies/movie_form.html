@@ -1,0 +1,119 @@
+{% extends "main/base.html" %}
+
+{% block title %}MovieSpace | {% if is_edit %}Edit {{ movie.title }}{% else %}Add Movie{% endif %}{% endblock %}
+
+{% block content %}
+  {% if is_edit %}
+    <a href="{% url 'movies:movie_detail' movie.id %}" class="back-link">
+      <i class="ti ti-arrow-left" aria-hidden="true"></i> Back to {{ movie.title }}
+    </a>
+    <h1 class="page-title form-title">Edit movie</h1>
+  {% else %}
+    <a href="{% url 'movies:all_movies' %}" class="back-link">
+      <i class="ti ti-arrow-left" aria-hidden="true"></i> All movies
+    </a>
+    <h1 class="page-title form-title">Add a movie</h1>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" class="form-card" novalidate>
+    {% csrf_token %}
+
+    {% if form.errors %}
+      <div class="form-alert" role="alert">
+        <i class="ti ti-alert-circle" aria-hidden="true"></i>
+        Some fields need fixing. Check the messages below.
+      </div>
+    {% endif %}
+
+    {{ form.non_field_errors }}
+
+    {% for field in form %}
+      {% if field.name == "featured_image" and is_edit %}
+        <div class="current-image">
+          <img src="{{ movie.featured_image.url }}" alt="Current image of {{ movie.title }}" class="poster-thumb">
+          <span class="muted">Current featured image. Choose a new image below to replace it.</span>
+        </div>
+      {% endif %}
+
+      {% if field.name == "cast" %}
+        <div class="field">
+          <span class="field-label" id="cast-label">Cast</span>
+          <details class="cast-dropdown">
+            <summary class="input cast-summary" aria-labelledby="cast-label">
+              <span class="cast-summary-text">{% for choice in field %}{% if choice.data.selected %}<span class="picked">{{ choice.choice_label }}</span>{% endif %}{% endfor %}<span class="cast-placeholder">Choose actors</span></span>
+              <i class="ti ti-chevron-down" aria-hidden="true"></i>
+            </summary>
+            <div class="cast-options">
+              {% for choice in field %}
+                <label class="cast-option">
+                  {{ choice.tag }}
+                  <span>{{ choice.choice_label }}</span>
+                </label>
+              {% empty %}
+                <p class="muted cast-none">No actors yet. Add actors first, then come back.</p>
+              {% endfor %}
+            </div>
+          </details>
+          <span class="field-hint">Open the list and tick every actor in this movie.</span>
+          {{ field.errors }}
+        </div>
+      {% else %}
+        <div class="field">
+          {{ field.label_tag }}
+          {{ field }}
+          {{ field.errors }}
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    <div class="form-actions">
+      {% if is_edit %}
+        <a href="{% url 'movies:movie_detail' movie.id %}" class="link-cancel">Cancel</a>
+        <button type="submit" class="btn">Save changes</button>
+      {% else %}
+        <a href="{% url 'movies:all_movies' %}" class="link-cancel">Cancel</a>
+        <button type="submit" class="btn">Add movie</button>
+      {% endif %}
+    </div>
+  </form>
+
+  {% if is_edit %}
+    <section class="form-card gallery-manager" id="gallery">
+      <h2 class="form-card-title">Gallery</h2>
+      <p class="muted gallery-intro">These images show below the movie information on its page.</p>
+
+      {% if gallery %}
+        <ul class="gallery-manage-grid">
+          {% for item in gallery %}
+            <li class="gallery-item">
+              <img src="{{ item.image.url }}" alt="Gallery image {{ forloop.counter }} of {{ movie.title }}">
+              <form method="post" action="{% url 'movies:delete_gallery_image' movie.id item.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger-soft btn-sm">
+                  <i class="ti ti-trash" aria-hidden="true"></i> Remove
+                </button>
+              </form>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="gallery-empty">No gallery images yet. Upload the first ones below.</p>
+      {% endif %}
+
+      <form method="post" action="{% url 'movies:add_gallery_image' movie.id %}" enctype="multipart/form-data" class="gallery-upload" novalidate>
+        {% csrf_token %}
+        {% for field in gallery_form %}
+          <div class="field">
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.help_text %}<span class="field-hint">{{ field.help_text }}</span>{% endif %}
+            {{ field.errors }}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-secondary">
+          <i class="ti ti-upload" aria-hidden="true"></i> Upload images
+        </button>
+      </form>
+    </section>
+  {% endif %}
+{% endblock %}

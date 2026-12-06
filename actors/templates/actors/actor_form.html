@@ -1,0 +1,55 @@
+{% extends "main/base.html" %}
+
+{% block title %}MovieSpace | {% if is_edit %}Edit {{ actor.name }}{% else %}Add Actor{% endif %}{% endblock %}
+
+{% block content %}
+  {% if is_edit %}
+    <a href="{% url 'actors:actor_detail' actor.id %}" class="back-link">
+      <i class="ti ti-arrow-left" aria-hidden="true"></i> Back to {{ actor.name }}
+    </a>
+    <h1 class="page-title form-title">Edit actor</h1>
+  {% else %}
+    <a href="{% url 'actors:all_actors' %}" class="back-link">
+      <i class="ti ti-arrow-left" aria-hidden="true"></i> All actors
+    </a>
+    <h1 class="page-title form-title">Add an actor</h1>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" class="form-card" novalidate>
+    {% csrf_token %}
+
+    {% if form.errors %}
+      <div class="form-alert" role="alert">
+        <i class="ti ti-alert-circle" aria-hidden="true"></i>
+        Some fields need fixing. Check the messages below.
+      </div>
+    {% endif %}
+
+    {{ form.non_field_errors }}
+
+    {% if is_edit %}
+      <div class="current-image">
+        <img src="{{ actor.avatar.url }}" alt="Current photo of {{ actor.name }}" class="avatar">
+        <span class="muted">Current avatar. Choose a new image below to replace it.</span>
+      </div>
+    {% endif %}
+
+    {% for field in form %}
+      <div class="field">
+        {{ field.label_tag }}
+        {{ field }}
+        {{ field.errors }}
+      </div>
+    {% endfor %}
+
+    <div class="form-actions">
+      {% if is_edit %}
+        <a href="{% url 'actors:actor_detail' actor.id %}" class="link-cancel">Cancel</a>
+        <button type="submit" class="btn">Save changes</button>
+      {% else %}
+        <a href="{% url 'actors:all_actors' %}" class="link-cancel">Cancel</a>
+        <button type="submit" class="btn">Add actor</button>
+      {% endif %}
+    </div>
+  </form>
+{% endblock %}

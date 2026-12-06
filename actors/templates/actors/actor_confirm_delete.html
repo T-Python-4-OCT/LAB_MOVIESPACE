@@ -1,0 +1,20 @@
+{% extends "main/base.html" %}
+
+{% block title %}MovieSpace | Delete {{ actor.name }}{% endblock %}
+
+{% block content %}
+  <div class="confirm-card">
+    <img src="{{ actor.avatar.url }}" alt="" class="avatar">
+    <h1 class="page-title">Delete "{{ actor.name }}"?</h1>
+    <p class="muted">
+      This removes {{ actor.name }} from MovieSpace and from the cast of every movie they appear in.
+      The movies themselves stay. This can't be undone.
+    </p>
+
+    <form method="post" class="confirm-actions">
+      {% csrf_token %}
+      <a href="{% url 'actors:actor_detail' actor.id %}" class="btn btn-secondary">Cancel</a>
+      <button type="submit" class="btn">Yes, delete</button>
+    </form>
+  </div>
+{% endblock %}

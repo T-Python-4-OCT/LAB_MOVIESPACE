@@ -1,0 +1,178 @@
+{% extends "main/base.html" %}
+
+{% block title %}MovieSpace | {{ movie.title }}{% endblock %}
+
+{% block content %}
+  <a href="{% url 'movies:all_movies' %}" class="back-link">
+    <i class="ti ti-arrow-left" aria-hidden="true"></i> All movies
+  </a>
+
+  <section class="movie-hero">
+    <img src="{{ movie.featured_image.url }}" alt="Poster of {{ movie.title }}" class="movie-hero-poster">
+
+    <div class="movie-hero-info">
+      <div class="profile-head">
+        <h1 class="page-title">{{ movie.title }}</h1>
+        <div class="profile-actions">
+          <a href="{% url 'movies:update_movie' movie.id %}" class="btn btn-secondary btn-sm">
+            <i class="ti ti-edit" aria-hidden="true"></i> Edit
+          </a>
+          <a href="{% url 'movies:delete_movie' movie.id %}" class="btn btn-danger-soft btn-sm">
+            <i class="ti ti-trash" aria-hidden="true"></i> Delete
+          </a>
+        </div>
+      </div>
+
+      <p class="movie-meta">
+        <span>{{ movie.release_year }}</span>
+        <span class="tag">{{ movie.get_category_display }}</span>
+        <span class="tag">{{ movie.get_age_rating_display }}</span>
+      </p>
+
+      <p class="score-summary">
+        {% if avg_score %}
+          <i class="ti ti-star" aria-hidden="true"></i>
+          <strong>{{ avg_score|floatformat:1 }}</strong><span class="muted"> / 5 · {{ reviews|length }} review{{ reviews|length|pluralize }}</span>
+        {% else %}
+          <span class="muted">No reviews yet</span>
+        {% endif %}
+      </p>
+
+      <p class="movie-description">{{ movie.description|linebreaksbr }}</p>
+
+      <h2 class="info-label">Cast</h2>
+      {% if cast %}
+        <ul class="cast-list">
+          {% for actor in cast %}
+            <li>
+              <a href="{% url 'actors:actor_detail' actor.id %}" class="cast-chip">
+                <img src="{{ actor.avatar.url }}" alt="">
+                {{ actor.name }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted">No cast added yet.</p>
+      {% endif %}
+    </div>
+  </section>
+  <section class="section" id="gallery">
+    <div class="section-head">
+      <h2 class="section-title">Gallery</h2>
+      {% if gallery %}
+        <span class="photo-count">{{ gallery|length }} photo{{ gallery|length|pluralize }}</span>
+      {% endif %}
+    </div>
+
+    {% if gallery %}
+      <div class="gallery-bento {% if gallery|length > 5 %}count-5{% else %}count-{{ gallery|length }}{% endif %}">
+        {% for item in gallery|slice:":5" %}
+          <a href="#photo-{{ forloop.counter }}" class="bento-item" aria-label="View photo {{ forloop.counter }} of {{ movie.title }}">
+            <img src="{{ item.image.url }}" alt="Scene {{ forloop.counter }} from {{ movie.title }}" loading="lazy">
+            {% if forloop.last and gallery|length > 5 %}
+              <span class="bento-more">+{{ gallery|length|add:"-5" }}</span>
+            {% endif %}
+          </a>
+        {% endfor %}
+      </div>
+
+      {% if gallery|length > 5 %}
+        <details class="all-photos">
+          <summary>Show {{ gallery|length|add:"-5" }} more photo{{ gallery|length|add:"-5"|pluralize }} <i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
+          <div class="all-photos-grid">
+            {% for item in gallery|slice:"5:" %}
+              <a href="#photo-{{ forloop.counter|add:5 }}" class="bento-item" aria-label="View photo {{ forloop.counter|add:5 }} of {{ movie.title }}">
+                <img src="{{ item.image.url }}" alt="Scene {{ forloop.counter|add:5 }} from {{ movie.title }}" loading="lazy">
+              </a>
+            {% endfor %}
+          </div>
+        </details>
+      {% endif %}
+
+      {% for item in gallery %}
+        <div class="lightbox" id="photo-{{ forloop.counter }}" role="dialog" aria-modal="true" aria-label="Photo {{ forloop.counter }} of {{ gallery|length }}">
+          <a href="#gallery" class="lightbox-backdrop" aria-label="Close photo"></a>
+
+          <figure class="lightbox-figure">
+            <img src="{{ item.image.url }}" alt="Scene {{ forloop.counter }} from {{ movie.title }}" loading="lazy">
+            <figcaption>{{ movie.title }} · {{ forloop.counter }} / {{ gallery|length }}</figcaption>
+          </figure>
+
+          <a href="#gallery" class="lightbox-btn lightbox-close" aria-label="Close photo">
+            <i class="ti ti-x" aria-hidden="true"></i>
+          </a>
+
+          {% if gallery|length > 1 %}
+            <a href="#photo-{% if forloop.first %}{{ gallery|length }}{% else %}{{ forloop.counter|add:'-1' }}{% endif %}" class="lightbox-btn lightbox-arrow lightbox-prev" aria-label="Previous photo">
+              <i class="ti ti-chevron-left" aria-hidden="true"></i>
+            </a>
+            <a href="#photo-{% if forloop.last %}1{% else %}{{ forloop.counter|add:'1' }}{% endif %}" class="lightbox-btn lightbox-arrow lightbox-next" aria-label="Next photo">
+              <i class="ti ti-chevron-right" aria-hidden="true"></i>
+            </a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty">
+        <p class="empty-title">No gallery images yet</p>
+        <p>Add images from the Edit Movie page.</p>
+      </div>
+    {% endif %}
+   </section>
+  <section class="section" id="reviews">
+    <div class="section-head">
+      <h2 class="section-title">Reviews</h2>
+    </div>
+
+    <div class="reviews-layout">
+      <div>
+        {% if reviews %}
+          <div class="review-list">
+            {% for review in reviews %}
+              {% include "movies/_review_card.html" %}
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="empty">
+            <p class="empty-title">No reviews yet</p>
+            <p>Be the first to share what you think.</p>
+          </div>
+        {% endif %}
+      </div>
+
+      <form method="post" action="{% url 'movies:movie_detail' movie.id %}#reviews" class="form-card review-form" novalidate>
+        {% csrf_token %}
+        <h3 class="form-card-title">Write a review</h3>
+
+        <div class="field">
+          <span class="field-label" id="score-label">Your score</span>
+          <div class="rating-box">
+            <div class="star-rating" role="radiogroup" aria-labelledby="score-label">
+              {% for value, meaning in score_choices %}
+                <input type="radio" id="star-{{ value }}" name="score" value="{{ value }}"
+                       {% if review_form.score.value|stringformat:"s" == value|stringformat:"s" %}checked{% endif %}>
+                <label for="star-{{ value }}" title="{{ meaning }}" aria-label="{{ value }} star{{ value|pluralize }}, {{ meaning }}">★</label>
+              {% endfor %}
+            </div>
+            <span class="star-meanings" aria-hidden="true">
+              <span class="star-meaning m-0">Pick a score</span>
+              {% for value, meaning in score_choices %}
+                <span class="star-meaning m-{{ value }}">{{ meaning }}</span>
+              {% endfor %}
+            </span>
+          </div>
+          {{ review_form.score.errors }}
+        </div>
+
+        <div class="field">
+          {{ review_form.text.label_tag }}
+          {{ review_form.text }}
+          {{ review_form.text.errors }}
+        </div>
+
+        <button type="submit" class="btn">Post review</button>
+      </form>
+    </div>
+  </section>
+{% endblock %}

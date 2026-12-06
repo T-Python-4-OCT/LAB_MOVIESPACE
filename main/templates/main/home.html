@@ -1,0 +1,104 @@
+{% extends "main/base.html" %}
+
+{% block title %}MovieSpace | Home{% endblock %}
+
+{% block content %}
+
+  {% if featured_movie %}
+    <section class="home-backdrop">
+      <img src="{{ featured_movie.featured_image.url }}" alt="" class="home-backdrop-img">
+      <div class="home-backdrop-shade"></div>
+      <div class="container home-backdrop-content">
+        <div class="home-backdrop-text">
+          <p class="home-hero-label">
+            {% if featured_movie.avg_score %}Top rated pick{% else %}Latest release{% endif %}
+          </p>
+          <h1 class="home-hero-title">{{ featured_movie.title }}</h1>
+          <p class="movie-meta">
+            {% if featured_movie.avg_score %}
+              <span class="hero-score"><i class="ti ti-star" aria-hidden="true"></i> {{ featured_movie.avg_score|floatformat:1 }}</span>
+              <span>·</span>
+            {% endif %}
+            <span>{{ featured_movie.release_year }}</span>
+            <span class="tag">{{ featured_movie.get_category_display }}</span>
+            <span class="tag">{{ featured_movie.get_age_rating_display }}</span>
+          </p>
+          <p class="home-hero-text">{{ featured_movie.description|truncatewords:30 }}</p>
+          <div class="home-hero-actions">
+            <a href="{% url 'movies:movie_detail' featured_movie.id %}" class="btn">
+              <i class="ti ti-player-play" aria-hidden="true"></i> View details
+            </a>
+            <a href="{% url 'movies:all_movies' %}" class="btn btn-secondary">All movies</a>
+          </div>
+          {% if featured_until %}
+            <p class="featured-until">
+              <i class="ti ti-clock" aria-hidden="true"></i>
+              Featured until {{ featured_until|date:"j M, g:i a" }}
+            </p>
+          {% endif %}
+        </div>
+        <a href="{% url 'movies:movie_detail' featured_movie.id %}" class="home-backdrop-poster">
+          <img src="{{ featured_movie.featured_image.url }}" alt="Poster of {{ featured_movie.title }}">
+        </a>
+      </div>
+    </section>
+  {% else %}
+    <section class="empty home-welcome">
+      <p class="empty-title">Welcome to MovieSpace</p>
+      <p>Add your first movie to fill the home page.</p>
+      <a href="{% url 'movies:add_movie' %}" class="btn">Add a movie</a>
+    </section>
+  {% endif %}
+
+  {% if more_movies %}
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">Top movies</h2>
+        <a href="{% url 'movies:all_movies' %}">See all</a>
+      </div>
+      <div class="scroll-row">
+        {% for movie in more_movies %}
+          {% include "movies/_movie_card.html" %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">Top actors</h2>
+      <a href="{% url 'actors:all_actors' %}">See all</a>
+    </div>
+    {% if top_actors %}
+      <div class="scroll-row actor-row">
+        {% for actor in top_actors %}
+          {% include "actors/_actor_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty">
+        <p class="empty-title">No actors yet</p>
+        <p><a href="{% url 'actors:add_actor' %}">Add the first actor</a>.</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">Latest reviews</h2>
+    </div>
+    {% if latest_reviews %}
+      <div class="review-grid">
+        {% for review in latest_reviews %}
+          {% include "movies/_review_card.html" with show_movie=True %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty">
+        <p class="empty-title">No reviews yet</p>
+        <p>Open a movie and be the first to review it.</p>
+      </div>
+    {% endif %}
+  </section>
+
+{% endblock %}

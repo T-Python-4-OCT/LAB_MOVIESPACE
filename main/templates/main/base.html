@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MovieSpace{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+</head>
+<body>
+  <header class="site-nav">
+    <nav class="container nav-inner" aria-label="Main">
+      <a href="{% url 'main:home' %}" class="logo">
+        <i class="ti ti-movie" aria-hidden="true"></i> MovieSpace
+      </a>
+      <div class="nav-links">
+        <a href="{% url 'main:home' %}" {% if request.resolver_match.app_name == 'main' %}class="active"{% endif %}>Home</a>
+        <a href="{% url 'movies:all_movies' %}" {% if request.resolver_match.app_name == 'movies' %}class="active"{% endif %}>Movies</a>
+        <a href="{% url 'actors:all_actors' %}" {% if request.resolver_match.app_name == 'actors' %}class="active"{% endif %}>Actors</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container page">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>MovieSpace</strong> · Discover movies and the people in them</span>
+      <span>Built with Django</span>
+    </div>
+  </footer>
+</body>
+</html>

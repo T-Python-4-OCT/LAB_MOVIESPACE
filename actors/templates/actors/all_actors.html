@@ -1,0 +1,44 @@
+{% extends "main/base.html" %}
+
+{% block title %}MovieSpace | Actors{% endblock %}
+
+{% block content %}
+    <div class="page-head">
+    <h1 class="page-title">All Actors</h1>
+    <a href="{% url 'actors:add_actor' %}" class="btn">
+      <i class="ti ti-plus" aria-hidden="true"></i> Add Actor
+    </a>
+  </div>
+
+  <form method="get" action="{% url 'actors:all_actors' %}" class="filter-bar" role="search">
+    <div class="field">
+      <label for="q">Search by name</label>
+      <input type="search" id="q" name="q" value="{{ q }}" class="input" placeholder="Denzel">
+    </div>
+    <div class="filter-actions">
+      <button type="submit" class="btn"><i class="ti ti-search" aria-hidden="true"></i> Search</button>
+      {% if q %}
+        <a href="{% url 'actors:all_actors' %}" class="btn btn-secondary">Reset</a>
+      {% endif %}
+    </div>
+  </form>
+
+  {% if actors %}
+    <div class="actor-grid">
+      {% for actor in actors %}
+        {% include "actors/_actor_card.html" %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">
+      {% if q %}
+        <p class="empty-title">No actors match "{{ q }}"</p>
+        <p>Check the spelling or try part of the name.</p>
+        <a href="{% url 'actors:all_actors' %}" class="btn btn-secondary">Show all actors</a>
+      {% else %}
+        <p class="empty-title">No actors yet</p>
+        <p>Add the first actor to start building the cast list.</p>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endblock %}

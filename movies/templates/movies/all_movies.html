@@ -1,0 +1,67 @@
+{% extends "main/base.html" %}
+
+{% block title %}MovieSpace | Movies{% endblock %}
+
+{% block content %}
+   <div class="page-head">
+    <h1 class="page-title">All Movies</h1>
+    <a href="{% url 'movies:add_movie' %}" class="btn">
+      <i class="ti ti-plus" aria-hidden="true"></i> Add Movie
+    </a>
+  </div>
+
+  <form method="get" action="{% url 'movies:all_movies' %}" class="filter-bar" role="search">
+    <div class="field">
+      <label for="q">Search by title</label>
+      <input type="search" id="q" name="q" value="{{ q }}" class="input" placeholder="night">
+    </div>
+
+    <div class="field">
+      <label for="category">Category</label>
+      <select id="category" name="category" class="input">
+        <option value="">All categories</option>
+        {% for value, label in categories %}
+          <option value="{{ value }}" {% if category == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="age_rating">Age rating</label>
+      <select id="age_rating" name="age_rating" class="input">
+        <option value="">All age ratings</option>
+        {% for value, label in age_ratings %}
+          <option value="{{ value }}" {% if age_rating == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="filter-actions">
+      <button type="submit" class="btn"><i class="ti ti-search" aria-hidden="true"></i> Search</button>
+      {% if is_filtered %}
+        <a href="{% url 'movies:all_movies' %}" class="btn btn-secondary">Reset</a>
+      {% endif %}
+    </div>
+  </form>
+
+  <p class="result-count">{{ movies|length }} movie{{ movies|length|pluralize }}</p>
+
+  {% if movies %}
+    <div class="movie-grid">
+      {% for movie in movies %}
+        {% include "movies/_movie_card.html" %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">
+      {% if is_filtered %}
+        <p class="empty-title">No movies match your search</p>
+        <p>Try fewer words, or clear the filters.</p>
+        <a href="{% url 'movies:all_movies' %}" class="btn btn-secondary">Show all movies</a>
+      {% else %}
+        <p class="empty-title">No movies yet</p>
+        <p>Add the first movie to get started.</p>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endblock %}

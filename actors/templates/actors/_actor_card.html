@@ -1,0 +1,7 @@
+<a href="{% url 'actors:actor_detail' actor.id %}" class="actor-card">
+  <img src="{{ actor.avatar.url }}" alt="" class="avatar" loading="lazy">
+  <p class="actor-card-name">{{ actor.name }}</p>
+  {% if actor.movie_count is not None %}
+    <p class="actor-card-meta">{{ actor.movie_count }} movie{{ actor.movie_count|pluralize }}</p>
+  {% endif %}
+</a>
