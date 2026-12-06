@@ -1,0 +1,306 @@
+{
+  "imported_at": "2026-12-06T13:40:28.409289+00:00",
+  "ratings": "https://datasets.imdbws.com/title.ratings.tsv.gz",
+  "films": [
+    {
+      "title": "Coco",
+      "wiki": "https://en.wikipedia.org/wiki/Coco_%282017_film%29",
+      "poster": "https://upload.wikimedia.org/wikipedia/en/9/98/Coco_%282017_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "scenes_page": "https://www.acmodasi.in/amdb/movie/354912-coco-2017/images",
+      "scenes": [
+        "https://www.acmodasi.in/amdb/images/movie/w1920/35/49/coco-2017-167907.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/35/49/coco-2017-167917.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/35/49/coco-2017-479702.webp"
+      ]
+    },
+    {
+      "title": "WALL-E",
+      "wiki": "https://en.wikipedia.org/wiki/WALL-E",
+      "poster": "https://upload.wikimedia.org/wikipedia/en/4/4c/WALL-E_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "scenes_page": "https://www.acmodasi.in/amdb/movie/10681-wall-e-2008/images",
+      "scenes": [
+        "https://www.acmodasi.in/amdb/images/movie/w1920/1/6/walle-2008-178399.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/1/6/walle-2008-178403.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/1/6/walle-2008-178412.webp"
+      ]
+    },
+    {
+      "title": "Inside Out",
+      "wiki": "https://en.wikipedia.org/wiki/Inside_Out_%282015_film%29",
+      "poster": "https://upload.wikimedia.org/wikipedia/en/0/0a/Inside_Out_%282015_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "scenes_page": "https://www.acmodasi.in/amdb/movie/150540-inside-out-2015/images",
+      "scenes": [
+        "https://www.acmodasi.in/amdb/images/movie/w1920/15/5/inside-out-2015-166204.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/15/5/inside-out-2015-166207.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/15/5/inside-out-2015-166231.webp"
+      ]
+    },
+    {
+      "title": "Soul",
+      "wiki": "https://en.wikipedia.org/wiki/Soul_%282020_film%29",
+      "poster": "https://upload.wikimedia.org/wikipedia/en/3/39/Soul_%282020_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "scenes_page": "https://www.acmodasi.in/amdb/movie/508442-soul-2020/images",
+      "scenes": [
+        "https://www.acmodasi.in/amdb/images/movie/w1920/50/84/soul-2020-168625.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/50/84/soul-2020-168631.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/50/84/soul-2020-168640.webp"
+      ]
+    },
+    {
+      "title": "Spider-Man: Into the Spider-Verse",
+      "wiki": "https://en.wikipedia.org/wiki/Spider-Man%3A_Into_the_Spider-Verse",
+      "poster": "https://upload.wikimedia.org/wikipedia/en/f/fa/Spider-Man_Into_the_Spider-Verse_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "scenes_page": "https://www.acmodasi.in/amdb/movie/324857-spider-man-into-the-spider-verse-2018/images",
+      "scenes": [
+        "https://www.acmodasi.in/amdb/images/movie/w1920/32/48/spider-man-into-the-spider-verse-2018-13096.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/32/48/spider-man-into-the-spider-verse-2018-167190.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/32/48/spider-man-into-the-spider-verse-2018-167192.webp"
+      ]
+    },
+    {
+      "title": "Parasite",
+      "wiki": "https://en.wikipedia.org/wiki/Parasite_%282019_film%29",
+      "poster": "https://upload.wikimedia.org/wikipedia/en/5/53/Parasite_%282019_film%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "scenes_page": "https://www.acmodasi.in/amdb/movie/496243-parasite-2019/images",
+      "scenes": [
+        "https://www.acmodasi.in/amdb/images/movie/w1920/49/62/parasite-2019-170928.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/49/62/parasite-2019-170932.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/49/62/parasite-2019-170944.webp"
+      ]
+    },
+    {
+      "title": "Whiplash",
+      "wiki": "https://en.wikipedia.org/wiki/Whiplash_%282014_film%29",
+      "poster": "https://upload.wikimedia.org/wikipedia/en/0/01/Whiplash_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "scenes_page": "https://www.acmodasi.in/amdb/movie/244786-whiplash-2014/images",
+      "scenes": [
+        "https://www.acmodasi.in/amdb/images/movie/w1920/24/47/whiplash-2014-174256.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/24/47/whiplash-2014-174260.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/24/47/whiplash-2014-174271.webp"
+      ]
+    },
+    {
+      "title": "The Prestige",
+      "wiki": "https://en.wikipedia.org/wiki/The_Prestige_%28film%29",
+      "poster": "https://upload.wikimedia.org/wikipedia/en/d/d2/Prestige_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "scenes_page": "https://www.acmodasi.in/amdb/movie/1124-the-prestige-2006/images",
+      "scenes": [
+        "https://www.acmodasi.in/amdb/images/movie/w1920/0/11/the-prestige-2006-176062.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/0/11/the-prestige-2006-176070.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/0/11/the-prestige-2006-176083.webp"
+      ]
+    },
+    {
+      "title": "The Truman Show",
+      "wiki": "https://en.wikipedia.org/wiki/The_Truman_Show",
+      "poster": "https://upload.wikimedia.org/wikipedia/en/c/cd/Trumanshow.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "scenes_page": "https://www.acmodasi.in/amdb/movie/37165-the-truman-show-1998/images",
+      "scenes": [
+        "https://www.acmodasi.in/amdb/images/movie/w1920/3/71/the-truman-show-1998-177461.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/3/71/the-truman-show-1998-177463.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/3/71/the-truman-show-1998-177468.webp"
+      ]
+    },
+    {
+      "title": "Get Out",
+      "wiki": "https://en.wikipedia.org/wiki/Get_Out",
+      "poster": "https://upload.wikimedia.org/wikipedia/en/a/a3/Get_Out_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "scenes_page": "https://www.acmodasi.in/amdb/movie/419430-get-out-2017/images",
+      "scenes": [
+        "https://www.acmodasi.in/amdb/images/movie/w1920/41/94/get-out-2017-172026.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/41/94/get-out-2017-172029.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/41/94/get-out-2017-172034.webp"
+      ]
+    },
+    {
+      "title": "The Conjuring",
+      "wiki": "https://en.wikipedia.org/wiki/The_Conjuring",
+      "poster": "https://www.acmodasi.in/amdb/images/movie/w1280/13/88/the-conjuring-2013-208486.webp",
+      "scenes_page": "https://www.acmodasi.in/amdb/movie/138843-the-conjuring-2013/images",
+      "scenes": [
+        "https://www.acmodasi.in/amdb/images/movie/w1920/13/88/the-conjuring-2013-208455.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/13/88/the-conjuring-2013-208466.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/13/88/the-conjuring-2013-208469.webp"
+      ]
+    },
+    {
+      "title": "The Batman",
+      "wiki": "https://en.wikipedia.org/wiki/The_Batman_%28film%29",
+      "poster": "https://upload.wikimedia.org/wikipedia/en/f/ff/The_Batman_%28film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "scenes_page": "https://www.acmodasi.in/amdb/movie/414906-the-batman-2022/images",
+      "scenes": [
+        "https://www.acmodasi.in/amdb/images/movie/w1920/41/49/the-batman-2022-557305.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/41/49/the-batman-2022-557309.webp",
+        "https://www.acmodasi.in/amdb/images/movie/w1920/41/49/the-batman-2022-557310.webp"
+      ]
+    }
+  ],
+  "actors": {
+    "Allison Williams": {
+      "page": "https://en.wikipedia.org/wiki/Allison_Williams",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Allison_Williams_DSM-11_%28cropped%29.jpg/330px-Allison_Williams_DSM-11_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "Amy Poehler": {
+      "page": "https://en.wikipedia.org/wiki/Amy_Poehler",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Amy_Poehler_%2853671989427%29_cropped.jpg/330px-Amy_Poehler_%2853671989427%29_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "Benjamin Bratt": {
+      "page": "https://en.wikipedia.org/wiki/Benjamin_Bratt",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Benjamin_Bratt_at_the_2024_Toronto_International_Film_Festival_%28cropped%29.jpg/330px-Benjamin_Bratt_at_the_2024_Toronto_International_Film_Festival_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "Bill Hader": {
+      "page": "https://en.wikipedia.org/wiki/Bill_Hader",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Bill_Hader_%2829419489470%29_%28cropped%29.jpg/330px-Bill_Hader_%2829419489470%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "Daniel Kaluuya": {
+      "page": "https://en.wikipedia.org/wiki/Daniel_Kaluuya",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Daniel_Kaluuya_in_2026_%28cropped%29.jpg/330px-Daniel_Kaluuya_in_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "Ed Harris": {
+      "page": "https://en.wikipedia.org/wiki/Ed_Harris",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/EdHarris-byPhilipRomano.jpg/330px-EdHarris-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "Fred Willard": {
+      "page": "https://en.wikipedia.org/wiki/Fred_Willard",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/FredWillardApr08.jpg/330px-FredWillardApr08.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "Gael García Bernal": {
+      "page": "https://en.wikipedia.org/wiki/Gael_Garc%C3%ADa_Bernal",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Gael_Garc%C3%ADa_Bernal-4065.jpg/330px-Gael_Garc%C3%ADa_Bernal-4065.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "Hailee Steinfeld": {
+      "page": "https://en.wikipedia.org/wiki/Hailee_Steinfeld",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Hailee_Steinfeld_by_Gage_Skidmore.jpg/330px-Hailee_Steinfeld_by_Gage_Skidmore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "Hugh Jackman": {
+      "page": "https://en.wikipedia.org/wiki/Hugh_Jackman",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Hugh_Jackman_Is_This_Thing_On-68_%28cropped%29.jpg/330px-Hugh_Jackman_Is_This_Thing_On-68_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "J. K. Simmons": {
+      "page": "https://en.wikipedia.org/wiki/J._K._Simmons",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/JK_Simmons_at_the_2024_Toronto_International_Film_Festival_%28cropped%29.jpg/330px-JK_Simmons_at_the_2024_Toronto_International_Film_Festival_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "Jamie Foxx": {
+      "page": "https://en.wikipedia.org/wiki/Jamie_Foxx",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/TIFF_2019_jamie_foxx_%28cropped%29.jpg/330px-TIFF_2019_jamie_foxx_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "Jim Carrey": {
+      "page": "https://en.wikipedia.org/wiki/Jim_Carrey",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Jim_Carrey_2020_cropped.jpg/330px-Jim_Carrey_2020_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "Miles Teller": {
+      "page": "https://en.wikipedia.org/wiki/Miles_Teller",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Miles_Teller_TIFF_2025_%283x4_cropped%29.png/330px-Miles_Teller_TIFF_2025_%283x4_cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "Park So-dam": {
+      "page": "https://en.wikipedia.org/wiki/Park_So-dam",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Parksodam_panthom2023.jpg/330px-Parksodam_panthom2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "Patrick Wilson": {
+      "page": "https://en.wikipedia.org/wiki/Patrick_Wilson",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Patrick_Wilson_at_Sundance_Film_Festival_2026-3_%28cropped%29.jpg/330px-Patrick_Wilson_at_Sundance_Film_Festival_2026-3_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "Robert Pattinson": {
+      "page": "https://en.wikipedia.org/wiki/Robert_Pattinson",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Robert_Pattinson_Venice_Film_Festival_%283x4_cropped%29.jpg/330px-Robert_Pattinson_Venice_Film_Festival_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "Shameik Moore": {
+      "page": "https://en.wikipedia.org/wiki/Shameik_Moore",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Shameik_Moore_Photo_Op_GalaxyCon_Raleigh_2023.jpg/330px-Shameik_Moore_Photo_Op_GalaxyCon_Raleigh_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "Sigourney Weaver": {
+      "page": "https://en.wikipedia.org/wiki/Sigourney_Weaver",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Sigourney_Weaver_at_the_2025_Toronto_International_Film_Festival_%28cropped%29.jpg/330px-Sigourney_Weaver_at_the_2025_Toronto_International_Film_Festival_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "Song Kang-ho": {
+      "page": "https://en.wikipedia.org/wiki/Song_Kang-ho",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Song_Gangho_2016.jpg/330px-Song_Gangho_2016.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "Tina Fey": {
+      "page": "https://en.wikipedia.org/wiki/Tina_Fey",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/TinaFey-byPhilipRomano2.jpg/330px-TinaFey-byPhilipRomano2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "Vera Farmiga": {
+      "page": "https://en.wikipedia.org/wiki/Vera_Farmiga",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Vera_Farmiga_at_the_2026_Tribeca_Festival_-106_%28cropped%29.jpg/330px-Vera_Farmiga_at_the_2026_Tribeca_Festival_-106_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "Zoë Kravitz": {
+      "page": "https://en.wikipedia.org/wiki/Zo%C3%AB_Kravitz",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Zoe_Kravitz_at_Caught_stealing_premiere_London_2025.jpg/330px-Zoe_Kravitz_at_Caught_stealing_premiere_London_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+  },
+  "trailers": [
+    {
+      "movie": "Coco",
+      "trailer": "Rvr68u6k5sI",
+      "title": "Coco Official Final Trailer",
+      "author": "Pixar"
+    },
+    {
+      "movie": "WALL-E",
+      "trailer": "alIq_wG9FNk",
+      "title": "WALL•E  | Trailer | Official Disney Pixar UK",
+      "author": "Disney UK"
+    },
+    {
+      "movie": "Inside Out",
+      "trailer": "seMwpP0yeu4",
+      "title": "Inside Out Official Trailer #2 (2015) - Disney Pixar Movie HD",
+      "author": "Rotten Tomatoes Trailers"
+    },
+    {
+      "movie": "Soul",
+      "trailer": "xOsLIiBStEs",
+      "title": "Disney and Pixar’s Soul | Official Trailer | Disney+",
+      "author": "Pixar"
+    },
+    {
+      "movie": "Spider-Man: Into the Spider-Verse",
+      "trailer": "tg52up16eq0",
+      "title": "SPIDER-MAN: INTO THE SPIDER-VERSE - Official Trailer #2 (HD)",
+      "author": "Sony Pictures Entertainment"
+    },
+    {
+      "movie": "Parasite",
+      "trailer": "5xH0HfJHsaY",
+      "title": "Parasite - Official Trailer (2019) Bong Joon Ho Film",
+      "author": "IGN"
+    },
+    {
+      "movie": "Whiplash",
+      "trailer": "7d_jQycdQGo",
+      "title": "Whiplash TRAILER 1 (2014) - J.K. Simmons, Miles Teller Movie HD",
+      "author": "Rotten Tomatoes Coming Soon"
+    },
+    {
+      "movie": "The Prestige",
+      "trailer": "o4gHCmTQDVI",
+      "title": "The Prestige - Trailer",
+      "author": "kindofdoon"
+    },
+    {
+      "movie": "The Truman Show",
+      "trailer": "dlnmQbPGuls",
+      "title": "The Truman Show (1998) Trailer #1 | Movieclips Classic Trailers",
+      "author": "Rotten Tomatoes Classic Trailers"
+    },
+    {
+      "movie": "Get Out",
+      "trailer": "DzfpyUB60YY",
+      "title": "Get Out Official Trailer 1 (2017) - Daniel Kaluuya Movie",
+      "author": "Rotten Tomatoes Trailers"
+    },
+    {
+      "movie": "The Conjuring",
+      "trailer": "k10ETZ41q5o",
+      "title": "The Conjuring - Official Main Trailer [HD]",
+      "author": "Warner Bros."
+    },
+    {
+      "movie": "The Batman",
+      "trailer": "mqqft2x_Aa4",
+      "title": "THE BATMAN – Main Trailer",
+      "author": "Warner Bros."
+    }
+  ]
+}

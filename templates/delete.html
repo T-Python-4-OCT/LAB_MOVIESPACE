@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load language %}
+{% block content %}
+  <div class="form-container panel delete-panel">
+    <p class="eyebrow">{% tr "ONE LAST CHECK" %}</p>
+    <h1>{% tr "Delete" %} {{ kind|ui }}?</h1>
+    <p>
+      {% tr "You are about to delete" %} <strong>{{ item }}
+    </strong>.{% if kind == "movie" %} {% tr "Its reviews and gallery records will also be deleted." %}{% endif %} {% tr "This cannot be undone." %}</p>
+    <form method="post">
+      {% csrf_token %}
+      <div class="actions">
+        <button class="button danger">{% tr "Delete" %} {{ kind|ui }}</button>
+        <a href="{% url cancel_url item.pk %}">{% tr "Cancel, keep" %} {{ kind|ui }}</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

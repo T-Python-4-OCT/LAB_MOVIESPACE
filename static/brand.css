@@ -1,0 +1,16 @@
+.brand { gap: 10px; direction: ltr; }
+.brand .brand-symbol { display: block; width: 44px; height: 44px; flex-shrink: 0; object-fit: contain; }
+.brand .brand-wordmark { color: #f1f0e9; font: 700 24px/1.1 Manrope, sans-serif; letter-spacing: -.9px; white-space: nowrap; }
+.brand-wordmark > span { color: #d6c5a3; font-weight: 500; }
+.site-header .brand:hover .brand-wordmark { color: #fffdf6; }
+.site-footer .brand .brand-symbol { width: 34px; height: 34px; }
+.site-footer .brand .brand-wordmark { font-size: 20px; }
+@media (max-width: 1100px) {
+  .site-header .brand .brand-symbol { width: 38px; height: 38px; }
+  .site-header .brand .brand-wordmark { font-size: 22px; }
+}
+@media (max-width: 400px) {
+  .site-header .brand { gap: 7px; }
+  .site-header .brand .brand-symbol { width: 32px; height: 32px; }
+  .site-header .brand .brand-wordmark { font-size: 19px; }
+}

@@ -1,0 +1,11 @@
+{% load language %}
+<a class="actor-card" href="{% url 'actor_detail' actor.pk %}">
+  {% if actor.avatar %}
+    <img src="{{ actor.avatar.url }}" alt="{{ actor.display_name }}" loading="lazy">
+  {% endif %}
+  <h3>{{ actor.display_name }}</h3>
+  {% if is_arabic %}<p class="original-title" dir="ltr" lang="en">{{ actor.name }}</p>{% endif %}
+  <p>
+    {% if actor.movie_count != None %}{{ actor.movie_count }} {% tr "film" %}{{ actor.movie_count|language_plural }} {% tr "in our collection" %}{% else %}{% tr "Explore filmography" %}{% endif %}
+  </p>
+</a>

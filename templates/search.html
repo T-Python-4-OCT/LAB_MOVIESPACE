@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load language %}
+{% block title %}{% tr "Search MovieSpace" %}{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">{% tr "FIND YOUR NEXT FAVORITE" %}</p>
+      <h1>{% tr "Search MovieSpace" %}<span>.</span></h1>
+      <p>{% tr "Discover films and the people behind them." %}</p>
+    </div>
+  </div>
+  {% include "includes/search_form.html" %}
+  {% if q %}
+    <div class="search-summary">
+      <p>{% tr "Results for" %} <strong>&ldquo;{{ q }}&rdquo;</strong></p>
+      <a class="text-link" href="{% url 'search' %}">{% tr "Clear search" %}</a>
+    </div>
+    <section aria-labelledby="movie-results-heading">
+      <div class="section-heading">
+        <h2 id="movie-results-heading">{% tr "Movies" %}<span>.</span></h2>
+        <span class="muted">{{ movies|length }} {% tr "result" %}{{ movies|length|language_plural }}</span>
+      </div>
+      <div class="movie-grid">
+        {% for movie in movies %}
+          {% include "includes/movie_card.html" %}
+        {% empty %}
+          <div class="empty"><p>{% tr "No movies match this title. Try a different part of the name." %}</p></div>
+        {% endfor %}
+      </div>
+    </section>
+    <section aria-labelledby="actor-results-heading">
+      <div class="section-heading">
+        <h2 id="actor-results-heading">{% tr "Actors" %}<span>.</span></h2>
+        <span class="muted">{{ actors|length }} {% tr "result" %}{{ actors|length|language_plural }}</span>
+      </div>
+      <div class="actor-grid">
+        {% for actor in actors %}
+          {% include "includes/actor_card.html" %}
+        {% empty %}
+          <div class="empty"><p>{% tr "No actors match this name. Try a different part of the name." %}</p></div>
+        {% endfor %}
+      </div>
+    </section>
+  {% else %}
+    <div class="empty search-intro">
+      <h2>{% tr "What are you looking for?" %}</h2>
+      <p>{% tr "Enter a movie title or actor name above to explore the collection." %}</p>
+      <div class="actions">
+        <a class="button ghost" href="{% url 'movie_list' %}">{% tr "Browse movies" %}</a>
+        <a class="button ghost" href="{% url 'actor_list' %}">{% tr "Browse actors" %}</a>
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}

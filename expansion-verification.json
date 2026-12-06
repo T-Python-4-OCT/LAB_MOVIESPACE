@@ -1,0 +1,163 @@
+{
+  "movies_total": 24,
+  "actors_total": 45,
+  "new_films": [
+    {
+      "title": "Coco",
+      "gallery": 3,
+      "cast": 2,
+      "runtime": 105,
+      "rating": "8.4",
+      "votes": 737500,
+      "scene_sha256": [
+        "e17b56364ceca624abddc075ef0d660db77f48c5f929913fea8ed7d810c8e084",
+        "01dd432992ffb522de0a48c645e08517bfb0865061d55d75db7f9f6950d8f9f6",
+        "4f91b231bb334ed0c38cadf4d21d5be5de5d0fc618ba208a946117deb7caab33"
+      ]
+    },
+    {
+      "title": "WALL-E",
+      "gallery": 3,
+      "cast": 2,
+      "runtime": 98,
+      "rating": "8.4",
+      "votes": 1352409,
+      "scene_sha256": [
+        "a9d0e7444ef780a0ffafc2a6440838ad835a0ecb063eb59fead34839faafeeed",
+        "c0e6a1d9bf3d55e9bcfbed0c3970e0c3e816d7659fc72ca3bdb57cf60ee39927",
+        "784b928b5e7f92a9430f58dcca5547ed052be612c32fbc5beb08cb519a899d20"
+      ]
+    },
+    {
+      "title": "Inside Out",
+      "gallery": 3,
+      "cast": 2,
+      "runtime": 95,
+      "rating": "8.1",
+      "votes": 940923,
+      "scene_sha256": [
+        "6dd7fc88c301fd835eeb951b3c3850678bea6a78ab81a12a524474d7ab3068d7",
+        "05dd0d2113b29d4e546e1c275ebc69024ed0bd16ade720bb77ef11c7b836d92f",
+        "2f2882357aa59bef619105cf81c828676ed62903df2f6e841e9a0c8a545e273f"
+      ]
+    },
+    {
+      "title": "Soul",
+      "gallery": 3,
+      "cast": 2,
+      "runtime": 100,
+      "rating": "8.0",
+      "votes": 462316,
+      "scene_sha256": [
+        "ac5e6345f2af2c111ea0537f78640552686a70f4a0a5f9109d10afff42b009e2",
+        "57cb2e572cb7be811e5919e4edb825abfafc9f57a73a89201d782afafa9a44ab",
+        "63df09089a1d2ab92dfd55eee6ef74547f679a143d21ea5aa1bcf1df96985bf8"
+      ]
+    },
+    {
+      "title": "Spider-Man: Into the Spider-Verse",
+      "gallery": 3,
+      "cast": 2,
+      "runtime": 117,
+      "rating": "8.4",
+      "votes": 827217,
+      "scene_sha256": [
+        "35c596b3548b7d07c2f4cb02b5f007624759d87ebc4f29543314843b4b416dec",
+        "27e12df045a64d391a175f6527f21a98be828391844e5bc513cf48529cdd3734",
+        "814f4f61a26509bb5f9b9a5a310d3bc386c4c22f744b275000b8eac0eaa9647a"
+      ]
+    },
+    {
+      "title": "Parasite",
+      "gallery": 3,
+      "cast": 2,
+      "runtime": 132,
+      "rating": "8.5",
+      "votes": 1212643,
+      "scene_sha256": [
+        "291a329c1fc69e29cec9b7e6b233bc892e3967f42afbe088a97b9e64c0fcc642",
+        "c372e743f621ccece32657141cc312b0cd3c610ad68ef7684bd0dd9a97a746b1",
+        "18b3878c5bbd21cc0a8cd176c74c2af03e3fd554f5bd77f96c6ad8f460a1af38"
+      ]
+    },
+    {
+      "title": "Whiplash",
+      "gallery": 3,
+      "cast": 2,
+      "runtime": 106,
+      "rating": "8.5",
+      "votes": 1196205,
+      "scene_sha256": [
+        "aa8a83b54ef0f3b3e3c4a494050f897581222751a0ca3c93d9ea4232a6638c9a",
+        "9412bc3ed8399ac88acebb73dbf6efc0da8553ce3151713518006c2b0c8465d1",
+        "3a397e25ca7176ccbf0e9837d61d4bce593f3d95c4944e457fbdc830195946b4"
+      ]
+    },
+    {
+      "title": "The Prestige",
+      "gallery": 3,
+      "cast": 2,
+      "runtime": 130,
+      "rating": "8.5",
+      "votes": 1645690,
+      "scene_sha256": [
+        "29a6c54f8c53536db006dac7850e019a27653f1018e04ce79ce8f93492d6aac6",
+        "89268c3581e7717adcd2d4cd6ccd87e9b5bdfca60992c907841d033b571726c1",
+        "54647a7455a166dbcf0551265d04302d46d886d04dfbbb444201300cd8a967db"
+      ]
+    },
+    {
+      "title": "The Truman Show",
+      "gallery": 3,
+      "cast": 2,
+      "runtime": 103,
+      "rating": "8.2",
+      "votes": 1422783,
+      "scene_sha256": [
+        "84aa27af7a5f39a106271f95caad992e0f9a9460bc43f1edaf99e92780cd4c7d",
+        "30cca8c607f33ea87a95066e9d7842719d0fba9c2b60c03a6c3fa06e3f6133c5",
+        "5335b257a40cf5c5bf525129d6a4c77e73412d686289b3eac3e8c58c7eeddc4a"
+      ]
+    },
+    {
+      "title": "Get Out",
+      "gallery": 3,
+      "cast": 2,
+      "runtime": 104,
+      "rating": "7.8",
+      "votes": 848560,
+      "scene_sha256": [
+        "3f5ca911f2914a747f58d9b24b7df83c1a739387a9ed30eb2d647711f3fe887c",
+        "ce075232549dcc348fc66072b8fa8e63377254ce58170e07cd02e1fc8f96fbc1",
+        "733271386f5925d66cd9462ea2b7ca0877e48dff2347f5a84089a394fe924a38"
+      ]
+    },
+    {
+      "title": "The Conjuring",
+      "gallery": 3,
+      "cast": 2,
+      "runtime": 112,
+      "rating": "7.5",
+      "votes": 639971,
+      "scene_sha256": [
+        "1393837c5625679800eed12f1a905eb9a23ebfc2105874cbf3d6035232678e6b",
+        "f959096586fe29e224d5f0759990e9296122df707003c1e8dd05249ffd05a3e1",
+        "57ab940617763f2008bb62d7b0e15ae7b1d513696a7fb45b50cce4a99b13b782"
+      ]
+    },
+    {
+      "title": "The Batman",
+      "gallery": 3,
+      "cast": 2,
+      "runtime": 176,
+      "rating": "7.8",
+      "votes": 961770,
+      "scene_sha256": [
+        "f5efa3d7b004ef8312cb7ab4e1bc320412fa19a7e5fb7ac8b837f82085fce067",
+        "e0200e068b1edc80f456cb6e7d2da03a3c6bef5e436f4a6e4541d28b890661ef",
+        "84cee36d529336df695e02c19731eeb71a1f88f8b16b3a11a4f4fa76890a6e1b"
+      ]
+    }
+  ],
+  "existing_records_preserved": true
+}

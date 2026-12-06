@@ -1,0 +1,42 @@
+{% load language %}
+<article class="movie-card"
+         data-discovery-title="{{ movie.display_title }}"
+         data-discovery-category="{{ movie.category }}"
+         data-discovery-category-label="{{ movie.category|ui }}"
+         data-discovery-runtime="{{ movie.runtime_minutes|default_if_none:'' }}"
+         data-discovery-year="{{ movie.release_year }}"
+         data-discovery-rating="{{ movie.imdb_rating|default_if_none:'' }}"
+         data-discovery-description="{{ movie.display_description }}">
+  <div class="movie-art">
+  <a class="poster" href="{% url 'movie_detail' movie.pk %}">
+    {% if movie.featured_image %}
+      <img src="{{ movie.featured_image.url }}"
+           alt="{{ movie.display_title }} {% tr "poster" %}"
+           loading="lazy">
+    {% endif %}
+    <span class="score">
+      {% if movie.imdb_rating %}
+        <b class="imdb-label">IMDb</b> {{ movie.imdb_rating }}
+        <small>/10</small>
+      {% elif movie.average_score %}★ {{ movie.average_score|floatformat:1 }}/5{% else %}{% tr "No ratings yet" %}{% endif %}
+    </span>
+  </a>
+    <div class="card-save">{% include "includes/watch_button.html" %}</div>
+    <div class="card-preview">
+      <button type="button" class="quick-open" data-quick-open="{% url 'movie_preview' movie.pk %}" aria-label="{% tr "Quick look at" %} {{ movie.display_title }}" hidden>{% tr "Quick look" %} <span aria-hidden="true">&#8599;</span></button>
+    </div>
+  </div>
+  <div class="card-caption">
+    <p class="card-genre">{{ movie.category|ui }} <span aria-hidden="true">&middot;</span> {{ movie.release_year }}</p>
+    <h3>
+      <a href="{% url 'movie_detail' movie.pk %}"><bdi class="film-title" lang="en" dir="ltr">{{ movie.display_title }}</bdi></a>
+    </h3>
+    <p>
+      {{ movie.age_rating }}
+      {% if movie.runtime_minutes %}<span>·</span> {{ movie.runtime_minutes }} {% tr "min" %}{% endif %}
+    </p>
+    {% if movie.average_score %}
+      <p class="community-rating">{% tr "MovieSpace ★" %} {{ movie.average_score|floatformat:1 }}/5</p>
+    {% endif %}
+  </div>
+</article>

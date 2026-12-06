@@ -1,0 +1,5 @@
+{% load language %}
+<button type="button" class="watch-toggle" data-watch-toggle="{{ movie.pk }}" data-watch-title="{{ movie.display_title }}" aria-pressed="false" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z" /></svg>
+  <span data-watch-label>{% tr "Watch later" %}</span>
+</button>

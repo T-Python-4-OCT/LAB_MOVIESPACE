@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load language %}
+{% block title %}{{ actor.display_name }} {% tr "· MovieSpace" %}{% endblock %}
+{% block content %}
+  <a class="breadcrumb" href="{% url 'actor_list' %}">{% tr "Actors /" %} {{ actor.display_name }}</a>
+  <section class="detail actor-detail">
+    <img class="detail-poster"
+         src="{{ actor.avatar.url }}"
+         alt="{{ actor.display_name }}">
+    <div>
+      <p class="eyebrow">{% tr "IN FRONT OF THE CAMERA" %}</p>
+      <h1>{{ actor.display_name }}</h1>
+      {% if is_arabic %}<p class="original-title" lang="en" dir="ltr">{{ actor.name }}</p>{% endif %}
+      <h2>{% tr "A little backstory" %}</h2>
+      <p class="description">{{ actor.display_bio|linebreaksbr }}</p>
+      <div class="actions">
+        <a class="button ghost" href="{% url 'actor_edit' actor.pk %}">{% tr "Edit Actor" %}</a>
+        <a class="danger-link" href="{% url 'actor_delete' actor.pk %}">{% tr "Delete Actor" %}</a>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>
+      {% tr "In the collection" %}<span>.</span>
+    </h2>
+    <div class="movie-grid">
+      {% for movie in movies %}
+        {% include "includes/movie_card.html" %}
+      {% empty %}
+        <p>{% tr "No movies listed yet." %}</p>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

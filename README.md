@@ -1,4 +1,8 @@
-# LAB_MOVIEWSPACE
+# MovieSpace
+
+The original project requirements are preserved below.
+
+The GitHub submission includes the prepared SQLite database (`db.sqlite3`) and movie/actor artwork (`media/`).
 
 # Build a Movie Website named "MovieSpace"
 

@@ -1,0 +1,5 @@
+-r requirements.txt
+ruff>=0.14,<1
+djlint>=1.36,<2
+jsbeautifier>=1.15,<2
+cssbeautifier>=1.15,<2

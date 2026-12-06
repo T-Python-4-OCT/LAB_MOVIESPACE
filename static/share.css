@@ -1,0 +1,43 @@
+.share-movie {
+  gap: 9px;
+}
+
+.share-movie svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.share-movie:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.share-feedback {
+  margin-top: 12px;
+}
+
+.share-feedback p {
+  margin: 4px 0;
+  font-size: 13px;
+}
+
+.share-status {
+  color: var(--accent);
+}
+
+.share-manual {
+  max-width: 560px;
+  margin-top: 12px;
+}
+
+.share-manual label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.share-manual[hidden],
+[data-local-share-note][hidden] {
+  display: none;
+}

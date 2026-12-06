@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load language %}
+{% block content %}
+  <div class="form-container">
+    <p class="eyebrow">{% tr "BUILD THE COLLECTION" %}</p>
+    <h1>
+      {% if item %}{% tr "Edit" %}{% else %}{% tr "Add" %}{% endif %} {{ kind|ui }}
+      <span>.</span>
+    </h1>
+    <p>{% tr "Every great collection starts with a great story." %}</p>
+    <form class="panel" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="actions">
+        <button class="button">{% tr "Save" %} {{ kind|ui }}</button>
+        {% if item %}
+          {% if kind == "Movie" %}
+            <a href="{% url 'movie_detail' item.pk %}">{% tr "View movie" %}</a>
+          {% else %}
+            <a href="{% url 'actor_detail' item.pk %}">{% tr "Cancel" %}</a>
+          {% endif %}
+        {% else %}
+          {% if kind == "Movie" %}
+            <a href="{% url 'movie_list' %}">{% tr "Cancel" %}</a>
+          {% else %}
+            <a href="{% url 'actor_list' %}">{% tr "Cancel" %}</a>
+          {% endif %}
+        {% endif %}
+      </div>
+    </form>
+    {% if gallery_form %}
+      <section>
+        <h2>
+          {% tr "Movie gallery" %}<span>.</span>
+        </h2>
+        <p>{% tr "Add images one at a time. Each image can be removed individually." %}</p>
+        <div class="gallery">
+          {% for picture in item.gallery.all %}
+            <div>
+              <img src="{{ picture.image.url }}"
+                   alt="{% tr "Gallery image" %} {{ forloop.counter }}">
+              <form method="post" action="{% url 'gallery_delete' item.pk picture.pk %}">
+                {% csrf_token %}
+                <button class="button ghost">{% tr "Remove image" %} {{ forloop.counter }}</button>
+              </form>
+            </div>
+          {% empty %}
+            <p>{% tr "No gallery images yet." %}</p>
+          {% endfor %}
+        </div>
+        <form class="panel"
+              method="post"
+              enctype="multipart/form-data"
+              action="{% url 'gallery_add' item.pk %}">
+          {% csrf_token %}
+          {{ gallery_form.as_p }}
+          <button class="button">{% tr "Add gallery image" %}</button>
+        </form>
+      </section>
+    {% endif %}
+  </div>
+{% endblock %}

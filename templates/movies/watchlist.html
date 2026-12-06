@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load language %}
+{% block title %}{% tr "Watch later · MovieSpace" %}{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">{% tr "YOUR NEXT MOVIE NIGHT" %}</p>
+      <h1>{% tr "Saved for later" %}<span>.</span></h1>
+      <p>{% tr "Your own collection, saved in this browser. No account needed." %}</p>
+    </div>
+    <a class="button ghost" href="{% url 'movie_list' %}">{% tr "Discover more films" %}</a>
+  </div>
+  <div data-watchlist-page>
+    <p class="muted" data-watch-summary role="status" aria-live="polite"></p>
+    <div class="movie-grid" data-watch-grid hidden>
+      {% for movie in movies %}
+        <div data-saved-movie="{{ movie.pk }}" hidden>{% include "includes/movie_card.html" %}</div>
+      {% endfor %}
+    </div>
+    <div class="empty watch-empty" data-watch-empty hidden>
+      <h2>{% tr "Your next story is waiting." %}</h2>
+      <p>{% tr "Tap Watch later on any film to keep it here for your next movie night." %}</p>
+      <a class="button" href="{% url 'movie_list' %}">{% tr "Explore movies" %}</a>
+    </div>
+    <noscript><p>{% tr "Enable JavaScript to view the films saved in this browser." %}</p></noscript>
+  </div>
+{% endblock %}

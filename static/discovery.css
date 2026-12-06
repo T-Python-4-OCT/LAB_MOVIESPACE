@@ -1,0 +1,212 @@
+.discovery-tools {
+  margin-bottom: 24px;
+}
+
+.mood-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.mood-filters button {
+  min-height: 44px;
+  padding: 10px 17px;
+  border: 1px solid #383e38;
+  border-radius: 25px;
+  background: #1b1e20;
+  color: #b7bdb8;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color .2s, background .2s, border-color .2s;
+}
+
+.mood-filters button:hover {
+  border-color: #9fb45f;
+  color: white;
+}
+
+.mood-filters button.is-selected {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #17200d;
+  font-weight: 700;
+}
+
+.discovery-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.runtime-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.runtime-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.discovery-count {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.discovery-reset {
+  min-height: 38px;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.tonight-pick {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 30px;
+  overflow: hidden;
+  margin: 28px 0;
+  border: 1px solid #4b5439;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 100% 50%, #34452677, transparent 65%), #1a2021;
+}
+
+.tonight-art {
+  flex-shrink: 0;
+  width: 170px;
+  min-height: 245px;
+  background: #111;
+}
+
+.tonight-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tonight-copy {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  padding: 26px 30px 26px 0;
+}
+
+.tonight-copy .eyebrow {
+  font-size: 12px;
+  letter-spacing: 1.7px;
+}
+
+.tonight-copy h3 {
+  margin: 0 0 12px;
+  font-size: 25px;
+}
+
+.tonight-copy h3 span {
+  color: var(--accent);
+}
+
+.tonight-meta {
+  margin: 0 0 10px;
+  color: #c0c9b9;
+  font-size: 13px;
+}
+
+.tonight-description {
+  display: -webkit-box;
+  max-width: 750px;
+  overflow: hidden;
+  margin: 0;
+  color: #b5bcbf;
+  font-size: 14px;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.tonight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.tonight-decoration {
+  position: absolute;
+  right: -10px;
+  bottom: -80px;
+  color: #d5f56b06;
+  font: 800 300px/1 Manrope, sans-serif;
+  pointer-events: none;
+}
+
+[data-discovery-tools][hidden],
+[data-tonight][hidden],
+[data-discovery-empty][hidden],
+[data-discovery-reset][hidden],
+[data-discovery] .movie-card[hidden] {
+  display: none;
+}
+
+.tonight-actions button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+@media (max-width: 650px) {
+  .mood-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+  }
+
+  .mood-filters button {
+    flex-shrink: 0;
+    padding: 9px 14px;
+  }
+
+  .discovery-count {
+    margin-left: 0;
+  }
+
+  .tonight-pick {
+    gap: 16px;
+  }
+
+  .tonight-art {
+    width: 90px;
+  }
+
+  .tonight-copy {
+    padding: 20px 15px 20px 0;
+  }
+
+  .tonight-copy .eyebrow {
+    font-size: 12px;
+    letter-spacing: .8px;
+  }
+
+  .tonight-copy h3 {
+    font-size: 20px;
+  }
+
+  .tonight-actions .button {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mood-filters button {
+    transition: none;
+  }
+}
