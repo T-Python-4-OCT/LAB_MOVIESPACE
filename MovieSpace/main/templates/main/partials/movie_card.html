@@ -5,6 +5,7 @@
     {% else %}
       <div class="placeholder">{{ movie.title|slice:":1"|upper }}</div>
     {% endif %}
+    {% if movie.id in favorite_ids %}<span class="fav-badge" title="In your favorites">♥</span>{% endif %}
     <div class="poster-badges">
       {% if movie.imdb_rating %}<span class="imdb imdb-chip" title="IMDb rating"><b>IMDb</b><span><strong>{{ movie.imdb_rating }}</strong></span></span>
       {% elif movie.avg_score %}<span class="rating-chip">★ {{ movie.avg_score|floatformat:1 }}</span>{% else %}<span></span>{% endif %}

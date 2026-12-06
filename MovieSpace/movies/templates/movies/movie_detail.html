@@ -46,6 +46,14 @@
         {% if gallery %}
           <button class="btn btn-glass" type="button" data-open-gallery="movie-gallery">▦ {{ gallery|length }} photo{{ gallery|length|pluralize }}</button>
         {% endif %}
+        <form class="inline-form" method="post" action="{% url 'movies:favorite_toggle' movie.id %}">
+          {% csrf_token %}
+          {% if movie.id in favorite_ids %}
+            <button class="btn btn-fav is-on" type="submit" aria-pressed="true">♥ In favorites</button>
+          {% else %}
+            <button class="btn btn-fav" type="submit" aria-pressed="false">♡ Add to favorites</button>
+          {% endif %}
+        </form>
         <a class="btn" href="#reviews">★ Write a review</a>
         <a class="btn" href="{% url 'movies:movie_update' movie.id %}">Edit</a>
         <a class="btn btn-danger" href="{% url 'movies:movie_delete' movie.id %}">Delete</a>

@@ -273,3 +273,52 @@ class PosterColorAndSearchTests(TestCase):
     def test_quick_search_with_no_query_or_no_match(self):
         self.assertEqual(self.client.get(reverse("main:search")).json()["movies"], [])
         self.assertEqual(self.client.get(reverse("main:search"), {"q": "zzz"}).json(), {"query": "zzz", "movies": [], "actors": []})
+
+
+class FavoritesTests(TestCase):
+    def setUp(self):
+        self.first = Movie.objects.create(title="First Light", description="d", release_year=2001, category="drama", age_rating="PG")
+        self.second = Movie.objects.create(title="Second Wind", description="d", release_year=2002, category="action", age_rating="PG")
+
+    def toggle(self, movie, **data):
+        return self.client.post(reverse("movies:favorite_toggle", args=[movie.id]), data)
+
+    def test_add_and_remove_a_favorite(self):
+        response = self.toggle(self.first)
+        self.assertRedirects(response, reverse("movies:movie_detail", args=[self.first.id]))
+        page = self.client.get(reverse("movies:favorites"))
+        self.assertContains(page, "First Light")
+        self.assertNotContains(page, "Second Wind")
+        self.toggle(self.first)
+        self.assertContains(self.client.get(reverse("movies:favorites")), "No favorites yet")
+
+    def test_newest_favorite_is_first_and_navbar_shows_count(self):
+        self.toggle(self.first)
+        self.toggle(self.second)
+        page = self.client.get(reverse("movies:favorites")).content.decode()
+        grid = page[page.index('class="grid grid-movies"'):]
+        self.assertLess(grid.index("Second Wind"), grid.index("First Light"))
+        self.assertIn('<span class="nav-count">2</span>', page)
+
+    def test_movie_page_shows_the_right_button(self):
+        detail = reverse("movies:movie_detail", args=[self.first.id])
+        self.assertContains(self.client.get(detail), "Add to favorites")
+        self.toggle(self.first)
+        self.assertContains(self.client.get(detail), "In favorites")
+
+    def test_deleted_movie_disappears_from_favorites(self):
+        self.toggle(self.first)
+        self.first.delete()
+        self.assertContains(self.client.get(reverse("movies:favorites")), "No favorites yet")
+
+    def test_toggle_needs_post_and_only_redirects_inside_the_site(self):
+        self.assertEqual(self.client.get(reverse("movies:favorite_toggle", args=[self.first.id])).status_code, 405)
+        response = self.toggle(self.first, next="https://evil.example.com/")
+        self.assertRedirects(response, reverse("movies:movie_detail", args=[self.first.id]))
+        response = self.toggle(self.first, next=reverse("movies:favorites"))
+        self.assertRedirects(response, reverse("movies:favorites"))
+
+    def test_favorites_belong_to_each_visitor(self):
+        self.toggle(self.first)
+        from django.test import Client
+        self.assertContains(Client().get(reverse("movies:favorites")), "No favorites yet")

@@ -5,8 +5,10 @@ from django.core.management import CommandError, call_command
 from django.db.models import Avg, Count
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
+from . import favorites
 from .forms import MovieForm, MovieImageForm, ReviewForm
 from .models import Movie, MovieImage
 
@@ -154,3 +156,29 @@ def imdb_refresh_view(request: HttpRequest) -> HttpResponse:
     else:
         messages.success(request, "IMDb ratings are up to date.")
     return redirect("movies:movie_list")
+
+
+def favorites_view(request: HttpRequest) -> HttpResponse:
+    ids = favorites.get_ids(request)
+    found = {
+        movie.id: movie
+        for movie in Movie.objects.filter(id__in=ids).annotate(avg_score=Avg("reviews__score"), review_count=Count("reviews"))
+    }
+    movies = [found[movie_id] for movie_id in ids if movie_id in found]
+    if len(movies) != len(ids):
+        favorites.save_ids(request, [movie.id for movie in movies])
+    return render(request, "movies/favorites.html", {"movies": movies})
+
+
+@require_POST
+def favorite_toggle_view(request: HttpRequest, movie_id: int) -> HttpResponse:
+    movie = get_object_or_404(Movie, pk=movie_id)
+    if favorites.toggle(request, movie.id):
+        messages.success(request, f"“{movie.title}” was added to your favorites.")
+    else:
+        messages.success(request, f"“{movie.title}” was removed from your favorites.")
+
+    next_url = request.POST.get("next", "")
+    if url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
+        return redirect(next_url)
+    return redirect("movies:movie_detail", movie_id=movie.id)

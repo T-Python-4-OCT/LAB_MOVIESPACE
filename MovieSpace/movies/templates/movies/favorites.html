@@ -1,0 +1,35 @@
+{% extends "main/base.html" %}
+
+{% block title %}My Favorites{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <span class="eyebrow">Your list</span>
+    <h1>My Favorites</h1>
+    <p class="muted">Movies you saved with the ♥ button. They stay in this browser, no account needed.</p>
+  </div>
+  <a class="btn btn-glass" href="{% url 'movies:movie_list' %}">Browse movies</a>
+</div>
+
+{% if movies %}
+  <p class="muted results-count">{{ movies|length }} favorite{{ movies|length|pluralize }}</p>
+  <div class="grid grid-movies">
+    {% for movie in movies %}
+      <div class="fav-item">
+        {% include "main/partials/movie_card.html" %}
+        <form method="post" action="{% url 'movies:favorite_toggle' movie.id %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button class="btn btn-small btn-fav-remove" type="submit">♥ Remove</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty">
+    <strong>No favorites yet ♡</strong>
+    Open any movie and press <b>Add to favorites</b> to keep it here. <a href="{% url 'movies:movie_list' %}">Browse all movies</a>.
+  </div>
+{% endif %}
+{% endblock %}

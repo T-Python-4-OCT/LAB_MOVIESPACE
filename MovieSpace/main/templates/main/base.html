@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=21">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=22">
   <script>
     document.documentElement.classList.add("js");
     try {
@@ -18,7 +18,7 @@
       }
     } catch (e) {}
   </script>
-  <script src="{% static 'js/main.js' %}?v=21" defer></script>
+  <script src="{% static 'js/main.js' %}?v=22" defer></script>
 </head>
 <body class="{% block body_class %}{% endblock %}"{% block body_attrs %}{% endblock %}>
   <div class="intro" aria-hidden="true">
@@ -29,14 +29,15 @@
     <span class="intro-line"></span>
     <span class="intro-sub">Every story deserves a front-row seat</span>
   </div>
-  {% with section=request.resolver_match.app_name %}
+  {% with section=request.resolver_match.app_name page=request.resolver_match.url_name %}
   <header class="navbar">
     <nav class="container">
       <a class="brand" href="{% url 'main:home' %}"><span class="brand-mark">▶</span><span>Movie<em class="gold-text">Space</em></span></a>
       <ul class="nav-links">
         <li><a href="{% url 'main:home' %}" class="{% if section == 'main' %}active{% endif %}">Home</a></li>
-        <li><a href="{% url 'movies:movie_list' %}" class="{% if section == 'movies' %}active{% endif %}">Movies</a></li>
+        <li><a href="{% url 'movies:movie_list' %}" class="{% if section == 'movies' and page != 'favorites' %}active{% endif %}">Movies</a></li>
         <li><a href="{% url 'actors:actor_list' %}" class="{% if section == 'actors' %}active{% endif %}">Actors</a></li>
+        <li><a href="{% url 'movies:favorites' %}" class="nav-fav{% if page == 'favorites' %} active{% endif %}" aria-label="Favorites ({{ favorite_count }})"><span class="heart">♥</span><span class="nav-fav-text">Favorites</span>{% if favorite_count %}<span class="nav-count">{{ favorite_count }}</span>{% endif %}</a></li>
       </ul>
 
       <a class="nav-search" href="{% url 'movies:movie_list' %}" data-search-open aria-label="Search (Ctrl+K)">
@@ -74,6 +75,7 @@
             <a href="{% url 'main:home' %}">Home</a>
             <a href="{% url 'movies:movie_list' %}">Movies</a>
             <a href="{% url 'actors:actor_list' %}">Actors</a>
+            <a href="{% url 'movies:favorites' %}">My favorites</a>
           </div>
           <div>
             <h4>Contribute</h4>
