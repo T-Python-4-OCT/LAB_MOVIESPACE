@@ -1,126 +1,170 @@
-# LAB_MOVIEWSPACE
+# H&HMDb — Movies, Actors & Reviews
 
-# Build a Movie Website named "MovieSpace"
+H&HMDb is a movie database website in the style of IMDb, built with **Django (MVT) and function-based views**
+for the LAB_MOVIEWSPACE assignment. Visitors browse, search and sort movies, explore their cast and director,
+keep a watchlist, rate and review movies (1–5), and add, edit or delete movies and actors — **no accounts, no login**.
 
-Build a movie website inspired by IMDb. Visitors can discover movies, explore their casts, write reviews, and manage the movies and actors on the site. Build the whole site without accounts, login, or authentication.
+> **Academic project note:** adding, editing and deleting are open to every visitor on purpose,
+> because the lab requires a website without accounts. A real production website would need
+> authentication and permissions (e.g. only staff can edit or delete), plus a proper secret key,
+> `DEBUG=False`, and a real web server for static and media files.
+> H&HMDb is a class project inspired by movie databases and is not affiliated with IMDb.
 
-Use Django’s **Model–View–Template (MVT)** pattern and **function-based views**.
+---
 
-## Build a welcoming home page
+## Features
 
-- **Recent or top movies.** Show recently released movies or movies with the highest average review scores. Link each movie to its detail page.
-- **Top actors.** You can rank actors by how many movies they appear in on your site. Link each actor to their detail page.
-- **Latest reviews.** Show the newest reviews first. Include the review text, score, and a link to the movie.
+| Page | URL | What it does |
+|---|---|---|
+| 1. Home | `/` | Featured slider with "Up next" (best-rated movies), Top rated carousel, Browse by genre, Top cast, Timeless classics, Directors, Latest user reviews |
+| 2. All Movies | `/movies/` | Numbered list (or grid) with posters, rating, director and stars; title search (`icontains`), genre + age-rating filters, sort (year, rating, reviews, A–Z), Apply / Reset, Add Movie |
+| 3. Movie page | `/movies/<id>/` | IMDb-style title page: rating blocks, poster, main still, photos (lightbox), top cast, user reviews, details, more like this, more from the director, Rate/Review dialog, Edit / Delete |
+| 4. Add Movie | `/movies/add/` | ModelForm with poster upload and cast selection (with a quick filter) |
+| 5. Edit Movie | `/movies/<id>/edit/` | Edit everything, replace the poster, change the cast, upload **several gallery images at once**, remove single images |
+| 6. Delete Movie | `/movies/<id>/delete/` | Confirmation page — deletes only on POST |
+| 7. Celebs | `/actors/` | Numbered actor list with photo and "known for", name search, Directors section, Add Actor |
+| 8. Actor page | `/actors/<id>/` | Photo, biography, known for, filmography, Edit / Delete |
+| 9. Add Actor | `/actors/add/` | ModelForm with photo upload |
+| 10. Edit Actor | `/actors/<id>/edit/` | Edit details and replace the photo |
+| 11. Delete Actor | `/actors/<id>/delete/` | Confirmation page — deletes only on POST |
+| Director page | `/actors/directors/<id>/` | Director with the movies they directed |
+| Search | `/search/?q=…&type=all\|titles\|people` | Header search: titles (also by cast or director) and people |
+| Suggestions | `/search/suggest/?q=…` | JSON for the live suggestions under the search box |
+| Watchlist | `/watchlist/` | Your saved movies (kept in the browser with `localStorage` — no account needed) |
 
-Use clear section headings, consistent spacing, and cards for movies and actors. Show the featured image on each movie card and the avatar on each actor card.
+Every page extends `templates/base.html` (header with logo, Menu, search with suggestions, Watchlist; footer).
 
-## Let visitors browse, search, and filter
+### What JavaScript adds (`static/js/hhmdb.js`)
 
-On the **All Movies** page, let visitors search by title and filter by **category** and **age rating**. Use a dropdown for each filter with an option to show all values. Visitors should be able to use the filters on their own or together with a title search. For example, searching for `night` with **Horror** and **16+** selected should show only horror movies rated 16+ with `night` in the title.
+- Full-screen **Menu**, live **search suggestions** (keyboard ↑ ↓ Enter, press `/` to jump to search)
+- **Watchlist**: the ribbon on every poster and the Watchlist buttons, with a counter in the header
+- **Swiper** carousels and the home slider · **GLightbox** photo viewer
+- **Rate dialog** with star hover · list/grid view switch (remembered) · back-to-top · toasts
 
-Keep the search text and selected filters visible after applying them. Add a **Reset** button that clears the search and filters so visitors can see all movies again.
+Every page still works without JavaScript (the watchlist needs it).
 
-On the **All Actors** page, let visitors search by name. Movie and actor searches should match part of a title or name and work regardless of capitalization. Show a friendly message when there are no matches.
+## Project structure
 
-On the **Movie Details** page, show the title, description, release year, category, age rating, cast, and reviews. Each actor’s name should link to their **Actor Details** page. On that page, show the actor’s name, a short bio, and links to the movies they appear in.
+```text
+HHMDb_Project/
+├── manage.py
+├── config/                  settings.py, urls.py, asgi.py, wsgi.py
+├── core/                    home, search, suggestions, watchlist, seed + import commands, 404
+│   ├── famous_movies.py     data of the 14 movies (used by the seed command)
+│   ├── views.py  urls.py  signals.py  templatetags/hhmdb.py
+│   ├── management/commands/seed_hhmdb.py, import_movie_images.py
+│   ├── seed_assets/         posters and gallery stills used by the seed command (Pexels)
+│   └── templates/core/      home.html, search.html, watchlist.html
+├── movies/                  Movie + MovieImage models, list/detail/add/edit/delete, gallery
+├── actors/                  Actor + Director models, list/detail/add/edit/delete
+├── reviews/                 Review model, ReviewForm, add_review view
+├── templates/               base.html, 404.html, partials/ (cards, list rows, ribbon, rating, icons…)
+├── static/                  css/hhmdb.css, js/hhmdb.js, fonts/ (Roboto), images/, vendor/ (Swiper, GLightbox)
+├── media/                   uploaded images (posters, stills, photos)
+├── db.sqlite3               SQLite database with everything already loaded
+├── requirements.txt
+├── CREDITS.md
+└── README.md
+```
 
-## Movie images & actor avatars
+The libraries are stored in `static/vendor/`, so the site works offline — nothing is loaded from the internet.
 
-- Give each movie one **featured image**. Use it on movie cards and as the main image on the movie’s detail page.
-- Give each movie a **gallery** that can hold multiple images. Show the gallery below the movie information on its detail page.
-- Give each actor one **avatar**. Show it on the actor’s detail page, on actor cards, and next to their name in a movie’s cast.
+## Models
 
-## Let visitors write reviews
+- **Movie** (`movies`): `title`, `description`, `release_year` (PositiveSmallIntegerField, 1888 → 5 years ahead),
+  `category` (Action, Horror, Comedy, Drama, Sci-Fi, Romance), `age_rating` (PG, 13+, 16+, 18+),
+  `cast` → ManyToMany to `"actors.Actor"`, `director` → ForeignKey to `"actors.Director"` (optional),
+  `featured_image` (ImageField), `created_at`.
+- **MovieImage** (`movies`): `movie` → ForeignKey to Movie (CASCADE), `image` (ImageField).
+- **Actor** (`actors`): `name`, `bio`, `avatar` (ImageField).
+- **Director** (`actors`): `name`, `bio`, `avatar` — so each movie can show its director.
+- **Review** (`reviews`): `movie` → ForeignKey (CASCADE), `text`, `score` (1–5 choices), `created_at` (`auto_now_add`).
 
-On each movie’s detail page, add a form where visitors can write a review and give the movie a **score from 1 to 5**. After they submit it, show the review on that movie’s page.
+Average scores are always calculated with ORM aggregation (`Avg`, `Count`) — nothing is stored or invented.
+When an image row is deleted or replaced, its file is removed from `media/` (`core/signals.py`).
 
-The **age rating** applies to the movie and describes who it is suitable for, such as **PG** or **16+**. The **review score** belongs to a visitor’s review and shows how much they liked the movie. The **category** describes the kind of movie, such as **Horror**, **Action**, or **Comedy**.
+---
 
-## Manage movies & actors
+## Run it on Windows with VS Code
 
-Let visitors **add, edit, and delete** movies and actors. Put an **Add Movie** link on the movies list and an **Add Actor** link on the actors list. Put **Edit** and **Delete** links on the relevant detail pages.
+1. **Install** [Python 3.11+](https://www.python.org/downloads/) (tick *Add Python to PATH*) and [VS Code](https://code.visualstudio.com/) with the **Python** extension.
+2. **Unzip** the project and open the `HHMDb_Project` folder in VS Code (*File → Open Folder…*).
+3. Open a terminal in VS Code (*Terminal → New Terminal*) and create a virtual environment:
+   ```powershell
+   python -m venv venv
+   venv\Scripts\activate
+   ```
+   If PowerShell blocks the script, run this once and try again:
+   ```powershell
+   Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+   ```
+4. Select the interpreter: `Ctrl+Shift+P` → *Python: Select Interpreter* → choose `.\venv\Scripts\python.exe`.
+5. Install the requirements:
+   ```powershell
+   pip install -r requirements.txt
+   ```
+6. Make sure the database is up to date (the included `db.sqlite3` already has all movies, people and images):
+   ```powershell
+   python manage.py migrate
+   ```
+7. Run the server and open http://127.0.0.1:8000/
+   ```powershell
+   python manage.py runserver
+   ```
+8. (Optional) admin panel at http://127.0.0.1:8000/admin/ — create a user first:
+   ```powershell
+   python manage.py createsuperuser
+   ```
 
-The movie form should let visitors select actors for the cast. Before deleting a movie or actor, show a confirmation page that names the item and lets visitors cancel.
+macOS / Linux: same steps, but activate with `source venv/bin/activate` and use `python3`.
 
-On the movie forms, let visitors upload or replace the featured image. Once a movie is saved, let visitors add and remove individual gallery images on **Edit Movie**. On the actor forms, let visitors upload or replace the avatar.
+### Sample data
 
-## Required pages
+`python manage.py seed_hhmdb` loads **14 well-known movies** (Inception, Interstellar, The Dark Knight,
+The Matrix, Mad Max: Fury Road, Gladiator, The Shawshank Redemption, Forrest Gump, Titanic, La La Land,
+The Shining, A Quiet Place, The Godfather, The Grand Budapest Hotel) with their directors (12) and five main cast
+members each (67 actors), 8 gallery images per movie and 28 sample reviews. It is safe to run again —
+nothing is duplicated. On its own it only uses the free Pexels images in `core/seed_assets/` (unofficial covers,
+people without photos). `python manage.py seed_hhmdb --reset` deletes all movies, actors, directors and reviews
+first and loads everything fresh — **this also removes the official posters, stills and photos** in the included
+database (you can bring them back with `import_movie_images`).
 
-| Page | What it contains |
-| --- | --- |
-| Home | Movie cards with featured images, top actors with avatars, and latest reviews. |
-| All Movies | Movie cards, title search, category and age rating filters, and an **Add Movie** link. |
-| Movie Details | Featured image, movie information, gallery, cast links, reviews, a review form, and edit and delete links. |
-| Add Movie | A form to create a movie, select its cast, and upload a featured image. |
-| Edit Movie | A form filled with the movie’s current information and cast, a featured image upload, and controls to add or remove gallery images. |
-| Delete Movie | A page to confirm or cancel deletion. |
-| All Actors | Actor cards with avatars, name search, and an **Add Actor** link. |
-| Actor Details | Avatar, name, bio, links to their movies, and edit and delete links. |
-| Add Actor | A form to create an actor and upload an avatar. |
-| Edit Actor | A form filled with the actor’s current information and an option to replace their avatar. |
-| Delete Actor | A page to confirm or cancel deletion. |
+### Your own posters, stills and people photos
 
-## Required models and fields
+```powershell
+python manage.py import_movie_images Movie_Galleries
+```
 
-### `Movie`
+One folder per movie named `Title (year)` (e.g. `Mad Max - Fury Road (2015)`), each part optional:
 
-| Field | Django field type | What it stores |
-| --- | --- | --- |
-| `title` | `CharField` | The movie’s title. |
-| `description` | `TextField` | A short summary of the movie. |
-| `release_year` | `PositiveSmallIntegerField` | The year the movie was released. |
-| `category` | `CharField` with choices | One category, such as Horror, Action, or Comedy. |
-| `age_rating` | `CharField` with choices | One age rating, such as PG or 16+. |
-| `cast` | `ManyToManyField` to `Actor` | The actors who appear in the movie. |
-| `featured_image` | `ImageField` | The main image shown on movie cards and the movie’s detail page. |
+- an image whose name starts with `poster` → replaces the movie's poster;
+- a `Gallery` folder → replaces the movie's whole gallery (`seed_hhmdb` will not overwrite it);
+- a `People` folder with `Director_01_<name>.jpg` / `Actor_01_<name>.jpg` → photos of that movie's director
+  and cast (cropped to a square).
 
-### `Actor`
+You can also put `Actors/<Name>.jpg` and `Directors/<Name>.jpg` next to the movie folders.
 
-| Field | Django field type | What it stores |
-| --- | --- | --- |
-| `name` | `CharField` | The actor’s name. |
-| `bio` | `TextField` | A short biography. |
-| `avatar` | `ImageField` | The actor’s profile picture. |
+**The included database already has these imported:** the official posters of all 14 movies, photos of all
+67 actors and 12 directors, and film stills for 10 movies (see CREDITS.md). Posters and stills are © their studios
+and are here for a private class demo only — don't push `db.sqlite3` and `media/` with them to a public repo.
 
-A movie can have many actors, and an actor can appear in many movies. Use the same relationship to show the cast on the movie page and the film list on the actor page.
+### Tests
 
-### `Review`
+```powershell
+python manage.py test
+```
 
-| Field | Django field type | What it stores |
-| --- | --- | --- |
-| `movie` | `ForeignKey` to `Movie` | The movie being reviewed. Use `on_delete=models.CASCADE` so deleting a movie also deletes its reviews. |
-| `text` | `TextField` | The written review. |
-| `score` | `PositiveSmallIntegerField` with choices | A whole number from 1 to 5. |
-| `created_at` | `DateTimeField` with `auto_now_add=True` | When the review was posted, so you can show the newest reviews first. |
+41 automated tests cover the checklist: home page sections, search, category and age-rating filters
+(alone and together), sorting, reset, actor search, create / edit / delete for movies and actors (delete needs a
+confirmation page and a POST), review scores limited to 1–5, reviews on the right movie and on the home
+page, movie ↔ actor navigation, multiple gallery uploads, removing single images, navigation and footer
+on every page, CSRF, site search and its JSON suggestions, the watchlist page, the seed command and the image
+import command. The layout was checked in a browser at desktop (1440 px) and mobile (390 px) widths.
 
-### `MovieImage`
+## Tech
 
-| Field | Django field type | What it stores |
-| --- | --- | --- |
-| `movie` | `ForeignKey` to `Movie` | The movie the image belongs to. Use `on_delete=models.CASCADE` so deleting the movie also deletes its gallery records. |
-| `image` | `ImageField` | One image in the movie’s gallery. |
+Python · Django 5.2 · function-based views · Django ORM · ModelForms · Messages framework · JsonResponse · SQLite ·
+Pillow · HTML5 · CSS3 · JavaScript · [Swiper](https://swiperjs.com/) 11 · [GLightbox](https://biati-digital.github.io/glightbox/) 3 ·
+Roboto font. No React, no REST framework, no external APIs.
 
-Django creates an `id` field for each model automatically. Set a maximum length for each `CharField`.
-
-
-## Organize your Django project
-
-- Use **models** to store data, **function-based views** to handle requests, and **templates** to display pages.
-- Use separate apps where it makes sense. For example, a `movies` app can handle movies, galleries, and reviews, and an `actors` app can handle actors.
-- Use Django forms to validate input and display clear messages when a field needs fixing. Use `GET` for search and filters, and `POST` with a CSRF token for forms that save or delete data.
-- Use Pillow with Django’s `ImageField`. For image uploads, set the form’s `enctype` to `multipart/form-data` and pass `request.FILES` to the Django form. Set `MEDIA_ROOT` and `MEDIA_URL`, then add a URL pattern to serve uploaded files during local development.
-
-## Shared navigation and footer
-
-Create a **`base.html`** template with a **navigation bar at the top** and a **footer at the bottom**. Put **Home**, **Movies**, and **Actors** links in the navigation bar. The footer can show the site name and a short credit line.
-
-Use **template inheritance** so every page, including forms and delete confirmation pages, shares the same navigation, footer, and styling. Define a content block in `base.html` and fill it in each page template.
-
-## Before you finish
-
-1. Add a few movies with featured images and actors with avatars. Give the movies different categories and age ratings, and make sure one actor appears in at least two movies.
-2. On **All Movies**, try a partial title search, combine it with both filters, and reset the results. On **All Actors**, try searching for part of an actor’s name.
-3. Open a movie, follow a cast link, and open another movie from that actor’s page.
-4. Post a review and check that it appears on the right movie page and under **Latest reviews** on the home page.
-5. Upload two gallery images on **Edit Movie**. Check that both appear on **Movie Details**, then remove one and check the gallery again.
-6. Edit and delete a sample movie and actor. Check that the navigation and footer are visible throughout.
+Images and libraries: see [CREDITS.md](CREDITS.md).

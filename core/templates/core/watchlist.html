@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Your Watchlist{% endblock %}
+
+{% block content %}
+<section class="container list-page" data-watchlist-page>
+  <div class="list-head">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span aria-current="page">Watchlist</span></nav>
+      <h1 class="page-title">Your Watchlist</h1>
+      <p>Your watchlist is the place to track the titles you want to watch. It is saved in this browser — no account needed.</p>
+    </div>
+  </div>
+
+  <div class="results-bar">
+    <p class="results-note"><strong data-watch-total>0</strong> title(s)</p>
+    <div style="display:flex;gap:10px;align-items:center">
+      <label class="sr-only" for="watch-sort">Sort</label>
+      <select id="watch-sort" data-watch-sort style="width:auto">
+        <option value="added">Date added</option>
+        <option value="title">Alphabetical</option>
+        <option value="year">Release year</option>
+      </select>
+      <button class="btn btn-ghost btn-sm" type="button" data-watch-clear>Clear all</button>
+    </div>
+  </div>
+
+  <ol class="result-list" data-watch-list></ol>
+
+  <div class="empty" data-watch-empty style="margin-top:16px">
+    <svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>
+    <h3>Your watchlist is empty</h3>
+    <p>Save movies and shows to keep track of what you want to watch — use the <strong>+</strong> ribbon on any poster.</p>
+    <a class="btn btn-primary" href="{% url 'movies:movie_list' %}?sort=rating">Browse top rated movies</a>
+  </div>
+  <noscript><p class="empty-inline">Turn on JavaScript to use the watchlist.</p></noscript>
+</section>
+{% endblock %}

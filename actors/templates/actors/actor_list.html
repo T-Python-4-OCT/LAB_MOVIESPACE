@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load hhmdb %}
+{% block title %}{% if q %}“{{ q }}” — {% endif %}Celebs: Actors & Directors{% endblock %}
+{% block description %}Meet the actors and directors behind the movies on H&amp;HMDb.{% endblock %}
+
+{% block content %}
+<section class="container list-page">
+  <div class="list-head">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span aria-current="page">Celebs</span></nav>
+      <h1 class="page-title">All Actors</h1>
+      <p>Search for actors by name — directors are listed below.</p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'actors:actor_create' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add Actor</a>
+  </div>
+
+  <form class="filter-panel" method="get" action="{% url 'actors:actor_list' %}" role="search" style="position:static;grid-template-columns:minmax(0,1fr) auto auto;align-items:end;margin-bottom:18px">
+    <div class="field">
+      <label for="q">Name</label>
+      <input type="search" id="q" name="q" value="{{ q }}" placeholder="Search by name…">
+    </div>
+    <button class="btn btn-primary" type="submit">Search</button>
+    <a class="btn btn-gold" href="{% url 'actors:actor_list' %}">Reset</a>
+  </form>
+
+  <nav class="tabs" aria-label="Sections">
+    <a class="is-on" href="#actors">Actors <span class="muted">({{ actors|length }})</span></a>
+    <a href="#directors">Directors <span class="muted">({{ directors|length }})</span></a>
+  </nav>
+  {% if q %}<p class="results-note" style="margin:10px 0"><strong>{{ actors|length }}</strong> actor{{ actors|length|pluralize }} found for “{{ q }}”.</p>{% else %}<p class="results-note" style="margin:10px 0">{{ total }} actor{{ total|pluralize }}</p>{% endif %}
+
+  <section id="actors">
+  {% if actors %}
+    <ol class="people-list">
+      {% for actor in actors %}
+        <li class="people-item">
+          <span class="num">{{ forloop.counter }}.</span>
+          <a class="face" href="{{ actor.get_absolute_url }}" tabindex="-1" aria-hidden="true">{% if actor.avatar %}<img src="{{ actor.avatar.url }}" alt="" loading="lazy" width="72" height="72">{% else %}<span class="initials">{{ actor.name|initials }}</span>{% endif %}</a>
+          <div>
+            <a class="name" href="{{ actor.get_absolute_url }}">{{ actor.name }}</a>
+            <small>Actor · {{ actor.movie_count }} movie{{ actor.movie_count|pluralize }}</small>
+            {% with known=actor.movies.all|first %}{% if known %}<small>Known for <a href="{{ known.get_absolute_url }}">{{ known.title }}</a> ({{ known.release_year }})</small>{% endif %}{% endwith %}
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <div class="empty">
+      <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>
+      {% if q %}
+        <h3>No actors match “{{ q }}”</h3>
+        <p>Check the spelling or try part of the name.</p>
+        <a class="btn btn-gold" href="{% url 'actors:actor_list' %}">Show all actors</a>
+      {% else %}
+        <h3>No actors yet</h3>
+        <p>Add the first actor, then choose them in a movie's cast.</p>
+        <a class="btn btn-primary" href="{% url 'actors:actor_create' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add Actor</a>
+      {% endif %}
+    </div>
+  {% endif %}
+  </section>
+
+  <section id="directors" style="margin-top:48px">
+    <h2 class="ipc-title">Directors<span class="count">{{ directors|length }}</span></h2>
+    {% if directors %}
+      <ol class="people-list">
+        {% for director in directors %}
+          <li class="people-item">
+            <span class="num">{{ forloop.counter }}.</span>
+            <a class="face" href="{{ director.get_absolute_url }}" tabindex="-1" aria-hidden="true">{% if director.avatar %}<img src="{{ director.avatar.url }}" alt="" loading="lazy" width="72" height="72">{% else %}<span class="initials">{{ director.name|initials }}</span>{% endif %}</a>
+            <div>
+              <a class="name" href="{{ director.get_absolute_url }}">{{ director.name }}</a>
+              <small>Director · {{ director.movie_count }} movie{{ director.movie_count|pluralize }}</small>
+              {% with known=director.movies.all|first %}{% if known %}<small>Known for <a href="{{ known.get_absolute_url }}">{{ known.title }}</a> ({{ known.release_year }})</small>{% endif %}{% endwith %}
+            </div>
+          </li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <p class="empty-inline">{% if q %}No directors match “{{ q }}”.{% else %}No directors yet.{% endif %}</p>
+    {% endif %}
+  </section>
+</section>
+{% endblock %}

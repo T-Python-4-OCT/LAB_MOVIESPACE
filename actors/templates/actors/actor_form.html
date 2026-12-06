@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{% if is_edit %}Edit {{ actor.name }}{% else %}Add Actor{% endif %}{% endblock %}
+
+{% block content %}
+<section class="container">
+  <div class="page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'core:home' %}">Home</a><span>/</span><a href="{% url 'actors:actor_list' %}">Actors</a><span>/</span>
+      {% if is_edit %}<a href="{{ actor.get_absolute_url }}">{{ actor.name }}</a><span>/</span><span aria-current="page">Edit</span>{% else %}<span aria-current="page">Add Actor</span>{% endif %}
+    </nav>
+    <h1>{% if is_edit %}Edit Actor{% else %}Add a New Actor{% endif %}</h1>
+    <p>{% if is_edit %}Update the name, biography or avatar.{% else %}Add an actor, then pick them in a movie's cast.{% endif %}</p>
+  </div>
+
+  <form method="post" enctype="multipart/form-data" novalidate action="{% if is_edit %}{% url 'actors:actor_edit' actor.pk %}{% else %}{% url 'actors:actor_create' %}{% endif %}">
+    {% csrf_token %}
+    <div class="form-layout">
+      <div class="form-card form-grid">
+        {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+        {% include "partials/_field.html" with field=form.name %}
+        {% include "partials/_field.html" with field=form.bio %}
+      </div>
+      <div class="form-card form-grid">
+        <div class="field upload{% if form.avatar.errors %} has-error{% endif %}">
+          <label for="{{ form.avatar.id_for_label }}">Avatar</label>
+          <div class="upload-preview avatar" data-preview-target="avatar">
+            {% if is_edit and actor.avatar %}<img src="{{ actor.avatar.url }}" alt="Current avatar">{% else %}<span>Avatar<br>preview</span>{% endif %}
+          </div>
+          <input type="file" name="{{ form.avatar.html_name }}" id="{{ form.avatar.id_for_label }}" accept="image/*" data-preview="avatar">
+          <p class="help">{% if is_edit %}Choose a new image only to replace the current avatar.{% else %}Optional. A square photo works best.{% endif %}</p>
+          {% for error in form.avatar.errors %}<p class="error"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>{{ error }}</p>{% endfor %}
+        </div>
+        <div class="form-actions" style="flex-direction:column">
+          <button class="btn btn-primary btn-block" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{% if is_edit %}Save Changes{% else %}Add Actor{% endif %}</button>
+          <a class="btn btn-ghost btn-block" href="{% if is_edit %}{{ actor.get_absolute_url }}{% else %}{% url 'actors:actor_list' %}{% endif %}">Cancel</a>
+        </div>
+      </div>
+    </div>
+  </form>
+</section>
+{% endblock %}

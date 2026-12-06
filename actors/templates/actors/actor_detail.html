@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load hhmdb %}
+{% block title %}{{ person.name }}{% endblock %}
+{% block description %}{{ person.bio|truncatechars:155 }}{% endblock %}
+
+{% block content %}
+<section class="title-hero dark">
+  {% if person.avatar %}<div class="bg" style="background-image:url('{{ person.avatar.url }}')" aria-hidden="true"></div>{% endif %}
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{% url 'core:home' %}">Home</a><span class="sep">/</span><a href="{% url 'actors:actor_list' %}{% if role == 'Director' %}#directors{% endif %}">{% if role == "Director" %}Directors{% else %}Actors{% endif %}</a><span class="sep">/</span><span aria-current="page">{{ person.name }}</span>
+    </nav>
+    <div class="title-head">
+      <div>
+        <h1>{{ person.name }}</h1>
+        <div class="role-line"><span>{{ role }}</span><span>·</span><span>{{ movies|length }} movie{{ movies|length|pluralize }} on H&amp;HMDb</span></div>
+      </div>
+    </div>
+
+    <div class="name-media">
+      <div class="name-photo">
+        {% if person.avatar %}<img src="{{ person.avatar.url }}" alt="{{ person.name }}" width="480" height="480">{% else %}<span class="initials" aria-hidden="true">{{ person.name|initials }}</span>{% endif %}
+      </div>
+      <div>
+        <p class="bio">{{ person.bio|linebreaksbr }}</p>
+        {% if known_for %}
+          <h2 class="ipc-title" style="margin-top:22px;font-size:20px">Known for</h2>
+          <div class="known-for">
+            {% for movie in known_for %}
+              <a href="{{ movie.get_absolute_url }}">
+                <img src="{{ movie.featured_image.url }}" alt="" loading="lazy" width="180" height="270">
+                <span>{{ movie.title }}</span>
+                <small>{{ movie.release_year }}{% if movie.review_count %} · ★ {{ movie.avg_score|floatformat:1 }}{% endif %}</small>
+              </a>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="page-body">
+  <div class="container page-layout">
+    <div>
+      <section class="section">
+        <h2 class="ipc-title">{% if role == "Director" %}Directed Movies{% else %}Filmography{% endif %}<span class="count">{{ movies|length }}</span></h2>
+        {% if movies %}
+          <ol class="result-list">
+            {% for movie in movies %}{% include "partials/_list_item.html" %}{% endfor %}
+          </ol>
+        {% else %}
+          <p class="empty-inline">{{ person.name }} isn't linked to any movie yet.{% if role == "Actor" %} Add them to a movie's cast from the Edit Movie page.{% endif %}</p>
+        {% endif %}
+      </section>
+    </div>
+    <aside>
+      <div class="side-box">
+        <h3>Personal details</h3>
+        <dl class="details-list">
+          <div><dt>Role</dt><dd>{{ role }}</dd></div>
+          <div><dt>Movies</dt><dd>{{ movies|length }} movie{{ movies|length|pluralize }}</dd></div>
+        </dl>
+      </div>
+      {% if role == "Actor" %}
+        <div class="side-box">
+          <h3>Contribute to this page</h3>
+          <a class="btn btn-primary btn-block" href="{% url 'actors:actor_edit' person.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Edit Actor</a>
+          <a class="btn btn-danger-outline btn-block" href="{% url 'actors:actor_delete' person.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Delete Actor</a>
+        </div>
+      {% endif %}
+    </aside>
+  </div>
+</div>
+{% endblock %}

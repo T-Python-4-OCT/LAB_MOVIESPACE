@@ -1,0 +1,18 @@
+{# One movie as a list row (lists, search results). Needs `movie` (annotated) and optional `num`. #}
+<li class="list-item">
+  <div class="poster">
+    {% include "partials/_ribbon.html" %}
+    <a href="{{ movie.get_absolute_url }}" tabindex="-1" aria-hidden="true"><img src="{{ movie.featured_image.url }}" alt="" loading="lazy" width="180" height="270"></a>
+  </div>
+  <div>
+    <h3><a href="{{ movie.get_absolute_url }}">{% if num %}<span class="num">{{ num }}.</span>{% endif %}{{ movie.title }}</a></h3>
+    <div class="meta"><span>{{ movie.release_year }}</span><span class="age">{{ movie.age_rating }}</span><span>{{ movie.get_category_display }}</span></div>
+    <div class="rating-row">
+      {% include "partials/_rating.html" with avg=movie.avg_score count=movie.review_count %}
+      <a class="rate-link" href="{{ movie.get_absolute_url }}#rate"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Rate</a>
+    </div>
+    <p class="desc">{{ movie.description }}</p>
+    <p class="people">{% if movie.director %}<b>Director</b> <a href="{{ movie.director.get_absolute_url }}">{{ movie.director.name }}</a>{% endif %}{% with stars=movie.cast.all|slice:":3" %}{% if stars %}{% if movie.director %} &nbsp;·&nbsp; {% endif %}<b>Stars</b> {% for a in stars %}<a href="{{ a.get_absolute_url }}">{{ a.name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}{% endwith %}</p>
+  </div>
+  <a class="info-btn" href="{{ movie.get_absolute_url }}" aria-label="Details of {{ movie.title }}"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></a>
+</li>
