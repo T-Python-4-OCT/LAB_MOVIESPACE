@@ -25,7 +25,7 @@
         </form>
         <section class="movie-grid">
             {% for movie in movies %}
-                {% include 'partials/movie_card.html' with movie=movie placeholder_text="No poster" %}
+                {% include 'include/movie_card.html' with movie=movie placeholder_text="No poster" %}
             {% empty %}<p class="empty-message">No movies match your search and filters.</p>{% endfor %}
         </section>
 {% endblock %}

@@ -5,7 +5,7 @@
         <h2>Latest reviews</h2>
         <section class="reviews-list">
             {% for review in reviews %}
-                {% include 'partials/review_card.html' with review=review %}
+                {% include 'include/review_card.html' with review=review %}
             {% empty %}
                 <p>No reviews have been submitted yet.</p>
             {% endfor %}

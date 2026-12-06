@@ -13,7 +13,7 @@
         <h2>Films</h2>
         <section class="movie-grid">
             {% for movie in movies %}
-                {% include 'partials/movie_card.html' with movie=movie placeholder_text="No poster yet" %}
+                {% include 'include/movie_card.html' with movie=movie placeholder_text="No poster yet" %}
             {% empty %}
                 <p>No films have been added yet.</p>
             {% endfor %}
@@ -23,7 +23,7 @@
             <div class="section-heading"><h2>Top Actors</h2><a href="{% url 'actors:list' %}">All actors →</a></div>
             <div class="actor-grid">
                 {% for actor in top_actors %}
-                    {% include 'partials/actor_card.html' with actor=actor film_count=actor.movie_count %}
+                    {% include 'include/actor_card.html' with actor=actor film_count=actor.movie_count %}
                 {% empty %}<p>No actors yet.</p>{% endfor %}
             </div>
         </section>
@@ -32,7 +32,7 @@
             <div class="section-heading"><h2>Latest Reviews</h2><a href="{% url 'reviews:list' %}">All reviews →</a></div>
             <div class="reviews-list">
                 {% for review in latest_reviews %}
-                    {% include 'partials/review_card.html' with review=review %}
+                    {% include 'include/review_card.html' with review=review %}
                 {% empty %}<p>No reviews have been submitted yet.</p>{% endfor %}
             </div>
         </section>

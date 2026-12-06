@@ -13,7 +13,7 @@
         </form>
         <section class="actor-grid">
             {% for actor in actors %}
-                {% include 'partials/actor_card.html' with actor=actor film_count=actor.movies.count %}
+                {% include 'include/actor_card.html' with actor=actor film_count=actor.movies.count %}
             {% empty %}<p class="empty-message">No actors match that name.</p>{% endfor %}
         </section>
 {% endblock %}
