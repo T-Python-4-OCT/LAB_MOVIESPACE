@@ -1,7 +1,7 @@
 {% load static i18n %}
 <!DOCTYPE html>
 {% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as LANGUAGE_BIDI %}
-<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}" id="top">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -102,6 +102,10 @@
     </div>
   </footer>
 
+  <a class="to-top" href="#top" data-to-top aria-label="{% translate "Back to top" %}" title="{% translate "Back to top" %}">
+    <svg class="to-top-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="100"/><circle class="to-top-fill" cx="24" cy="24" r="22" pathLength="100"/></svg>
+    <svg class="to-top-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
 
   <dialog class="modal" id="trailer-dialog" aria-label="{% translate "Trailer" %}">
     <div class="modal-head"><strong data-trailer-title>{% translate "Trailer" %}</strong><button class="modal-close" data-close aria-label="{% translate "Close" %}">×</button></div>

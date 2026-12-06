@@ -419,3 +419,28 @@ document.addEventListener("DOMContentLoaded", () => {
     else if (e.key === "Escape") { e.preventDefault(); palette.close(); }
   });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const button = document.querySelector("[data-to-top]");
+  if (!button) return;
+  const fill = button.querySelector(".to-top-fill");
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+    fill.style.strokeDashoffset = String(100 - progress * 100);
+    button.classList.toggle("is-visible", window.scrollY > window.innerHeight * 0.6);
+  };
+  window.addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener("resize", update);
+  button.addEventListener("click", (e) => {
+    e.preventDefault();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    document.querySelector(".brand")?.focus({ preventScroll: true });
+  });
+  update();
+});

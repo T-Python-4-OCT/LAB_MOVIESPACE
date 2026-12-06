@@ -353,3 +353,10 @@ class LanguageTests(TestCase):
         self.assertContains(self.client.get(reverse("movies:movie_list")), "فيلمان.")
         response = self.client.post(reverse("movies:favorite_toggle", args=[self.movie.id]), follow=True)
         self.assertContains(response, "تمت إضافة “First Light” إلى مفضلتك.")
+
+    def test_back_to_top_button_and_script_strings(self):
+        page = self.client.get(reverse("main:home"))
+        self.assertContains(page, 'href="#top" data-to-top')
+        self.assertContains(page, 'id="ui-strings"')
+        self.switch("ar")
+        self.assertContains(self.client.get(reverse("main:home")), "العودة للأعلى")

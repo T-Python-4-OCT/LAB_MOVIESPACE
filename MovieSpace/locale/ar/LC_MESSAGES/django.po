@@ -321,6 +321,10 @@ msgid "Posters & photos: Wikipedia / Wikimedia Commons · Trailers: YouTube"
 msgstr "الملصقات والصور: ويكيبيديا / ويكيميديا كومنز · الإعلانات: يوتيوب"
 
 #: main/templates/main/base.html
+msgid "Back to top"
+msgstr "العودة للأعلى"
+
+#: main/templates/main/base.html
 msgid "Close"
 msgstr "إغلاق"
 
