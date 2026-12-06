@@ -1,0 +1,70 @@
+{% extends 'main/base.html' %}
+{% load i18n %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="section narrow">
+    <p class="eyebrow">{% if movie %}{{ movie.title }}{% else %}{% translate "New movie" %}{% endif %}</p>
+    <h1 class="page-title">{{ title }}</h1>
+    {% if form.non_field_errors %}<div class="alert">{{ form.non_field_errors }}</div>{% endif %}
+    <form method="post" enctype="multipart/form-data" class="form form-card" novalidate>
+        {% csrf_token %}
+        <h2 class="form-section">{% translate "Basic information" %}</h2>
+        {% include 'main/partials/field.html' with field=form.title %}
+        {% include 'main/partials/field.html' with field=form.description %}
+        <div class="form-row form-row-3">
+            {% include 'main/partials/field.html' with field=form.release_year %}
+            {% include 'main/partials/field.html' with field=form.category %}
+            {% include 'main/partials/field.html' with field=form.age_rating %}
+        </div>
+        <div class="form-row">
+            {% include 'main/partials/field.html' with field=form.director %}
+            {% include 'main/partials/field.html' with field=form.runtime %}
+        </div>
+
+        <h2 class="form-section">{% translate "Media" %}</h2>
+        {% include 'main/partials/field.html' with field=form.trailer_url %}
+        <div class="image-field">
+            {% if movie %}<img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}" class="form-preview">{% endif %}
+            {% include 'main/partials/field.html' with field=form.featured_image %}
+        </div>
+
+        <h2 class="form-section">{% translate "Cast" %}</h2>
+        {% include 'main/partials/field.html' with field=form.cast %}
+
+        <div class="actions">
+            <button type="submit" class="btn btn-accent">{% if movie %}{% translate "Save Changes" %}{% else %}{% translate "Add Movie" %}{% endif %}</button>
+            <a href="{% if movie %}{% url 'movies:movie_detail_view' movie.id %}{% else %}{% url 'movies:all_movies_view' %}{% endif %}" class="btn btn-light">{% translate "Cancel" %}</a>
+        </div>
+    </form>
+</section>
+
+{% if movie %}
+<section class="section narrow" id="gallery">
+    <div class="form-card">
+        <h2 class="form-section">{% translate "Gallery Images" %} <span class="count">{{ gallery|length }}</span></h2>
+        <div class="gallery gallery-edit">
+            {% for item in gallery %}
+                <figure>
+                    <img src="{{ item.image.url }}" alt="{{ forloop.counter }}">
+                    <form action="{% url 'movies:delete_gallery_image_view' movie.id item.id %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger btn-sm btn-block">{% translate "Remove" %}</button>
+                    </form>
+                </figure>
+            {% empty %}
+                <p class="muted">{% translate "This movie has no gallery images yet." %}</p>
+            {% endfor %}
+        </div>
+        <form action="{% url 'movies:add_gallery_image_view' movie.id %}" method="post" enctype="multipart/form-data" class="upload-row" novalidate>
+            {% csrf_token %}
+            {% include 'main/partials/field.html' with field=image_form.image %}
+            <button type="submit" class="btn btn-accent">{% translate "Upload Image" %}</button>
+        </form>
+    </div>
+</section>
+{% else %}
+<p class="muted small narrow note">💡 {% translate "You can add gallery images after saving the movie, from its Edit page." %}</p>
+{% endif %}
+{% endblock %}

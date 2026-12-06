@@ -1,0 +1,24 @@
+{% extends 'main/base.html' %}
+{% load i18n %}
+
+{% block title %}{% translate "Delete" %} {{ item_name }}{% endblock %}
+
+{% block content %}
+<section class="section narrow">
+    <div class="confirm-box">
+        <div class="confirm-icon" aria-hidden="true">!</div>
+        <h1 class="page-title-sm">{% if item_type == "movie" %}{% translate "Delete movie?" %}{% else %}{% translate "Delete actor?" %}{% endif %}</h1>
+        <p>{% blocktranslate %}Are you sure you want to delete <strong>“{{ item_name }}”</strong>? This cannot be undone.{% endblocktranslate %}</p>
+        {% if item_type == "movie" %}
+            <p class="muted small">{% translate "All of this movie's reviews and gallery images will be deleted too." %}</p>
+        {% else %}
+            <p class="muted small">{% translate "The actor will be removed from the cast of every movie they appear in." %}</p>
+        {% endif %}
+        <form method="post" class="actions">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger-solid">{% translate "Yes, delete" %}</button>
+            <a href="{{ cancel_url }}" class="btn btn-light">{% translate "Cancel" %}</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

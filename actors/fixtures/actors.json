@@ -1,0 +1,412 @@
+[
+  {
+    "model": "actors.actor",
+    "pk": 1,
+    "fields": {
+      "name": "Leonardo DiCaprio",
+      "bio": "Leonardo Wilhelm DiCaprio is an American actor and film producer. Regarded as one of Hollywood’s defining leading men, his work spans character-driven cinema and major blockbusters across genres, exploring themes of ambition, corruption, and moral decline. He is the recipient of numerous accolades, including an Academy Award, an Actor Award, a BAFTA Award, an Emmy Award, a Silver Bear and three Golden Globes.",
+      "avatar": "actors/leonardo_dicaprio.jpg",
+      "birth_date": "1974-11-11"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 2,
+    "fields": {
+      "name": "Joseph Gordon-Levitt",
+      "bio": "Joseph Leonard Gordon-Levitt is an American actor and filmmaker. He has received various accolades, including nominations for the Golden Globe Award for Best Actor in a Motion Picture – Musical or Comedy for his leading performances in 500 Days of Summer (2009) and 50/50 (2011). He is the founder of the online media platform HitRecord whose projects such as HitRecord on TV (2014–15) and Create Together (2020) won him two Primetime Emmy Awards in the category of Outstanding Interactive Program.",
+      "avatar": "actors/joseph_gordon_levitt.jpg",
+      "birth_date": "1981-02-17"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 3,
+    "fields": {
+      "name": "Elliot Page",
+      "bio": "Elliot Page is a Canadian actor, producer, and activist. He is known for his leading roles across Canadian and American film and television, and for his work as an activist for LGBTQ rights and against discrimination. His accolades include nominations for an Academy Award, three BAFTA Awards, two Primetime Emmy Awards, a Golden Globe Award, and a SAG Award.",
+      "avatar": "actors/elliot_page.jpg",
+      "birth_date": "1987-02-21"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 4,
+    "fields": {
+      "name": "Tom Hardy",
+      "bio": "Edward Thomas Hardy is an English actor, producer and screenwriter. Known for his intense screen presence and versatility, he has established a career across independent films, blockbusters, and primetime television, often portraying complex and psychologically driven characters. His accolades include a BAFTA Rising Star Award, as well as nominations for an Academy Award, a BAFTA TV Award, a European Film Award, and a Laurence Olivier Award.",
+      "avatar": "actors/tom_hardy.jpg",
+      "birth_date": "1977-09-15"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 5,
+    "fields": {
+      "name": "Cillian Murphy",
+      "bio": "Cillian Murphy is an Irish actor and film producer. His works encompass both stage and screen, and his accolades include an Academy Award, a BAFTA Award, and a Golden Globe Award.",
+      "avatar": "actors/cillian_murphy.jpg",
+      "birth_date": "1976-05-25"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 6,
+    "fields": {
+      "name": "Michael Caine",
+      "bio": "Sir Michael Caine was an English actor. Known for his distinctive Cockney accent, he appeared in more than 130 films over a career that spanned nine decades and was a major figure in British culture. He received numerous awards, including two Academy Awards, two BAFTA Awards, three Golden Globe Awards, a People's Choice Award, a Satellite Award and a Screen Actors Guild Award.",
+      "avatar": "actors/michael_caine.jpg",
+      "birth_date": "1933-03-14"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 7,
+    "fields": {
+      "name": "Christian Bale",
+      "bio": "Christian Charles Philip Bale is an English actor. Known for his versatility and physical transformations for his roles, he has been a leading man in films of several genres. His accolades include an Academy Award and two Golden Globe Awards, in addition to nominations for four BAFTAs.",
+      "avatar": "actors/christian_bale.jpg",
+      "birth_date": "1974-01-30"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 8,
+    "fields": {
+      "name": "Heath Ledger",
+      "bio": "Heath Andrew Ledger was an Australian actor. Known for his versatility across independent and major studio films, his work consisted of 20 films in a variety of genres. His accolades included an Academy Award, an Actor Award, a BAFTA Award, and a Golden Globe Award.",
+      "avatar": "actors/heath_ledger.jpg",
+      "birth_date": "1979-04-04"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 9,
+    "fields": {
+      "name": "Gary Oldman",
+      "bio": "Sir Gary Leonard Oldman is an English actor and filmmaker. Known for his versatility and intense acting style, he has received various accolades, including an Academy Award, a Golden Globe Award and three BAFTAs, as well as nominations for four Primetime Emmy Awards. His films have grossed over US$11 billion worldwide, making him one of the highest-grossing actors of all time.",
+      "avatar": "actors/gary_oldman.jpg",
+      "birth_date": "1958-03-21"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 10,
+    "fields": {
+      "name": "Matthew McConaughey",
+      "bio": "Matthew David McConaughey is an American actor. He achieved his breakthrough with a supporting performance in the coming-of-age comedy Dazed and Confused (1993). After a number of supporting roles, McConaughey's first success as a leading man came in the legal drama A Time to Kill (1996).",
+      "avatar": "actors/matthew_mcconaughey.jpg",
+      "birth_date": "1969-11-04"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 11,
+    "fields": {
+      "name": "Anne Hathaway",
+      "bio": "Anne Jacqueline Hathaway is an American actress. Her work encompasses both screen and stage, and her accolades include an Academy Award, a British Academy Film Award, a Golden Globe Award, a Screen Actors Guild Award, and a Primetime Emmy Award. Her films have grossed more than $6.7 billion worldwide.",
+      "avatar": "actors/anne_hathaway.jpg",
+      "birth_date": "1982-11-12"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 12,
+    "fields": {
+      "name": "Jessica Chastain",
+      "bio": "Jessica Michelle Chastain is an American actress and producer. Known primarily for starring in projects with feminist themes, she has received various accolades, including an Academy Award and a Golden Globe Award, in addition to nominations for a Primetime Emmy Award, two Tony Awards and two BAFTAs. Time magazine named her one of the 100 most influential people in the world in 2012.",
+      "avatar": "actors/jessica_chastain.jpg",
+      "birth_date": "1977-03-24"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 13,
+    "fields": {
+      "name": "Matt Damon",
+      "bio": "Matthew Paige Damon is an American actor, film producer, and screenwriter. He was ranked among Forbes's most bankable stars in 2007, and in 2010 was one of the highest-grossing actors of all time. He has received various awards and nominations, including an Academy Award, an Actor Award, and two Golden Globe Awards, in addition to nominations for three British Academy Film Awards and seven Primetime Emmy Awards.",
+      "avatar": "actors/matt_damon.jpg",
+      "birth_date": "1970-10-08"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 14,
+    "fields": {
+      "name": "Johnny Depp",
+      "bio": "John Christopher Depp II is an American actor, musician, and filmmaker. He is the recipient of multiple accolades, including an Actor Award and a Golden Globe Award as well as nominations for three Academy Awards and two British Academy Film Awards. His films, in which he has often played eccentric and unconventional characters have grossed over $10.8 billion worldwide.",
+      "avatar": "actors/johnny_depp.jpg",
+      "birth_date": "1963-06-09"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 15,
+    "fields": {
+      "name": "Robert Englund",
+      "bio": "Robert Barton Englund is an American actor and director. Englund is best known for playing the villain Freddy Krueger in A Nightmare on Elm Street franchise and the crossover film Freddy vs. Jason, a character that earned him the title of scream king.",
+      "avatar": "actors/robert_englund.jpg",
+      "birth_date": "1947-06-06"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 16,
+    "fields": {
+      "name": "Heather Langenkamp",
+      "bio": "Heather Elizabeth Langenkamp is an American actress and businesswoman. Langenkamp is best known for portraying heroine Nancy Thompson in the A Nightmare on Elm Street films, a role which led to her being an influential figure in horror films.",
+      "avatar": "actors/heather_langenkamp.jpg",
+      "birth_date": "1964-07-17"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 17,
+    "fields": {
+      "name": "Vera Farmiga",
+      "bio": "Vera Ann Farmiga is an American actress and singer. She began her professional acting career on stage in the original Broadway production of Taking Sides (1996). After expanding to television and film, her breakthrough came with her starring role as a drug addict in the drama Down to the Bone (2004).",
+      "avatar": "actors/vera_farmiga.jpg",
+      "birth_date": "1973-08-06"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 18,
+    "fields": {
+      "name": "Patrick Wilson",
+      "bio": "Patrick Joseph Wilson is an American actor. He began his career in 1995, starring in Broadway musicals. He received nominations for three Tony Awards, two for his roles in The Full Monty (2000–2001) and Oklahoma!",
+      "avatar": "actors/patrick_wilson.jpg",
+      "birth_date": "1973-07-03"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 19,
+    "fields": {
+      "name": "Ben Stiller",
+      "bio": "Benjamin Edward Meara Stiller is an American actor, comedian, and filmmaker. Known for his blend of slapstick humor and sharp wit, Stiller rose to fame in the late 1990s with a group of comedic actors colloquially known as the Frat Pack. His films have grossed more than $2.6 billion in Canada and the United States.",
+      "avatar": "actors/ben_stiller.jpg",
+      "birth_date": "1965-11-30"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 20,
+    "fields": {
+      "name": "Robin Williams",
+      "bio": "Robin McLaurin Williams was an American actor and comedian. Known for his improvisational skills and the wide variety of characters he created spontaneously and portrayed in drama and comedy films, he is regarded as one of the greatest comedians of all time. Williams received numerous accolades including an Academy Award, two Primetime Emmy Awards, and six Golden Globe Awards, as well as five Grammy Awards and two Screen Actors Guild Awards.",
+      "avatar": "actors/robin_williams.jpg",
+      "birth_date": "1951-07-21"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 21,
+    "fields": {
+      "name": "Owen Wilson",
+      "bio": "Owen Cunningham Wilson is an American actor, producer and screenwriter. His accolades include nominations for an Academy Award, two Actor Awards, a BAFTA Award, a Golden Globe Award, and an Independent Spirit Award.",
+      "avatar": "actors/owen_wilson.jpg",
+      "birth_date": "1968-11-18"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 23,
+    "fields": {
+      "name": "Tom Hanks",
+      "bio": "Thomas Jeffrey Hanks is an American actor and filmmaker. Known for both his comedic and dramatic roles, he is one of the most popular and recognizable film stars worldwide, and is regarded as an American cultural icon. In 2020, Hanks was ranked as the fourth-highest-grossing American film actor of all time.",
+      "avatar": "actors/tom_hanks.jpg",
+      "birth_date": "1956-07-09"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 24,
+    "fields": {
+      "name": "Tim Allen",
+      "bio": "Timothy Alan Dick, known professionally as Tim Allen, is an American actor and comedian. He is known for playing Tim \"The Toolman\" Taylor on the ABC sitcom Home Improvement (1991–1999) for which he won a Golden Globe Award and Mike Baxter on the ABC/Fox sitcom Last Man Standing (2011–2021). He voices Buzz Lightyear for the Toy Story franchise (1995–present), for which he won an Annie Award, and played Scott Calvin and Santa Claus in The Santa Clause franchise (1994–2023).",
+      "avatar": "actors/tim_allen.jpg",
+      "birth_date": "1953-06-13"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 25,
+    "fields": {
+      "name": "Robin Wright",
+      "bio": "Robin Gayle Wright is an American actress, producer and director. She has received accolades including a Golden Globe Award, and nominations for eight Primetime Emmy Awards.",
+      "avatar": "actors/robin_wright.jpg",
+      "birth_date": "1966-04-08"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 26,
+    "fields": {
+      "name": "Gary Sinise",
+      "bio": "Gary Alan Sinise is an American retired actor, director, musician, and activist. He has won a Tony Award, a Primetime Emmy Award, a Golden Globe Award, and three Actor Awards, and has been nominated for an Academy Award. He has received a star on the Hollywood Walk of Fame.",
+      "avatar": "actors/gary_sinise.jpg",
+      "birth_date": "1955-03-17"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 27,
+    "fields": {
+      "name": "Margot Robbie",
+      "bio": "Margot Elise Ackerley is an Australian actress and film producer. The world's highest-paid actress in 2023, she is known for her performances in both blockbuster and independent films. Robbie's accolades include seven AACTA Awards and three Critics' Choice Awards in addition to nominations for three Academy Awards, six British Academy Film Awards and four Golden Globes.",
+      "avatar": "actors/margot_robbie.jpg",
+      "birth_date": "1990-07-02"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 28,
+    "fields": {
+      "name": "Jonah Hill",
+      "bio": "Jonah Hill is an American actor and filmmaker. Hill started his career as a comedic actor before transitioning to dramatic work and directing. Hill ranked 28th on Forbes's list of highest-paid actors from June 2014 to June 2015, at $16 million.",
+      "avatar": "actors/jonah_hill.jpg",
+      "birth_date": "1983-12-20"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 29,
+    "fields": {
+      "name": "Charlize Theron",
+      "bio": "Charlize Theron is a South African and American actress and producer. One of the world's highest-paid actresses, her accolades include an Academy Award and a Golden Globe Award, in addition to nominations for three BAFTAs and two Emmy Awards. Time named her one of the 100 most influential people in the world in 2016.",
+      "avatar": "actors/charlize_theron.jpg",
+      "birth_date": "1975-08-07"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 30,
+    "fields": {
+      "name": "Ryan Gosling",
+      "bio": "Ryan Thomas Gosling is a Canadian actor, singer, and musician. Known for his work in both independent films and major studio features, his films as a leading actor have grossed over US$4 billion worldwide. He has received various accolades including a Golden Globe Award, in addition to nominations for three Academy Awards, nine Critics' Choice Awards, two British Academy Film Awards and a Primetime Emmy Award.",
+      "avatar": "actors/ryan_gosling.jpg",
+      "birth_date": "1980-11-12"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 31,
+    "fields": {
+      "name": "Emma Stone",
+      "bio": "Emily Jean \"Emma\" Stone is an American actress and film producer. Her accolades include two Academy Awards, two BAFTA Awards, two Golden Globe Awards and a Volpi Cup, as well as a nomination for a Primetime Emmy Award. In 2017, she was the world's highest-paid actress and named by Time magazine as one of the 100 most influential people in the world.",
+      "avatar": "actors/emma_stone.jpg",
+      "birth_date": "1988-11-06"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 32,
+    "fields": {
+      "name": "Michael Cera",
+      "bio": "Michael Austin Cera is a Canadian actor and musician. Over his career, he has received nominations for a British Academy Film Award, three Critics' Choice Movie Awards, four Screen Actors Guild Awards, and a Tony Award. Cera became known for portraying leading roles in a string of comedic films such as Superbad (2007), Juno (2007), Scott Pilgrim vs.",
+      "avatar": "actors/michael_cera.jpg",
+      "birth_date": "1988-06-07"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 33,
+    "fields": {
+      "name": "Daniel Kaluuya",
+      "bio": "Daniel Kaluuya is an English actor. His work encompasses both screen and stage, and his accolades include an Academy Award, two BAFTAs, two Actor Awards, and a Golden Globe, in addition to nominations for a Laurence Olivier Award and an Emmy Award. In 2021, he was named among the 100 most influential people in the world by Time magazine.",
+      "avatar": "actors/daniel_kaluuya.jpg",
+      "birth_date": "1989-02-24"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 34,
+    "fields": {
+      "name": "Allison Williams",
+      "bio": "Allison Howell Williams is an American actress and film producer. She began her career in comedy and rose to prominence as a horror queen beginning in the late 2010s. Her accolades include a National Board of Review Award and nominations at the Critics' Choice, GMSA and SAG Awards.",
+      "avatar": "actors/allison_williams.jpg",
+      "birth_date": "1988-04-13"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 35,
+    "fields": {
+      "name": "Emily Blunt",
+      "bio": "Emily Olivia Laura Blunt is a British actress. She is the recipient of various accolades, including a Golden Globe Award and two Actor Awards, in addition to nominations for an Academy Award and four British Academy Film Awards. Forbes ranked her as one of the highest-paid actresses in the world in 2020.",
+      "avatar": "actors/emily_blunt.jpg",
+      "birth_date": "1983-02-23"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 36,
+    "fields": {
+      "name": "Robert Downey Jr.",
+      "bio": "Robert John Downey Jr. is an American actor and producer. His films as a leading actor have grossed over $14.3 billion worldwide, making him one of the highest-grossing actors of all time.",
+      "avatar": "actors/robert_downey_jr.jpg",
+      "birth_date": "1965-04-04"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 37,
+    "fields": {
+      "name": "Florence Pugh",
+      "bio": "Florence Pugh is an English actress. Her accolades include a British Independent Film Award and three Critics' Choice Awards, in addition to nominations for an Academy Award and three BAFTA Awards.",
+      "avatar": "actors/florence_pugh.jpg",
+      "birth_date": "1996-01-03"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 38,
+    "fields": {
+      "name": "Timothée Chalamet",
+      "bio": "Timothée Hal Chalamet is an American and French actor. Known for his work in a diverse range of films, he is the recipient of numerous accolades including an Actor Award, a Golden Globe Award, and two Critics' Choice Awards, in addition to nominations for four Academy Awards, six BAFTAs, and a Grammy Award. His films as a leading actor have grossed over US$2.3 billion worldwide.",
+      "avatar": "actors/timoth_e_chalamet.jpg",
+      "birth_date": "1995-12-27"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 39,
+    "fields": {
+      "name": "Zendaya",
+      "bio": "Zendaya Maree Stoermer Coleman, known mononymously as Zendaya, is an American actress and singer. Known for her work in television, blockbuster films, and advertising, her accolades include two Primetime Emmy Awards and a Golden Globe Award. She has been featured on Forbes' 30 under 30 list and was named one of the 100 most influential people in the world in 2022 by Time.",
+      "avatar": "actors/zendaya.jpg",
+      "birth_date": "1996-09-01"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 40,
+    "fields": {
+      "name": "Rebecca Ferguson",
+      "bio": "Rebecca Louisa Ferguson Sundström is a Swedish actress. Known for her roles on film and television, she is the recipient of several accolades, including a Saturn Award and two Critics' Choice Super Awards, in addition to nominations for a Golden Globe and a Critics' Choice Movie Award.",
+      "avatar": "actors/rebecca_ferguson.jpg",
+      "birth_date": "1983-10-19"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 41,
+    "fields": {
+      "name": "Jack Nicholson",
+      "bio": "John Joseph Nicholson is an American retired actor and filmmaker. Nicholson is widely regarded as one of the greatest actors of the 20th century, often playing charismatic rebels fighting against the social structure. Over his five-decade-long career, he received numerous accolades, including three Academy Awards, three BAFTAs, six Golden Globe Awards, and a Grammy Award.",
+      "avatar": "actors/jack_nicholson.jpg",
+      "birth_date": "1937-04-22"
+    }
+  },
+  {
+    "model": "actors.actor",
+    "pk": 42,
+    "fields": {
+      "name": "Shelley Duvall",
+      "bio": "Shelley Alexis Duvall was an American actress and producer known for her distinctive screen presence, portrayals of eccentric characters, and later productions in children's programming. Her accolades include a Cannes Award and a Peabody Award, in addition to nominations for a British Academy Film Award and two Primetime Emmy Awards. Four of Duvall's films have been preserved in the National Film Registry by the Library of Congress as \"culturally, historically, or aesthetically significant\" as of 2025.",
+      "avatar": "actors/shelley_duvall.jpg",
+      "birth_date": "1949-07-07"
+    }
+  }
+]

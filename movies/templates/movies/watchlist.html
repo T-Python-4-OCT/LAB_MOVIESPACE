@@ -1,0 +1,27 @@
+{% extends 'main/base.html' %}
+{% load i18n %}
+
+{% block title %}{% translate "Your Watchlist" %}{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="page-head">
+        <div>
+            <h1 class="page-title">{% translate "Your Watchlist" %}</h1>
+            <p class="muted">{% translate "Movies you saved to watch later. Saved in this browser — no account needed." %}</p>
+        </div>
+    </div>
+    <div class="grid grid-movies" data-watchlist-page>
+        {% for movie in movies %}
+            {% include 'main/partials/movie_card.html' %}
+        {% empty %}
+            <div class="empty">
+                <div class="empty-icon" aria-hidden="true">🔖</div>
+                <p>{% translate "Your watchlist is empty." %}</p>
+                <p class="muted small">{% translate "Tap the + ribbon on any poster to save a movie here." %}</p>
+                <a href="{% url 'movies:all_movies_view' %}" class="btn btn-accent btn-sm">{% translate "Browse movies" %}</a>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

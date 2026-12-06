@@ -1,0 +1,14 @@
+{% load i18n %}
+{% comment %}
+    Actor card: {% include 'main/partials/actor_card.html' %}
+    Expects `actor` (optionally annotated with `movies_count` or `shared`).
+{% endcomment %}
+<a href="{% url 'actors:actor_detail_view' actor.id %}" class="actor-card">
+    <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}" class="avatar avatar-lg" loading="lazy">
+    <h3>{{ actor.name }}</h3>
+    {% if actor.shared %}
+        <p class="muted small">{% blocktranslate count n=actor.shared %}{{ n }} shared movie{% plural %}{{ n }} shared movies{% endblocktranslate %}</p>
+    {% elif actor.movies_count is not None %}
+        <p class="muted small">{% blocktranslate count n=actor.movies_count %}{{ n }} movie{% plural %}{{ n }} movies{% endblocktranslate %}</p>
+    {% endif %}
+</a>

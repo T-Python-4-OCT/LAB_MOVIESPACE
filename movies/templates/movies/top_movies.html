@@ -1,0 +1,33 @@
+{% extends 'main/base.html' %}
+{% load i18n %}
+
+{% block title %}{% translate "Top 10 Movies" %}{% endblock %}
+
+{% block content %}
+<section class="section narrow-wide">
+    <p class="eyebrow">MovieSpace {% translate "Charts" %}</p>
+    <h1 class="page-title">{% translate "Top 10 Movies" %}</h1>
+    <p class="muted">{% translate "Ranked by the average score of visitor reviews." %}</p>
+
+    <ol class="chart">
+        {% for movie in movies %}
+            <li class="chart-row">
+                <span class="chart-rank">{{ forloop.counter }}</span>
+                <a href="{% url 'movies:movie_detail_view' movie.id %}" class="chart-poster">
+                    <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}" loading="lazy">
+                </a>
+                <div class="chart-info">
+                    <h2><a href="{% url 'movies:movie_detail_view' movie.id %}">{{ movie.title }}</a></h2>
+                    <p class="muted small">{{ movie.release_year }}{% if movie.runtime %} · {{ movie.runtime_display }}{% endif %} · <span class="age-box">{{ movie.age_rating }}</span> · {{ movie.get_category_display }}</p>
+                    <p class="rating-line"><span class="star">★</span> <strong>{{ movie.avg_score|floatformat:1 }}</strong><span class="muted"> / 5 · {% blocktranslate count n=movie.reviews_count %}{{ n }} review{% plural %}{{ n }} reviews{% endblocktranslate %}</span></p>
+                </div>
+                <div class="chart-action">
+                    {% include 'main/partials/watchlist_ribbon.html' %}
+                </div>
+            </li>
+        {% empty %}
+            <li class="empty"><p>{% translate "No rated movies yet. Write a review to start the chart!" %}</p></li>
+        {% endfor %}
+    </ol>
+</section>
+{% endblock %}

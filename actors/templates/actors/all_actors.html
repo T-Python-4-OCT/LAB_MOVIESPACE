@@ -1,0 +1,39 @@
+{% extends 'main/base.html' %}
+{% load i18n %}
+
+{% block title %}{% translate "All Actors" %}{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="page-head">
+        <div>
+            <h1 class="page-title">{% translate "All Actors" %}</h1>
+            <p class="muted">{% blocktranslate count n=actors|length %}{{ n }} actor found{% plural %}{{ n }} actors found{% endblocktranslate %}</p>
+        </div>
+        <a href="{% url 'actors:add_actor_view' %}" class="btn btn-accent">+ {% translate "Add Actor" %}</a>
+    </div>
+
+    <form method="get" class="filters">
+        <div class="filter-field filter-search">
+            <label for="a-search">{% translate "Name" %}</label>
+            <input type="search" id="a-search" name="search" value="{{ search }}" placeholder="{% translate 'Search by name…' %}">
+        </div>
+        <div class="filter-buttons">
+            <button type="submit" class="btn btn-accent">{% translate "Search" %}</button>
+            <a href="{% url 'actors:all_actors_view' %}" class="btn btn-light">{% translate "Reset" %}</a>
+        </div>
+    </form>
+
+    <div class="grid grid-actors">
+        {% for actor in actors %}
+            {% include 'main/partials/actor_card.html' %}
+        {% empty %}
+            <div class="empty">
+                <div class="empty-icon" aria-hidden="true">🎭</div>
+                <p>{% if search %}{% blocktranslate %}No actors match “{{ search }}”. Try another name.{% endblocktranslate %}{% else %}{% translate "No actors yet." %}{% endif %}</p>
+                {% if search %}<a href="{% url 'actors:all_actors_view' %}" class="link">{% translate "Show all actors" %}</a>{% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

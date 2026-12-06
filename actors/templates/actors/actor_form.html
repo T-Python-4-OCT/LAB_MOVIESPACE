@@ -1,0 +1,27 @@
+{% extends 'main/base.html' %}
+{% load i18n %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="section narrow">
+    <p class="eyebrow">{% if actor %}{{ actor.name }}{% else %}{% translate "New actor" %}{% endif %}</p>
+    <h1 class="page-title">{{ title }}</h1>
+    <form method="post" enctype="multipart/form-data" class="form form-card" novalidate>
+        {% csrf_token %}
+        <div class="form-row">
+            {% include 'main/partials/field.html' with field=form.name %}
+            {% include 'main/partials/field.html' with field=form.birth_date %}
+        </div>
+        {% include 'main/partials/field.html' with field=form.bio %}
+        <div class="image-field">
+            {% if actor %}<img src="{{ actor.avatar.url }}" alt="{{ actor.name }}" class="avatar avatar-lg">{% endif %}
+            {% include 'main/partials/field.html' with field=form.avatar %}
+        </div>
+        <div class="actions">
+            <button type="submit" class="btn btn-accent">{% if actor %}{% translate "Save Changes" %}{% else %}{% translate "Add Actor" %}{% endif %}</button>
+            <a href="{% if actor %}{% url 'actors:actor_detail_view' actor.id %}{% else %}{% url 'actors:all_actors_view' %}{% endif %}" class="btn btn-light">{% translate "Cancel" %}</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
