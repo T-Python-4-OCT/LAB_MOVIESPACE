@@ -9,4 +9,4 @@ class Actor(models.Model):
     avatar = models.ImageField(upload_to='actors/')
 
     def __str__(self):
-        return self.title
+        return self.name

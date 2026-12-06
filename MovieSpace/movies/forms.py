@@ -13,7 +13,7 @@ class MovieForm(forms.ModelForm):
             'category',
             'age_rating',
             'cast',
-            'featured_image',
+            'feature_image',
         ]
 
         widgets = {
@@ -23,7 +23,7 @@ class MovieForm(forms.ModelForm):
             'category': forms.Select(),
             'age_rating': forms.Select(),
             'cast': forms.SelectMultiple(),
-            'featured_image': forms.ClearableFileInput(),
+            'feature_image': forms.ClearableFileInput(),
         }
 
 class ReviewForm(forms.ModelForm):

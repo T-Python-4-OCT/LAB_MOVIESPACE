@@ -10,7 +10,7 @@ class Movie(models.Model):
         ('Drama', 'Drama'),
         ('Horror', 'Horror'),
         ('Romance', 'Romance'),
-        ('Sci-Fi', 'Sci0Fi'),
+        ('Sci-Fi', 'Sci-Fi'),
         ('Thriller', 'Thriller'),
         ('Adventure', 'Adventure'),
         ('Animation', 'Animation'),

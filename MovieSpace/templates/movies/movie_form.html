@@ -17,7 +17,34 @@
         <form method="POST" enctype="multipart/form-data" class="management-form">
             {% csrf_token %}
 
-            {{ form.as_p }}
+            {% for field in form %}
+            {% if field.name == 'cast' %}
+                <div class="form-field cast-search-field">
+                    <label for="actor-search">Cast</label>
+        
+                    <input
+                        type="text"
+                        id="actor-search"
+                        placeholder="Search actors by name..."
+                        autocomplete="off"
+                    >
+        
+                    <div class="cast-select-container">
+                        {{ field }}
+                    </div>
+        
+                    <small>Search and select multiple actors.</small>
+                </div>
+            {% else %}
+                <div class="form-field">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% if field.errors %}
+                        {{ field.errors }}
+                    {% endif %}
+                </div>
+            {% endif %}
+        {% endfor %}
 
             <!-- Movie Gallery Upload -->
             <div class="form-field gallery-upload-field">
@@ -83,5 +110,24 @@
     </div>
 
 </section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const searchInput = document.getElementById('actor-search');
+        const actorSelect = document.querySelector('select[name="cast"]');
+    
+        if (!searchInput || !actorSelect) return;
+    
+        actorSelect.size = 8;
+    
+        searchInput.addEventListener('input', function () {
+            const searchValue = this.value.toLowerCase().trim();
+    
+            Array.from(actorSelect.options).forEach(option => {
+                option.hidden = !option.text.toLowerCase().includes(searchValue);
+            });
+        });
+    });
+    </script>
 
 {% endblock %}
