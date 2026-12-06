@@ -1,17 +1,6 @@
-{% load static %}
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <title>Reviews — MovieSpace</title>
-    <link rel="stylesheet" href="{% static 'css/site.css' %}">
-</head>
-<body>
-    <header>
-        <h1><a href="{% url 'movies:home' %}">MovieSpace</a></h1>
-        <p>What viewers think about the films.</p>
-    </header>
-    <main>
+{% extends 'base.html' %}
+{% block title %}Reviews — MovieSpace{% endblock %}
+{% block content %}
         <p class="back-link"><a href="{% url 'movies:home' %}">← Back to films</a></p>
         <h2>Latest reviews</h2>
         <section class="reviews-list">
@@ -26,6 +15,4 @@
                 <p>No reviews have been submitted yet.</p>
             {% endfor %}
         </section>
-    </main>
-</body>
-</html>
+{% endblock %}

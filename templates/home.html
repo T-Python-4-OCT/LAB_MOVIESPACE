@@ -1,18 +1,8 @@
+{% extends 'base.html' %}
 {% load static %}
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <title>MovieSpace</title>
-    <link rel="stylesheet" href="{% static 'css/site.css' %}">
-</head>
-<body>
-    <header>
-        <h1>MovieSpace</h1>
-        <p>A small collection of films and the people behind them.</p>
-        <nav class="site-nav"><a href="{% url 'movies:list' %}">All Movies</a><a href="{% url 'actors:list' %}">All Actors</a><a href="{% url 'reviews:list' %}">Reviews</a></nav>
-    </header>
-    <main>
+{% block title %}Home — MovieSpace{% endblock %}
+{% block content %}
+        <p class="intro">A small collection of films and the people behind them.</p>
         <h2>Films</h2>
         <section class="movie-grid">
             {% for movie in movies %}
@@ -31,6 +21,30 @@
                 <p>No films have been added yet.</p>
             {% endfor %}
         </section>
-    </main>
-</body>
-</html>
+
+        <section class="home-section">
+            <div class="section-heading"><h2>Top Actors</h2><a href="{% url 'actors:list' %}">All actors →</a></div>
+            <div class="actor-grid">
+                {% for actor in top_actors %}
+                    <a class="actor-card" href="{% url 'actors:detail' actor.pk %}">
+                        {% if actor.image_url %}<img src="{{ actor.image_url }}" alt="{{ actor.name }}" onerror="this.onerror=null;this.src='{% static 'images/avatar-placeholder.svg' %}';">{% else %}<div class="actor-placeholder">{{ actor.name|first }}</div>{% endif %}
+                        <span><strong>{{ actor.name }}</strong><small>{{ actor.movie_count }} film{{ actor.movie_count|pluralize }}</small></span>
+                    </a>
+                {% empty %}<p>No actors yet.</p>{% endfor %}
+            </div>
+        </section>
+
+        <section class="home-section">
+            <div class="section-heading"><h2>Latest Reviews</h2><a href="{% url 'reviews:list' %}">All reviews →</a></div>
+            <div class="reviews-list">
+                {% for review in latest_reviews %}
+                    <article class="review-card">
+                        <h3><a href="{% url 'movies:detail' review.movie.pk %}">{{ review.movie.title }}</a></h3>
+                        <p class="review-score">★ {{ review.score }}/5</p>
+                        <p>{{ review.text }}</p>
+                        <small>{{ review.created_at|date:"M j, Y" }}</small>
+                    </article>
+                {% empty %}<p>No reviews have been submitted yet.</p>{% endfor %}
+            </div>
+        </section>
+{% endblock %}

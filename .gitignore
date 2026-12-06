@@ -221,6 +221,15 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# MovieSpace local data
+# MovieSpace local database and user uploads
 db.sqlite3
-/media/
+/media/*
+!/media/actors/
+!/media/movies/
+/media/actors/*
+!/media/actors/actor-*.jpg
+/media/movies/*
+!/media/movies/poster-*.jpg
+!/media/movies/gallery/
+/media/movies/gallery/*
+!/media/movies/gallery/*.jpg

@@ -1,18 +1,9 @@
+{% extends 'base.html' %}
 {% load static %}
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <title>All Movies — MovieSpace</title>
-    <link rel="stylesheet" href="{% static 'css/site.css' %}">
-</head>
-<body>
-    <header>
-        <h1><a href="{% url 'movies:home' %}">MovieSpace</a></h1>
-        <nav class="site-nav"><a href="{% url 'movies:home' %}">Home</a><a href="{% url 'movies:list' %}">Movies</a><a href="{% url 'actors:list' %}">Actors</a><a href="{% url 'reviews:list' %}">Reviews</a></nav>
-    </header>
-    <main>
+{% block title %}All Movies — MovieSpace{% endblock %}
+{% block content %}
         <h2>All Movies</h2>
+        <p class="crud-actions"><a class="action-link" href="{% url 'movies:create' %}">Add Movie</a></p>
         <form class="filter-form" method="get">
             <label>Search title
                 <input type="search" name="q" value="{{ query }}" placeholder="Type part of a title">
@@ -43,6 +34,4 @@
                 </a>
             {% empty %}<p class="empty-message">No movies match your search and filters.</p>{% endfor %}
         </section>
-    </main>
-</body>
-</html>
+{% endblock %}

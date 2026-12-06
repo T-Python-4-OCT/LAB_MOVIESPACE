@@ -1,0 +1,116 @@
+from io import BytesIO
+from PIL import Image
+import tempfile
+from django.test import TestCase, override_settings
+from django.core.files.uploadedfile import SimpleUploadedFile
+from actors.models import Actor
+from movies.models import Movie, MovieImage
+from reviews.models import Review
+
+
+class DeliveryWorkflowTests(TestCase):
+    def setUp(self):
+        self.temp_media = tempfile.TemporaryDirectory()
+        self.media_override = override_settings(MEDIA_ROOT=self.temp_media.name)
+        self.media_override.enable()
+        self.actor = Actor.objects.create(name="Test Actor")
+        self.other_actor = Actor.objects.create(name="Remove Actor")
+        self.movie = Movie.objects.create(
+            title="The Dark Knight", description="Test description", release_year=2008,
+            category="Crime", age_rating="PG-13",
+        )
+        self.movie.cast.add(self.actor)
+        self.second_movie = Movie.objects.create(
+            title="Inception", description="Another film", release_year=2010,
+            category="Sci-Fi", age_rating="PG-13",
+        )
+
+    def tearDown(self):
+        self.media_override.disable()
+        self.temp_media.cleanup()
+
+    def image_upload(self, name):
+        image = Image.new("RGB", (2, 2), color="navy")
+        buffer = BytesIO()
+        image.save(buffer, format="PNG")
+        return SimpleUploadedFile(name, buffer.getvalue(), content_type="image/png")
+
+    def test_movie_search_filters_and_reset(self):
+        response = self.client.get("/movies/", {"q": "Dark", "category": "Crime", "age_rating": "PG-13"})
+        self.assertContains(response, "Reset")
+        self.assertContains(response, "The Dark Knight")
+        self.assertNotContains(response, "Inception")
+        response = self.client.get("/movies/")
+        self.assertContains(response, "The Dark Knight")
+        self.assertContains(response, "Inception")
+
+    def test_actor_search(self):
+        response = self.client.get("/actors/", {"q": "Test"})
+        self.assertContains(response, "Test Actor")
+        self.assertNotContains(response, "Remove Actor")
+
+    def test_review_submission_and_display(self):
+        response = self.client.post(f"/reviews/{self.movie.pk}/add/", {"score": 5, "text": "A great film."})
+        self.assertRedirects(response, f"/{self.movie.pk}/")
+        self.assertEqual(Review.objects.filter(movie=self.movie).count(), 1)
+        self.assertContains(self.client.get(f"/{self.movie.pk}/"), "A great film.")
+        self.assertContains(self.client.get("/reviews/"), "A great film.")
+
+    def test_add_two_gallery_photos_and_remove_one(self):
+        for name in ("scene-one.png", "scene-two.png"):
+            response = self.client.post(
+                f"/movies/{self.movie.pk}/gallery/add/",
+                {"caption": name, "image": self.image_upload(name)},
+            )
+            self.assertEqual(response.status_code, 302)
+        self.assertEqual(MovieImage.objects.filter(movie=self.movie).count(), 2)
+        first = MovieImage.objects.filter(movie=self.movie).first()
+        response = self.client.post(f"/movies/{self.movie.pk}/gallery/{first.pk}/delete/")
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(MovieImage.objects.filter(movie=self.movie).count(), 1)
+
+    def test_edit_and_delete_movie_and_actor(self):
+        response = self.client.post(f"/movies/{self.movie.pk}/edit/", {
+            "title": "The Dark Knight Updated", "description": "Updated description",
+            "release_year": 2008, "category": "Crime", "age_rating": "PG-13",
+            "cast": [self.actor.pk],
+        })
+        self.assertEqual(response.status_code, 302)
+        self.movie.refresh_from_db()
+        self.assertEqual(self.movie.title, "The Dark Knight Updated")
+
+        response = self.client.post(f"/actors/{self.actor.pk}/edit/", {
+            "name": "Test Actor Updated", "bio": "Updated bio", "avatar_url": "",
+        })
+        self.assertEqual(response.status_code, 302)
+        self.actor.refresh_from_db()
+        self.assertEqual(self.actor.name, "Test Actor Updated")
+
+        self.assertEqual(self.client.get(f"/movies/{self.second_movie.pk}/delete/").status_code, 200)
+        response = self.client.post(f"/movies/{self.second_movie.pk}/delete/")
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(Movie.objects.filter(pk=self.second_movie.pk).exists())
+
+        self.assertEqual(self.client.get(f"/actors/{self.other_actor.pk}/delete/").status_code, 200)
+        response = self.client.post(f"/actors/{self.other_actor.pk}/delete/")
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(Actor.objects.filter(pk=self.other_actor.pk).exists())
+
+
+class SeedMoviesCommandTests(TestCase):
+    def test_seed_populates_six_films_and_all_local_images(self):
+        from django.core.management import call_command
+
+        call_command("seed_movies", verbosity=0)
+        self.assertEqual(Movie.objects.count(), 6)
+        self.assertEqual(Actor.objects.count(), 30)
+        self.assertEqual(Actor.objects.exclude(avatar="").count(), 30)
+        self.assertEqual(Movie.objects.exclude(featured_image="").count(), 6)
+        self.assertEqual(MovieImage.objects.count(), 36)
+        self.assertTrue(all(movie.gallery.count() == 6 for movie in Movie.objects.all()))
+        movie = Movie.objects.get(title="Inception")
+        detail = self.client.get(f"/{movie.pk}/")
+        self.assertContains(detail, "data-gallery-next")
+        self.assertContains(detail, "data-gallery-previous")
+        self.assertEqual(detail.content.decode().count('data-gallery-index="'), 6)
+        self.assertContains(detail, "Photo gallery")

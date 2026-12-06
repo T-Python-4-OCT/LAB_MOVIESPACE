@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_title }} — MovieSpace{% endblock %}
+{% block content %}
+<h2>{{ page_title }}</h2>
+<form class="data-form" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save Actor</button>
+    <a class="reset-link" href="{% if actor %}{% url 'actors:detail' actor.pk %}{% else %}{% url 'actors:list' %}{% endif %}">Cancel</a>
+</form>
+{% endblock %}
