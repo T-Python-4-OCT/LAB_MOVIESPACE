@@ -8,9 +8,13 @@
 
     <div class="actor-form-container">
 
+        <!-- Form Heading -->
+
         <div class="form-heading">
 
-            <span class="section-label">UPDATE ACTOR</span>
+            <span class="section-label">
+                UPDATE ACTOR
+            </span>
 
             <h1>Edit {{ actor.name }}</h1>
 
@@ -18,53 +22,105 @@
 
         </div>
 
-        {% if error %}
-            <div class="alert alert-danger">{{ error }}</div>
-        {% endif %}
 
-        <form method="POST" enctype="multipart/form-data">
+        <!-- Update Actor Form -->
+
+        <form method="POST"
+              enctype="multipart/form-data"
+              novalidate>
 
             {% csrf_token %}
 
+
+            <!-- Validation Errors -->
+
+            {% if form.errors %}
+
+                <div class="alert alert-danger">
+
+                    <strong>
+                        Please correct the following errors:
+                    </strong>
+
+                    {% for field in form %}
+
+                        {% for error in field.errors %}
+
+                            <p class="mb-1">
+                                {{ field.label }}: {{ error }}
+                            </p>
+
+                        {% endfor %}
+
+                    {% endfor %}
+
+                    {% for error in form.non_field_errors %}
+
+                        <p class="mb-1">
+                            {{ error }}
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- Actor Name -->
+
             <div class="mb-4">
 
-                <label>Actor Name</label>
+                <label for="id_name">
+                    Actor Name
+                </label>
 
-                <input type="text"
-                       name="name"
-                       class="form-control"
-                       value="{{ actor.name }}"
-                       required>
+                {{ form.name }}
 
             </div>
 
+
+            <!-- Biography -->
+
             <div class="mb-4">
 
-                <label>Biography</label>
+                <label for="id_bio">
+                    Biography
+                </label>
 
-                <textarea name="bio"
-                          class="form-control"
-                          rows="5"
-                          required>{{ actor.bio }}</textarea>
+                {{ form.bio }}
 
             </div>
+
+
+            <!-- Current Actor Avatar -->
 
             <div class="current-actor-image mb-4">
 
-                <label>Current Avatar</label>
+                <label>
+                    Current Avatar
+                </label>
 
                 {% if actor.avatar %}
+
                     <img src="{{ actor.avatar.url }}"
                          alt="{{ actor.name }}">
+
                 {% endif %}
 
             </div>
 
+
+            <!-- Change Actor Avatar -->
+
             <div class="mb-4">
 
-                <label>Change Avatar</label>
+                <label for="id_avatar">
+                    Change Avatar
+                </label>
 
                 <input type="file"
+                       id="id_avatar"
                        name="avatar"
                        class="form-control"
                        accept="image/*">
@@ -75,15 +131,25 @@
 
             </div>
 
+
+            <!-- Form Actions -->
+
             <div class="form-actions">
 
                 <a href="{% url 'actor_detail' actor.id %}"
                    class="btn btn-outline-light">
+
                     Cancel
+
                 </a>
 
-                <button type="submit" class="btn btn-yellow">
+
+                <button type="submit"
+                        class="btn btn-yellow">
+
+                    <i class="bi bi-check-lg"></i>
                     Save Changes
+
                 </button>
 
             </div>

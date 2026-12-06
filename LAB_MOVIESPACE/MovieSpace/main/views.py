@@ -19,7 +19,7 @@ def home(request):
     # Hero Posters
     # =====================================
 
-    # Always show the latest 3 movies
+    # Always show the latest 3 added movies
     hero_movies = Movie.objects.order_by('-id')[:3]
 
 
@@ -38,15 +38,19 @@ def home(request):
         ).distinct()
 
 
+    # =====================================
     # Movie Average Rating
+    # Order Movies by Release Year
+    # =====================================
+
     movies = movies_queryset.annotate(
         average_rating=Avg('reviews__score'),
         ratings_count=Count('reviews', distinct=True)
-    ).order_by('-id')[:12]
+    ).order_by('-release_year', '-id')[:12]
 
 
     # =====================================
-    # All Actors
+    # Top Actors
     # =====================================
 
     actors = Actor.objects.annotate(

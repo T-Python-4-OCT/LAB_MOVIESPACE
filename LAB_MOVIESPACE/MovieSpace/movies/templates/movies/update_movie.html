@@ -5,176 +5,100 @@
 {% block content %}
 
 <div class="container py-5">
-
     <div class="movie-form-container">
 
         <div class="form-heading">
-
             <span class="section-label">UPDATE COLLECTION</span>
-
             <h1>Update Movie</h1>
-
             <p>Edit information about {{ movie.title }}.</p>
-
         </div>
 
-
-        <form method="POST" enctype="multipart/form-data">
-
+        <form method="POST" enctype="multipart/form-data" novalidate>
             {% csrf_token %}
 
+            <!-- Django Forms Validation Errors -->
+            {% if form.errors %}
+                <div class="alert alert-danger" role="alert">
+                    <strong>Please correct the following errors:</strong>
+
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <p class="mb-1">{{ field.label }}: {{ error }}</p>
+                        {% endfor %}
+                    {% endfor %}
+
+                    {% for error in form.non_field_errors %}
+                        <p class="mb-1">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
 
             <!-- Movie Title -->
-
             <div class="mb-3">
-
-                <label>Movie Title</label>
-
-                <input type="text"
-                       name="title"
-                       class="form-control"
-                       value="{{ movie.title }}"
-                       required>
-
+                <label for="id_title">Movie Title</label>
+                {{ form.title }}
             </div>
-
 
             <!-- Description -->
-
             <div class="mb-3">
-
-                <label>Description</label>
-
-                <textarea name="description"
-                          class="form-control"
-                          rows="4"
-                          required>{{ movie.description }}</textarea>
-
+                <label for="id_description">Description</label>
+                {{ form.description }}
             </div>
-
 
             <!-- Release Year -->
-
             <div class="mb-3">
-
-                <label>Release Year</label>
-
-                <input type="number"
-                       name="release_year"
-                       class="form-control"
-                       value="{{ movie.release_year }}"
-                       required>
-
+                <label for="id_release_year">Release Year</label>
+                {{ form.release_year }}
             </div>
-
 
             <!-- Category and Age Rating -->
-
             <div class="row">
-
                 <div class="col-md-6 mb-3">
-
-                    <label>Category</label>
-
-                    <select name="category" class="form-select">
-
-                        {% for value, label in categories %}
-
-                            <option value="{{ value }}"
-                                {% if movie.category == value %}selected{% endif %}>
-
-                                {{ label }}
-
-                            </option>
-
-                        {% endfor %}
-
-                    </select>
-
+                    <label for="id_category">Category</label>
+                    {{ form.category }}
                 </div>
 
-
                 <div class="col-md-6 mb-3">
-
-                    <label>Age Rating</label>
-
-                    <select name="age_rating" class="form-select">
-
-                        {% for value, label in age_ratings %}
-
-                            <option value="{{ value }}"
-                                {% if movie.age_rating == value %}selected{% endif %}>
-
-                                {{ label }}
-
-                            </option>
-
-                        {% endfor %}
-
-                    </select>
-
+                    <label for="id_age_rating">Age Rating</label>
+                    {{ form.age_rating }}
                 </div>
-
             </div>
 
-
             <!-- Select Cast -->
-
             <div class="mb-4">
-
                 <label>Select Cast</label>
 
                 <div class="actors-selection">
-
                     {% for actor in actors %}
-
                         <label class="actor-checkbox">
-
                             <input type="checkbox"
                                    name="cast"
                                    value="{{ actor.id }}"
                                    {% if actor.id in selected_actors %}checked{% endif %}>
-
                             {{ actor.name }}
-
                         </label>
-
                     {% empty %}
-
-                        <p class="text-secondary">
-                            No actors available.
-                        </p>
-
+                        <p class="text-secondary">No actors available.</p>
                     {% endfor %}
-
                 </div>
-
             </div>
 
-
             <!-- Current Featured Image -->
-
             <div class="current-movie-image mb-3">
-
                 <label>Current Image</label>
 
                 {% if movie.featured_image %}
-
                     <img src="{{ movie.featured_image.url }}"
                          alt="{{ movie.title }}">
-
                 {% endif %}
-
             </div>
 
-
             <!-- Change Featured Image -->
-
             <div class="mb-4">
-
-                <label>Change Image</label>
+                <label for="id_featured_image">Change Image</label>
 
                 <input type="file"
+                       id="id_featured_image"
                        name="featured_image"
                        class="form-control"
                        accept="image/*">
@@ -182,52 +106,37 @@
                 <small class="text-secondary">
                     Leave empty to keep the current image.
                 </small>
-
             </div>
 
-
-
-            <!-- ========================= -->
-            <!-- Manage Movie Gallery      -->
-            <!-- ========================= -->
-
+            <!-- Manage Movie Gallery -->
             <div class="manage-gallery-section mb-4">
 
                 <div class="gallery-heading mb-3">
-
                     <div>
-
-                        <span class="section-label">
-                            MOVIE COLLECTION
-                        </span>
+                        <span class="section-label">MOVIE COLLECTION</span>
 
                         <h3>Manage Movie Gallery</h3>
 
                         <p class="text-secondary">
                             Add new images or select existing images to delete.
                         </p>
-
                     </div>
 
                     <span class="gallery-count">
                         {{ gallery|length }} Photos
                     </span>
-
                 </div>
 
-
                 <!-- Add New Gallery Images -->
-
                 <div class="gallery-upload-form mb-4">
 
-                    <label class="form-label">
-
+                    <label class="form-label" for="gallery_images">
                         <i class="bi bi-cloud-upload"></i>
                         Add New Gallery Images
-
                     </label>
 
                     <input type="file"
+                           id="gallery_images"
                            name="gallery_images"
                            class="form-control"
                            accept="image/*"
@@ -236,15 +145,10 @@
                     <small class="text-secondary">
                         You can select multiple images at once.
                     </small>
-
                 </div>
 
-
                 <!-- Existing Gallery Images -->
-
-                <h5 class="mb-3">
-                    Existing Gallery Images
-                </h5>
+                <h5 class="mb-3">Existing Gallery Images</h5>
 
                 <div class="manage-gallery-grid">
 
@@ -287,28 +191,19 @@
                     {% endfor %}
 
                 </div>
-
             </div>
 
-
-
             <!-- Form Actions -->
-
             <div class="form-actions">
 
                 <a href="{% url 'movie_detail' movie.id %}"
                    class="btn btn-outline-light">
-
                     Cancel
-
                 </a>
 
-
                 <button type="submit" class="btn btn-yellow">
-
                     <i class="bi bi-check-lg"></i>
                     Save Changes
-
                 </button>
 
             </div>
@@ -316,7 +211,6 @@
         </form>
 
     </div>
-
 </div>
 
 {% endblock %}

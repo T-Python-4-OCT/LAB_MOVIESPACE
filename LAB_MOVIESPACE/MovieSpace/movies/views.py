@@ -4,6 +4,8 @@ from .models import Movie, Review, MovieImage
 
 from MovieSpace.actors.models import Actor
 
+from .forms import MovieForm, ReviewForm
+
 from django.db.models import Q
 
 
@@ -49,48 +51,26 @@ def add_movie(request):
 
     if request.method == 'POST':
 
-        title = request.POST.get('title', '').strip()
-        description = request.POST.get('description', '').strip()
-        release_year = request.POST.get('release_year', '')
-        category = request.POST.get('category', '')
-        age_rating = request.POST.get('age_rating', '')
-        featured_image = request.FILES.get('featured_image')
+        form = MovieForm(
+            request.POST,
+            request.FILES
+        )
 
-        selected_actors = request.POST.getlist('cast')
+        if form.is_valid():
 
-        if not title or not description or not release_year:
-            error = "Please fill in all required fields."
-
-        elif not release_year.isdigit():
-            error = "Please enter a valid release year."
-
-        elif category not in Movie.Category.values:
-            error = "Please select a valid category."
-
-        elif age_rating not in Movie.AgeRating.values:
-            error = "Please select a valid age rating."
-
-        elif not featured_image:
-            error = "Please upload a featured image."
-
-        else:
-
-            movie = Movie.objects.create(
-                title=title,
-                description=description,
-                release_year=int(release_year),
-                category=category,
-                age_rating=age_rating,
-                featured_image=featured_image
-            )
-
-            movie.cast.set(
-                Actor.objects.filter(id__in=selected_actors)
-            )
+            form.save()
 
             return redirect('all_movies')
 
+        else:
+            error = "Please check the movie information."
+
+    else:
+
+        form = MovieForm()
+
     return render(request, 'movies/add_movie.html', {
+        'form': form,
         'actors': actors,
         'categories': Movie.Category.choices,
         'age_ratings': Movie.AgeRating.choices,
@@ -124,22 +104,33 @@ def add_review(request, movie_id):
 
     if request.method == 'POST':
 
-        # Review text is optional
-        text = request.POST.get('text', '').strip()
+        form = ReviewForm(request.POST)
 
-        # Star rating is required
-        score = request.POST.get('score', '')
+        if form.is_valid():
 
-        # Save rating even without a comment
-        if score in ['1', '2', '3', '4', '5']:
+            review = form.save(commit=False)
 
-            Review.objects.create(
-                movie=movie,
-                text=text,
-                score=int(score)
+            review.movie = movie
+
+            review.save()
+
+            return redirect(
+                'movie_detail',
+                movie_id=movie.id
             )
 
-    return redirect('movie_detail', movie_id=movie.id)
+        return render(request, 'movies/movie_detail.html', {
+            'movie': movie,
+            'reviews': movie.reviews.all().order_by('-created_at'),
+            'gallery': movie.gallery.all(),
+            'cast': movie.cast.all(),
+            'review_form': form
+        })
+
+    return redirect(
+        'movie_detail',
+        movie_id=movie.id
+    )
 
 
 # Update Movie
@@ -149,50 +140,18 @@ def update_movie(request, movie_id):
 
     actors = Actor.objects.all().order_by('name')
 
-    selected_actors = list(
-        movie.cast.values_list('id', flat=True)
-    )
-
     if request.method == 'POST':
 
-        title = request.POST.get('title', '').strip()
-        description = request.POST.get('description', '').strip()
-        release_year = request.POST.get('release_year', '')
-        category = request.POST.get('category', '')
-        age_rating = request.POST.get('age_rating', '')
-
-        selected_actors = request.POST.getlist('cast')
-
-        # Selected Gallery Images to Delete
-        delete_image_ids = request.POST.getlist(
-            'delete_gallery_images'
+        form = MovieForm(
+            request.POST,
+            request.FILES,
+            instance=movie
         )
 
-        if (
-            title and description and release_year.isdigit()
-            and category in Movie.Category.values
-            and age_rating in Movie.AgeRating.values
-        ):
+        if form.is_valid():
 
-            # Update Movie Information
-            movie.title = title
-            movie.description = description
-            movie.release_year = int(release_year)
-            movie.category = category
-            movie.age_rating = age_rating
-
-            # Update Featured Image
-            image = request.FILES.get('featured_image')
-
-            if image:
-                movie.featured_image = image
-
-            movie.save()
-
-            # Update Cast
-            movie.cast.set(
-                Actor.objects.filter(id__in=selected_actors)
-            )
+            # Update Movie Information and Cast
+            form.save()
 
             # Add New Gallery Images
             new_images = request.FILES.getlist('gallery_images')
@@ -205,6 +164,10 @@ def update_movie(request, movie_id):
                 )
 
             # Delete Selected Gallery Images
+            delete_image_ids = request.POST.getlist(
+                'delete_gallery_images'
+            )
+
             images_to_delete = movie.gallery.filter(
                 id__in=delete_image_ids
             )
@@ -223,7 +186,20 @@ def update_movie(request, movie_id):
                 movie_id=movie.id
             )
 
+    else:
+
+        form = MovieForm(instance=movie)
+
+    # Keep Selected Actors Checked
+    selected_actors = [
+        int(actor_id)
+        for actor_id in (form['cast'].value() or [])
+        if str(actor_id).isdigit()
+    ]
+
     return render(request, 'movies/update_movie.html', {
+
+        'form': form,
 
         'movie': movie,
 
@@ -235,8 +211,8 @@ def update_movie(request, movie_id):
 
         'selected_actors': selected_actors,
 
-        # Display Existing Gallery Images
         'gallery': movie.gallery.all()
+
     })
 
 

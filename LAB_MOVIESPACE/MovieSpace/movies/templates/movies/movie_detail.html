@@ -243,13 +243,59 @@
                 Choose your rating and optionally share your thoughts.
             </p>
 
+
+            <!-- ===================================== -->
+            <!-- Django Review Form                   -->
+            <!-- ===================================== -->
+
             <form method="POST"
-                  action="{% url 'add_review' movie.id %}">
+                  action="{% url 'add_review' movie.id %}"
+                  novalidate>
 
                 {% csrf_token %}
 
 
-                <!-- Star Rating -->
+                <!-- ===================================== -->
+                <!-- Form Validation Errors                -->
+                <!-- ===================================== -->
+
+                {% if review_form.errors %}
+
+                    <div class="alert alert-danger" role="alert">
+
+                        <strong>
+                            Please correct the following errors:
+                        </strong>
+
+                        {% for field in review_form %}
+
+                            {% for error in field.errors %}
+
+                                <p class="mb-1">
+                                    {{ field.label }}: {{ error }}
+                                </p>
+
+                            {% endfor %}
+
+                        {% endfor %}
+
+
+                        {% for error in review_form.non_field_errors %}
+
+                            <p class="mb-1">
+                                {{ error }}
+                            </p>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- ===================================== -->
+                <!-- Star Rating                          -->
+                <!-- ===================================== -->
 
                 <fieldset class="review-rating-field">
 
@@ -257,57 +303,103 @@
 
                     <div class="star-inputs">
 
+                        <!-- 5 Stars -->
+
                         <input type="radio"
                                id="star5"
                                name="score"
                                value="5"
-                               required>
-                        <label for="star5" title="5 Stars">★</label>
+                               {% if review_form.score.value == '5' %}checked{% endif %}>
+
+                        <label for="star5" title="5 Stars">
+                            ★
+                        </label>
+
+
+                        <!-- 4 Stars -->
 
                         <input type="radio"
                                id="star4"
                                name="score"
-                               value="4">
-                        <label for="star4" title="4 Stars">★</label>
+                               value="4"
+                               {% if review_form.score.value == '4' %}checked{% endif %}>
+
+                        <label for="star4" title="4 Stars">
+                            ★
+                        </label>
+
+
+                        <!-- 3 Stars -->
 
                         <input type="radio"
                                id="star3"
                                name="score"
-                               value="3">
-                        <label for="star3" title="3 Stars">★</label>
+                               value="3"
+                               {% if review_form.score.value == '3' %}checked{% endif %}>
+
+                        <label for="star3" title="3 Stars">
+                            ★
+                        </label>
+
+
+                        <!-- 2 Stars -->
 
                         <input type="radio"
                                id="star2"
                                name="score"
-                               value="2">
-                        <label for="star2" title="2 Stars">★</label>
+                               value="2"
+                               {% if review_form.score.value == '2' %}checked{% endif %}>
+
+                        <label for="star2" title="2 Stars">
+                            ★
+                        </label>
+
+
+                        <!-- 1 Star -->
 
                         <input type="radio"
                                id="star1"
                                name="score"
-                               value="1">
-                        <label for="star1" title="1 Star">★</label>
+                               value="1"
+                               {% if review_form.score.value == '1' %}checked{% endif %}>
+
+                        <label for="star1" title="1 Star">
+                            ★
+                        </label>
 
                     </div>
 
                 </fieldset>
 
 
-                <!-- Optional Review -->
+                <!-- ===================================== -->
+                <!-- Optional Review                      -->
+                <!-- ===================================== -->
 
-                <label for="text">
-                    Your Review
-                    <span class="text-secondary">(Optional)</span>
-                </label>
+                <div class="mt-3">
 
-                <textarea id="text"
-                          name="text"
-                          class="form-control"
-                          rows="3"
-                          placeholder="Share your thoughts about the movie..."></textarea>
+                    <label for="text">
+
+                        Your Review
+
+                        <span class="text-secondary">
+                            (Optional)
+                        </span>
+
+                    </label>
+
+                    <textarea id="text"
+                              name="text"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Share your thoughts about the movie...">{{ review_form.text.value|default_if_none:'' }}</textarea>
+
+                </div>
 
 
-                <!-- Submit -->
+                <!-- ===================================== -->
+                <!-- Submit Rating                        -->
+                <!-- ===================================== -->
 
                 <button type="submit"
                         class="btn btn-yellow mt-4">

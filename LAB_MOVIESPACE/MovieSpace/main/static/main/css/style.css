@@ -2570,3 +2570,258 @@ footer {
         margin-left: auto;
     }
 }
+/* =====================================
+   Actor Details - Cinematic Improvements
+===================================== */
+
+
+/* =====================================
+   Actor Main Card
+===================================== */
+
+.actor-detail-card {
+    background: linear-gradient(
+        135deg,
+        #1b2233 0%,
+        #141a28 65%,
+        #10141f 100%
+    );
+
+    border: 1px solid rgba(180, 194, 225, 0.15);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =====================================
+   Actor Image
+===================================== */
+
+.actor-detail-card .actor-detail-image img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    border-radius: 16px;
+
+    border: 1px solid rgba(245, 197, 24, 0.2);
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.35);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* Image Hover */
+
+.actor-detail-card .actor-detail-image img:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+
+/* =====================================
+   Actor Information
+===================================== */
+
+.actor-detail-info {
+    min-width: 0;
+}
+
+
+/* Actor Name */
+
+.actor-detail-info h1 {
+    margin-bottom: 12px;
+
+    font-size: clamp(30px, 3vw, 42px);
+
+    font-weight: 800;
+
+    color: #f5c518;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================
+   Movies Count Badge
+===================================== */
+
+.actor-film-count {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 9px 17px;
+
+    margin-bottom: 28px;
+
+    background: rgba(245, 197, 24, 0.08);
+
+    border: 1px solid rgba(245, 197, 24, 0.25);
+
+    border-radius: 30px;
+
+    color: #f5c518;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* Icon */
+
+.actor-film-count i {
+    font-size: 16px;
+}
+
+
+/* =====================================
+   Biography
+===================================== */
+
+.actor-biography {
+    margin-top: 5px;
+}
+
+
+/* Biography Heading */
+
+.actor-biography h4 {
+    margin: 0 0 18px;
+
+    padding-left: 14px;
+
+    border-left: 3px solid #f5c518;
+
+    color: #ffffff;
+
+    font-size: 20px;
+    font-weight: 700;
+}
+
+
+/* Biography Text */
+
+.actor-detail-info .actor-biography p {
+    margin: 0;
+
+    color: #bbc5d7;
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================
+   Actor Action Buttons
+===================================== */
+
+.actor-detail-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 30px;
+}
+
+
+/* Shared Button Style */
+
+.actor-detail-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 42px;
+
+    padding: 10px 19px;
+
+    border-radius: 11px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* Button Hover */
+
+.actor-detail-actions .btn:hover {
+    transform: translateY(-2px);
+}
+
+
+/* Edit Button */
+
+.actor-detail-actions .btn-yellow {
+    box-shadow:
+        0 5px 15px rgba(245, 197, 24, 0.15);
+}
+
+
+/* Delete Button */
+
+.actor-detail-actions .btn-danger {
+    background: #dc3545;
+
+    border-color: #dc3545;
+}
+
+
+/* =====================================
+   Responsive
+===================================== */
+
+@media (max-width: 768px) {
+
+    .actor-detail-card {
+        border-radius: 18px;
+    }
+
+    .actor-detail-info h1 {
+        font-size: 30px;
+    }
+
+    .actor-film-count {
+        margin-bottom: 22px;
+    }
+
+    .actor-detail-actions {
+        justify-content: flex-start;
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .actor-detail-card .actor-detail-image img,
+    .actor-detail-actions .btn {
+        transition: none;
+    }
+
+}

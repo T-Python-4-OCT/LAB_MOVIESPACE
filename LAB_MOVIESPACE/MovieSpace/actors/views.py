@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Actor
+from .forms import ActorForm
 
 
 # All Actors
@@ -25,24 +26,26 @@ def add_actor(request):
 
     if request.method == 'POST':
 
-        name = request.POST.get('name', '').strip()
-        bio = request.POST.get('bio', '').strip()
-        avatar = request.FILES.get('avatar')
+        form = ActorForm(
+            request.POST,
+            request.FILES
+        )
 
-        if not name or not bio or not avatar:
-            error = "Please fill in all fields and upload an avatar."
+        if form.is_valid():
 
-        else:
-
-            Actor.objects.create(
-                name=name,
-                bio=bio,
-                avatar=avatar
-            )
+            form.save()
 
             return redirect('all_actors')
 
+        else:
+            error = "Please check the actor information."
+
+    else:
+
+        form = ActorForm()
+
     return render(request, 'actors/add_actor.html', {
+        'form': form,
         'error': error
     })
 
@@ -69,30 +72,33 @@ def update_actor(request, actor_id):
 
     if request.method == 'POST':
 
-        name = request.POST.get('name', '').strip()
-        bio = request.POST.get('bio', '').strip()
-        avatar = request.FILES.get('avatar')
+        form = ActorForm(
+            request.POST,
+            request.FILES,
+            instance=actor
+        )
 
-        if not name or not bio:
-            error = "Name and bio are required."
+        if form.is_valid():
+
+            form.save()
+
+            return redirect(
+                'actor_detail',
+                actor_id=actor.id
+            )
 
         else:
+            error = "Please check the actor information."
 
-            actor.name = name
-            actor.bio = bio
+    else:
 
-            if avatar:
-                actor.avatar = avatar
-
-            actor.save()
-
-            return redirect('actor_detail', actor_id=actor.id)
+        form = ActorForm(instance=actor)
 
     return render(request, 'actors/update_actor.html', {
         'actor': actor,
+        'form': form,
         'error': error
     })
-
 
 # Delete Actor
 def delete_actor(request, actor_id):

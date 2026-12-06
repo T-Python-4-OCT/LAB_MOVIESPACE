@@ -10,7 +10,9 @@
 
         <div class="form-heading">
 
-            <span class="section-label">WELCOME TO MOVIESPACE</span>
+            <span class="section-label">
+                WELCOME TO MOVIESPACE
+            </span>
 
             <h1>Add New Actor</h1>
 
@@ -21,71 +23,106 @@
         </div>
 
 
-        {% if error %}
+        <!-- Validation Errors -->
+
+        {% if form.errors %}
 
             <div class="alert alert-danger">
-                {{ error }}
+
+                <strong>
+                    Please correct the following errors:
+                </strong>
+
+                {% for field in form %}
+
+                    {% for error in field.errors %}
+
+                        <p class="mb-1">
+                            {{ field.label }}: {{ error }}
+                        </p>
+
+                    {% endfor %}
+
+                {% endfor %}
+
+                {% for error in form.non_field_errors %}
+
+                    <p class="mb-1">
+                        {{ error }}
+                    </p>
+
+                {% endfor %}
+
             </div>
 
         {% endif %}
 
 
-        <form method="POST" enctype="multipart/form-data">
+        <!-- Add Actor Form -->
+
+        <form method="POST"
+              enctype="multipart/form-data"
+              novalidate>
 
             {% csrf_token %}
 
 
+            <!-- Actor Name -->
+
             <div class="mb-4">
 
-                <label for="name">Actor Name</label>
+                <label for="id_name">
+                    Actor Name
+                </label>
 
-                <input type="text"
-                       id="name"
-                       name="name"
-                       class="form-control"
-                       placeholder="Enter actor name"
-                       required>
+                {{ form.name }}
 
             </div>
 
 
+            <!-- Biography -->
+
             <div class="mb-4">
 
-                <label for="bio">Biography</label>
+                <label for="id_bio">
+                    Biography
+                </label>
 
-                <textarea id="bio"
-                          name="bio"
-                          class="form-control"
-                          rows="5"
-                          placeholder="Write a short biography..."
-                          required></textarea>
+                {{ form.bio }}
 
             </div>
 
 
+            <!-- Actor Avatar -->
+
             <div class="mb-4">
 
-                <label for="avatar">Actor Avatar</label>
+                <label for="id_avatar">
+                    Actor Avatar
+                </label>
 
-                <input type="file"
-                       id="avatar"
-                       name="avatar"
-                       class="form-control"
-                       accept="image/*"
-                       required>
+                {{ form.avatar }}
 
             </div>
 
+
+            <!-- Form Actions -->
 
             <div class="form-actions">
 
                 <a href="{% url 'all_actors' %}"
                    class="btn btn-outline-light">
+
                     Cancel
+
                 </a>
 
-                <button type="submit" class="btn btn-yellow">
+
+                <button type="submit"
+                        class="btn btn-yellow">
+
                     Add Actor
+
                 </button>
 
             </div>

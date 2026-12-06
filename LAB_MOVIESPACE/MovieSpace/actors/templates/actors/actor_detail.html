@@ -6,14 +6,26 @@
 
 <div class="container py-5">
 
-    <a href="{% url 'all_actors' %}" class="btn btn-outline-light mb-4">
-        <i class="bi bi-arrow-left"></i> Back to Actors
+    <!-- ===================================== -->
+    <!-- Back Button                           -->
+    <!-- ===================================== -->
+
+    <a href="{% url 'all_actors' %}"
+       class="btn btn-outline-light mb-4">
+
+        <i class="bi bi-arrow-left"></i>
+        Back to Actors
+
     </a>
 
 
-    <!-- Actor Information -->
+    <!-- ===================================== -->
+    <!-- Actor Information                     -->
+    <!-- ===================================== -->
 
     <div class="actor-detail-card">
+
+        <!-- Actor Image -->
 
         <div class="actor-detail-image">
 
@@ -27,22 +39,56 @@
         </div>
 
 
+        <!-- Actor Details -->
+
         <div class="actor-detail-info">
 
             <span class="section-label">
                 MEET THE STAR
             </span>
 
+
+            <!-- Actor Name -->
+
             <h1>{{ actor.name }}</h1>
 
-            <h4>Biography</h4>
 
-            <p>{{ actor.bio|linebreaksbr }}</p>
+            <!-- Movies Count -->
+
+            <div class="actor-film-count">
+
+                <i class="bi bi-film"></i>
+
+                <span>
+                    {{ movies|length }}
+                    Movie{{ movies|length|pluralize }}
+                </span>
+
+            </div>
 
 
-            <!-- Actor Actions -->
+            <!-- ===================================== -->
+            <!-- Biography                            -->
+            <!-- ===================================== -->
 
-            <div class="form-actions">
+            <div class="actor-biography">
+
+                <h4>
+                    Biography
+                </h4>
+
+                <p>
+                    {{ actor.bio|linebreaksbr }}
+                </p>
+
+            </div>
+
+
+            <!-- ===================================== -->
+            <!-- Actor Actions                        -->
+            <!-- ===================================== -->
+
+            <div class="form-actions actor-detail-actions">
 
                 <a href="{% url 'update_actor' actor.id %}"
                    class="btn btn-yellow">
@@ -51,6 +97,7 @@
                     Edit
 
                 </a>
+
 
                 <a href="{% url 'delete_actor' actor.id %}"
                    class="btn btn-danger">
@@ -68,13 +115,16 @@
 
 
 
-    <!-- Actor Movies -->
+    <!-- ===================================== -->
+    <!-- Actor Movies                          -->
+    <!-- ===================================== -->
 
     <section class="actor-movies-section mt-5">
 
         <h2 class="section-title">
             Movies
         </h2>
+
 
         <div class="row g-4 mt-2">
 
@@ -92,11 +142,16 @@
 
                         {% endif %}
 
+
                         <div class="movie-info">
 
-                            <h5>{{ movie.title }}</h5>
+                            <h5>
+                                {{ movie.title }}
+                            </h5>
 
-                            <p>{{ movie.release_year }}</p>
+                            <p>
+                                {{ movie.release_year }}
+                            </p>
 
                             <span class="badge bg-warning text-dark">
 
@@ -109,6 +164,7 @@
                     </a>
 
                 </div>
+
 
             {% empty %}
 
