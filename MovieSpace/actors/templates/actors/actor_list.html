@@ -1,0 +1,45 @@
+{% extends "main/base.html" %}
+
+{% block title %}All Actors{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <span class="eyebrow">The faces behind the films</span>
+    <h1>All Actors</h1>
+    <p class="muted">Search for an actor by name.</p>
+  </div>
+  <a class="btn btn-gold" href="{% url 'actors:actor_create' %}">+ Add Actor</a>
+</div>
+
+<form class="filters filters-simple" method="get" action="{% url 'actors:actor_list' %}">
+  <div>
+    <label for="q">Name</label>
+    <input type="search" id="q" name="q" value="{{ query }}" placeholder="Search actors by name…">
+  </div>
+  <div class="actions">
+    <button class="btn btn-gold" type="submit">Search</button>
+    <a class="btn" href="{% url 'actors:actor_list' %}">Reset</a>
+  </div>
+</form>
+
+<p class="results-info">{{ actors|length }} actor{{ actors|length|pluralize }} found{% if query %} for “{{ query }}”{% endif %}.</p>
+
+{% if actors %}
+  <div class="grid grid-actors">
+    {% for actor in actors %}
+      {% include "main/partials/actor_card.html" %}
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty">
+    {% if query %}
+      <strong>No actors match “{{ query }}” 🎭</strong>
+      Try another name or <a href="{% url 'actors:actor_list' %}">see all actors</a>.
+    {% else %}
+      <strong>There are no actors yet</strong>
+      <a href="{% url 'actors:actor_create' %}">Add the first actor</a>.
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

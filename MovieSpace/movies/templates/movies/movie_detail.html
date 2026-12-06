@@ -1,0 +1,132 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ movie.title }}{% endblock %}
+{% block body_class %}has-hero{% if movie.theme_style %} themed{% endif %}{% endblock %}
+{% block body_attrs %}{% if movie.theme_style %} style="{{ movie.theme_style }}"{% endif %}{% endblock %}
+
+{% block hero %}
+<section class="hero detail-hero">
+  {% if gallery %}
+    <div class="hero-bg hero-slideshow" data-slideshow{% if movie.trailer_id %} data-video="{{ movie.trailer_id }}"{% endif %}>
+      {% for item in gallery %}<img src="{{ item.image.url }}" alt=""{% if forloop.first %} class="is-active"{% else %} loading="lazy"{% endif %}>{% endfor %}
+    </div>
+  {% else %}
+    <div class="hero-bg blurred"{% if movie.trailer_id %} data-video="{{ movie.trailer_id }}"{% endif %}>{% if movie.featured_image %}<img src="{{ movie.featured_image.url }}" alt="">{% endif %}</div>
+  {% endif %}
+  <div class="container">
+    <div class="detail-poster">
+      {% if movie.featured_image %}
+        <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }} poster">
+      {% else %}
+        <div class="placeholder">{{ movie.title|slice:":1"|upper }}</div>
+      {% endif %}
+    </div>
+
+    <div class="detail-info">
+      <span class="eyebrow">{{ movie.get_category_display }}</span>
+      <h1>{{ movie.title }}</h1>
+      <div class="hero-meta">
+        {% if movie.imdb_rating %}{% include "main/partials/imdb.html" with big=True %}<span class="dot"></span>{% endif %}
+        {% if avg_score %}
+          <span class="big-score"><span class="gold-text">★ {{ avg_score|floatformat:1 }}</span><small>/ 5 · {{ reviews|length }} MovieSpace review{{ reviews|length|pluralize }}</small></span>
+        {% else %}
+          <span class="muted">No reviews yet</span>
+        {% endif %}
+        <span class="dot"></span><span>{{ movie.release_year }}</span>
+        <span class="dot"></span><span>{{ movie.get_category_display }}</span>
+        <span class="badge badge-rating">{{ movie.get_age_rating_display }}</span>
+      </div>
+
+      <p class="description">{{ movie.description }}</p>
+
+      <div class="actions">
+        {% if movie.trailer_embed_url %}
+          <button class="btn btn-gold" type="button" data-trailer="{{ movie.trailer_embed_url }}" data-title="{{ movie.title }} — Trailer"><span class="icon">▶</span> Watch trailer</button>
+        {% endif %}
+        {% if gallery %}
+          <button class="btn btn-glass" type="button" data-open-gallery="movie-gallery">▦ {{ gallery|length }} photo{{ gallery|length|pluralize }}</button>
+        {% endif %}
+        <a class="btn" href="#reviews">★ Write a review</a>
+        <a class="btn" href="{% url 'movies:movie_update' movie.id %}">Edit</a>
+        <a class="btn btn-danger" href="{% url 'movies:movie_delete' movie.id %}">Delete</a>
+        {% if movie.trailer_id %}<button class="sound-toggle" type="button" data-sound hidden aria-pressed="false" aria-label="Turn trailer sound on"><span class="off">🔇</span><span class="on">🔊</span></button>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="section reveal">
+  <div class="section-title"><div><span class="eyebrow">Starring</span><h2>Cast</h2></div></div>
+  {% if cast %}
+    <ul class="cast-grid">
+      {% for actor in cast %}
+        <li>
+          <a class="cast-card" href="{% url 'actors:actor_detail' actor.id %}">
+            {% if actor.avatar %}<img src="{{ actor.avatar.url }}" alt="{{ actor.name }}" loading="lazy">
+            {% else %}<div class="placeholder">{{ actor.name|slice:":1"|upper }}</div>{% endif %}
+            <span>{{ actor.name }}<small>View profile</small></span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty">No cast added yet. <a href="{% url 'movies:movie_update' movie.id %}">Edit the movie</a> to add actors.</div>
+  {% endif %}
+</section>
+
+{% if movie.trailer_id %}
+<section class="section reveal">
+  <div class="section-title"><div><span class="eyebrow">Official trailer</span><h2>Trailer</h2></div></div>
+  <button class="trailer-tile" type="button" data-trailer="{{ movie.trailer_embed_url }}" data-title="{{ movie.title }} — Trailer" aria-label="Play the {{ movie.title }} trailer">
+    <img src="https://i.ytimg.com/vi/{{ movie.trailer_id }}/maxresdefault.jpg" alt="" loading="lazy"
+         onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/{{ movie.trailer_id }}/hqdefault.jpg'">
+    <span class="play">▶</span>
+  </button>
+</section>
+{% endif %}
+
+<section class="section reveal" id="gallery">
+  <div class="section-title">
+    <div><span class="eyebrow">Behind the scenes</span><h2>Gallery</h2></div>
+    {% if gallery %}<button class="link-button" type="button" data-open-gallery="movie-gallery">View all {{ gallery|length }} photos</button>{% endif %}
+  </div>
+  {% if gallery %}
+    <div class="bento">
+      {% for item in gallery %}
+        <button class="bento-item{% if forloop.counter > 8 %} is-hidden{% endif %}" type="button"
+                data-gallery="movie-gallery" data-full="{{ item.image.url }}" data-alt="{{ movie.title }} — photo {{ forloop.counter }}">
+          <img src="{{ item.image.url }}" alt="{{ movie.title }} gallery image {{ forloop.counter }}" loading="lazy">
+          {% if forloop.counter == 8 and gallery|length > 8 %}<span class="bento-more">+{{ gallery|length|add:"-8" }}</span>{% endif %}
+        </button>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">No gallery images yet. Add some on the <a href="{% url 'movies:movie_update' movie.id %}">Edit Movie</a> page.</div>
+  {% endif %}
+</section>
+
+<section class="section two-col reveal" id="reviews">
+  <div>
+    <div class="section-title"><div><span class="eyebrow">Audience</span><h2>Reviews</h2></div></div>
+    {% if reviews %}
+      <div class="reviews">
+        {% for review in reviews %}{% include "main/partials/review.html" %}{% endfor %}
+      </div>
+    {% else %}
+      <div class="empty"><strong>No reviews yet</strong>Be the first to share what you think.</div>
+    {% endif %}
+  </div>
+
+  <div class="panel sticky">
+    <h3>Write a review</h3>
+    <form class="form" method="post" action="{% url 'movies:movie_detail' movie.id %}#reviews">
+      {% csrf_token %}
+      {{ review_form.non_field_errors }}
+      {% for field in review_form %}{% include "main/partials/form_field.html" %}{% endfor %}
+      <div class="actions"><button class="btn btn-gold" type="submit">Post review</button></div>
+    </form>
+  </div>
+</section>
+{% endblock %}

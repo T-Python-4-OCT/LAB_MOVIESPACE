@@ -1,0 +1,74 @@
+{% extends "main/base.html" %}
+
+{% block title %}{% if is_edit %}Edit {{ movie.title }}{% else %}Add Movie{% endif %}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <span class="eyebrow">Movie studio</span>
+    <h1>{% if is_edit %}Edit Movie{% else %}Add Movie{% endif %}</h1>
+    <p class="muted">{% if is_edit %}Update “{{ movie.title }}”, its cast and images.{% else %}Fill in the details, select the cast and upload a featured image.{% endif %}</p>
+  </div>
+</div>
+
+<section class="section panel">
+  <form class="form form-narrow" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<ul class="errorlist nonfield">{% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+
+    {% include "main/partials/form_field.html" with field=form.title %}
+    {% include "main/partials/form_field.html" with field=form.description %}
+    <div class="form-row">
+      {% include "main/partials/form_field.html" with field=form.release_year %}
+      {% include "main/partials/form_field.html" with field=form.category %}
+      {% include "main/partials/form_field.html" with field=form.age_rating %}
+    </div>
+    {% include "main/partials/form_field.html" with field=form.cast %}
+    <div class="form-row-2">
+      {% include "main/partials/form_field.html" with field=form.featured_image %}
+      {% include "main/partials/form_field.html" with field=form.trailer_url %}
+    </div>
+    <div class="form-row-2">
+      {% include "main/partials/form_field.html" with field=form.imdb_rating %}
+      {% include "main/partials/form_field.html" with field=form.imdb_id %}
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-gold" type="submit">{% if is_edit %}Save changes{% else %}Create movie{% endif %}</button>
+      <a class="btn" href="{% if is_edit %}{% url 'movies:movie_detail' movie.id %}{% else %}{% url 'movies:movie_list' %}{% endif %}">Cancel</a>
+    </div>
+  </form>
+</section>
+
+{% if is_edit %}
+<section class="section panel" id="gallery">
+  <div class="section-title"><div><span class="eyebrow">The first image is used as the page background</span><h2>Gallery images</h2></div></div>
+
+  {% if gallery %}
+    <div class="gallery">
+      {% for item in gallery %}
+        <figure>
+          <img src="{{ item.image.url }}" alt="Gallery image {{ forloop.counter }}">
+          <figcaption>
+            <form method="post" action="{% url 'movies:gallery_delete' movie.id item.id %}">
+              {% csrf_token %}
+              <button class="btn btn-danger solid btn-small" type="submit">Remove</button>
+            </form>
+          </figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">This movie has no gallery images yet.</div>
+  {% endif %}
+
+  <form class="form" method="post" action="{% url 'movies:gallery_add' movie.id %}" enctype="multipart/form-data" style="margin-top: 1.25rem;">
+    {% csrf_token %}
+    {% include "main/partials/form_field.html" with field=image_form.image %}
+    <div class="actions">
+      <button class="btn btn-gold" type="submit">Upload image</button>
+    </div>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

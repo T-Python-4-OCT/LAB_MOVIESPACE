@@ -1,0 +1,156 @@
+from io import StringIO
+
+from django.contrib import messages
+from django.core.management import CommandError, call_command
+from django.db.models import Avg, Count
+from django.http import HttpRequest, HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
+
+from .forms import MovieForm, MovieImageForm, ReviewForm
+from .models import Movie, MovieImage
+
+
+def movie_list_view(request: HttpRequest) -> HttpResponse:
+    query = request.GET.get("q", "").strip()
+    category = request.GET.get("category", "")
+    age_rating = request.GET.get("age_rating", "")
+
+    movies = Movie.objects.annotate(avg_score=Avg("reviews__score"), review_count=Count("reviews"))
+
+    if query:
+        movies = movies.filter(title__icontains=query)
+    if category in Movie.Category.values:
+        movies = movies.filter(category=category)
+    if age_rating in Movie.AgeRating.values:
+        movies = movies.filter(age_rating=age_rating)
+
+    context = {
+        "movies": movies,
+        "query": query,
+        "selected_category": category,
+        "selected_age_rating": age_rating,
+        "categories": Movie.Category.choices,
+        "age_ratings": Movie.AgeRating.choices,
+        "is_filtered": bool(query or category or age_rating),
+    }
+    return render(request, "movies/movie_list.html", context)
+
+
+def movie_detail_view(request: HttpRequest, movie_id: int) -> HttpResponse:
+    movie = get_object_or_404(Movie, pk=movie_id)
+
+    if request.method == "POST":
+        review_form = ReviewForm(request.POST)
+        if review_form.is_valid():
+            review = review_form.save(commit=False)
+            review.movie = movie
+            review.save()
+            messages.success(request, "Thanks! Your review was posted.")
+            return redirect("movies:movie_detail", movie_id=movie.id)
+        messages.error(request, "Your review could not be posted. Please fix the errors below.")
+    else:
+        review_form = ReviewForm()
+
+    context = {
+        "movie": movie,
+        "cast": movie.cast.all(),
+        "gallery": movie.gallery.all(),
+        "reviews": movie.reviews.all(),
+        "avg_score": movie.reviews.aggregate(avg=Avg("score"))["avg"],
+        "review_form": review_form,
+    }
+    return render(request, "movies/movie_detail.html", context)
+
+
+def movie_create_view(request: HttpRequest) -> HttpResponse:
+    if request.method == "POST":
+        form = MovieForm(request.POST, request.FILES)
+        if form.is_valid():
+            movie = form.save()
+            messages.success(request, f"“{movie.title}” was added. You can now add gallery images.")
+            return redirect("movies:movie_update", movie_id=movie.id)
+        messages.error(request, "Please fix the errors below.")
+    else:
+        form = MovieForm()
+
+    return render(request, "movies/movie_form.html", {"form": form, "is_edit": False})
+
+
+def movie_update_view(request: HttpRequest, movie_id: int) -> HttpResponse:
+    movie = get_object_or_404(Movie, pk=movie_id)
+
+    if request.method == "POST":
+        old_image = movie.featured_image.name
+        form = MovieForm(request.POST, request.FILES, instance=movie)
+        if form.is_valid():
+            movie = form.save()
+            if old_image and old_image != movie.featured_image.name:
+                movie.featured_image.storage.delete(old_image)
+            messages.success(request, f"“{movie.title}” was updated.")
+            return redirect("movies:movie_detail", movie_id=movie.id)
+        messages.error(request, "Please fix the errors below.")
+    else:
+        form = MovieForm(instance=movie)
+
+    context = {
+        "form": form,
+        "movie": movie,
+        "is_edit": True,
+        "gallery": movie.gallery.all(),
+        "image_form": MovieImageForm(),
+    }
+    return render(request, "movies/movie_form.html", context)
+
+
+def movie_delete_view(request: HttpRequest, movie_id: int) -> HttpResponse:
+    movie = get_object_or_404(Movie, pk=movie_id)
+
+    if request.method == "POST":
+        title = movie.title
+        files = [movie.featured_image] + [item.image for item in movie.gallery.all()]
+        movie.delete()
+        for file in files:
+            if file:
+                file.storage.delete(file.name)
+        messages.success(request, f"“{title}” was deleted.")
+        return redirect("movies:movie_list")
+
+    return render(request, "movies/movie_confirm_delete.html", {"movie": movie})
+
+
+@require_POST
+def gallery_add_view(request: HttpRequest, movie_id: int) -> HttpResponse:
+    movie = get_object_or_404(Movie, pk=movie_id)
+    form = MovieImageForm(request.POST, request.FILES)
+
+    if form.is_valid():
+        image = form.save(commit=False)
+        image.movie = movie
+        image.save()
+        messages.success(request, "Gallery image added.")
+    else:
+        errors = " ".join(error for error_list in form.errors.values() for error in error_list)
+        messages.error(request, f"The image could not be added. {errors}")
+
+    return redirect("movies:movie_update", movie_id=movie.id)
+
+
+@require_POST
+def gallery_delete_view(request: HttpRequest, movie_id: int, image_id: int) -> HttpResponse:
+    image = get_object_or_404(MovieImage, pk=image_id, movie_id=movie_id)
+    image.image.delete(save=False)
+    image.delete()
+    messages.success(request, "Gallery image removed.")
+    return redirect("movies:movie_update", movie_id=movie_id)
+
+
+@require_POST
+def imdb_refresh_view(request: HttpRequest) -> HttpResponse:
+    try:
+        call_command("update_imdb", stdout=StringIO())
+    except CommandError as error:
+        messages.error(request, str(error))
+    else:
+        messages.success(request, "IMDb ratings are up to date.")
+    return redirect("movies:movie_list")

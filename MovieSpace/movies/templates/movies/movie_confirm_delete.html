@@ -1,0 +1,22 @@
+{% extends "main/base.html" %}
+
+{% block title %}Delete {{ movie.title }}{% endblock %}
+
+{% block content %}
+<section class="panel confirm">
+  {% if movie.featured_image %}
+    <img class="confirm-image" src="{{ movie.featured_image.url }}" alt="{{ movie.title }} poster">
+  {% endif %}
+  <h1>Delete “{{ movie.title }}”?</h1>
+  <p class="muted">{{ movie.release_year }} · {{ movie.get_category_display }} · {{ movie.get_age_rating_display }}</p>
+  <p class="warning">This will also delete its reviews and gallery images. This cannot be undone.</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="actions">
+      <button class="btn btn-danger solid" type="submit">Yes, delete movie</button>
+      <a class="btn" href="{% url 'movies:movie_detail' movie.id %}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

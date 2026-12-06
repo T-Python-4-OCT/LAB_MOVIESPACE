@@ -1,0 +1,20 @@
+{% extends "main/base.html" %}
+
+{% block title %}Delete {{ actor.name }}{% endblock %}
+
+{% block content %}
+<section class="panel confirm">
+  {% include "main/partials/avatar.html" %}
+  <h1>Delete {{ actor.name }}?</h1>
+  <p class="muted">They will be removed from the cast of {{ actor.movies.count }} movie{{ actor.movies.count|pluralize }}. The movies themselves will stay.</p>
+  <p class="warning">This cannot be undone.</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="actions">
+      <button class="btn btn-danger solid" type="submit">Yes, delete actor</button>
+      <a class="btn" href="{% url 'actors:actor_detail' actor.id %}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
