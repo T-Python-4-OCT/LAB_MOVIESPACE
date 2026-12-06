@@ -1,0 +1,48 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>{{ page_title }}</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="actions">
+            <button type="submit" class="btn">{{ submit_label }}</button>
+            {% if movie %}
+            <a href="{% url 'movies:detail' movie.id %}" class="btn btn-secondary">Cancel</a>
+            {% else %}
+            <a href="{% url 'movies:list' %}" class="btn btn-secondary">Cancel</a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+
+{% if movie %}
+<div class="form-card gallery-manage">
+    <h2>Gallery</h2>
+
+    <form method="post" action="{% url 'movies:gallery_add' movie.id %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ gallery_form.as_p }}
+        <button type="submit" class="btn">Add Image</button>
+    </form>
+
+    <h3 class="gallery-subtitle">Current images</h3>
+    <div class="gallery-grid">
+        {% for item in gallery %}
+        <div class="gallery-item">
+            <img src="{{ item.image.url }}" alt="{{ movie.title }} gallery image">
+            <form method="post" action="{% url 'movies:gallery_delete' item.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Remove</button>
+            </form>
+        </div>
+        {% empty %}
+        <p class="card-meta">No gallery images yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}
