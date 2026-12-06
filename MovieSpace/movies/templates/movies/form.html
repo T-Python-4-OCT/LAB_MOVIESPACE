@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="wrap page narrow">
+
+    <div class="breadcrumb">
+
+        <a href="{% url 'movies:list' %}">
+            Movies
+        </a>
+
+        / {{ heading }}
+
+    </div>
+
+    <h1>{{ heading }}</h1>
+
+    <form class="panel form"
+          method="post"
+          enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <div class="actions">
+
+            <button class="button" type="submit">
+                Save movie
+            </button>
+
+            {% if movie %}
+
+                <a class="button subtle"
+                   href="{% url 'movies:detail' movie.pk %}">
+
+                    Cancel
+
+                </a>
+
+            {% else %}
+
+                <a class="button subtle"
+                   href="{% url 'movies:list' %}">
+
+                    Cancel
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </form>
+
+    {% if movie %}
+
+        <section>
+
+            <h2>Manage gallery</h2>
+
+            <form class="panel form"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <input type="hidden"
+                       name="action"
+                       value="gallery">
+
+                {{ gallery_form.as_p }}
+
+                <button class="button" type="submit">
+                    Add image
+                </button>
+
+            </form>
+
+            <div class="gallery-grid">
+
+                {% for photo in movie.gallery.all %}
+
+                    <div class="panel">
+
+                        <img src="{{ photo.image.url }}"
+                             alt="Gallery image">
+
+                        <form method="post"
+                              action="{% url 'movies:remove_image' movie.pk photo.pk %}">
+
+                            {% csrf_token %}
+
+                            <button class="button danger-outline full"
+                                    type="submit">
+
+                                Remove image
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

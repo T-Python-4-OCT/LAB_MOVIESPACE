@@ -1,0 +1,379 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {{ movie.title }} · MovieSpace
+{% endblock %}
+
+{% block content %}
+
+<div class="detail-top">
+    <div class="wrap page">
+
+        <div class="breadcrumb">
+            <a href="{% url 'movies:list' %}">Movies</a>
+            / {{ movie.category }} / <b>{{ movie.title }}</b>
+        </div>
+
+        <div class="section-head">
+            <div>
+                <h1>{{ movie.title }}</h1>
+
+                <div class="detail-meta">
+                    {{ movie.release_year }} ·
+                    {{ movie.category }} ·
+                    {{ movie.age_rating }}
+
+                    <span class="rating">
+                        ★ {{ rating|floatformat:1|default:'Not rated' }}
+                        {% if rating %}/5{% endif %}
+                    </span>
+                </div>
+            </div>
+
+            <div class="actions">
+                <a class="button subtle" href="{% url 'movies:edit' movie.pk %}">
+                    Edit movie
+                </a>
+
+                <a class="button danger-outline" href="{% url 'movies:delete' movie.pk %}">
+                    Delete
+                </a>
+            </div>
+        </div>
+
+        <div class="media-grid">
+            <div class="feature">
+
+                {% if movie.gallery.first.image %}
+                    <a class="gallery-link feature-image" href="{{ movie.gallery.first.image.url }}">
+                        <img src="{{ movie.gallery.first.image.url }}" alt="{{ movie.title }}">
+                    </a>
+                {% elif movie.featured_image %}
+                    <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
+                {% else %}
+                    <div class="empty">No image available</div>
+                {% endif %}
+
+                <div class="feature-caption">
+                    <span class="eyebrow">MOVIESPACE FEATURE</span>
+                    <p>{{ movie.description|truncatewords:24 }}</p>
+                    <a class="button white" href="#storyline">Explore movie ↓</a>
+                </div>
+            </div>
+
+            {% if movie.featured_image %}
+                <img class="detail-poster" src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
+            {% else %}
+                <div class="detail-poster empty">
+                    No poster available
+                </div>
+            {% endif %}
+
+            <div class="preview-stack">
+                {% for photo in movie.gallery.all|slice:'1:4' %}
+                    {% if photo.image %}
+                        <a href="{{ photo.image.url }}" class="gallery-link">
+                            <img src="{{ photo.image.url }}" alt="Movie still">
+                        </a>
+                    {% endif %}
+                {% empty %}
+                    <div class="empty">
+                        Gallery images can be added on Edit Movie.
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="panel facts">
+            <span class="eyebrow">ABOUT THIS MOVIE</span>
+
+            <div class="facts-grid">
+                <div>
+                    <small>Release year</small>
+                    <b>{{ movie.release_year }}</b>
+                </div>
+
+                <div>
+                    <small>Category</small>
+                    <b>{{ movie.category }}</b>
+                </div>
+
+                <div>
+                    <small>Age rating</small>
+                    <b>{{ movie.age_rating }}</b>
+                </div>
+
+                <div>
+                    <small>Reviews</small>
+                    <b>{{ reviews.count }}</b>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="wrap page detail-body">
+
+    <div class="two-cols">
+        <section id="storyline">
+            <h2>Storyline</h2>
+            <p class="story">{{ movie.description|linebreaksbr }}</p>
+
+            <div class="tags">
+                <span class="pill">{{ movie.category }}</span>
+                <span class="pill">{{ movie.age_rating }}</span>
+            </div>
+        </section>
+
+        <section>
+            <h2>Cast</h2>
+
+            <div class="cast-grid">
+                {% for actor in movie.cast.all %}
+                    <a class="cast-person" href="{% url 'actors:detail' actor.pk %}">
+
+                        {% if actor.avatar %}
+                            <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+                        {% endif %}
+
+                        <span>
+                            <b>{{ actor.name }}</b>
+                            <small>Actor</small>
+                        </span>
+                    </a>
+                {% empty %}
+                    <p>No cast added yet.</p>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+
+    <section>
+        <div class="section-head">
+            <h2>Gallery</h2>
+            <a href="{% url 'movies:edit' movie.pk %}">Manage gallery →</a>
+        </div>
+
+        <div class="gallery-grid">
+            {% for photo in movie.gallery.all %}
+                {% if photo.image %}
+                    <a href="{{ photo.image.url }}" class="gallery-link">
+                        <img src="{{ photo.image.url }}" alt="Movie gallery image">
+                    </a>
+                {% endif %}
+            {% empty %}
+                <p class="meta">
+                    More gallery images can be added on Edit Movie.
+                </p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="two-cols">
+        <div>
+            <h2>Reviews</h2>
+
+            {% for review in reviews %}
+                <article class="panel review">
+                    <span class="rating">★ {{ review.score }}/5</span>
+                    <small class="meta">{{ review.created_at|date:'M d, Y' }}</small>
+                    <p>{{ review.text }}</p>
+                </article>
+            {% empty %}
+                <p>Be the first to review this movie.</p>
+            {% endfor %}
+        </div>
+
+        <div>
+            <h2>Write a review</h2>
+
+            <form method="post" class="panel form">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+
+                <div>
+                    {{ form.text.label_tag }}
+                    {{ form.text }}
+                    {{ form.text.errors }}
+                </div>
+
+                <fieldset class="star-field">
+                    <legend>Score:</legend>
+
+                    <div class="star-rating" dir="ltr">
+                        {% for value, label in form.score.field.choices %}
+                            {% if value %}
+                                <label class="star-choice" title="{{ value }} out of 5">
+                                    <input type="radio"
+                                           name="score"
+                                           value="{{ value }}"
+                                           required
+                                           aria-label="{{ value }} out of 5"
+                                           {% if form.score.value|stringformat:'s' == value|stringformat:'s' %}
+                                               checked
+                                           {% endif %}>
+                                    <span aria-hidden="true">★</span>
+                                </label>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+
+                    {{ form.score.errors }}
+                </fieldset>
+
+                <button class="button" type="submit">Submit review</button>
+            </form>
+        </div>
+    </section>
+
+</div>
+
+<!-- Gallery Lightbox -->
+
+<dialog id="gallery-modal" class="gallery-modal" aria-labelledby="gallery-title">
+
+    <div class="gallery-modal-header">
+        <h3 id="gallery-title">{{ movie.title }} — Gallery</h3>
+        <span id="gallery-counter" aria-live="polite"></span>
+
+        <button type="button"
+                class="gallery-close"
+                onclick="closeGallery()"
+                aria-label="Close gallery">
+            &times;
+        </button>
+    </div>
+
+    <div class="gallery-viewer">
+        <button type="button"
+                class="gallery-arrow gallery-prev"
+                onclick="changeImage(-1)"
+                aria-label="Previous image">
+            &#10094;
+        </button>
+
+        <img id="gallery-current-image" alt="{{ movie.title }} gallery image">
+
+        <button type="button"
+                class="gallery-arrow gallery-next"
+                onclick="changeImage(1)"
+                aria-label="Next image">
+            &#10095;
+        </button>
+    </div>
+
+    <div class="gallery-thumbnails">
+        {% for photo in movie.gallery.all %}
+            {% if photo.image %}
+                <button type="button"
+                        class="gallery-thumbnail"
+                        aria-label="Show image {{ forloop.counter }}">
+                    <img src="{{ photo.image.url }}" alt="Movie image {{ forloop.counter }}">
+                </button>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+</dialog>
+
+<script>
+    const galleryModal = document.getElementById("gallery-modal");
+    const galleryImage = document.getElementById("gallery-current-image");
+    const galleryCounter = document.getElementById("gallery-counter");
+    const thumbnails = document.querySelectorAll(".gallery-thumbnail");
+    const galleryLinks = document.querySelectorAll(".gallery-link");
+
+    const images = Array.from(thumbnails).map(item => item.querySelector("img").src);
+
+    let currentIndex = 0;
+    let previousOverflow = "";
+
+    function showImage(index) {
+        if (!images.length) return;
+
+        currentIndex = (index + images.length) % images.length;
+        galleryImage.src = images[currentIndex];
+        galleryCounter.textContent = `${currentIndex + 1} / ${images.length}`;
+
+        thumbnails.forEach((item, i) => {
+            item.classList.toggle("active", i === currentIndex);
+            item.setAttribute("aria-pressed", i === currentIndex);
+        });
+
+        thumbnails[currentIndex].scrollIntoView({
+            block: "nearest",
+            inline: "nearest"
+        });
+    }
+
+    function openGallery(index) {
+        if (!images.length) return;
+
+        if (!galleryModal.open) {
+            previousOverflow = document.body.style.overflow;
+            galleryModal.showModal();
+            document.body.style.overflow = "hidden";
+        }
+
+        showImage(index);
+    }
+
+    function closeGallery() {
+        galleryModal.close();
+    }
+
+    function changeImage(direction) {
+        showImage(currentIndex + direction);
+    }
+
+    thumbnails.forEach((thumbnail, index) => {
+        thumbnail.addEventListener("click", () => {
+            showImage(index);
+        });
+    });
+
+    galleryLinks.forEach(link => {
+        link.addEventListener("click", event => {
+            const index = images.indexOf(link.href);
+
+            if (index !== -1) {
+                event.preventDefault();
+                openGallery(index);
+            }
+        });
+    });
+
+    document.addEventListener("keydown", event => {
+        if (!galleryModal.open) return;
+
+        if (event.key === "ArrowRight") {
+            event.preventDefault();
+            changeImage(1);
+        }
+
+        if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            changeImage(-1);
+        }
+    });
+
+    galleryModal.addEventListener("click", event => {
+        if (event.target !== galleryModal) return;
+
+        const rect = galleryModal.getBoundingClientRect();
+
+        if (event.clientX < rect.left ||
+            event.clientX > rect.right ||
+            event.clientY < rect.top ||
+            event.clientY > rect.bottom) {
+            closeGallery();
+        }
+    });
+
+    galleryModal.addEventListener("close", () => {
+        document.body.style.overflow = previousOverflow;
+    });
+</script>
+
+{% endblock %}

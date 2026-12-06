@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    MovieSpace
+{% endblock %}
+
+{% block content %}
+
+<section class="home-hero">
+
+    <div class="wrap hero-content">
+
+        <span class="eyebrow">
+            THE WORLD OF CINEMA
+        </span>
+
+        <h1>
+            Every movie.<br>
+            Every story.
+        </h1>
+
+        <p>
+            Discover films, explore the cast and share
+            your next favorite movie.
+        </p>
+
+        <a class="button" href="{% url 'movies:list' %}">
+            Explore movies →
+        </a>
+
+    </div>
+
+</section>
+
+<div class="wrap page">
+
+    <section>
+
+        <div class="section-head">
+
+            <h2>Recent movies</h2>
+
+            <a href="{% url 'movies:list' %}">
+                View all →
+            </a>
+
+        </div>
+
+        <div class="movie-grid">
+
+            {% for movie in movies %}
+
+                {% include 'movie_card.html' %}
+
+            {% empty %}
+
+                <p>No movies yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <div class="section-head">
+
+            <h2>Top actors</h2>
+
+            <a href="{% url 'actors:list' %}">
+                View all →
+            </a>
+
+        </div>
+
+        <div class="actor-grid">
+
+            {% for actor in actors %}
+
+                {% include 'actor_card.html' %}
+
+            {% empty %}
+
+                <p>No actors yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <div class="section-head">
+
+            <h2>Latest reviews</h2>
+
+        </div>
+
+        <div class="review-grid">
+
+            {% for review in reviews %}
+
+                <article class="panel">
+
+                    <a class="card-title"
+                       href="{% url 'movies:detail' review.movie.pk %}">
+
+                        {{ review.movie.title }}
+
+                    </a>
+
+                    <span class="rating">
+                        ★ {{ review.score }}/5
+                    </span>
+
+                    <p>{{ review.text }}</p>
+
+                    <small class="meta">
+                        {{ review.created_at|date:'M d, Y' }}
+                    </small>
+
+                </article>
+
+            {% empty %}
+
+                <p>No reviews yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

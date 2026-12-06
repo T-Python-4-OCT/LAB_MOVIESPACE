@@ -1,0 +1,17 @@
+<article class="actor-card">
+
+    <a href="{% url 'actors:detail' actor.pk %}">
+
+        <img src="{{ actor.avatar.url }}"
+             alt="{{ actor.name }}">
+
+        <strong>{{ actor.name }}</strong>
+
+    </a>
+
+    <span class="meta">
+        {{ actor.movies.count }}
+        movie{{ actor.movies.count|pluralize }}
+    </span>
+
+</article>

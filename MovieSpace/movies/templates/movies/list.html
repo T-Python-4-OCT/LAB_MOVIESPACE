@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Movies · MovieSpace
+{% endblock %}
+
+{% block content %}
+
+<div class="wrap page">
+
+    <div class="breadcrumb">
+
+        <a href="{% url 'main:home' %}">Home</a>
+
+        / Movies
+
+    </div>
+
+    <div class="section-head">
+
+        <div>
+
+            <h1>All movies</h1>
+
+            <p class="meta">
+                Find your next favorite film.
+            </p>
+
+        </div>
+
+        <a class="button"
+           href="{% url 'movies:add' %}">
+
+            + Add Movie
+
+        </a>
+
+    </div>
+
+    <form class="filters panel" method="get">
+
+        <label>
+
+            Title
+
+            <input name="q"
+                   value="{{ q }}"
+                   placeholder="Search by title">
+
+        </label>
+
+        <label>
+
+            Category
+
+            <select name="category">
+
+                <option value="">
+                    All categories
+                </option>
+
+                {% for value, label in categories %}
+
+                    <option value="{{ value }}"
+                        {% if category == value %}
+                            selected
+                        {% endif %}>
+
+                        {{ label }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </label>
+
+        <label>
+
+            Age rating
+
+            <select name="age">
+
+                <option value="">
+                    All ratings
+                </option>
+
+                {% for value, label in ages %}
+
+                    <option value="{{ value }}"
+                        {% if age == value %}
+                            selected
+                        {% endif %}>
+
+                        {{ label }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </label>
+
+        <button class="button" type="submit">
+            Search
+        </button>
+
+        <a class="button subtle"
+           href="{% url 'movies:list' %}">
+
+            Reset
+
+        </a>
+
+    </form>
+
+    <p class="meta">
+        {{ movies|length }} movies found
+    </p>
+
+    <div class="movie-grid">
+
+        {% for movie in movies %}
+
+            {% include 'movie_card.html' %}
+
+        {% empty %}
+
+            <p class="empty">
+                No movies match your search.
+                Try different filters.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
