@@ -6,6 +6,7 @@ from django.db.models import Avg, Count
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from . import favorites
@@ -48,9 +49,9 @@ def movie_detail_view(request: HttpRequest, movie_id: int) -> HttpResponse:
             review = review_form.save(commit=False)
             review.movie = movie
             review.save()
-            messages.success(request, "Thanks! Your review was posted.")
+            messages.success(request, _("Thanks! Your review was posted."))
             return redirect("movies:movie_detail", movie_id=movie.id)
-        messages.error(request, "Your review could not be posted. Please fix the errors below.")
+        messages.error(request, _("Your review could not be posted. Please fix the errors below."))
     else:
         review_form = ReviewForm()
 
@@ -70,9 +71,9 @@ def movie_create_view(request: HttpRequest) -> HttpResponse:
         form = MovieForm(request.POST, request.FILES)
         if form.is_valid():
             movie = form.save()
-            messages.success(request, f"“{movie.title}” was added. You can now add gallery images.")
+            messages.success(request, _("“%(title)s” was added. You can now add gallery images.") % {"title": movie.title})
             return redirect("movies:movie_update", movie_id=movie.id)
-        messages.error(request, "Please fix the errors below.")
+        messages.error(request, _("Please fix the errors below."))
     else:
         form = MovieForm()
 
@@ -89,9 +90,9 @@ def movie_update_view(request: HttpRequest, movie_id: int) -> HttpResponse:
             movie = form.save()
             if old_image and old_image != movie.featured_image.name:
                 movie.featured_image.storage.delete(old_image)
-            messages.success(request, f"“{movie.title}” was updated.")
+            messages.success(request, _("“%(title)s” was updated.") % {"title": movie.title})
             return redirect("movies:movie_detail", movie_id=movie.id)
-        messages.error(request, "Please fix the errors below.")
+        messages.error(request, _("Please fix the errors below."))
     else:
         form = MovieForm(instance=movie)
 
@@ -115,7 +116,7 @@ def movie_delete_view(request: HttpRequest, movie_id: int) -> HttpResponse:
         for file in files:
             if file:
                 file.storage.delete(file.name)
-        messages.success(request, f"“{title}” was deleted.")
+        messages.success(request, _("“%(title)s” was deleted.") % {"title": title})
         return redirect("movies:movie_list")
 
     return render(request, "movies/movie_confirm_delete.html", {"movie": movie})
@@ -130,10 +131,10 @@ def gallery_add_view(request: HttpRequest, movie_id: int) -> HttpResponse:
         image = form.save(commit=False)
         image.movie = movie
         image.save()
-        messages.success(request, "Gallery image added.")
+        messages.success(request, _("Gallery image added."))
     else:
         errors = " ".join(error for error_list in form.errors.values() for error in error_list)
-        messages.error(request, f"The image could not be added. {errors}")
+        messages.error(request, _("The image could not be added. %(errors)s") % {"errors": errors})
 
     return redirect("movies:movie_update", movie_id=movie.id)
 
@@ -143,7 +144,7 @@ def gallery_delete_view(request: HttpRequest, movie_id: int, image_id: int) -> H
     image = get_object_or_404(MovieImage, pk=image_id, movie_id=movie_id)
     image.image.delete(save=False)
     image.delete()
-    messages.success(request, "Gallery image removed.")
+    messages.success(request, _("Gallery image removed."))
     return redirect("movies:movie_update", movie_id=movie_id)
 
 
@@ -152,9 +153,9 @@ def imdb_refresh_view(request: HttpRequest) -> HttpResponse:
     try:
         call_command("update_imdb", stdout=StringIO())
     except CommandError as error:
-        messages.error(request, str(error))
+        messages.error(request, _("Could not update the IMDb ratings. Check your internet connection and try again."))
     else:
-        messages.success(request, "IMDb ratings are up to date.")
+        messages.success(request, _("IMDb ratings are up to date."))
     return redirect("movies:movie_list")
 
 
@@ -174,9 +175,9 @@ def favorites_view(request: HttpRequest) -> HttpResponse:
 def favorite_toggle_view(request: HttpRequest, movie_id: int) -> HttpResponse:
     movie = get_object_or_404(Movie, pk=movie_id)
     if favorites.toggle(request, movie.id):
-        messages.success(request, f"“{movie.title}” was added to your favorites.")
+        messages.success(request, _("“%(title)s” was added to your favorites.") % {"title": movie.title})
     else:
-        messages.success(request, f"“{movie.title}” was removed from your favorites.")
+        messages.success(request, _("“%(title)s” was removed from your favorites.") % {"title": movie.title})
 
     next_url = request.POST.get("next", "")
     if url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()):

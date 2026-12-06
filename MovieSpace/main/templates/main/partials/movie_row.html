@@ -1,5 +1,5 @@
-<div class="row-wrap" data-row>
-  <button class="row-arrow prev" type="button" aria-label="Scroll left" data-row-prev>‹</button>
+{% load i18n %}<div class="row-wrap" data-row>
+  <button class="row-arrow prev" type="button" aria-label="{% translate "Scroll back" %}" data-row-prev>‹</button>
   <div class="row-track{% if ranked %} ranked{% endif %}" data-row-track>
     {% for movie in movies %}
       <div class="row-item">
@@ -8,5 +8,5 @@
       </div>
     {% endfor %}
   </div>
-  <button class="row-arrow next" type="button" aria-label="Scroll right" data-row-next>›</button>
+  <button class="row-arrow next" type="button" aria-label="{% translate "Scroll forward" %}" data-row-next>›</button>
 </div>

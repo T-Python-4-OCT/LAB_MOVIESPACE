@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.db.models import Count
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
 
 from .forms import ActorForm
 from .models import Actor
@@ -27,9 +28,9 @@ def actor_create_view(request: HttpRequest) -> HttpResponse:
         form = ActorForm(request.POST, request.FILES)
         if form.is_valid():
             actor = form.save()
-            messages.success(request, f"{actor.name} was added.")
+            messages.success(request, _("%(name)s was added.") % {"name": actor.name})
             return redirect("actors:actor_detail", actor_id=actor.id)
-        messages.error(request, "Please fix the errors below.")
+        messages.error(request, _("Please fix the errors below."))
     else:
         form = ActorForm()
 
@@ -46,9 +47,9 @@ def actor_update_view(request: HttpRequest, actor_id: int) -> HttpResponse:
             actor = form.save()
             if old_avatar and old_avatar != actor.avatar.name:
                 actor.avatar.storage.delete(old_avatar)
-            messages.success(request, f"{actor.name} was updated.")
+            messages.success(request, _("%(name)s was updated.") % {"name": actor.name})
             return redirect("actors:actor_detail", actor_id=actor.id)
-        messages.error(request, "Please fix the errors below.")
+        messages.error(request, _("Please fix the errors below."))
     else:
         form = ActorForm(instance=actor)
 
@@ -64,7 +65,7 @@ def actor_delete_view(request: HttpRequest, actor_id: int) -> HttpResponse:
         actor.delete()
         if avatar:
             avatar.storage.delete(avatar.name)
-        messages.success(request, f"{name} was deleted.")
+        messages.success(request, _("%(name)s was deleted.") % {"name": name})
         return redirect("actors:actor_list")
 
     return render(request, "actors/actor_confirm_delete.html", {"actor": actor})

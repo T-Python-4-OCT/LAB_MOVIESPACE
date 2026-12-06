@@ -1,3 +1,8 @@
+const UI = (() => {
+  try { return JSON.parse(document.getElementById("ui-strings").textContent); } catch (e) { return {}; }
+})();
+const t = (key, fallback) => UI[key] || fallback;
+const RTL = document.documentElement.dir === "rtl";
 
 const BgVideo = {
   allowed: window.matchMedia("(min-width: 900px) and (prefers-reduced-motion: no-preference)").matches,
@@ -21,7 +26,7 @@ const BgVideo = {
     box.className = "hero-video";
     const frame = document.createElement("iframe");
     frame.src = `https://www.youtube-nocookie.com/embed/${id}?${params}`;
-    frame.title = "Trailer playing in the background";
+    frame.title = t("backgroundTrailer", "Trailer playing in the background");
     frame.allow = "autoplay; encrypted-media";
     frame.referrerPolicy = "strict-origin-when-cross-origin";
     frame.tabIndex = -1;
@@ -54,7 +59,7 @@ const BgVideo = {
         this.soundOn = !this.soundOn;
         buttons.forEach((b) => {
           b.setAttribute("aria-pressed", String(this.soundOn));
-          b.setAttribute("aria-label", this.soundOn ? "Mute trailer" : "Turn trailer sound on");
+          b.setAttribute("aria-label", this.soundOn ? t("soundOff", "Mute trailer") : t("soundOn", "Turn trailer sound on"));
         });
         this.command(frameNow(), this.soundOn ? "unMute" : "mute");
       });
@@ -73,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-trailer]").forEach((button) => {
       button.addEventListener("click", () => {
         frame.src = button.dataset.trailer;
-        title.textContent = button.dataset.title || "Trailer";
+        title.textContent = button.dataset.title || t("trailer", "Trailer");
         const rgb = getComputedStyle(button).getPropertyValue("--accent-rgb").trim();
         trailerDialog.style.setProperty("--cinema", rgb || "139, 92, 246");
         trailerDialog.showModal();
@@ -195,11 +200,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const prev = row.querySelector("[data-row-prev]");
     const next = row.querySelector("[data-row-next]");
     const update = () => {
-      prev.disabled = track.scrollLeft <= 4;
-      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      const offset = Math.abs(track.scrollLeft);
+      prev.disabled = offset <= 4;
+      next.disabled = offset + track.clientWidth >= track.scrollWidth - 4;
     };
-    prev.addEventListener("click", () => track.scrollBy({ left: -track.clientWidth * 0.85, behavior: "smooth" }));
-    next.addEventListener("click", () => track.scrollBy({ left: track.clientWidth * 0.85, behavior: "smooth" }));
+    const step = (sign) => track.scrollBy({ left: sign * (RTL ? -1 : 1) * track.clientWidth * 0.85, behavior: "smooth" });
+    prev.addEventListener("click", () => step(-1));
+    next.addEventListener("click", () => step(1));
     track.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     update();
@@ -262,7 +269,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-imdb-refresh]").forEach((form) => {
     form.addEventListener("submit", () => {
       form.classList.add("is-busy");
-      form.querySelector("button").lastChild.textContent = " Updating…";
+      form.querySelector("button span").textContent = t("updating", "Updating…");
     });
   });
 });
@@ -359,24 +366,24 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!data.query) {
       const hint = document.createElement("p");
       hint.className = "palette-empty";
-      hint.textContent = "Start typing a movie title or an actor's name.";
+      hint.textContent = t("searchHint", "Start typing a movie title or an actor's name.");
       results.append(hint);
       return;
     }
     if (data.movies.length) {
-      results.append(heading("Movies"));
+      results.append(heading(t("movies", "Movies")));
       data.movies.forEach((m) => results.append(item(m.url, m.image,
         m.title, [m.year, m.category, m.imdb ? `IMDb ${m.imdb}` : ""].filter(Boolean).join(" · "), m.color, false)));
     }
     if (data.actors.length) {
-      results.append(heading("Actors"));
+      results.append(heading(t("actors", "Actors")));
       data.actors.forEach((a) => results.append(item(a.url, a.image, a.name,
-        `${a.movies} movie${a.movies === 1 ? "" : "s"} on MovieSpace`, "", true)));
+        a.movies === 1 ? t("actorMovieOne", "1 movie on MovieSpace") : t("actorMovieMany", "{n} movies on MovieSpace").replace("{n}", a.movies), "", true)));
     }
     if (!data.movies.length && !data.actors.length) {
       const none = document.createElement("p");
       none.className = "palette-empty";
-      none.textContent = `Nothing found for “${data.query}”. Try another word.`;
+      none.textContent = t("nothingFound", "Nothing found for “{q}”. Try another word.").replace("{q}", data.query);
       results.append(none);
     } else {
       move(0);

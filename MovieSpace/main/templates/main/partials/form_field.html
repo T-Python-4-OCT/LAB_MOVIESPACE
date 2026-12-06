@@ -4,7 +4,7 @@
     {{ field }}
   {% elif field.widget_type == 'clearablefileinput' %}
     <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-    {% if field.value and field.value.url %}<img class="current-image" src="{{ field.value.url }}" alt="Current {{ field.label|lower }}">{% endif %}
+    {% if field.value and field.value.url %}<img class="current-image" src="{{ field.value.url }}" alt="{{ field.label }}">{% endif %}
     <div class="file-input">{{ field }}</div>
   {% else %}
     <label for="{{ field.id_for_label }}">{{ field.label }}</label>

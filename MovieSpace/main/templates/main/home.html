@@ -1,6 +1,7 @@
 {% extends "main/base.html" %}
+{% load i18n %}
 
-{% block title %}Home{% endblock %}
+{% block title %}{% translate "Home" %}{% endblock %}
 {% block body_class %}has-hero{% endblock %}
 
 {% block hero %}
@@ -8,17 +9,17 @@
 <section class="hero carousel" data-carousel aria-roledescription="carousel">
   {% for movie in featured %}
   {% with backdrop=movie.backdrop %}
-  <article class="slide{% if forloop.first %} is-active{% endif %}{% if movie.theme_style %} themed{% endif %}"{% if movie.theme_style %} style="{{ movie.theme_style }}"{% endif %} data-slide aria-label="{{ forloop.counter }} of {{ featured|length }}">
+  <article class="slide{% if forloop.first %} is-active{% endif %}{% if movie.theme_style %} themed{% endif %}"{% if movie.theme_style %} style="{{ movie.theme_style }}"{% endif %} data-slide aria-label="{% blocktranslate with n=forloop.counter total=featured|length %}{{ n }} of {{ total }}{% endblocktranslate %}">
     <div class="hero-bg"{% if movie.trailer_id %} data-video="{{ movie.trailer_id }}"{% endif %}>
       {% if backdrop %}<img src="{{ backdrop.url }}" alt="">{% elif movie.featured_image %}<img src="{{ movie.featured_image.url }}" alt="">{% endif %}
     </div>
     <div class="container slide-inner">
       <div class="hero-content">
-        <span class="eyebrow">{% if movie.imdb_rating %}Nº {{ forloop.counter }} · Top rated on IMDb{% elif movie.avg_score %}Nº {{ forloop.counter }} · Top rated on MovieSpace{% else %}New on MovieSpace{% endif %}</span>
+        <span class="eyebrow">{% with n=forloop.counter %}{% if movie.imdb_rating %}{% blocktranslate %}Nº {{ n }} · Top rated on IMDb{% endblocktranslate %}{% elif movie.avg_score %}{% blocktranslate %}Nº {{ n }} · Top rated on MovieSpace{% endblocktranslate %}{% else %}{% translate "New on MovieSpace" %}{% endif %}{% endwith %}</span>
         <h1>{{ movie.title }}</h1>
         <div class="hero-meta">
           {% if movie.imdb_rating %}{% include "main/partials/imdb.html" %}{% endif %}
-          {% if movie.avg_score %}<span class="score" title="MovieSpace reviews">★ {{ movie.avg_score|floatformat:1 }}</span><span class="dot"></span>{% endif %}
+          {% if movie.avg_score %}<span class="score" title="{% translate "MovieSpace reviews" %}">★ {{ movie.avg_score|floatformat:"1u" }}</span><span class="dot"></span>{% endif %}
           <span>{{ movie.release_year }}</span><span class="dot"></span>
           <span>{{ movie.get_category_display }}</span>
           <span class="badge badge-rating">{{ movie.get_age_rating_display }}</span>
@@ -26,10 +27,10 @@
         <p>{{ movie.description|truncatewords:32 }}</p>
         <div class="actions">
           {% if movie.trailer_embed_url %}
-            <button class="btn btn-gold" type="button" data-trailer="{{ movie.trailer_embed_url }}" data-title="{{ movie.title }} — Trailer"><span class="icon">▶</span> Watch trailer</button>
+            <button class="btn btn-gold" type="button" data-trailer="{{ movie.trailer_embed_url }}" data-title="{{ movie.title }} — {% translate "Trailer" %}"><span class="icon">▶</span> {% translate "Watch trailer" %}</button>
           {% endif %}
-          <a class="btn btn-glass" href="{% url 'movies:movie_detail' movie.id %}">More details</a>
-          {% if movie.trailer_id %}<button class="sound-toggle" type="button" data-sound hidden aria-pressed="false" aria-label="Turn trailer sound on"><span class="off">🔇</span><span class="on">🔊</span></button>{% endif %}
+          <a class="btn btn-glass" href="{% url 'movies:movie_detail' movie.id %}">{% translate "More details" %}</a>
+          {% if movie.trailer_id %}<button class="sound-toggle" type="button" data-sound hidden aria-pressed="false" aria-label="{% translate "Turn trailer sound on" %}"><span class="off">🔇</span><span class="on">🔊</span></button>{% endif %}
         </div>
       </div>
       {% if movie.featured_image %}
@@ -45,7 +46,7 @@
   {% if featured|length > 1 %}
   <div class="carousel-nav container">
     {% for movie in featured %}
-      <button class="thumb{% if forloop.first %} is-active{% endif %}{% if movie.theme_style %} themed{% endif %}" type="button" data-goto="{{ forloop.counter0 }}" style="{% if movie.trailer_id %}--dur: 22s; {% endif %}{{ movie.theme_style }}" aria-label="Show {{ movie.title }}">
+      <button class="thumb{% if forloop.first %} is-active{% endif %}{% if movie.theme_style %} themed{% endif %}" type="button" data-goto="{{ forloop.counter0 }}" style="{% if movie.trailer_id %}--dur: 22s; {% endif %}{{ movie.theme_style }}" aria-label="{% blocktranslate with title=movie.title %}Show {{ title }}{% endblocktranslate %}">
         <span class="thumb-bar"><span></span></span>
         <span class="thumb-body">
           {% with backdrop=movie.backdrop %}{% if backdrop %}<img class="thumb-img" src="{{ backdrop.url }}" alt="">{% endif %}{% endwith %}
@@ -63,10 +64,10 @@
 <section class="hero hero-plain">
   <div class="container">
     <div class="hero-content">
-      <span class="eyebrow">Welcome</span>
-      <h1>Your home for <span class="gold-text">great movies</span></h1>
-      <p>Discover movies, explore their casts and share what you think.</p>
-      <div class="actions"><a class="btn btn-gold" href="{% url 'movies:movie_create' %}">Add the first movie</a></div>
+      <span class="eyebrow">{% translate "Welcome" %}</span>
+      <h1>{% translate "Your home for" %} <span class="gold-text">{% translate "great movies" %}</span></h1>
+      <p>{% translate "Discover movies, explore their casts and share what you think." %}</p>
+      <div class="actions"><a class="btn btn-gold" href="{% url 'movies:movie_create' %}">{% translate "Add the first movie" %}</a></div>
     </div>
   </div>
 </section>
@@ -78,21 +79,21 @@
 {% if categories %}
 <section class="section reveal">
   <div class="section-title">
-    <div><span class="eyebrow">Find your mood</span><h2>Browse by category</h2></div>
-    <a href="{% url 'movies:movie_list' %}">All movies</a>
+    <div><span class="eyebrow">{% translate "Find your mood" %}</span><h2>{% translate "Browse by category" %}</h2></div>
+    <a href="{% url 'movies:movie_list' %}">{% translate "All movies" %}</a>
   </div>
   <div class="row-wrap" data-row>
-    <button class="row-arrow prev" type="button" aria-label="Scroll left" data-row-prev>‹</button>
+    <button class="row-arrow prev" type="button" aria-label="{% translate "Scroll back" %}" data-row-prev>‹</button>
     <div class="row-track genre-track" data-row-track>
       {% for tile in categories %}
         <a class="genre-tile row-item" href="{% url 'movies:movie_list' %}?category={{ tile.value|urlencode }}">
           {% if tile.image %}<img src="{{ tile.image }}" alt="" loading="lazy">{% endif %}
           <span class="genre-name">{{ tile.label }}</span>
-          <span class="genre-count">{{ tile.count }} movie{{ tile.count|pluralize }}</span>
+          <span class="genre-count">{% blocktranslate count counter=tile.count %}{{ counter }} movie{% plural %}{{ counter }} movies{% endblocktranslate %}</span>
         </a>
       {% endfor %}
     </div>
-    <button class="row-arrow next" type="button" aria-label="Scroll right" data-row-next>›</button>
+    <button class="row-arrow next" type="button" aria-label="{% translate "Scroll forward" %}" data-row-next>›</button>
   </div>
 </section>
 {% endif %}
@@ -100,8 +101,8 @@
 {% if top_movies %}
 <section class="section reveal">
   <div class="section-title">
-    <div><span class="eyebrow">Ranked by IMDb rating</span><h2>Top rated movies</h2></div>
-    <a href="{% url 'movies:movie_list' %}">All movies</a>
+    <div><span class="eyebrow">{% translate "Ranked by IMDb rating" %}</span><h2>{% translate "Top rated movies" %}</h2></div>
+    <a href="{% url 'movies:movie_list' %}">{% translate "All movies" %}</a>
   </div>
   {% include "main/partials/movie_row.html" with movies=top_movies ranked=True %}
 </section>
@@ -114,64 +115,64 @@
       {% if picture %}<img class="spotlight-bg" src="{{ picture.image.url }}" alt="">{% endif %}
     {% endwith %}
     <div class="spotlight-text">
-      <span class="eyebrow">Trailer spotlight</span>
+      <span class="eyebrow">{% translate "Trailer spotlight" %}</span>
       <h2>{{ spotlight.title }}</h2>
       <div class="hero-meta">
         {% include "main/partials/imdb.html" with movie=spotlight %}
-        {% if spotlight.avg_score %}<span class="score" title="MovieSpace reviews">★ {{ spotlight.avg_score|floatformat:1 }}</span><span class="dot"></span>{% endif %}
+        {% if spotlight.avg_score %}<span class="score" title="{% translate "MovieSpace reviews" %}">★ {{ spotlight.avg_score|floatformat:"1u" }}</span><span class="dot"></span>{% endif %}
         <span>{{ spotlight.release_year }}</span><span class="dot"></span><span>{{ spotlight.get_category_display }}</span>
         <span class="badge badge-rating">{{ spotlight.get_age_rating_display }}</span>
       </div>
       <p>{{ spotlight.description }}</p>
       <div class="actions">
-        <button class="btn btn-gold" type="button" data-trailer="{{ spotlight.trailer_embed_url }}" data-title="{{ spotlight.title }} — Trailer"><span class="icon">▶</span> Play trailer</button>
-        <a class="btn btn-glass" href="{% url 'movies:movie_detail' spotlight.id %}">Movie details</a>
+        <button class="btn btn-gold" type="button" data-trailer="{{ spotlight.trailer_embed_url }}" data-title="{{ spotlight.title }} — {% translate "Trailer" %}"><span class="icon">▶</span> {% translate "Play trailer" %}</button>
+        <a class="btn btn-glass" href="{% url 'movies:movie_detail' spotlight.id %}">{% translate "Movie details" %}</a>
       </div>
     </div>
-    <button class="spotlight-play" type="button" data-trailer="{{ spotlight.trailer_embed_url }}" data-title="{{ spotlight.title }} — Trailer" aria-label="Play the {{ spotlight.title }} trailer">▶</button>
+    <button class="spotlight-play" type="button" data-trailer="{{ spotlight.trailer_embed_url }}" data-title="{{ spotlight.title }} — {% translate "Trailer" %}" aria-label="{% blocktranslate with title=spotlight.title %}Play the {{ title }} trailer{% endblocktranslate %}">▶</button>
   </div>
 </section>
 {% endif %}
 
 <section class="section reveal">
   <div class="section-title">
-    <div><span class="eyebrow">Fresh picks</span><h2>Recently released</h2></div>
-    <a href="{% url 'movies:movie_list' %}">All movies</a>
+    <div><span class="eyebrow">{% translate "Fresh picks" %}</span><h2>{% translate "Recently released" %}</h2></div>
+    <a href="{% url 'movies:movie_list' %}">{% translate "All movies" %}</a>
   </div>
   {% if recent_movies %}
     {% include "main/partials/movie_row.html" with movies=recent_movies %}
   {% else %}
-    <div class="empty"><strong>No movies yet</strong><a href="{% url 'movies:movie_create' %}">Add the first movie</a></div>
+    <div class="empty"><strong>{% translate "No movies yet" %}</strong><a href="{% url 'movies:movie_create' %}">{% translate "Add the first movie" %}</a></div>
   {% endif %}
 </section>
 
 <section class="section reveal">
   <div class="section-title">
-    <div><span class="eyebrow">Most featured</span><h2>Top actors</h2></div>
-    <a href="{% url 'actors:actor_list' %}">All actors</a>
+    <div><span class="eyebrow">{% translate "Most featured" %}</span><h2>{% translate "Top actors" %}</h2></div>
+    <a href="{% url 'actors:actor_list' %}">{% translate "All actors" %}</a>
   </div>
   {% if top_actors %}
     <div class="row-wrap" data-row>
-      <button class="row-arrow prev" type="button" aria-label="Scroll left" data-row-prev>‹</button>
+      <button class="row-arrow prev" type="button" aria-label="{% translate "Scroll back" %}" data-row-prev>‹</button>
       <div class="row-track actor-track" data-row-track>
         {% for actor in top_actors %}
           <a class="cast-card row-item" href="{% url 'actors:actor_detail' actor.id %}">
             {% if actor.avatar %}<img src="{{ actor.avatar.url }}" alt="{{ actor.name }}" loading="lazy">
             {% else %}<div class="placeholder">{{ actor.name|slice:":1"|upper }}</div>{% endif %}
-            <span>{{ actor.name }}<small>{{ actor.movie_count }} movie{{ actor.movie_count|pluralize }}</small></span>
+            <span>{{ actor.name }}<small>{% blocktranslate count counter=actor.movie_count %}{{ counter }} movie{% plural %}{{ counter }} movies{% endblocktranslate %}</small></span>
           </a>
         {% endfor %}
       </div>
-      <button class="row-arrow next" type="button" aria-label="Scroll right" data-row-next>›</button>
+      <button class="row-arrow next" type="button" aria-label="{% translate "Scroll forward" %}" data-row-next>›</button>
     </div>
   {% else %}
-    <div class="empty"><strong>No actors in any movie yet</strong></div>
+    <div class="empty"><strong>{% translate "No actors in any movie yet" %}</strong></div>
   {% endif %}
 </section>
 
 <section class="section reveal">
   <div class="section-title">
-    <div><span class="eyebrow">What people say</span><h2>Latest reviews</h2></div>
+    <div><span class="eyebrow">{% translate "What people say" %}</span><h2>{% translate "Latest reviews" %}</h2></div>
   </div>
   {% if latest_reviews %}
     <div class="quote-grid">
@@ -190,19 +191,19 @@
       {% endfor %}
     </div>
   {% else %}
-    <div class="empty"><strong>No reviews yet</strong>Open a movie and be the first to review it.</div>
+    <div class="empty"><strong>{% translate "No reviews yet" %}</strong>{% translate "Open a movie and be the first to review it." %}</div>
   {% endif %}
 </section>
 
 <section class="cta reveal">
   <div>
-    <span class="eyebrow">Join in</span>
-    <h2>Know a film everyone <span class="gold-text">should see?</span></h2>
-    <p class="muted">Add it to MovieSpace with its cast, poster and trailer — or write a review for one you just watched.</p>
+    <span class="eyebrow">{% translate "Join in" %}</span>
+    <h2>{% translate "Know a film everyone" %} <span class="gold-text">{% translate "should see?" %}</span></h2>
+    <p class="muted">{% translate "Add it to MovieSpace with its cast, poster and trailer — or write a review for one you just watched." %}</p>
   </div>
   <div class="actions">
-    <a class="btn btn-gold" href="{% url 'movies:movie_create' %}">+ Add a movie</a>
-    <a class="btn" href="{% url 'actors:actor_create' %}">+ Add an actor</a>
+    <a class="btn btn-gold" href="{% url 'movies:movie_create' %}">+ {% translate "Add a movie" %}</a>
+    <a class="btn" href="{% url 'actors:actor_create' %}">+ {% translate "Add an actor" %}</a>
   </div>
 </section>
 {% endblock %}

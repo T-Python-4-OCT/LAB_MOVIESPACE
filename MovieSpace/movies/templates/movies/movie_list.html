@@ -1,54 +1,55 @@
 {% extends "main/base.html" %}
+{% load i18n %}
 
-{% block title %}All Movies{% endblock %}
+{% block title %}{% translate "All Movies" %}{% endblock %}
 
 {% block content %}
 <div class="page-header">
   <div>
-    <span class="eyebrow">Browse the collection</span>
-    <h1>All Movies</h1>
-    <p class="muted">Search by title and filter by category or age rating.</p>
+    <span class="eyebrow">{% translate "Browse the collection" %}</span>
+    <h1>{% translate "All Movies" %}</h1>
+    <p class="muted">{% translate "Search by title and filter by category or age rating." %}</p>
   </div>
   <div class="actions">
     <form method="post" action="{% url 'movies:imdb_refresh' %}" data-imdb-refresh>
       {% csrf_token %}
-      <button class="btn btn-glass" type="submit"><b class="imdb-tag">IMDb</b> Update ratings</button>
+      <button class="btn btn-glass" type="submit"><b class="imdb-tag">IMDb</b> <span>{% translate "Update ratings" %}</span></button>
     </form>
-    <a class="btn btn-gold" href="{% url 'movies:movie_create' %}">+ Add Movie</a>
+    <a class="btn btn-gold" href="{% url 'movies:movie_create' %}">+ {% translate "Add Movie" %}</a>
   </div>
 </div>
 
 <form class="filters" method="get" action="{% url 'movies:movie_list' %}">
   <div class="search-field">
-    <label for="q">Title</label>
-    <input type="search" id="q" name="q" value="{{ query }}" placeholder="Search movies by title…">
+    <label for="q">{% translate "Title" %}</label>
+    <input type="search" id="q" name="q" value="{{ query }}" placeholder="{% translate "Search movies by title…" %}">
   </div>
   <div>
-    <label for="category">Category</label>
+    <label for="category">{% translate "Category" %}</label>
     <select id="category" name="category">
-      <option value="">All categories</option>
+      <option value="">{% translate "All categories" %}</option>
       {% for value, label in categories %}
         <option value="{{ value }}" {% if value == selected_category %}selected{% endif %}>{{ label }}</option>
       {% endfor %}
     </select>
   </div>
   <div>
-    <label for="age_rating">Age rating</label>
+    <label for="age_rating">{% translate "Age rating" %}</label>
     <select id="age_rating" name="age_rating">
-      <option value="">All age ratings</option>
+      <option value="">{% translate "All age ratings" %}</option>
       {% for value, label in age_ratings %}
         <option value="{{ value }}" {% if value == selected_age_rating %}selected{% endif %}>{{ label }}</option>
       {% endfor %}
     </select>
   </div>
   <div class="actions">
-    <button class="btn btn-gold" type="submit">Search</button>
-    <a class="btn" href="{% url 'movies:movie_list' %}">Reset</a>
+    <button class="btn btn-gold" type="submit">{% translate "Search" %}</button>
+    <a class="btn" href="{% url 'movies:movie_list' %}">{% translate "Reset" %}</a>
   </div>
 </form>
 
 <p class="results-info">
-  {{ movies|length }} movie{{ movies|length|pluralize }} found{% if is_filtered %} for your search{% endif %}.
+  {% if is_filtered %}{% blocktranslate count counter=movies|length %}{{ counter }} movie found for your search.{% plural %}{{ counter }} movies found for your search.{% endblocktranslate %}{% else %}{% blocktranslate count counter=movies|length %}{{ counter }} movie found.{% plural %}{{ counter }} movies found.{% endblocktranslate %}{% endif %}
 </p>
 
 {% if movies %}
@@ -60,11 +61,11 @@
 {% else %}
   <div class="empty">
     {% if is_filtered %}
-      <strong>No movies match your search 🎬</strong>
-      Try a different title or filter, or <a href="{% url 'movies:movie_list' %}">reset the search</a>.
+      <strong>{% translate "No movies match your search" %} 🎬</strong>
+      {% translate "Try a different title or filter, or" %} <a href="{% url 'movies:movie_list' %}">{% translate "reset the search" %}</a>
     {% else %}
-      <strong>There are no movies yet</strong>
-      <a href="{% url 'movies:movie_create' %}">Add the first movie</a>.
+      <strong>{% translate "There are no movies yet" %}</strong>
+      <a href="{% url 'movies:movie_create' %}">{% translate "Add the first movie" %}</a>
     {% endif %}
   </div>
 {% endif %}

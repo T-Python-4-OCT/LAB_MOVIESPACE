@@ -1227,3 +1227,70 @@ dialog.palette::backdrop { background: rgba(4, 4, 10, 0.6); backdrop-filter: blu
 .btn-fav-remove:hover { background: rgba(244, 114, 182, 0.15); border-color: #f472b6; color: #fff; }
 .results-count { margin: 0 0 1rem; }
 @media (max-width: 560px) { .nav-fav-text { display: none; } }
+
+.lang-switch { margin: 0; }
+.lang-switch button {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.5rem 0.85rem; border-radius: 999px; cursor: pointer;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text); font: inherit; font-size: 0.85rem; font-weight: 700;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.2s, background 0.2s, transform 0.2s var(--ease);
+}
+.lang-switch button[lang="ar"] { font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
+.lang-switch button:hover { border-color: rgba(var(--accent-rgb, 167, 139, 250), 0.6); background: rgba(255, 255, 255, 0.08); transform: translateY(-1px); }
+.lang-globe { font-size: 0.9rem; filter: saturate(0) brightness(1.6); }
+
+
+html[dir="rtl"] {
+  --serif: "Noto Kufi Arabic", "Sora", "Segoe UI", Tahoma, sans-serif;
+  --sans: "IBM Plex Sans Arabic", "Inter", "Segoe UI", Tahoma, sans-serif;
+}
+html[dir="rtl"] body * { letter-spacing: normal !important; }
+html[dir="rtl"] body { line-height: 1.7; }
+html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { line-height: 1.35; }
+html[dir="rtl"] .brand, html[dir="rtl"] .intro-word, html[dir="rtl"] .imdb, html[dir="rtl"] kbd { font-family: "Sora", "Inter", sans-serif; }
+html[dir="rtl"] .toasts { right: auto; left: 1.25rem; }
+html[dir="rtl"] .toast { border-left: 1px solid var(--border-strong); border-right: 3px solid var(--gold); }
+html[dir="rtl"] .toast.success { border-right-color: var(--success); }
+html[dir="rtl"] .toast.error { border-right-color: var(--danger); }
+html[dir="rtl"] .hero::after {
+  background:
+    linear-gradient(to top, var(--bg) 2%, rgba(6, 6, 14, 0.75) 35%, rgba(6, 6, 14, 0.15) 75%),
+    linear-gradient(to left, rgba(6, 6, 14, 0.92) 0%, rgba(6, 6, 14, 0.45) 50%, transparent 80%);
+}
+html[dir="rtl"] .slide .hero-bg::after {
+  background:
+    linear-gradient(to top, var(--bg) 0%, rgba(6, 6, 14, 0.7) 30%, rgba(6, 6, 14, 0.1) 70%, rgba(6, 6, 14, 0.45) 100%),
+    linear-gradient(to left, rgba(6, 6, 14, 0.95) 0%, rgba(6, 6, 14, 0.5) 45%, transparent 75%);
+}
+html[dir="rtl"] .spotlight::after { background: linear-gradient(to left, rgba(6, 6, 14, 0.96) 0%, rgba(6, 6, 14, 0.75) 40%, rgba(6, 6, 14, 0.1) 75%); }
+html[dir="rtl"] .spotlight-play { margin-right: 0; margin-left: 6%; }
+html[dir="rtl"] .section-title a::after, html[dir="rtl"] .link-button::after { content: " ←"; }
+html[dir="rtl"] .section-title a:hover::after { margin-left: 0; margin-right: 4px; }
+html[dir="rtl"] .movie-card .arrow { display: inline-block; transform: scaleX(-1); }
+html[dir="rtl"] .eyebrow::before { margin-right: 0; margin-left: 0.7rem; }
+html[dir="rtl"] .thumb-bar span, html[dir="rtl"] .navbar::before { transform-origin: right; }
+html[dir="rtl"] .rank { margin: 0 0 4.85rem -0.9rem; text-align: left; }
+html[dir="rtl"] .row-arrow.prev { left: auto; right: -0.6rem; }
+html[dir="rtl"] .row-arrow.next { right: auto; left: -0.6rem; }
+html[dir="rtl"] .row-arrow { scale: -1 1; }
+html[dir="rtl"] .nav-links { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .nav-search { padding: 0.5rem 0.9rem 0.5rem 0.6rem; }
+html[dir="rtl"] .review { padding: 1.2rem 1.5rem 1.2rem 1.35rem; }
+html[dir="rtl"] .review::before { left: auto; right: 0; }
+html[dir="rtl"] .quote::before { right: auto; left: 1.2rem; }
+html[dir="rtl"] .quote-head { padding-right: 0; padding-left: 3.2rem; }
+html[dir="rtl"] .fav-badge { right: auto; left: 0.6rem; }
+html[dir="rtl"] .gallery figcaption { right: auto; left: 0.6rem; }
+html[dir="rtl"] .cast-list a:hover { transform: translateX(-3px); }
+html[dir="rtl"] select { background-position: 18px 52%, 13px 52%; padding-right: 0.9rem; padding-left: 2.2rem; }
+html[dir="rtl"] input[type="file"]::file-selector-button { margin-right: 0; margin-left: 0.8rem; }
+html[dir="rtl"] .imdb-big small { margin-left: 0; margin-right: 0.2rem; }
+html[dir="rtl"] .palette-foot kbd { margin-right: 0; margin-left: 0.2rem; }
+html[dir="rtl"] .poster-hover { align-items: flex-start; }
+html[dir="rtl"] input[type="url"], html[dir="rtl"] input[name="imdb_id"], html[dir="rtl"] input[name="trailer_url"] { direction: ltr; text-align: right; }
+@media (max-width: 900px) { html[dir="rtl"] .nav-search { padding: 0.55rem; } }
+@media (max-width: 560px) { html[dir="rtl"] .nav-links { margin-right: 0; } }
+html[dir="rtl"] :is(.slide .hero-content h1, .slide .hero-content p, .detail-info h1, .description, .movie-card .card-title, .poster-hover p, .quote blockquote, .review p, .thumb-title, .spotlight-text h2, .spotlight-text p, .lb-title) { unicode-bidi: plaintext; text-align: right; }
+html[dir="rtl"] :is(input[type="text"], input[type="search"], textarea) { unicode-bidi: plaintext; text-align: right; }

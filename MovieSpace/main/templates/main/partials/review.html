@@ -1,11 +1,11 @@
-<article class="review">
+{% load i18n %}<article class="review">
   <div class="review-head">
     <span class="on-movie">
       {% if show_movie and review.movie.featured_image %}<img src="{{ review.movie.featured_image.url }}" alt="">{% endif %}
       <span>
         {% include "main/partials/stars.html" with score=review.score %}
         <strong class="score">{{ review.score }}/5</strong>
-        {% if show_movie %}<br>on <a href="{% url 'movies:movie_detail' review.movie.id %}">{{ review.movie.title }}</a>{% endif %}
+        {% if show_movie %}<br>{% translate "on" %} <a href="{% url 'movies:movie_detail' review.movie.id %}">{{ review.movie.title }}</a>{% endif %}
       </span>
     </span>
     <time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:"M j, Y" }}</time>

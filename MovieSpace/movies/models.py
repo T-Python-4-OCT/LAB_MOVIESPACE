@@ -2,6 +2,7 @@ import re
 
 from django.core.validators import MaxValueValidator, MinValueValidator, RegexValidator
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from actors.models import Actor
 
@@ -10,14 +11,14 @@ from .colors import poster_color
 
 class Movie(models.Model):
     class Category(models.TextChoices):
-        ACTION = "action", "Action"
-        COMEDY = "comedy", "Comedy"
-        DRAMA = "drama", "Drama"
-        HORROR = "horror", "Horror"
-        SCI_FI = "sci-fi", "Sci-Fi"
-        ROMANCE = "romance", "Romance"
-        ANIMATION = "animation", "Animation"
-        THRILLER = "thriller", "Thriller"
+        ACTION = "action", _("Action")
+        COMEDY = "comedy", _("Comedy")
+        DRAMA = "drama", _("Drama")
+        HORROR = "horror", _("Horror")
+        SCI_FI = "sci-fi", _("Sci-Fi")
+        ROMANCE = "romance", _("Romance")
+        ANIMATION = "animation", _("Animation")
+        THRILLER = "thriller", _("Thriller")
 
     class AgeRating(models.TextChoices):
         G = "G", "G"
@@ -97,11 +98,11 @@ def youtube_id(url):
 
 class Review(models.Model):
     class Score(models.IntegerChoices):
-        ONE = 1, "1 - Poor"
-        TWO = 2, "2 - Fair"
-        THREE = 3, "3 - Good"
-        FOUR = 4, "4 - Very good"
-        FIVE = 5, "5 - Excellent"
+        ONE = 1, _("1 - Poor")
+        TWO = 2, _("2 - Fair")
+        THREE = 3, _("3 - Good")
+        FOUR = 4, _("4 - Very good")
+        FIVE = 5, _("5 - Excellent")
 
     movie = models.ForeignKey(Movie, on_delete=models.CASCADE, related_name="reviews")
     text = models.TextField()

@@ -1,5 +1,5 @@
-<a class="actor-card" href="{% url 'actors:actor_detail' actor.id %}">
+{% load i18n %}<a class="actor-card" href="{% url 'actors:actor_detail' actor.id %}">
   {% include "main/partials/avatar.html" with actor=actor %}
   <span class="card-title">{{ actor.name }}</span>
-  <span class="card-meta">{{ actor.movie_count }} movie{{ actor.movie_count|pluralize }}</span>
+  <span class="card-meta">{% blocktranslate count counter=actor.movie_count %}{{ counter }} movie{% plural %}{{ counter }} movies{% endblocktranslate %}</span>
 </a>

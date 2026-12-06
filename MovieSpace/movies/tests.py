@@ -322,3 +322,34 @@ class FavoritesTests(TestCase):
         self.toggle(self.first)
         from django.test import Client
         self.assertContains(Client().get(reverse("movies:favorites")), "No favorites yet")
+
+
+class LanguageTests(TestCase):
+    def setUp(self):
+        self.movie = Movie.objects.create(title="First Light", description="d", release_year=2001, category="drama", age_rating="PG")
+
+    def switch(self, language, next_url="/"):
+        return self.client.post(reverse("set_language"), {"language": language, "next": next_url})
+
+    def test_english_is_the_default(self):
+        page = self.client.get(reverse("main:home"))
+        self.assertContains(page, '<html lang="en" dir="ltr"')
+        self.assertContains(page, 'value="ar"')
+
+    def test_switch_to_arabic_and_back(self):
+        response = self.switch("ar", reverse("movies:movie_list"))
+        self.assertRedirects(response, reverse("movies:movie_list"))
+        page = self.client.get(reverse("movies:movie_list"))
+        self.assertContains(page, '<html lang="ar" dir="rtl"')
+        self.assertContains(page, "كل الأفلام")
+        self.assertContains(page, "دراما")
+        self.assertContains(page, "First Light")
+        self.switch("en")
+        self.assertContains(self.client.get(reverse("movies:movie_list")), "All Movies")
+
+    def test_arabic_plurals_and_messages(self):
+        self.switch("ar")
+        Movie.objects.create(title="Second Wind", description="d", release_year=2002, category="action", age_rating="PG")
+        self.assertContains(self.client.get(reverse("movies:movie_list")), "فيلمان.")
+        response = self.client.post(reverse("movies:favorite_toggle", args=[self.movie.id]), follow=True)
+        self.assertContains(response, "تمت إضافة “First Light” إلى مفضلتك.")

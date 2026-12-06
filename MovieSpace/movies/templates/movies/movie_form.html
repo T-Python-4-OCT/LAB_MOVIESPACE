@@ -1,13 +1,14 @@
 {% extends "main/base.html" %}
+{% load i18n %}
 
-{% block title %}{% if is_edit %}Edit {{ movie.title }}{% else %}Add Movie{% endif %}{% endblock %}
+{% block title %}{% if is_edit %}{% translate "Edit" %} {{ movie.title }}{% else %}{% translate "Add Movie" %}{% endif %}{% endblock %}
 
 {% block content %}
 <div class="page-header">
   <div>
-    <span class="eyebrow">Movie studio</span>
-    <h1>{% if is_edit %}Edit Movie{% else %}Add Movie{% endif %}</h1>
-    <p class="muted">{% if is_edit %}Update “{{ movie.title }}”, its cast and images.{% else %}Fill in the details, select the cast and upload a featured image.{% endif %}</p>
+    <span class="eyebrow">{% translate "Movie studio" %}</span>
+    <h1>{% if is_edit %}{% translate "Edit Movie" %}{% else %}{% translate "Add Movie" %}{% endif %}</h1>
+    <p class="muted">{% if is_edit %}{% blocktranslate with title=movie.title %}Update “{{ title }}”, its cast and images.{% endblocktranslate %}{% else %}{% translate "Fill in the details, select the cast and upload a featured image." %}{% endif %}</p>
   </div>
 </div>
 
@@ -34,39 +35,39 @@
     </div>
 
     <div class="actions">
-      <button class="btn btn-gold" type="submit">{% if is_edit %}Save changes{% else %}Create movie{% endif %}</button>
-      <a class="btn" href="{% if is_edit %}{% url 'movies:movie_detail' movie.id %}{% else %}{% url 'movies:movie_list' %}{% endif %}">Cancel</a>
+      <button class="btn btn-gold" type="submit">{% if is_edit %}{% translate "Save changes" %}{% else %}{% translate "Create movie" %}{% endif %}</button>
+      <a class="btn" href="{% if is_edit %}{% url 'movies:movie_detail' movie.id %}{% else %}{% url 'movies:movie_list' %}{% endif %}">{% translate "Cancel" %}</a>
     </div>
   </form>
 </section>
 
 {% if is_edit %}
 <section class="section panel" id="gallery">
-  <div class="section-title"><div><span class="eyebrow">The first image is used as the page background</span><h2>Gallery images</h2></div></div>
+  <div class="section-title"><div><span class="eyebrow">{% translate "The first image is used as the page background" %}</span><h2>{% translate "Gallery images" %}</h2></div></div>
 
   {% if gallery %}
     <div class="gallery">
       {% for item in gallery %}
         <figure>
-          <img src="{{ item.image.url }}" alt="Gallery image {{ forloop.counter }}">
+          <img src="{{ item.image.url }}" alt="{% blocktranslate with n=forloop.counter %}photo {{ n }}{% endblocktranslate %}">
           <figcaption>
             <form method="post" action="{% url 'movies:gallery_delete' movie.id item.id %}">
               {% csrf_token %}
-              <button class="btn btn-danger solid btn-small" type="submit">Remove</button>
+              <button class="btn btn-danger solid btn-small" type="submit">{% translate "Remove" %}</button>
             </form>
           </figcaption>
         </figure>
       {% endfor %}
     </div>
   {% else %}
-    <div class="empty">This movie has no gallery images yet.</div>
+    <div class="empty">{% translate "This movie has no gallery images yet." %}</div>
   {% endif %}
 
   <form class="form" method="post" action="{% url 'movies:gallery_add' movie.id %}" enctype="multipart/form-data" style="margin-top: 1.25rem;">
     {% csrf_token %}
     {% include "main/partials/form_field.html" with field=image_form.image %}
     <div class="actions">
-      <button class="btn btn-gold" type="submit">Upload image</button>
+      <button class="btn btn-gold" type="submit">{% translate "Upload image" %}</button>
     </div>
   </form>
 </section>
