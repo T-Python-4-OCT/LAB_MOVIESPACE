@@ -1,0 +1,37 @@
+<section class="movie-overview-section">
+
+    <div class="container">
+
+        <div class="movie-overview-content"
+             data-reveal>
+
+            {% include 'components/section_heading.html' with eyebrow="ABOUT THE MOVIE" title="Storyline" description="Discover the story behind the movie." only %}
+
+            <div class="movie-storyline">
+
+                {{ movie.description|linebreaks }}
+
+            </div>
+
+
+            <dl class="movie-information-grid">
+
+                {% include 'components/information_item.html' with icon="bi-person-video3" label="Director" value=movie.director extra_class="movie-information-item" only %}
+
+                {% include 'components/information_item.html' with icon="bi-calendar3" label="Release Year" value=movie.release_year extra_class="movie-information-item" only %}
+
+                {% with duration=movie.duration|stringformat:"s"|add:" minutes" %}
+
+                    {% include 'components/information_item.html' with icon="bi-clock-history" label="Duration" value=duration extra_class="movie-information-item" only %}
+
+                {% endwith %}
+
+                {% include 'components/information_item.html' with icon="bi-shield-check" label="Age Rating" value=movie.get_age_rating_display extra_class="movie-information-item" only %}
+
+            </dl>
+
+        </div>
+
+    </div>
+
+</section>
