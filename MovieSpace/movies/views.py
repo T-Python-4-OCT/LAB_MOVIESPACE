@@ -6,10 +6,20 @@ from actors.models import Actor
 from django.views.decorators.http import require_POST
 
 # Create your views here.
+
 def manage_movies(request):
+    search_query = request.GET.get('search', '').strip()
+
     movies = Movie.objects.all().order_by('-release_year')
 
-    return render(request, 'movies/manage_movies.html', { 'movies': movies } )
+    if search_query:
+        movies = movies.filter(title__icontains=search_query)
+
+    return render(request, 'movies/manage_movies.html', {
+        'movies': movies,
+        'search_query': search_query,
+    })
+
 
 def add_movie(request):
     if request.method == 'POST':

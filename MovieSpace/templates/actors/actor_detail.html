@@ -53,9 +53,9 @@
 
                     <div class="movie-poster">
 
-                        {% if movie.featured_image %}
-                            <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
-                        {% endif %}
+                        {% if movie.feature_image %}
+                        <img src="{{ movie.feature_image.url }}" alt="{{ movie.title }}">
+                    {% endif %}
 
                         <span class="movie-rating">
                             {{ movie.age_rating }}

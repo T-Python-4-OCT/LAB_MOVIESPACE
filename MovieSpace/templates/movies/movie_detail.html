@@ -7,48 +7,75 @@
 
 <section class="movie-detail">
 
-    <!-- Movie Hero -->
-    <div class="movie-detail-hero">
 
-        <div class="movie-detail-poster">
-            {% if movie.feature_image %}
-            <img src="{{ movie.feature_image.url }}" alt="{{ movie.title }}">
+<!-- Movie Hero -->
+<div class="movie-detail-hero">
+
+    <div class="movie-detail-poster">
+        {% if movie.feature_image %}
+            <img src="{{ movie.feature_image.url }}"
+                 alt="{{ movie.title }}">
+        {% else %}
+            <div class="movie-poster-placeholder">
+                <span>No Poster Available</span>
+            </div>
         {% endif %}
+    </div>
+
+    <div class="movie-detail-info">
+
+        <span class="section-label">MOVIESPACE ORIGINAL COLLECTION</span>
+
+        <h1>{{ movie.title }}</h1>
+
+        <div class="movie-meta">
+            <span>{{ movie.release_year }}</span>
+            <span>{{ movie.category }}</span>
+            <span class="movie-detail-age">{{ movie.age_rating }}</span>
         </div>
 
-        <div class="movie-detail-info">
+        <div class="movie-detail-divider"></div>
 
-            <span class="section-label">MOVIESPACE PRESENTS</span>
+        <div class="movie-overview">
+            <span class="movie-overview-label">SYNOPSIS</span>
+            <p class="movie-description">{{ movie.description|linebreaksbr }}</p>
+        </div>
 
-            <h1>{{ movie.title }}</h1>
+        <div class="movie-cast-preview">
+            <h3>Starring</h3>
 
-            <div class="movie-meta">
-                <span>{{ movie.release_year }}</span>
-                <span>{{ movie.category }}</span>
-                <span>{{ movie.age_rating }}</span>
+            <div class="cast-list">
+                {% for actor in movie.cast.all %}
+                    <a href="{% url 'actor_detail' actor.id %}">
+                        {{ actor.name }}
+                    </a>
+                {% empty %}
+                    <span>No cast information available.</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="movie-detail-stats">
+            <div>
+                <span>{{ movie.cast.count }}</span>
+                <small>Cast Members</small>
             </div>
 
-            <p class="movie-description">
-                {{ movie.description }}
-            </p>
-
-            <div class="movie-cast-preview">
-                <h3>Starring</h3>
-
-                <div class="cast-list">
-                    {% for actor in movie.cast.all %}
-                        <a href="{% url 'actor_detail' actor.id %}">
-                            {{ actor.name }}
-                        </a>
-                    {% empty %}
-                        <span>No cast information available.</span>
-                    {% endfor %}
-                </div>
+            <div>
+                <span>{{ movie.gallery_images.count }}</span>
+                <small>Gallery Images</small>
             </div>
 
+            <div>
+                <span>{{ movie.reviews.count }}</span>
+                <small>Reviews</small>
+            </div>
         </div>
 
     </div>
+
+</div>
+
 
     <!-- Cast -->
     <section class="detail-section">

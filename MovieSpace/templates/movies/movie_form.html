@@ -5,63 +5,160 @@
 
 {% block content %}
 
-<section class="management-section form-section">
+<section class="management-section form-section movie-form-section">
 
     <div class="form-heading">
-        <span class="section-label">MOVIES COLLECTION</span>
+        <span class="section-label">YOUR CINEMA COLLECTION</span>
         <h1>{{ page_title|default:"Movie Form" }}</h1>
-        <p>Add movie details and build your cinematic collection.</p>
+        <p>Craft your movie profile and expand your cinematic universe.</p>
     </div>
 
-    <div class="management-form-container">
-        <form method="POST" enctype="multipart/form-data" class="management-form">
+    <div class="management-form-container movie-form-container">
+
+        <form method="POST"
+              enctype="multipart/form-data"
+              class="management-form movie-management-form">
+
             {% csrf_token %}
 
-            {% for field in form %}
-            {% if field.name == 'cast' %}
-                <div class="form-field cast-search-field">
-                    <label for="actor-search">Cast</label>
-        
-                    <input
-                        type="text"
-                        id="actor-search"
-                        placeholder="Search actors by name..."
-                        autocomplete="off"
-                    >
-        
-                    <div class="cast-select-container">
-                        {{ field }}
+            <div class="movie-form-group">
+                <div class="movie-form-group-heading">
+                    <span>01</span>
+                    <div>
+                        <h2>Movie Information</h2>
+                        <p>Basic details about the movie.</p>
                     </div>
-        
-                    <small>Search and select multiple actors.</small>
                 </div>
-            {% else %}
-                <div class="form-field">
-                    {{ field.label_tag }}
-                    {{ field }}
-                    {% if field.errors %}
-                        {{ field.errors }}
+
+                {% for field in form %}
+                    {% if field.name == 'title' or field.name == 'description' or field.name == 'release_year' or field.name == 'category' or field.name == 'age_rating' %}
+                        <div class="form-field">
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <small>{{ field.help_text }}</small>
+                            {% endif %}
+
+                            {% for error in field.errors %}
+                                <p class="field-error">{{ error }}</p>
+                            {% endfor %}
+                        </div>
                     {% endif %}
+                {% endfor %}
+            </div>
+
+            <div class="movie-form-group">
+                <div class="movie-form-group-heading">
+                    <span>02</span>
+                    <div>
+                        <h2>Movie Cast</h2>
+                        <p>Select the actors appearing in this movie.</p>
+                    </div>
                 </div>
-            {% endif %}
-        {% endfor %}
 
-            <!-- Movie Gallery Upload -->
-            <div class="form-field gallery-upload-field">
-                <label for="gallery_images">Movie Gallery</label>
+                {% for field in form %}
+                    {% if field.name == 'cast' %}
+                        <div class="form-field cast-search-field">
+                            <label for="actor-search">Search Actors</label>
 
-                <input
+                            <input
+                                type="text"
+                                id="actor-search"
+                                placeholder="Search actors by name..."
+                                autocomplete="off"
+                            >
+
+                            <div class="cast-select-container">
+                                {{ field }}
+                            </div>
+
+                            <small>Search and select multiple actors.</small>
+
+                            {% for error in field.errors %}
+                                <p class="field-error">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <div class="movie-form-group">
+                <div class="movie-form-group-heading">
+                    <span>03</span>
+                    <div>
+                        <h2>Movie Poster</h2>
+                        <p>Upload the main poster for your movie.</p>
+                    </div>
+                </div>
+
+                {% for field in form %}
+                    {% if field.name == 'feature_image' %}
+                        <div class="form-field movie-poster-upload">
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            <div class="movie-poster-preview" id="movie-poster-preview">
+                                {% if form.instance.feature_image %}
+                                    <img
+                                        src="{{ form.instance.feature_image.url }}"
+                                        alt="Current movie poster"
+                                    >
+                                {% else %}
+                                    <div class="movie-poster-placeholder">
+                                        <span>+</span>
+                                        <p>Movie Poster Preview</p>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            {{ field }}
+
+                            <small>Choose a high-quality movie poster.</small>
+
+                            {% for error in field.errors %}
+                                <p class="field-error">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <div class="movie-form-group">
+                <div class="movie-form-group-heading">
+                    <span>04</span>
+                    <div>
+                        <h2>Movie Gallery</h2>
+                        <p>Add additional images to the movie gallery.</p>
+                    </div>
+                </div>
+
+                <div class="form-field gallery-upload-field">
+                    <label for="gallery_images">Gallery Images</label>
+
+                    <input
                     type="file"
                     name="gallery_images"
                     id="gallery_images"
                     accept="image/*"
                     multiple
                 >
+                
+                <div id="gallery-preview" class="gallery-preview"></div>
 
-                <small>
-                    Select multiple images for the movie gallery.
-                </small>
+                    <small>Select multiple images for the movie gallery.</small>
+                </div>
             </div>
+
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
 
             <div class="form-actions">
                 <button type="submit" class="btn-primary">
@@ -72,62 +169,125 @@
                     Cancel
                 </a>
             </div>
+
         </form>
 
         {% if form.instance.pk %}
-        <div class="existing-gallery">
-            <div class="gallery-heading">
-                <span class="section-label">CURRENT COLLECTION</span>
-                <h2>Existing <span>Gallery.</span></h2>
-                <p>Manage the images currently attached to this movie.</p>
+            <div class="existing-gallery">
+                <div class="gallery-heading">
+                    <span class="section-label">CURRENT COLLECTION</span>
+                    <h2>Existing <span>Gallery.</span></h2>
+                    <p>Manage the images currently attached to this movie.</p>
+                </div>
+
+                <div class="existing-gallery-grid">
+                    {% for gallery_image in form.instance.gallery_images.all %}
+                        <div class="existing-gallery-item">
+                            <img
+                                src="{{ gallery_image.image.url }}"
+                                alt="Movie gallery image"
+                            >
+
+                            <form
+                                method="POST"
+                                action="{% url 'delete_movie_image' form.instance.id gallery_image.id %}"
+                            >
+                                {% csrf_token %}
+                                <button type="submit" class="action-delete">
+                                    Delete Image
+                                </button>
+                            </form>
+                        </div>
+                    {% empty %}
+                        <p class="empty-state">
+                            No gallery images have been added yet.
+                        </p>
+                    {% endfor %}
+                </div>
             </div>
-    
-            <div class="existing-gallery-grid">
-                {% for gallery_image in form.instance.gallery_images.all %}
-                    <div class="existing-gallery-item">
-                        <img
-                            src="{{ gallery_image.image.url }}"
-                            alt="Movie gallery image"
-                        >
-    
-                        <form
-                            method="POST"
-                            action="{% url 'delete_movie_image' form.instance.id gallery_image.id %}"
-                        >
-                            {% csrf_token %}
-                            <button type="submit" class="action-delete">
-                                Delete Image
-                            </button>
-                        </form>
-                    </div>
-                {% empty %}
-                    <p class="empty-state">No gallery images have been added yet.</p>
-                {% endfor %}
-            </div>
-        </div>
-    {% endif %}
-    
+        {% endif %}
+
     </div>
 
 </section>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const searchInput = document.getElementById('actor-search');
-        const actorSelect = document.querySelector('select[name="cast"]');
-    
-        if (!searchInput || !actorSelect) return;
-    
-        actorSelect.size = 8;
-    
-        searchInput.addEventListener('input', function () {
-            const searchValue = this.value.toLowerCase().trim();
-    
-            Array.from(actorSelect.options).forEach(option => {
-                option.hidden = !option.text.toLowerCase().includes(searchValue);
-            });
+document.addEventListener('DOMContentLoaded', function () {
+    const searchInput = document.getElementById('actor-search');
+    const actorSelect = document.querySelector('select[name="cast"]');
+
+    if (!searchInput || !actorSelect) return;
+
+    actorSelect.size = 8;
+
+    searchInput.addEventListener('input', function () {
+        const searchValue = this.value.toLowerCase().trim();
+
+        Array.from(actorSelect.options).forEach(option => {
+            option.hidden = !option.text.toLowerCase().includes(searchValue);
         });
     });
+});
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const posterInput = document.getElementById('id_feature_image');
+        const preview = document.getElementById('movie-poster-preview');
+    
+        if (!posterInput || !preview) return;
+    
+        posterInput.addEventListener('change', function () {
+            const file = this.files[0];
+    
+            if (!file) return;
+    
+            if (!file.type.startsWith('image/')) {
+                this.value = '';
+                return;
+            }
+    
+            const imageUrl = URL.createObjectURL(file);
+    
+            preview.innerHTML = '';
+    
+            const image = document.createElement('img');
+            image.src = imageUrl;
+            image.alt = 'New movie poster preview';
+    
+            preview.appendChild(image);
+        });
+    });
+
+    const galleryInput = document.getElementById('gallery_images');
+const galleryPreview = document.getElementById('gallery-preview');
+
+if (galleryInput && galleryPreview) {
+    galleryInput.addEventListener('change', function () {
+        galleryPreview.innerHTML = '';
+
+        Array.from(this.files).forEach(file => {
+            if (!file.type.startsWith('image/')) return;
+
+            const imageUrl = URL.createObjectURL(file);
+
+            const item = document.createElement('div');
+            item.className = 'gallery-preview-item';
+
+            const image = document.createElement('img');
+            image.src = imageUrl;
+            image.alt = file.name;
+
+            const label = document.createElement('span');
+            label.textContent = file.name;
+
+            item.appendChild(image);
+            item.appendChild(label);
+            galleryPreview.appendChild(item);
+        });
+    });
+}
     </script>
+
 
 {% endblock %}

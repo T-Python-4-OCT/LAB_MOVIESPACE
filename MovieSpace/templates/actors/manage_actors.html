@@ -27,33 +27,37 @@
 
         {% for actor in actors %}
 
-            <article class="actor-card">
 
-                <div class="actor-avatar">
-                    {% if actor.avatar %}
-                        <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
-                    {% endif %}
+        <article class="actor-card management-actor-card">
+
+            <div class="actor-avatar">
+                {% if actor.avatar %}
+                    <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+                {% endif %}
+        
+                <span class="management-actor-badge">
+                    {{ actor.movies.count }} Movies
+                </span>
+            </div>
+        
+            <div class="actor-info">
+                <h3>{{ actor.name }}</h3>
+        
+                <p>Actor Profile</p>
+        
+                <div class="management-actions">
+                    <a href="{% url 'edit_actor' actor.id %}" class="action-edit">
+                        <span>Edit Profile</span>
+                    </a>
+        
+                    <a href="{% url 'delete_actor' actor.id %}" class="action-delete">
+                        <span>Delete</span>
+                    </a>
                 </div>
-
-                <div class="actor-info">
-                    <h3>{{ actor.name }}</h3>
-
-                    <p>
-                        {{ actor.movies.count }} Movies
-                    </p>
-
-                    <div class="management-actions">
-                        <a href="{% url 'edit_actor' actor.id %}" class="action-edit">
-                            Edit
-                        </a>
-
-                        <a href="{% url 'delete_actor' actor.id %}" class="action-delete">
-                            Delete
-                        </a>
-                    </div>
-                </div>
-
-            </article>
+            </div>
+        
+        </article>
+        
 
         {% empty %}
 

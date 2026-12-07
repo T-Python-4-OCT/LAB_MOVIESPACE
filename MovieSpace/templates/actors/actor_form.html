@@ -5,7 +5,7 @@
 
 {% block content %}
 
-<section class="management-section form-section">
+<section class="management-section form-section actor-form-section">
 
     <div class="form-heading">
         <span class="section-label">THE FACES OF CINEMA</span>
@@ -13,16 +13,67 @@
         <p>Add actor information and expand your cinematic collection.</p>
     </div>
 
-    <div class="management-form-container">
+    <div class="management-form-container actor-form-container">
 
-        <form method="POST" enctype="multipart/form-data" class="management-form">
+        <form method="POST"
+              enctype="multipart/form-data"
+              class="management-form actor-management-form">
 
             {% csrf_token %}
 
-            {{ form.as_p }}
+            {% for field in form %}
+
+                {% if field.name == 'avatar' %}
+
+                    <div class="actor-upload-field">
+                        <label>{{ field.label }}</label>
+
+                        <div class="actor-image-preview" id="actor-image-preview">
+                            {% if form.instance.avatar %}
+                                <img src="{{ form.instance.avatar.url }}" alt="Current actor image">
+                            {% else %}
+                                <div class="actor-preview-placeholder">
+                                    <span>+</span>
+                                    <p>Actor Portrait</p>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="actor-file-input">
+                            {{ field }}
+                            <p>Choose a high-quality portrait image.</p>
+                        </div>
+                    </div>
+
+                {% else %}
+
+                    <div class="actor-form-field">
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <small>{{ field.help_text }}</small>
+                        {% endif %}
+                    </div>
+
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
 
             <div class="form-actions">
-
                 <button type="submit" class="btn-primary">
                     Save Actor
                 </button>
@@ -30,7 +81,6 @@
                 <a href="{% url 'manage_actors' %}" class="btn-secondary">
                     Cancel
                 </a>
-
             </div>
 
         </form>
@@ -38,5 +88,35 @@
     </div>
 
 </section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const avatarInput = document.getElementById('id_avatar');
+    const preview = document.getElementById('actor-image-preview');
+
+    if (!avatarInput || !preview) return;
+
+    avatarInput.addEventListener('change', function () {
+        const file = this.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+            this.value = '';
+            return;
+        }
+
+        const imageUrl = URL.createObjectURL(file);
+
+        preview.innerHTML = '';
+
+        const image = document.createElement('img');
+        image.src = imageUrl;
+        image.alt = 'Actor image preview';
+
+        preview.appendChild(image);
+    });
+});
+</script>
 
 {% endblock %}

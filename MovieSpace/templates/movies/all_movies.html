@@ -82,21 +82,43 @@
 
         {% for movie in movies %}
 
-            <a href="{% url 'movie_detail' movie.id %}" class="movie-card">
+            <a
+                href="{% url 'movie_detail' movie.id %}"
+                class="movie-card explore-movie-card"
+            >
 
                 <div class="movie-poster">
 
                     {% if movie.feature_image %}
-                    <img src="{{ movie.feature_image.url }}" alt="{{ movie.title }}">
-                {% else %}
-                    <div class="movie-poster-placeholder">
-                        <span>No Poster Available</span>
-                    </div>
-                {% endif %}
+                        <img
+                            src="{{ movie.feature_image.url }}"
+                            alt="{{ movie.title }}"
+                        >
+                    {% else %}
+                        <div class="movie-poster-placeholder">
+                            <span>No Poster Available</span>
+                        </div>
+                    {% endif %}
 
                     <span class="movie-rating">
                         {{ movie.age_rating }}
                     </span>
+
+                    <div class="explore-movie-overlay">
+
+                        <span class="explore-movie-category">
+                            {{ movie.category }}
+                        </span>
+
+                        <span class="explore-movie-year">
+                            {{ movie.release_year }}
+                        </span>
+
+                        <span class="explore-movie-action">
+                            EXPLORE MOVIE <span>↗</span>
+                        </span>
+
+                    </div>
 
                 </div>
 
@@ -114,14 +136,28 @@
 
         {% empty %}
 
-            <div class="empty-state">
-                <h2>No Movies Found.</h2>
-                <p>Try another search or change your filters.</p>
 
-                <a href="{% url 'all_movies' %}" class="btn-primary">
-                    Clear Filters
-                </a>
+        <div class="empty-state movie-empty-state">
+
+            <div class="movie-empty-icon">
+                <span>⌕</span>
             </div>
+        
+            <span class="section-label">NOTHING TO DISPLAY</span>
+        
+            <h2>No Movies <span>Found.</span></h2>
+        
+            <p>
+                We couldn't find any movies matching your search.
+                Try adjusting your filters or exploring the full collection.
+            </p>
+        
+            <a href="{% url 'all_movies' %}" class="btn-primary">
+                Explore All Movies
+            </a>
+        
+        </div>
+        
 
         {% endfor %}
 
