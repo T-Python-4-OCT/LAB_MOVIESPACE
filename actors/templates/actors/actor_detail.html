@@ -8,21 +8,36 @@
 
     <div class="detail-info">
         <h1>{{ actor.name }}</h1>
-        <p>{{ actor.bio|linebreaks }}</p>
 
-        <h2>Movies</h2>
-        <ul class="link-list">
-            {% for movie in movies %}
-                <li><a href="{% url 'movies:movie_detail' movie.id %}">{{ movie.title }}</a> ({{ movie.release_year }})</li>
-            {% empty %}
-                <li class="muted">This actor has no movies yet.</li>
-            {% endfor %}
-        </ul>
+        <div class="badges">
+            <span>{{ movies|length }} movie{{ movies|length|pluralize }}</span>
+        </div>
+
+        <p>{{ actor.bio|linebreaks }}</p>
 
         <div class="actions">
             <a href="{% url 'actors:actor_update' actor.id %}" class="btn btn-secondary">Edit</a>
             <a href="{% url 'actors:actor_delete' actor.id %}" class="btn btn-danger">Delete</a>
         </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">Movies with {{ actor.name }}</h2>
+
+    <div class="grid">
+        {% for movie in movies %}
+            <a href="{% url 'movies:movie_detail' movie.id %}" class="card">
+                <span class="card-badge">{{ movie.age_rating }}</span>
+                <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
+                <div class="card-body">
+                    <h3>{{ movie.title }}</h3>
+                    <p class="muted">{{ movie.release_year }} · {{ movie.category }}</p>
+                </div>
+            </a>
+        {% empty %}
+            <p class="empty">This actor has no movies yet.</p>
+        {% endfor %}
     </div>
 </section>
 {% endblock %}

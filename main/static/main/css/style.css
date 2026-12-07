@@ -792,18 +792,6 @@ input[type="file"]::file-selector-button {
 .badges .badge-rating { border-color: transparent; background: var(--accent); color: #000; font-weight: 800; }
 .badge-rating small { font-weight: 600; opacity: 0.7; }
 
-/* Actor page: list of the actor's movies */
-.link-list { display: grid; gap: 8px; list-style: none; }
-.link-list li {
-    padding: 12px 16px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--surface);
-    transition: border-color 0.2s, transform 0.25s var(--ease);
-}
-.link-list li:hover { border-color: rgba(245, 197, 24, 0.4); transform: translateX(6px); }
-.link-list a { font-weight: 600; }
-
 /* Movie page: cast chips with avatars */
 .cast-list { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; }
 .cast-list a {
