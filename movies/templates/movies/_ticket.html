@@ -1,7 +1,7 @@
 {# A movie card shaped like a cinema ticket. Expects: movie #}
 <a href="{% url 'movies:movie_detail' movie.id %}" class="ticket">
     <span class="ticket-poster">
-        <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }} poster">
+        <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }} poster" loading="lazy" decoding="async" style="view-transition-name: poster-{{ movie.id }}">
     </span>
     <span class="ticket-body">
         <span class="ticket-title">{{ movie.title }}</span>

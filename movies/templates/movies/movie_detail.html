@@ -4,7 +4,7 @@
 
 {% block content %}
 <section class="detail">
-    <div class="poster-case">
+    <div class="poster-case" style="view-transition-name: poster-{{ movie.id }}">
         <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }} poster" class="detail-image">
     </div>
 
@@ -27,7 +27,7 @@
             {% for actor in cast %}
                 <li>
                     <a href="{% url 'actors:actor_detail' actor.id %}">
-                        <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+                        <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}" loading="lazy" decoding="async">
                         {{ actor.name }}
                     </a>
                 </li>
@@ -48,7 +48,7 @@
     <div class="gallery">
         {% for img in images %}
             <div class="gallery-item">
-                <img src="{{ img.image.url }}" alt="Scene from {{ movie.title }}">
+                <img src="{{ img.image.url }}" alt="Scene from {{ movie.title }}" loading="lazy" decoding="async">
             </div>
         {% empty %}
             <p class="muted">No gallery images yet. Add some from Edit movie.</p>

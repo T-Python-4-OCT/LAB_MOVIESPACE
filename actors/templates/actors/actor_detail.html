@@ -4,7 +4,7 @@
 
 {% block content %}
 <section class="detail detail-actor">
-    <div class="headshot headshot-large">
+    <div class="headshot headshot-large" style="view-transition-name: actor-{{ actor.id }}">
         <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}" class="detail-image">
         <span class="headshot-name">{{ actor.name }}</span>
     </div>

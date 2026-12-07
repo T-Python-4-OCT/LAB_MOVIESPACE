@@ -26,7 +26,7 @@
     <div class="gallery">
         {% for img in images %}
             <div class="gallery-item">
-                <img src="{{ img.image.url }}" alt="Gallery image for {{ movie.title }}">
+                <img src="{{ img.image.url }}" alt="Gallery image for {{ movie.title }}" loading="lazy" decoding="async">
                 <form method="post" action="{% url 'movies:gallery_delete' img.id %}">
                     {% csrf_token %}
                     <button type="submit" class="btn btn-danger btn-small">Remove</button>

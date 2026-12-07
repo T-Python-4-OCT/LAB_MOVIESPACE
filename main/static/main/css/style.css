@@ -21,7 +21,7 @@
    16. Gallery & lightbox
    17. Reviews
    18. Empty states & results info
-   19. Animations
+   19. Animations & page transitions
    20. Responsive & accessibility
    ========================================================= */
 
@@ -78,15 +78,21 @@ body {
     font-size: 1rem;
     line-height: 1.6;
     color: var(--text);
-    /* Soft vertical folds, like a theater curtain */
+    background: var(--velvet);
+    -webkit-font-smoothing: antialiased;
+}
+/* Soft vertical folds, like a theater curtain. A fixed layer of its own,
+   so scrolling never has to repaint it (smoother than background-attachment: fixed). */
+body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: -1;
     background:
         repeating-linear-gradient(90deg,
             rgba(0, 0, 0, 0.18) 0px, rgba(255, 255, 255, 0.025) 38px,
             rgba(0, 0, 0, 0.18) 76px, rgba(0, 0, 0, 0.32) 96px, rgba(0, 0, 0, 0.18) 116px),
-        radial-gradient(ellipse at 50% -10%, rgba(242, 210, 139, 0.12), transparent 55%),
-        var(--velvet);
-    background-attachment: fixed;
-    -webkit-font-smoothing: antialiased;
+        radial-gradient(ellipse at 50% -10%, rgba(242, 210, 139, 0.12), transparent 55%);
+    pointer-events: none;
+    transform: translateZ(0);
 }
 
 a { color: var(--brass-light); text-decoration: none; transition: color 0.2s; }
@@ -796,7 +802,19 @@ input[type="file"]::file-selector-button {
 .results-info strong { color: var(--brass-light); }
 
 
-/* ===== 19. Animations ===== */
+/* ===== 19. Animations & page transitions ===== */
+/* Pages cross-fade instead of flashing white. The navbar stays still,
+   and posters / actor photos glide to their place on the next page
+   (names are set in the templates: poster-<id>, actor-<id>). */
+@view-transition { navigation: auto; }
+.navbar { view-transition-name: navbar; }
+::view-transition-group(*) { animation-duration: 0.45s; animation-timing-function: var(--ease); }
+::view-transition-old(root) { animation: 0.2s ease-out both pageOut; }
+::view-transition-new(root) { animation: 0.35s var(--ease) both pageIn; }
+
+/* Cards lift on their own layer, so hovering never repaints the page */
+.ticket, .headshot { will-change: transform; }
+
 /* Images blur in when they finish loading (classes added by main.js) */
 .js img.img-wait { filter: blur(10px); background: var(--paper-dark); }
 .js img.img-ready { animation: imgIn 0.6s var(--ease); }
@@ -808,6 +826,8 @@ input[type="file"]::file-selector-button {
 @keyframes toastIn { from { opacity: 0; transform: translateY(-10px) rotate(-2deg); } }
 @keyframes toastOut { to { opacity: 0; transform: translateY(-10px); } }
 @keyframes fadeIn { from { opacity: 0; } }
+@keyframes pageOut { to { opacity: 0; } }
+@keyframes pageIn { from { opacity: 0; transform: translateY(8px); } }
 
 
 /* ===== 20. Responsive & accessibility ===== */
@@ -849,4 +869,5 @@ input[type="file"]::file-selector-button {
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
+    @view-transition { navigation: none; }
 }
