@@ -1,8 +1,10 @@
+
 from django.shortcuts import render, redirect, get_object_or_404
+from django.core.paginator import Paginator
+
 from .models import Actor
 from .forms import ActorForm
 
-# Create your views here.
 
 def manage_actors(request):
     actors = Actor.objects.all().order_by('name')
@@ -61,6 +63,7 @@ def delete_actor(request, actor_id):
         'actor': actor
     })
 
+
 def actor_detail(request, actor_id):
     actor = get_object_or_404(
         Actor.objects.prefetch_related('movies'),
@@ -71,15 +74,21 @@ def actor_detail(request, actor_id):
         'actor': actor,
     })
 
+
 def all_actors(request):
     actors = Actor.objects.all().order_by('name')
 
-    search_query = request.GET.get('search', '')
+    search_query = request.GET.get('search', '').strip()
 
     if search_query:
         actors = actors.filter(name__icontains=search_query)
 
+    paginator = Paginator(actors, 6)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
     return render(request, 'actors/all_actors.html', {
-        'actors': actors,
+        'actors': page_obj,
+        'page_obj': page_obj,
         'search_query': search_query,
     })
