@@ -30,6 +30,10 @@
           <a href="{% url 'actors:all' %}"><b>{{ counts.actors }}</b><span>Actors</span></a>
           <a href="#latest-reviews"><b>{{ counts.reviews }}</b><span>Reviews</span></a>
         </div>
+        {% if rating_stats.average != None %}
+          <p class="meta">Site review average: {{ rating_stats.average|floatformat:1 }}/5
+            &middot; Highest review: {{ rating_stats.highest }}/5</p>
+        {% endif %}
       </div>
 
       {% if top_movies %}

@@ -3,4 +3,7 @@
   <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}" loading="lazy">
   <h3>{{ actor.name }}</h3>
   <p>{{ actor.movie_count }} movie{{ actor.movie_count|pluralize }}</p>
+  {% if actor.review_count %}
+    <p class="meta">Avg {{ actor.avg_score|floatformat:1 }}/5 &middot; Highest {{ actor.highest_score }}/5</p>
+  {% endif %}
 </a>

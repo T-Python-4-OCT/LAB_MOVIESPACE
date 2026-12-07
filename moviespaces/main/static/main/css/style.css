@@ -461,3 +461,17 @@ input[type="file"]::file-selector-button { margin-right: 12px; padding: 6px 14px
   .lightbox-prev { left: calc(50% - 70px); }
   .lightbox-next { right: calc(50% - 70px); }
 }
+
+/* Lab: multi-category OR filters and six-results pagination (no JavaScript). */
+.category-filter { border: 1px solid #34343b; border-radius: 10px; padding: 10px 12px; min-width: 230px; margin: 0; }
+.category-filter legend { color: #fff; font-weight: 600; padding: 0 5px; }
+.category-filter legend small { color: #b4b4bc; font-weight: 400; }
+.category-filter-options { display: flex; gap: 8px; flex-wrap: wrap; }
+.category-filter-choice { display: inline-flex; align-items: center; gap: 5px; color: #eee; font-size: .88rem; cursor: pointer; padding: 4px 8px; border: 1px solid #38383c; border-radius: 8px; }
+.category-filter-choice:has(input:checked) { border-color: #e7bb39; background: #302a18; }
+.category-filter-choice input { accent-color: #e7bb39; }
+.lab-pagination { display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; margin: 28px 0 38px; }
+.lab-pagination-info { color: #ddd; font-weight: 500; }
+.lab-pagination-disabled { opacity: .45; cursor: default; pointer-events: none; }
+
+.message-error { border: 1px solid #b73b4b; background: #33151a; color: #ffe6e8; }

@@ -2,7 +2,7 @@
 {% if messages %}
   <div class="container messages">
     {% for message in messages %}
-      <p class="message message-{{ message.tags }}"><i class="bi bi-check-circle-fill"></i> {{ message }}</p>
+      <p class="message message-{{ message.tags }}"><i class="bi {% if 'error' in message.tags %}bi-exclamation-circle-fill{% else %}bi-check-circle-fill{% endif %}"></i> {{ message }}</p>
     {% endfor %}
   </div>
 {% endif %}

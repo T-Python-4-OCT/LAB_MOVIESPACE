@@ -14,7 +14,12 @@
       <p class="eyebrow"><i class="bi bi-person-badge"></i> Actor</p>
       <h1 class="hero-title">{{ actor.name }}</h1>
       <div class="tags">
-        <span class="pill pill-white">{{ movies|length }} movie{{ movies|length|pluralize }}</span>
+        <span class="pill pill-white">{{ actor.movie_count }} movie{{ actor.movie_count|pluralize }}</span>
+        {% if actor.review_count %}
+          <span class="tag">Average review: {{ actor.avg_score|floatformat:1 }}/5</span>
+          <span class="tag">Highest review: {{ actor.highest_score }}/5</span>
+          <span class="tag">{{ actor.review_count }} reviews</span>
+        {% endif %}
         {% for movie in movies|slice:":3" %}<a class="tag" href="{% url 'movies:detail' movie.id %}">{{ movie.title }}</a>{% endfor %}
       </div>
       <h3 class="label">Bio</h3>

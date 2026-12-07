@@ -13,8 +13,12 @@ class MovieFilterForm(forms.Form):
 
     q = forms.CharField(required=False, max_length=150, label="Title",
                         widget=forms.TextInput(attrs={"placeholder": "Search by title, e.g. night"}))
-    category = forms.ChoiceField(required=False, label="Category",
-                                 choices=[("", "All categories")] + Movie.Category.choices)
+    # MultipleChoiceField validates every selected category; checkboxes submit
+    # ?category=action&category=horror (OR matching, not AND).
+    category = forms.MultipleChoiceField(
+        required=False, label="Categories", choices=Movie.Category.choices,
+        widget=forms.CheckboxSelectMultiple,
+    )
     age_rating = forms.ChoiceField(required=False, label="Age rating",
                                    choices=[("", "All age ratings")] + Movie.AgeRating.choices)
 

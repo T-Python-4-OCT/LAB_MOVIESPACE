@@ -1,11 +1,11 @@
-from django.db.models import Count, F
+from django.db.models import Avg, Count, F, Max
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import render
 
 from actors.models import Actor
 from movies.forms import MovieFilterForm
 from movies.models import Movie, Review
-from movies.views import movies_with_scores
+from movies.queries import actors_with_scores, movies_with_scores, reviews_with_movie_scores
 
 
 def home(request: HttpRequest) -> HttpResponse:
@@ -20,12 +20,13 @@ def home(request: HttpRequest) -> HttpResponse:
         "search_form": MovieFilterForm(),                    # the search box in the header (sends to All Movies)
         "poster_wall": Movie.objects.all()[:12],             # the posters behind the header
         "counts": {"movies": Movie.objects.count(), "actors": Actor.objects.count(), "reviews": Review.objects.count()},
+        "rating_stats": Review.objects.aggregate(average=Avg("score"), highest=Max("score")),
         "categories": categories,
         "top_movies": top_movies,
         "recent_movies": movies_with_scores().order_by("-release_year", "title")[:4],
         # Top actors: the ones in the most movies on the site
-        "top_actors": Actor.objects.annotate(movie_count=Count("movies")).filter(movie_count__gt=0)
+        "top_actors": actors_with_scores().filter(movie_count__gt=0)
                                    .order_by("-movie_count", "name")[:6],
         # Latest reviews: the newest first (Review.Meta.ordering = ["-created_at"])
-        "latest_reviews": Review.objects.select_related("movie")[:6],
+        "latest_reviews": reviews_with_movie_scores()[:6],
     })

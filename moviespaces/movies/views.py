@@ -1,7 +1,7 @@
 """Views of the movies app: all movies (search + filters), details (+ reviews), add, edit (+ gallery), delete."""
 
 from django.contrib import messages
-from django.db.models import Avg, Count
+from django.core.paginator import Paginator
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -10,19 +10,12 @@ from django.views.decorators.http import require_POST
 from actors.models import Actor
 from movies.forms import GalleryForm, MovieFilterForm, MovieForm, ReviewForm
 from movies.models import GALLERY_MAX_IMAGES, Movie, MovieImage
-
-
-def movies_with_scores():
-    """All movies with their average review score and number of reviews, the newest first.
-    (order_by again: Meta.ordering is not used in queries with annotate(Count(...)))"""
-    return Movie.objects.annotate(avg_score=Avg("reviews__score"), review_count=Count("reviews", distinct=True)) \
-                        .order_by("-release_year", "title")
+from movies.queries import actors_with_scores, movies_with_scores, reviews_with_movie_scores
 
 
 def cast_with_counts(movie: Movie):
-    """The movie's cast, each actor with the number of ALL their movies on the site.
-    (movie.cast.annotate(...) would only count this movie, so the actors are fetched by id.)"""
-    return Actor.objects.filter(id__in=movie.cast.values("id")).annotate(movie_count=Count("movies"))
+    """Whole-site film and review statistics for each cast member."""
+    return actors_with_scores().filter(id__in=movie.cast.values("id"))
 
 
 def delete_movie_files(movie: Movie) -> None:
@@ -46,15 +39,22 @@ def all_movies(request: HttpRequest) -> HttpResponse:
         if q:
             movies = movies.filter(title__icontains=q)        # part of the title, any capital letters
         if category:
-            movies = movies.filter(category=category)
-            filter_labels.append(Movie.Category(category).label)
+            movies = movies.filter(category__in=category)
+            filter_labels.extend(Movie.Category(value).label for value in category)
         if age_rating:
             movies = movies.filter(age_rating=age_rating)
             filter_labels.append(Movie.AgeRating(age_rating).label)
         searched = bool(q or category or age_rating)
 
+    page_obj = Paginator(movies, 6).get_page(request.GET.get("page"))
+    # Keep search and every selected category (including repeated GET keys)
+    # across Previous / Next page links, without a stale page number.
+    query = request.GET.copy()
+    query.pop("page", None)
     return render(request, "movies/all_movies.html", {
-        "form": form, "movies": movies, "searched": searched, "filter_labels": filter_labels,
+        "form": form, "movies": page_obj.object_list, "page_obj": page_obj,
+        "total_results": page_obj.paginator.count, "query_string": query.urlencode(),
+        "searched": searched, "filter_labels": filter_labels,
     })
 
 
@@ -63,12 +63,14 @@ def movie_detail(request: HttpRequest, movie_id: int) -> HttpResponse:
 
     # The review form is sent to this same page (POST)
     review_form = ReviewForm(request.POST or None)
-    if request.method == "POST" and review_form.is_valid():
-        review = review_form.save(commit=False)
-        review.movie = movie
-        review.save()
-        messages.success(request, "Thank you! Your review was posted.")
-        return redirect(reverse("movies:detail", args=[movie.id]) + "#reviews")
+    if request.method == "POST":
+        if review_form.is_valid():
+            review = review_form.save(commit=False)
+            review.movie = movie
+            review.save()
+            messages.success(request, "Thank you! Your review was posted.")
+            return redirect(reverse("movies:detail", args=[movie.id]) + "#reviews")
+        messages.error(request, "Review not saved. Please correct the highlighted fields.")
 
     # Movies you might also like: the same category first, then the newest others
     same = list(movies_with_scores().filter(category=movie.category).exclude(id=movie.id)[:4])
@@ -78,7 +80,7 @@ def movie_detail(request: HttpRequest, movie_id: int) -> HttpResponse:
         "movie": movie,
         "cast": cast_with_counts(movie),
         "gallery": movie.gallery.all(),
-        "reviews": movie.reviews.all(),
+        "reviews": reviews_with_movie_scores().filter(movie=movie),
         "review_form": review_form,
         "more_movies": same + list(others),
     })

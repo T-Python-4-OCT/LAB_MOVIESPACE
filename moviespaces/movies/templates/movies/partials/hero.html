@@ -40,6 +40,11 @@ Needs: movie (with avg_score and review_count), cast (actors with movie_count), 
               <span>Review{{ movie.review_count|pluralize }}</span>
             </div>
             <div class="stat">
+              <i class="bi bi-trophy stat-icon"></i>
+              <b>{% if movie.highest_score %}{{ movie.highest_score }}/5{% else %}&ndash;{% endif %}</b>
+              <span>Highest review score</span>
+            </div>
+            <div class="stat">
               <i class="bi bi-calendar3 stat-icon"></i>
               <b>{{ movie.release_year }}</b>
               <span>Release year</span>

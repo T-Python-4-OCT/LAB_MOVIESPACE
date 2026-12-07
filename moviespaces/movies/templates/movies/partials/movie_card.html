@@ -9,7 +9,8 @@
   <p class="score">
     {% if movie.review_count %}
       {% include "movies/partials/stars.html" with score=movie.avg_score %}
-      <b>{{ movie.avg_score|floatformat:1 }}</b> <span>({{ movie.review_count }})</span>
+      <b>{{ movie.avg_score|floatformat:1 }}</b> <span>({{ movie.review_count }} reviews)</span>
+      <span title="Highest individual review score">Highest: {{ movie.highest_score }}/5</span>
     {% else %}
       <span>No reviews yet</span>
     {% endif %}

@@ -18,10 +18,15 @@
       <i class="bi bi-search"></i>
       {{ form.q }}
     </div>
-    <div class="filter-field">
-      <label for="{{ form.category.id_for_label }}">{{ form.category.label }}</label>
-      {{ form.category }}
-    </div>
+    <fieldset class="category-filter">
+      <legend>{{ form.category.label }} <small>(select one or more)</small></legend>
+      <div class="category-filter-options">
+        {% for choice in form.category %}
+          <label class="category-filter-choice">{{ choice.tag }} <span>{{ choice.choice_label }}</span></label>
+        {% endfor %}
+      </div>
+      {% for error in form.category.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    </fieldset>
     <div class="filter-field">
       <label for="{{ form.age_rating.id_for_label }}">{{ form.age_rating.label }}</label>
       {{ form.age_rating }}
@@ -32,11 +37,11 @@
 
   <p class="results-note">
     {% if searched %}
-      Found <b>{{ movies|length }}</b> movie{{ movies|length|pluralize }}
+      Found <b>{{ total_results }}</b> movie{{ movies|length|pluralize }}
       {% if form.cleaned_data.q %} with “<b>{{ form.cleaned_data.q }}</b>” in the title{% endif %}
       {% for label in filter_labels %} &middot; <span class="pill pill-outline">{{ label }}</span>{% endfor %}
     {% else %}
-      <b>{{ movies|length }}</b> movie{{ movies|length|pluralize }} on MovieSpaces
+      <b>{{ total_results }}</b> movie{{ movies|length|pluralize }} on MovieSpaces
     {% endif %}
   </p>
 
@@ -46,11 +51,12 @@
         {% include "movies/partials/movie_card.html" %}
       {% endfor %}
     </div>
+    {% include "main/partials/pagination.html" %}
   {% else %}
     <div class="empty-state">
       <i class="bi bi-camera-reels"></i>
       <h2>No movies match your search</h2>
-      <p>Try another title, or choose “All” in the filters.</p>
+      <p>Try another title or reset the selected filters.</p>
       <a class="btn btn-dark" href="{% url 'movies:all' %}"><span class="btn-icon"><i class="bi bi-arrow-counterclockwise"></i></span> Show all movies</a>
     </div>
   {% endif %}

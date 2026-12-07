@@ -24,9 +24,9 @@
 
   <p class="results-note">
     {% if q %}
-      Found <b>{{ actors|length }}</b> actor{{ actors|length|pluralize }} with “<b>{{ q }}</b>” in the name
+      Found <b>{{ total_results }}</b> actor{{ actors|length|pluralize }} with “<b>{{ q }}</b>” in the name
     {% else %}
-      <b>{{ actors|length }}</b> actor{{ actors|length|pluralize }} on MovieSpaces
+      <b>{{ total_results }}</b> actor{{ actors|length|pluralize }} on MovieSpaces
     {% endif %}
   </p>
 
@@ -36,6 +36,7 @@
         {% include "actors/partials/actor_card.html" %}
       {% endfor %}
     </div>
+    {% include "main/partials/pagination.html" %}
   {% else %}
     <div class="empty-state">
       <i class="bi bi-person-video2"></i>
