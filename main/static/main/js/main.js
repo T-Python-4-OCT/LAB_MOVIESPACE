@@ -15,6 +15,28 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+    // Sliding yellow pill that follows the hovered link and rests on the active one
+    const indicator = document.querySelector('.nav-indicator');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const activeLink = document.querySelector('.nav-links a.active');
+
+    function moveIndicator(link) {
+        navLinks.forEach(function (a) { a.classList.toggle('lit', a === link); });
+        if (!link) { indicator.classList.remove('ready'); return; }
+        indicator.style.width = link.offsetWidth + 'px';
+        indicator.style.transform = 'translateX(' + link.offsetLeft + 'px)';
+        indicator.classList.add('ready');
+    }
+
+    if (indicator) {
+        moveIndicator(activeLink);
+        navLinks.forEach(function (link) {
+            link.addEventListener('mouseenter', function () { moveIndicator(link); });
+        });
+        document.querySelector('.nav-links').addEventListener('mouseleave', function () { moveIndicator(activeLink); });
+        window.addEventListener('resize', function () { moveIndicator(activeLink); });
+    }
+
     window.addEventListener('scroll', function () {
         navbar.classList.toggle('scrolled', window.scrollY > 10);
     });

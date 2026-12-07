@@ -68,7 +68,10 @@
         {% for review in latest_reviews %}
             <article class="review">
                 <div class="review-header">
-                    <span class="score">★ {{ review.score }}/5</span>
+                    <div class="review-score">
+                        <span class="stars">{% for i in "12345" %}<span class="star{% if forloop.counter <= review.score %} on{% endif %}">★</span>{% endfor %}</span>
+                        <span class="score-pill">{{ review.score }}.0</span>
+                    </div>
                     <span class="muted">{{ review.created_at|date:"M d, Y" }}</span>
                 </div>
                 <p>{{ review.text|linebreaksbr }}</p>
