@@ -9,7 +9,8 @@ Safe to run more than once: existing actors/movies (same name/title) are skipped
 Images: put your own downloaded images here (jpg, jpeg, png or webp):
     seed_images/actors/<name>.jpg    e.g. seed_images/actors/tom_hardy.jpg
     seed_images/movies/<title>.jpg   e.g. seed_images/movies/the_dark_knight.jpg
-Missing images are replaced by a generated placeholder.
+    seed_images/gallery/<title>_1.jpg, <title>_2.jpg ...   e.g. seed_images/gallery/inception_1.jpg
+Missing images are replaced by a generated placeholder (gallery images are simply skipped).
 Running again after adding images swaps placeholders for the real images.
 """
 import io
@@ -25,7 +26,7 @@ from django.core.files.base import ContentFile
 from PIL import Image, ImageDraw, ImageFont
 
 from actors.models import Actor
-from movies.models import Movie, Review
+from movies.models import Movie, MovieImage, Review
 
 
 # ---------- Sample data ----------
@@ -242,6 +243,28 @@ def seed_reviews(new_titles):
         print(f'  + Review added: {title} ({score}/5)')
 
 
+def seed_gallery():
+    """Add gallery images from seed_images/gallery/<title>_1.jpg, _2.jpg ... (up to 5 per movie)."""
+    for title, *_ in MOVIES:
+        movie = Movie.objects.filter(title=title).first()
+        if not movie:
+            continue
+        slug = slugify_name(title)
+        for number in range(1, 6):
+            name = f'{slug}_{number}'
+            if movie.images.filter(image__contains=f'{name}_gallery').exists():
+                continue
+            for ext in IMAGE_EXTENSIONS:
+                path = os.path.join('seed_images', 'gallery', name + ext)
+                if os.path.exists(path):
+                    with open(path, 'rb') as file:
+                        movie_image = MovieImage(movie=movie)
+                        movie_image.image.save(f'{name}_gallery{ext}', ContentFile(file.read()), save=False)
+                        movie_image.save()
+                    print(f'  + Gallery image added: {title} #{number}')
+                    break
+
+
 def make_gallery_samples():
     """Save two images in sample_gallery/ for testing the gallery upload manually."""
     os.makedirs('sample_gallery', exist_ok=True)
@@ -259,7 +282,10 @@ if __name__ == '__main__':
     new_titles = seed_movies(actors)
     print('Adding reviews...')
     seed_reviews(new_titles)
+    print('Adding gallery images...')
+    seed_gallery()
     print('Preparing gallery test images...')
     make_gallery_samples()
     print(f'\nDone! Actors: {Actor.objects.count()}, '
-          f'Movies: {Movie.objects.count()}, Reviews: {Review.objects.count()}')
+          f'Movies: {Movie.objects.count()}, Reviews: {Review.objects.count()}, '
+          f'Gallery images: {MovieImage.objects.count()}')
