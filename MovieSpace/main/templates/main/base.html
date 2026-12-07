@@ -25,6 +25,18 @@
     </header>
 
     <main class="container page">
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}" role="status">
+                        <input type="checkbox" id="close-message-{{ forloop.counter }}" class="visually-hidden">
+                        <p>{{ message }}</p>
+                        <label for="close-message-{{ forloop.counter }}" class="message-close" title="Close">&times;</label>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
         {% block content %}{% endblock %}
     </main>
 
@@ -39,4 +51,4 @@
     </footer>
 
 </body>
-</html>
+</html>

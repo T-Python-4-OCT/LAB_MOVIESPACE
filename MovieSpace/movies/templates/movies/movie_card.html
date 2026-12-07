@@ -6,7 +6,7 @@
             <span>{{ movie.release_year }}</span>
             <span>{{ movie.get_category_display }}</span>
             <span class="badge">{{ movie.get_age_rating_display }}</span>
-            {% with score=movie.average_score %}
+            {% with score=movie.avg_score %}
                 {% if score %}
                     <span class="card-rating">
                         {% include 'movies/stars.html' with score=score %}
@@ -16,4 +16,4 @@
             {% endwith %}
         </p>
     </div>
-</a>
+</a>

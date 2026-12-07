@@ -1,5 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpRequest
+from django.core.paginator import Paginator
+from django.contrib import messages
+from django.db.models import Avg, Count
 from .models import Movie, MovieImage
 from .forms import MovieForm, ReviewForm, GalleryForm
 
@@ -7,23 +10,29 @@ from .forms import MovieForm, ReviewForm, GalleryForm
 def all_movies_view(request: HttpRequest):
 
     query = request.GET.get("q", "").strip()
-    category = request.GET.get("category", "")
+    selected_categories = request.GET.getlist("category")
     age_rating = request.GET.get("age_rating", "")
 
-    movies = Movie.objects.order_by("-release_year")
+    movies = Movie.objects.annotate(avg_score=Avg("reviews__score")).order_by("-release_year", "title")
     if query:
         movies = movies.filter(title__icontains=query)
-    if category:
-        movies = movies.filter(category=category)
+    if selected_categories:
+        movies = movies.filter(category__in=selected_categories)
     if age_rating:
         movies = movies.filter(age_rating=age_rating)
 
+    paginator = Paginator(movies, 4)
+    page_obj = paginator.get_page(request.GET.get("page"))
+
+    category_counts = dict(Movie.objects.values_list("category").annotate(total=Count("id")))
+    categories = [(value, label, category_counts[value]) for value, label in Movie.Category.choices if value in category_counts]
+
     return render(request, "movies/all_movies.html", {
-        "movies": movies,
+        "page_obj": page_obj,
         "query": query,
-        "category": category,
+        "selected_categories": selected_categories,
         "age_rating": age_rating,
-        "categories": Movie.Category.choices,
+        "categories": categories,
         "age_ratings": Movie.AgeRating.choices,
     })
 
@@ -38,7 +47,9 @@ def movie_detail_view(request: HttpRequest, movie_id: int):
             review = form.save(commit=False)
             review.movie = movie
             review.save()
+            messages.success(request, "Thanks! Your review was added.")
             return redirect("movies:movie_detail_view", movie_id=movie.id)
+        messages.error(request, "Your review was not added. Pick a rating and write a comment.")
     else:
         form = ReviewForm()
 
@@ -53,7 +64,9 @@ def add_movie_view(request: HttpRequest):
         form = MovieForm(request.POST, request.FILES)
         if form.is_valid():
             movie = form.save()
+            messages.success(request, f'"{movie.title}" was added.')
             return redirect("movies:movie_detail_view", movie_id=movie.id)
+        messages.error(request, "The movie was not added. Fix the errors below.")
     else:
         form = MovieForm()
 
@@ -68,7 +81,9 @@ def update_movie_view(request: HttpRequest, movie_id: int):
         form = MovieForm(request.POST, request.FILES, instance=movie)
         if form.is_valid():
             form.save()
+            messages.success(request, f'"{movie.title}" was updated.')
             return redirect("movies:movie_detail_view", movie_id=movie.id)
+        messages.error(request, "The movie was not updated. Fix the errors below.")
     else:
         form = MovieForm(instance=movie)
 
@@ -86,6 +101,7 @@ def delete_movie_view(request: HttpRequest, movie_id: int):
 
     if request.method == "POST":
         movie.delete()
+        messages.success(request, f'"{movie.title}" was deleted.')
         return redirect("movies:all_movies_view")
 
     return render(request, "movies/movie_confirm_delete.html", {"movie": movie})
@@ -102,7 +118,10 @@ def add_movie_image_view(request: HttpRequest, movie_id: int):
     if gallery_form.is_valid():
         for image in gallery_form.cleaned_data["images"]:
             MovieImage.objects.create(movie=movie, image=image)
+        messages.success(request, "Images added to the gallery.")
         return redirect("movies:update_movie_view", movie_id=movie.id)
+
+    messages.error(request, "No images were added. Choose valid image files.")
 
     return render(request, "movies/movie_form.html", {
         "form": MovieForm(instance=movie),
@@ -119,5 +138,6 @@ def delete_movie_image_view(request: HttpRequest, image_id: int):
 
     if request.method == "POST":
         movie_image.delete()
+        messages.success(request, "Image deleted from the gallery.")
 
     return redirect("movies:update_movie_view", movie_id=movie_id)

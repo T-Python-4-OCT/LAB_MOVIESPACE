@@ -10,6 +10,7 @@
     --crimson-dark: #8f0e31;
     --gold: #e8a530;
     --danger: #c62828;
+    --success: #2e7d32;
     --radius: 10px;
     --font: "Archivo", system-ui, sans-serif;
 }
@@ -351,7 +352,7 @@ button {
 }
 
 .poster-grid .movie-meta {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 6px;
     font-size: 13px;
 }
@@ -402,10 +403,6 @@ button {
 .card-rating .stars {
     font-size: 14px;
     letter-spacing: 1px;
-}
-
-.poster-grid .movie-meta {
-    flex-wrap: wrap;
 }
 
 .poster-grid .card-rating {
@@ -812,23 +809,6 @@ button {
     margin-bottom: 24px;
 }
 
-.link-list {
-    display: grid;
-    gap: 10px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.link-list a {
-    color: var(--crimson);
-    font-weight: 600;
-}
-
-.link-list a:hover {
-    text-decoration: underline;
-}
-
 .field {
     display: grid;
     gap: 6px;
@@ -1052,11 +1032,6 @@ button {
     gap: 12px;
 }
 
-.current-image {
-    width: 120px;
-    border-radius: 8px;
-}
-
 .confirm-box {
     max-width: 560px;
     padding: 32px;
@@ -1185,7 +1160,6 @@ button {
 .btn,
 .see-all,
 .cast-member,
-.link-list a,
 .movie-card-title,
 .actor-card-name {
     transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
@@ -1302,5 +1276,250 @@ button {
     ::view-transition-old(*),
     ::view-transition-new(*) {
         animation: none !important;
+    }
+}
+
+.category-filter {
+    position: relative;
+    flex: 0 1 220px;
+}
+
+.category-summary {
+    position: relative;
+    z-index: 16;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.category-summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin-left: auto;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+.category-toggle:checked ~ .category-summary::after {
+    transform: translateY(2px) rotate(-135deg);
+}
+
+.category-toggle:checked ~ .category-summary,
+.category-toggle:focus-visible ~ .category-summary {
+    border-color: var(--crimson);
+    box-shadow: 0 0 0 3px rgba(179, 18, 62, 0.15);
+}
+
+.category-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+}
+
+.category-toggle:checked ~ .category-backdrop {
+    display: block;
+}
+
+.filter-bar:has(.category-toggle:checked) .btn {
+    position: relative;
+    z-index: 16;
+}
+
+.category-selected {
+    display: inline-grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--crimson);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.category-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 20;
+    display: none;
+    grid-template-columns: repeat(2, minmax(160px, 1fr));
+    gap: 4px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: 0 14px 28px rgba(22, 24, 29, 0.16);
+    animation: menu-in 0.2s ease;
+}
+
+.category-toggle:checked ~ .category-menu {
+    display: grid;
+}
+
+.category-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.category-option:hover {
+    background: var(--paper);
+}
+
+.category-option input {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--crimson);
+}
+
+.category-option:has(input:checked) {
+    background: rgba(179, 18, 62, 0.08);
+    color: var(--crimson-dark);
+    font-weight: 600;
+}
+
+.category-count {
+    margin-left: auto;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@keyframes menu-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 700px) {
+    .category-filter {
+        flex: 1 1 100%;
+    }
+
+    .category-summary {
+        height: auto;
+    }
+
+    .category-menu {
+        position: relative;
+        top: 0;
+        margin-top: 8px;
+        grid-template-columns: 1fr;
+    }
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 40px;
+}
+
+.page-count {
+    padding: 0 8px;
+    color: var(--ink-soft);
+    font-weight: 600;
+}
+
+.messages {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.message {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 16px;
+    border-left: 4px solid var(--ink-soft);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: 0 4px 12px rgba(22, 24, 29, 0.08);
+    animation: message-in 0.3s ease;
+}
+
+.message p {
+    margin: 0;
+    font-weight: 500;
+}
+
+.message.success {
+    border-left-color: var(--success);
+    background: #eef7ef;
+}
+
+.message.error {
+    border-left-color: var(--danger);
+    background: #fdeeee;
+}
+
+.message-close {
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--ink-soft);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.message-close:hover {
+    color: var(--ink);
+}
+
+.message:has(input:checked) {
+    display: none;
+}
+
+.message:has(input:focus-visible) .message-close {
+    border-radius: 4px;
+    outline: 2px solid var(--crimson);
+    outline-offset: 2px;
+}
+
+@keyframes message-in {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }

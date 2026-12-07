@@ -12,12 +12,26 @@
 <form method="get" class="filter-bar">
     <input type="search" name="q" value="{{ query }}" placeholder="Search movies by title">
 
-    <select name="category" aria-label="Category">
-        <option value="">All categories</option>
-        {% for value, label in categories %}
-            <option value="{{ value }}" {% if category == value %}selected{% endif %}>{{ label }}</option>
-        {% endfor %}
-    </select>
+    <div class="category-filter">
+        <input type="checkbox" id="category-toggle" class="category-toggle visually-hidden">
+        <label for="category-toggle" class="category-summary">
+            {% if selected_categories %}
+                Categories <span class="category-selected">{{ selected_categories|length }}</span>
+            {% else %}
+                All categories
+            {% endif %}
+        </label>
+        <label for="category-toggle" class="category-backdrop" aria-hidden="true"></label>
+        <div class="category-menu">
+            {% for value, label, total in categories %}
+                <label class="category-option">
+                    <input type="checkbox" name="category" value="{{ value }}" {% if value in selected_categories %}checked{% endif %}>
+                    {{ label }}
+                    <span class="category-count">{{ total }}</span>
+                </label>
+            {% endfor %}
+        </div>
+    </div>
 
     <select name="age_rating" aria-label="Age rating">
         <option value="">All age ratings</option>
@@ -31,11 +45,11 @@
 </form>
 
 <div class="movies-grid">
-    {% for movie in movies %}
+    {% for movie in page_obj %}
         {% include 'movies/movie_card.html' %}
     {% empty %}
         <p class="empty">
-            {% if query or category or age_rating %}
+            {% if query or selected_categories or age_rating %}
                 No movies match your search. Try other filters or press Reset.
             {% else %}
                 No movies yet. Add the first one.
@@ -43,5 +57,7 @@
         </p>
     {% endfor %}
 </div>
+
+{% include 'main/pagination.html' %}
 
 {% endblock %}
