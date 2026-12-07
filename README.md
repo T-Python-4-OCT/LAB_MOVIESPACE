@@ -126,6 +126,13 @@ python seed_data.py
 Adds 12 actors, 10 movies and 6 reviews. Put your own images in `seed_images/actors/` and
 `seed_images/movies/` (file names like `tom_hardy.jpg`, `the_dark_knight.jpg`); missing images get a generated placeholder.
 
+### Run the tests
+```bash
+python manage.py test
+```
+24 automated tests cover search and filters, movie and actor create / edit / delete, reviews, the gallery,
+cascade deletes, and the home page rankings.
+
 ---
 
 ## 📸 Screenshots

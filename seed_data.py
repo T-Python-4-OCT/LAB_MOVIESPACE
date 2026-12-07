@@ -22,11 +22,11 @@ import django
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'moviespace.settings')
 django.setup()
 
-from django.core.files.base import ContentFile
-from PIL import Image, ImageDraw, ImageFont
+from django.core.files.base import ContentFile  # noqa: E402 (needs django.setup() first)
+from PIL import Image, ImageDraw, ImageFont  # noqa: E402 (needs django.setup() first)
 
-from actors.models import Actor
-from movies.models import Movie, MovieImage, Review
+from actors.models import Actor  # noqa: E402 (needs django.setup() first)
+from movies.models import Movie, MovieImage, Review  # noqa: E402 (needs django.setup() first)
 
 
 # ---------- Sample data ----------
