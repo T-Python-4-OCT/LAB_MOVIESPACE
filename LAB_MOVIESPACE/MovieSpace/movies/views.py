@@ -8,14 +8,18 @@ from .forms import MovieForm, ReviewForm
 
 from django.db.models import Q
 
+from django.core.paginator import Paginator
+
+from django.contrib import messages
+
 
 # All Movies
 def all_movies(request):
 
-    movies = Movie.objects.all().order_by('-release_year')
+    movies = Movie.objects.all().order_by('-release_year', '-id')
 
     search = request.GET.get('search', '').strip()
-    category = request.GET.get('category', '')
+    category = request.GET.getlist('category')
     age_rating = request.GET.get('age_rating', '')
 
     if search:
@@ -25,13 +29,26 @@ def all_movies(request):
         ).distinct()
 
     if category:
-        movies = movies.filter(category=category)
+        movies = movies.filter(category__in=category)
 
     if age_rating:
         movies = movies.filter(age_rating=age_rating)
 
+    # Pagination
+    paginator = Paginator(movies, 3)
+
+    page_number = request.GET.get('page')
+
+    page_obj = paginator.get_page(page_number)
+
+    # Keep Search and Filters During Pagination
+    query_params = request.GET.copy()
+    query_params.pop('page', None)
+
     context = {
-        'movies': movies,
+        'movies': page_obj,
+        'page_obj': page_obj,
+        'query_params': query_params.urlencode(),
         'search': search,
         'category': category,
         'age_rating': age_rating,
@@ -58,12 +75,20 @@ def add_movie(request):
 
         if form.is_valid():
 
-            form.save()
+            movie = form.save()
+
+            messages.success(
+                request,
+                f'{movie.title} was added successfully!'
+            )
 
             return redirect('all_movies')
 
         else:
+
             error = "Please check the movie information."
+
+            messages.error(request, error)
 
     else:
 
@@ -93,7 +118,8 @@ def movie_detail(request, movie_id):
         'movie': movie,
         'reviews': reviews,
         'gallery': gallery,
-        'cast': cast
+        'cast': cast,
+        'review_form': ReviewForm()
     })
 
 
@@ -114,10 +140,20 @@ def add_review(request, movie_id):
 
             review.save()
 
+            messages.success(
+                request,
+                'Your rating was submitted successfully!'
+            )
+
             return redirect(
                 'movie_detail',
                 movie_id=movie.id
             )
+
+        messages.error(
+            request,
+            'Please check your review information.'
+        )
 
         return render(request, 'movies/movie_detail.html', {
             'movie': movie,
@@ -181,9 +217,21 @@ def update_movie(request, movie_id):
                 # Delete Database Record
                 gallery_image.delete()
 
+            messages.success(
+                request,
+                f'{movie.title} was updated successfully!'
+            )
+
             return redirect(
                 'movie_detail',
                 movie_id=movie.id
+            )
+
+        else:
+
+            messages.error(
+                request,
+                'Please check the movie information.'
             )
 
     else:
@@ -223,6 +271,8 @@ def delete_movie(request, movie_id):
 
     if request.method == 'POST':
 
+        movie_title = movie.title
+
         # Delete Gallery Image Files
         for gallery_image in movie.gallery.all():
 
@@ -235,6 +285,11 @@ def delete_movie(request, movie_id):
 
         # Delete Movie and Related Database Records
         movie.delete()
+
+        messages.success(
+            request,
+            f'{movie_title} was deleted successfully!'
+        )
 
         return redirect('all_movies')
 
@@ -252,11 +307,25 @@ def add_gallery_image(request, movie_id):
 
         images = request.FILES.getlist('images')
 
-        for image in images:
+        if images:
 
-            MovieImage.objects.create(
-                movie=movie,
-                image=image
+            for image in images:
+
+                MovieImage.objects.create(
+                    movie=movie,
+                    image=image
+                )
+
+            messages.success(
+                request,
+                'Gallery images were added successfully!'
+            )
+
+        else:
+
+            messages.warning(
+                request,
+                'Please select at least one image.'
             )
 
     return redirect(
@@ -283,6 +352,11 @@ def delete_gallery_image(request, image_id):
 
         # Delete Database Record
         gallery_image.delete()
+
+        messages.success(
+            request,
+            'Gallery image was deleted successfully!'
+        )
 
     return redirect(
         'movie_detail',

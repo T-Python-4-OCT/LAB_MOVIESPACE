@@ -1,4 +1,5 @@
 from django.db import models
+from django.db.models import Avg
 
 
 class Movie(models.Model):
@@ -41,6 +42,13 @@ class Movie(models.Model):
     featured_image = models.ImageField(
         upload_to='movies/'
     )
+
+    # Average Rating
+    @property
+    def rating_average(self):
+        return self.reviews.aggregate(
+            average=Avg('score')
+        )['average']
 
     def __str__(self):
         return self.title

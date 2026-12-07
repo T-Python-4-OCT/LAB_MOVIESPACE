@@ -6,6 +6,8 @@
 
 <div class="container py-5">
 
+    <!-- Heading -->
+
     <div class="actors-heading">
 
         <div>
@@ -47,8 +49,10 @@
     </form>
 
 
+    <!-- Actors Count -->
+
     <h4 class="movies-count">
-        Actors ({{ actors|length }})
+        Actors ({{ page_obj.paginator.count }})
     </h4>
 
 
@@ -58,7 +62,7 @@
 
         {% for actor in actors %}
 
-            <div class="col-12 col-sm-6 col-lg-3">
+            <div class="col-12 col-sm-6 col-lg-4">
 
                 <div class="actor-card">
 
@@ -105,6 +109,101 @@
         {% endfor %}
 
     </div>
+
+
+    <!-- Pagination -->
+
+    {% if page_obj.paginator.num_pages > 1 %}
+
+        <nav class="mt-5" aria-label="Actors pagination">
+
+            <ul class="pagination justify-content-center">
+
+                {% if page_obj.has_previous %}
+
+                    <!-- First Page -->
+
+                    <li class="page-item">
+
+                        <a class="page-link"
+                           href="?{% if query_params %}{{ query_params }}&amp;{% endif %}page=1">
+
+                            <i class="bi bi-chevron-double-left"></i>
+                            First
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- Previous Page -->
+
+                    <li class="page-item">
+
+                        <a class="page-link"
+                           href="?{% if query_params %}{{ query_params }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">
+
+                            <i class="bi bi-chevron-left"></i>
+                            Previous
+
+                        </a>
+
+                    </li>
+
+                {% endif %}
+
+
+                <!-- Current Page -->
+
+                <li class="page-item active">
+
+                    <span class="page-link">
+
+                        {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+
+                    </span>
+
+                </li>
+
+
+                {% if page_obj.has_next %}
+
+                    <!-- Next Page -->
+
+                    <li class="page-item">
+
+                        <a class="page-link"
+                           href="?{% if query_params %}{{ query_params }}&amp;{% endif %}page={{ page_obj.next_page_number }}">
+
+                            Next
+                            <i class="bi bi-chevron-right"></i>
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- Last Page -->
+
+                    <li class="page-item">
+
+                        <a class="page-link"
+                           href="?{% if query_params %}{{ query_params }}&amp;{% endif %}page={{ page_obj.paginator.num_pages }}">
+
+                            Last
+                            <i class="bi bi-chevron-double-right"></i>
+
+                        </a>
+
+                    </li>
+
+                {% endif %}
+
+            </ul>
+
+        </nav>
+
+    {% endif %}
 
 </div>
 

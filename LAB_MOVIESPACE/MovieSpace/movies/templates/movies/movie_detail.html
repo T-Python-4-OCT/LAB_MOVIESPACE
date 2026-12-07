@@ -6,9 +6,7 @@
 
 <div class="container py-5">
 
-    <!-- ===================================== -->
-    <!-- Back Button                           -->
-    <!-- ===================================== -->
+    <!-- Back Button -->
 
     <a href="{% url 'all_movies' %}"
        class="btn btn-outline-light mb-4">
@@ -19,9 +17,7 @@
     </a>
 
 
-    <!-- ===================================== -->
-    <!-- MAIN MOVIE CARD                       -->
-    <!-- ===================================== -->
+    <!-- MAIN MOVIE CARD -->
 
     <section class="movie-detail-card">
 
@@ -39,9 +35,7 @@
         </div>
 
 
-        <!-- ===================================== -->
-        <!-- Movie Information                     -->
-        <!-- ===================================== -->
+        <!-- Movie Information -->
 
         <div class="movie-detail-info">
 
@@ -71,6 +65,43 @@
             </div>
 
 
+            <!-- Average Rating -->
+
+            <div class="mt-3 mb-3">
+
+                {% with rating=movie.rating_average %}
+
+                    {% if rating %}
+
+                        <span class="text-warning fw-bold">
+
+                            <i class="bi bi-star-fill"></i>
+
+                            {{ rating|floatformat:1 }} / 5
+
+                        </span>
+
+                        <span class="text-secondary ms-2">
+                            Average Rating
+                        </span>
+
+                    {% else %}
+
+                        <span class="text-secondary">
+
+                            <i class="bi bi-star"></i>
+
+                            Not rated yet
+
+                        </span>
+
+                    {% endif %}
+
+                {% endwith %}
+
+            </div>
+
+
             <!-- Description -->
 
             <h3>About the Movie</h3>
@@ -80,9 +111,7 @@
             </p>
 
 
-            <!-- ===================================== -->
-            <!-- Cast                                  -->
-            <!-- ===================================== -->
+            <!-- Cast -->
 
             <h3 class="mt-4">Cast</h3>
 
@@ -115,9 +144,7 @@
             </div>
 
 
-            <!-- ===================================== -->
-            <!-- Movie Actions                         -->
-            <!-- ===================================== -->
+            <!-- Movie Actions -->
 
             <div class="movie-actions">
 
@@ -143,19 +170,14 @@
         </div>
 
 
-        <!-- ===================================== -->
-        <!-- MOVIE GALLERY USING INCLUDE           -->
-        <!-- ===================================== -->
+        <!-- Movie Gallery Using Include -->
 
         {% include 'movies/partials/movie_gallery.html' %}
 
     </section>
 
 
-
-    <!-- ===================================== -->
-    <!-- REVIEWS                               -->
-    <!-- ===================================== -->
+    <!-- REVIEWS -->
 
     <section class="reviews-section">
 
@@ -174,9 +196,7 @@
         </div>
 
 
-        <!-- ===================================== -->
-        <!-- Display Reviews                       -->
-        <!-- ===================================== -->
+        <!-- Display Reviews -->
 
         <div class="reviews-list">
 
@@ -212,8 +232,11 @@
                     {% else %}
 
                         <p class="text-secondary">
+
                             <i class="bi bi-star-fill"></i>
+
                             Rating only
+
                         </p>
 
                     {% endif %}
@@ -231,9 +254,7 @@
         </div>
 
 
-        <!-- ===================================== -->
-        <!-- Add Review                            -->
-        <!-- ===================================== -->
+        <!-- Add Review -->
 
         <div class="add-review-form">
 
@@ -244,9 +265,7 @@
             </p>
 
 
-            <!-- ===================================== -->
-            <!-- Django Review Form                   -->
-            <!-- ===================================== -->
+            <!-- Django Review Form -->
 
             <form method="POST"
                   action="{% url 'add_review' movie.id %}"
@@ -255,9 +274,7 @@
                 {% csrf_token %}
 
 
-                <!-- ===================================== -->
-                <!-- Form Validation Errors                -->
-                <!-- ===================================== -->
+                <!-- Form Validation Errors -->
 
                 {% if review_form.errors %}
 
@@ -293,9 +310,7 @@
                 {% endif %}
 
 
-                <!-- ===================================== -->
-                <!-- Star Rating                          -->
-                <!-- ===================================== -->
+                <!-- Star Rating -->
 
                 <fieldset class="review-rating-field">
 
@@ -372,9 +387,7 @@
                 </fieldset>
 
 
-                <!-- ===================================== -->
-                <!-- Optional Review                      -->
-                <!-- ===================================== -->
+                <!-- Optional Review -->
 
                 <div class="mt-3">
 
@@ -397,9 +410,7 @@
                 </div>
 
 
-                <!-- ===================================== -->
-                <!-- Submit Rating                        -->
-                <!-- ===================================== -->
+                <!-- Submit Rating -->
 
                 <button type="submit"
                         class="btn btn-yellow mt-4">
