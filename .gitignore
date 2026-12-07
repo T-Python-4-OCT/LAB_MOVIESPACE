@@ -228,3 +228,5 @@ __pycache__/
 db.sqlite3
 media/
 .idea/
+seed_images/
+sample_gallery/

@@ -1,6 +1,6 @@
 import datetime
 from django import forms
-from .models import Movie, Review, MovieImage, MovieImage
+from .models import Movie, Review, MovieImage
 
 
 class MovieForm(forms.ModelForm):
@@ -27,15 +27,6 @@ class ReviewForm(forms.ModelForm):
         labels = {
             'score': 'Score (1-5)',
             'text': 'Your review',
-        }
-
-
-class MovieImageForm(forms.ModelForm):
-    class Meta:
-        model = MovieImage
-        fields = ['image']
-        labels = {
-            'image': 'Add a gallery image',
         }
 
 
