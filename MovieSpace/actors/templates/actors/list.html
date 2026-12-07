@@ -5,37 +5,54 @@
 <div class="wrap page">
 
     <div class="breadcrumb">
-        <a href="{% url 'main:home' %}">Home</a> / Actors
+
+        <a href="{% url 'main:home' %}">
+            Home
+        </a>
+
+        / Actors
+
     </div>
 
     <div class="section-head">
 
         <h1>All actors</h1>
 
-        <a class="button" href="{% url 'actors:add' %}">
+        <a class="button"
+           href="{% url 'actors:add' %}">
             + Add Actor
         </a>
 
     </div>
 
-    <form class="filters panel">
+    <form class="filters panel" method="get">
 
         <label>
+
             Actor name
-            <input name="q" value="{{ q }}" placeholder="Search by name">
+
+            <input name="q"
+                   value="{{ q }}"
+                   placeholder="Search by name">
+
         </label>
 
         <button class="button">
             Search
         </button>
 
-        <a class="button subtle" href="{% url 'actors:list' %}">
+        <a class="button subtle"
+           href="{% url 'actors:list' %}">
             Reset
         </a>
 
     </form>
 
-    <div class="actor-grid">
+    <p class="meta">
+        {{ page_obj.paginator.count }} actors found
+    </p>
+
+    <div class="actor-grid paginated-actors">
 
         {% for actor in actors %}
 
@@ -48,6 +65,8 @@
         {% endfor %}
 
     </div>
+
+    {% include 'pagination.html' %}
 
 </div>
 

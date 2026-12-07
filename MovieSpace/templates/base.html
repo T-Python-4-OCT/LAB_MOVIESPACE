@@ -3,6 +3,7 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
 
     <title>
@@ -12,10 +13,11 @@
     </title>
 
     <link rel="stylesheet"
-          href="{% static 'css/style.css' %}?v=11">
+          href="{% static 'css/style.css' %}?v=13">
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
           rel="stylesheet">
+
 </head>
 
 <body>
@@ -63,6 +65,63 @@
 
     </header>
 
+    {% if messages %}
+
+        <div class="toast-container" aria-live="polite">
+
+            {% for message in messages %}
+
+                <div class="toast-alert {{ message.tags }}"
+                     role="status">
+
+                    <div class="toast-icon">
+
+                        {% if message.tags == 'success' %}
+                            ✓
+                        {% elif message.tags == 'error' %}
+                            !
+                        {% else %}
+                            i
+                        {% endif %}
+
+                    </div>
+
+                    <div class="toast-content">
+
+                        <strong>
+
+                            {% if message.tags == 'success' %}
+                                Success
+                            {% elif message.tags == 'error' %}
+                                Error
+                            {% elif message.tags == 'warning' %}
+                                Warning
+                            {% else %}
+                                Notification
+                            {% endif %}
+
+                        </strong>
+
+                        <p>{{ message }}</p>
+
+                    </div>
+
+                    <button type="button"
+                            class="toast-close"
+                            aria-label="Close notification">
+
+                        &times;
+
+                    </button>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
     <main>
 
         {% block content %}
@@ -97,6 +156,30 @@
         </div>
 
     </footer>
+
+    <script>
+
+        document.querySelectorAll('.toast-alert').forEach(function (toast) {
+
+            const closeButton = toast.querySelector('.toast-close');
+
+            function closeToast() {
+
+                toast.classList.add('toast-hide');
+
+                setTimeout(function () {
+                    toast.remove();
+                }, 300);
+
+            }
+
+            closeButton.addEventListener('click', closeToast);
+
+            setTimeout(closeToast, 5000);
+
+        });
+
+    </script>
 
 </body>
 
