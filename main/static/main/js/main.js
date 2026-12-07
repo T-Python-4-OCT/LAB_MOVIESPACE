@@ -1,17 +1,15 @@
 /* =========================================================
    MovieSpace — interactive touches (plain JavaScript, no libraries)
    ---------------------------------------------------------
-   1. Navbar: active link, sliding pill, scroll shadow, mobile menu
+   1. Navbar: active link, sliding brass plate, scroll shadow, mobile menu
    2. Toast messages: auto-hide
-   3. Scroll reveal animation
-   4. Cards: 3D tilt + mouse light
-   5. Custom dropdowns (replace <select>)
-   6. Star rating (replaces the score dropdown)
-   7. Search box: clear button + "/" shortcut
-   8. Image upload preview
-   9. Gallery lightbox
-  10. Home carousel
-  11. Smooth image loading
+   3. Custom dropdowns (replace <select>)
+   4. Star rating (replaces the score dropdown)
+   5. Search box: clear button + "/" shortcut
+   6. Image upload preview
+   7. Gallery lightbox
+   8. Home marquee carousel
+   9. Smooth image loading
    ========================================================= */
 
 document.documentElement.classList.add('js');
@@ -19,8 +17,6 @@ document.documentElement.classList.add('js');
 document.addEventListener('DOMContentLoaded', function () {
     setupNavbar();
     setupToasts();
-    setupScrollReveal();
-    setupCardEffects();
     setupDropdowns();
     setupStarRating();
     setupSearchBox();
@@ -50,7 +46,7 @@ function setupNavbar() {
         }
     });
 
-    // Yellow pill follows the hovered link and returns to the active one
+    // Brass plate follows the hovered link and returns to the active one
     function moveIndicator(link) {
         links.forEach(function (a) { a.classList.toggle('lit', a === link); });
         if (!link) {
@@ -94,50 +90,7 @@ function setupToasts() {
 }
 
 
-/* ----- 3. Scroll reveal ----- */
-function setupScrollReveal() {
-    const items = document.querySelectorAll('.card, .review, .gallery-item, .section-header, .detail');
-
-    const observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
-
-    items.forEach(function (item, index) {
-        item.classList.add('reveal');
-        item.style.transitionDelay = (index % 6) * 60 + 'ms';
-        observer.observe(item);
-    });
-}
-
-
-/* ----- 4. Cards: 3D tilt + light that follows the mouse ----- */
-function setupCardEffects() {
-    if (!window.matchMedia('(hover: hover)').matches) return;
-
-    document.querySelectorAll('.card').forEach(function (card) {
-        card.addEventListener('mousemove', function (e) {
-            const box = card.getBoundingClientRect();
-            const x = (e.clientX - box.left) / box.width;
-            const y = (e.clientY - box.top) / box.height;
-            card.style.setProperty('--mx', (x * 100) + '%');
-            card.style.setProperty('--my', (y * 100) + '%');
-            card.style.setProperty('--ry', ((x - 0.5) * 10) + 'deg');
-            card.style.setProperty('--rx', ((0.5 - y) * 10) + 'deg');
-        });
-        card.addEventListener('mouseleave', function () {
-            card.style.setProperty('--rx', '0deg');
-            card.style.setProperty('--ry', '0deg');
-        });
-    });
-}
-
-
-/* ----- 5. Custom dropdowns -----
+/* ----- 3. Custom dropdowns -----
    The real <select> stays hidden inside the form,
    so Django still receives exactly the same data. */
 function setupDropdowns() {
@@ -245,7 +198,7 @@ function setupDropdowns() {
 }
 
 
-/* ----- 6. Star rating ----- */
+/* ----- 4. Star rating ----- */
 function setupStarRating() {
     const scoreSelect = document.querySelector('select[name="score"]');
     if (!scoreSelect) return;
@@ -281,7 +234,7 @@ function setupStarRating() {
 }
 
 
-/* ----- 7. Search box ----- */
+/* ----- 5. Search box ----- */
 function setupSearchBox() {
     const field = document.querySelector('.search-field');
     if (!field) return;
@@ -312,7 +265,7 @@ function setupSearchBox() {
 }
 
 
-/* ----- 8. Image upload preview ----- */
+/* ----- 6. Image upload preview ----- */
 function setupUploadPreview() {
     document.querySelectorAll('input[type="file"]').forEach(function (input) {
         input.addEventListener('change', function () {
@@ -331,7 +284,7 @@ function setupUploadPreview() {
 }
 
 
-/* ----- 9. Gallery lightbox ----- */
+/* ----- 7. Gallery lightbox ----- */
 function setupLightbox() {
     const images = document.querySelectorAll('.gallery-item img');
     if (!images.length) return;
@@ -355,7 +308,7 @@ function setupLightbox() {
 }
 
 
-/* ----- 10. Home carousel ----- */
+/* ----- 8. Home marquee carousel ----- */
 function setupCarousel() {
     const carousel = document.querySelector('.hero-carousel');
     if (!carousel) return;
@@ -416,9 +369,9 @@ function setupCarousel() {
 }
 
 
-/* ----- 11. Smooth image loading ----- */
+/* ----- 9. Smooth image loading ----- */
 function setupImageLoading() {
-    const images = document.querySelectorAll('.card img, .detail-image, .gallery-item img, .cast-list img, .slide-poster');
+    const images = document.querySelectorAll('.ticket img, .headshot img, .detail-image, .gallery-item img, .cast-list img, .slide-poster');
 
     images.forEach(function (img) {
         if (img.complete && img.naturalWidth) return;   // already loaded (from cache)

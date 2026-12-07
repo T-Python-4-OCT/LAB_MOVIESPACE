@@ -24,9 +24,13 @@ Visitors can discover movies, explore their casts, write reviews, and manage mov
 | **Messages** | Success notifications after adding, editing or deleting (Django messages framework) |
 | **Clean storage** | Image files are removed from `media/` when an item is deleted or its image is replaced |
 
-### Interface
-Dark cinematic theme, animated navbar, custom dropdowns, 3D card hover effects, gallery lightbox,
-image upload preview, and a responsive layout for phones — built with plain CSS and JavaScript (no libraries).
+### Interface: "Picture Palace"
+The design is built around an old movie theater instead of a generic dark template:
+velvet-curtain background, brass details, a **bulb-lit marquee** on the home page that spells each
+top-rated title in changeable letter tiles, movies shown as **paper tickets** with a tear-off stub,
+and actors shown as **signed headshots** on a lobby wall. Forms are printed on ticket paper.
+Fonts (Big Shoulders Display and Instrument Sans, SIL Open Font License) are bundled in `main/static/main/fonts/`,
+so the site needs no external requests. Plain CSS and JavaScript, no libraries.
 
 ---
 

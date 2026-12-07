@@ -5,9 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}MovieSpace{% endblock %}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
 </head>
 <body>
@@ -15,7 +12,7 @@
     <header class="navbar">
         <div class="container nav-inner">
             <a href="{% url 'main:home' %}" class="logo">
-                <span class="logo-icon">▶</span>
+                <span class="logo-icon" aria-hidden="true"></span>
                 <span class="logo-text">Movie<span>Space</span></span>
             </a>
             <button class="nav-toggle" type="button" aria-label="Open menu">☰</button>
@@ -57,7 +54,7 @@
         <div class="container footer-grid">
             <div class="footer-brand">
                 <a href="{% url 'main:home' %}" class="logo">
-                    <span class="logo-icon">▶</span>
+                    <span class="logo-icon" aria-hidden="true"></span>
                     <span class="logo-text">Movie<span>Space</span></span>
                 </a>
                 <p>Discover movies, explore their casts, and share your reviews.</p>
@@ -85,7 +82,7 @@
         </div>
 
         <div class="container footer-bottom">
-            <p>© 2026 <strong>MovieSpace</strong> · Built with Django · Tuwaiq Academy Lab</p>
+            <p>© 2026 <strong>MovieSpace</strong>. Built with Django for the Tuwaiq Academy lab.</p>
         </div>
     </footer>
 

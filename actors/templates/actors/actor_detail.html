@@ -3,21 +3,21 @@
 {% block title %}{{ actor.name }} | MovieSpace{% endblock %}
 
 {% block content %}
-<section class="detail" style="--detail-bg: url('{{ actor.avatar.url }}')">
-    <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}" class="detail-image">
+<section class="detail detail-actor">
+    <div class="headshot headshot-large">
+        <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}" class="detail-image">
+        <span class="headshot-name">{{ actor.name }}</span>
+    </div>
 
     <div class="detail-info">
         <h1>{{ actor.name }}</h1>
+        <p class="facts"><span>{{ movies|length }} movie{{ movies|length|pluralize }} on MovieSpace</span></p>
 
-        <div class="badges">
-            <span>{{ movies|length }} movie{{ movies|length|pluralize }}</span>
-        </div>
-
-        <p>{{ actor.bio|linebreaks }}</p>
+        <div class="description">{{ actor.bio|linebreaks }}</div>
 
         <div class="actions">
-            <a href="{% url 'actors:actor_update' actor.id %}" class="btn btn-secondary">Edit</a>
-            <a href="{% url 'actors:actor_delete' actor.id %}" class="btn btn-danger">Delete</a>
+            <a href="{% url 'actors:actor_update' actor.id %}" class="btn btn-secondary">Edit actor</a>
+            <a href="{% url 'actors:actor_delete' actor.id %}" class="btn btn-danger">Delete actor</a>
         </div>
     </div>
 </section>
@@ -25,18 +25,11 @@
 <section class="section">
     <h2 class="section-title">Movies with {{ actor.name }}</h2>
 
-    <div class="grid">
+    <div class="ticket-grid">
         {% for movie in movies %}
-            <a href="{% url 'movies:movie_detail' movie.id %}" class="card">
-                <span class="card-badge">{{ movie.age_rating }}</span>
-                <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
-                <div class="card-body">
-                    <h3>{{ movie.title }}</h3>
-                    <p class="muted">{{ movie.release_year }} · {{ movie.category }}</p>
-                </div>
-            </a>
+            {% include 'movies/_ticket.html' %}
         {% empty %}
-            <p class="empty">This actor has no movies yet.</p>
+            <p class="empty">This actor has no movies yet. Add them to a movie's cast from Edit movie.</p>
         {% endfor %}
     </div>
 </section>

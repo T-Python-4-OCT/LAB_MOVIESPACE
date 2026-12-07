@@ -20,18 +20,12 @@
     </form>
 
     <p class="results-info">
-        <span class="dot"></span>
         <span><strong>{{ actors|length }}</strong> actor{{ actors|length|pluralize }} {% if query %}found{% else %}on MovieSpace{% endif %}</span>
     </p>
 
-    <div class="grid">
+    <div class="headshot-wall">
         {% for actor in actors %}
-            <a href="{% url 'actors:actor_detail' actor.id %}" class="card actor">
-                <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
-                <div class="card-body">
-                    <h3>{{ actor.name }}</h3>
-                </div>
-            </a>
+            {% include 'actors/_headshot.html' %}
         {% empty %}
             <p class="empty">
                 {% if query %}

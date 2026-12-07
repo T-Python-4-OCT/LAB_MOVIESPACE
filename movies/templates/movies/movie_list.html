@@ -36,20 +36,12 @@
     </form>
 
     <p class="results-info">
-        <span class="dot"></span>
         <span><strong>{{ movies|length }}</strong> movie{{ movies|length|pluralize }} {% if query or category or age_rating %}found{% else %}in the collection{% endif %}</span>
     </p>
 
-    <div class="grid">
+    <div class="ticket-grid">
         {% for movie in movies %}
-            <a href="{% url 'movies:movie_detail' movie.id %}" class="card">
-                <span class="card-badge">{{ movie.age_rating }}</span>
-                <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
-                <div class="card-body">
-                    <h3>{{ movie.title }}</h3>
-                    <p class="muted">{{ movie.release_year }} · {{ movie.category }} · {{ movie.age_rating }}</p>
-                </div>
-            </a>
+            {% include 'movies/_ticket.html' %}
         {% empty %}
             <p class="empty">
                 {% if query or category or age_rating %}

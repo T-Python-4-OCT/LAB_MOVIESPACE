@@ -3,28 +3,39 @@
 {% block title %}Home | MovieSpace{% endblock %}
 
 {% block content %}
+<header class="lobby">
+    <h1>Welcome to MovieSpace</h1>
+    <p>Discover movies, explore their casts, and share your reviews.</p>
+</header>
+
 {% if top_movies %}
 <section class="hero-carousel" aria-label="Top rated movies">
-    {% for movie in top_movies|slice:":5" %}
-        <article class="slide{% if forloop.first %} active{% endif %}" style="--slide-bg: url('{{ movie.featured_image.url }}')">
-            <div class="slide-content">
-                <span class="hero-eyebrow">Welcome to MovieSpace · #{{ forloop.counter }} Top Rated</span>
-                <h2 class="slide-title">{{ movie.title }}</h2>
-                <div class="badges">
-                    <span>{{ movie.release_year }}</span>
-                    <span>{{ movie.category }}</span>
-                    <span>{{ movie.age_rating }}</span>
-                    {% if movie.avg_score %}<span class="badge-rating">★ {{ movie.avg_score|floatformat:1 }}</span>{% endif %}
+    <div class="marquee-board">
+        {% for movie in top_movies|slice:":5" %}
+            <article class="slide{% if forloop.first %} active{% endif %}">
+                <div class="slide-content">
+                    <p class="marquee-kicker">Now showing: No. {{ forloop.counter }} top rated</p>
+                    <h2 class="marquee-title" aria-label="{{ movie.title }}">
+                        {% for word in movie.title.split %}
+                            <span class="word">{% for letter in word %}<span class="tile" style="--i: {{ forloop.counter }}">{{ letter }}</span>{% endfor %}</span>
+                        {% endfor %}
+                    </h2>
+                    <p class="marquee-info">
+                        {{ movie.release_year }} / {{ movie.category }} / Rated {{ movie.age_rating }}
+                        {% if movie.avg_score %}<span class="marquee-score">★ {{ movie.avg_score|floatformat:1 }}</span>{% endif %}
+                    </p>
+                    <p class="slide-description">{{ movie.description|truncatewords:28 }}</p>
+                    <div class="hero-actions">
+                        <a href="{% url 'movies:movie_detail' movie.id %}" class="btn btn-primary">View details</a>
+                        <a href="{% url 'movies:movie_list' %}" class="btn btn-secondary">Browse all movies</a>
+                    </div>
                 </div>
-                <p>{{ movie.description|truncatewords:28 }}</p>
-                <div class="hero-actions">
-                    <a href="{% url 'movies:movie_detail' movie.id %}" class="btn btn-primary">View Details</a>
-                    <a href="{% url 'movies:movie_list' %}" class="btn btn-secondary">Browse Movies</a>
+                <div class="poster-case">
+                    <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }} poster" class="slide-poster">
                 </div>
-            </div>
-            <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }} poster" class="slide-poster">
-        </article>
-    {% endfor %}
+            </article>
+        {% endfor %}
+    </div>
 
     <button type="button" class="carousel-arrow prev" aria-label="Previous movie">
         <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
@@ -41,64 +52,42 @@
     <div class="carousel-progress"><span></span></div>
 </section>
 {% else %}
-<section class="hero">
-    <span class="hero-eyebrow">Your movie universe</span>
-    <h1>Welcome to MovieSpace</h1>
-    <p>Discover movies, explore their casts, and share your reviews.</p>
-    <div class="hero-actions">
-        <a href="{% url 'movies:movie_create' %}" class="btn btn-primary">Add the first movie</a>
-    </div>
+<section class="empty-marquee">
+    <p>The marquee is dark. Add a movie to light it up.</p>
+    <a href="{% url 'movies:movie_create' %}" class="btn btn-primary">Add a movie</a>
 </section>
 {% endif %}
 
-<!-- Top Rated Movies -->
 <section class="section">
     <div class="section-header">
         <h2 class="section-title">Top Rated Movies</h2>
-        <a href="{% url 'movies:movie_list' %}" class="section-link">View all movies →</a>
+        <a href="{% url 'movies:movie_list' %}" class="section-link">View all movies</a>
     </div>
 
-    <div class="grid">
+    <div class="ticket-grid">
         {% for movie in top_movies %}
-            <a href="{% url 'movies:movie_detail' movie.id %}" class="card">
-                <span class="card-badge">{{ movie.age_rating }}</span>
-                {% if movie.avg_score %}<span class="card-rating">★ {{ movie.avg_score|floatformat:1 }}</span>{% endif %}
-                <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
-                <div class="card-body">
-                    <h3>{{ movie.title }}</h3>
-                    <p class="muted">{{ movie.release_year }} · {{ movie.category }}</p>
-                    {% if not movie.avg_score %}<p class="muted">No reviews yet</p>{% endif %}
-                </div>
-            </a>
+            {% include 'movies/_ticket.html' %}
         {% empty %}
             <p class="empty">No movies yet.</p>
         {% endfor %}
     </div>
 </section>
 
-<!-- Top Actors -->
 <section class="section">
     <div class="section-header">
         <h2 class="section-title">Top Actors</h2>
-        <a href="{% url 'actors:actor_list' %}" class="section-link">View all actors →</a>
+        <a href="{% url 'actors:actor_list' %}" class="section-link">View all actors</a>
     </div>
 
-    <div class="grid">
+    <div class="headshot-wall">
         {% for actor in top_actors %}
-            <a href="{% url 'actors:actor_detail' actor.id %}" class="card actor">
-                <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
-                <div class="card-body">
-                    <h3>{{ actor.name }}</h3>
-                    <p class="muted">{{ actor.movie_count }} movie{{ actor.movie_count|pluralize }}</p>
-                </div>
-            </a>
+            {% include 'actors/_headshot.html' %}
         {% empty %}
             <p class="empty">No actors yet.</p>
         {% endfor %}
     </div>
 </section>
 
-<!-- Latest Reviews -->
 <section class="section">
     <h2 class="section-title">Latest Reviews</h2>
 
@@ -107,13 +96,13 @@
             <article class="review">
                 <div class="review-header">
                     <div class="review-score">
-                        <span class="stars">{% for i in "12345" %}<span class="star{% if forloop.counter <= review.score %} on{% endif %}">★</span>{% endfor %}</span>
+                        <span class="stars" aria-label="{{ review.score }} out of 5">{% for i in "12345" %}<span class="star{% if forloop.counter <= review.score %} on{% endif %}">★</span>{% endfor %}</span>
                         <span class="score-pill">{{ review.score }}.0</span>
                     </div>
                     <span class="muted">{{ review.created_at|date:"M d, Y" }}</span>
                 </div>
                 <p>{{ review.text|linebreaksbr }}</p>
-                <p class="muted">on <a href="{% url 'movies:movie_detail' review.movie.id %}">{{ review.movie.title }}</a></p>
+                <p class="review-movie">On <a href="{% url 'movies:movie_detail' review.movie.id %}">{{ review.movie.title }}</a></p>
             </article>
         {% empty %}
             <p class="empty">No reviews yet.</p>

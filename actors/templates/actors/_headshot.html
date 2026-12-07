@@ -1,0 +1,8 @@
+{# An actor card styled as a signed 8x10 headshot. Expects: actor #}
+<a href="{% url 'actors:actor_detail' actor.id %}" class="headshot">
+    <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+    <span class="headshot-name">{{ actor.name }}</span>
+    {% if actor.movie_count is not None %}
+        <span class="headshot-count">{{ actor.movie_count }} movie{{ actor.movie_count|pluralize }}</span>
+    {% endif %}
+</a>
