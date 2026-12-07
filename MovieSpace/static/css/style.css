@@ -5647,3 +5647,419 @@ button {
         font-size: 12px;
     }
 }
+
+
+/* =====================================
+   MOVIESPACE - FLOATING SIDE NAVIGATION
+===================================== */
+
+.side-navigation {
+    position: fixed;
+    top: 50%;
+    left: 22px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    width: 58px;
+    padding: 13px 8px;
+    background: rgba(15, 18, 22, 0.94);
+    border: 1px solid rgba(197, 161, 90, 0.2);
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(15px);
+    transform: translateY(-50%);
+    transition: width 0.35s ease;
+}
+
+.side-navigation:hover {
+    width: 175px;
+    align-items: stretch;
+}
+
+/* Navigation Items */
+
+.side-nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    min-height: 43px;
+    padding: 0 9px;
+    overflow: hidden;
+    color: #a7adb5;
+    border-radius: 7px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+        color 0.3s ease,
+        background 0.3s ease;
+}
+
+.side-nav-item:hover {
+    color: var(--gold);
+    background: rgba(197, 161, 90, 0.1);
+}
+
+.side-nav-icon {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    width: 22px;
+    height: 22px;
+    color: var(--gold);
+    font-size: 21px;
+    transition: transform 0.3s ease;
+}
+
+.side-nav-item:hover .side-nav-icon {
+    transform: scale(1.12);
+}
+
+.side-nav-label {
+    overflow: hidden;
+    opacity: 0;
+    font-size: 11px;
+    font-weight: 600;
+    transition: opacity 0.25s ease;
+}
+
+.side-navigation:hover .side-nav-label {
+    opacity: 1;
+}
+
+/* Divider */
+
+.side-nav-divider {
+    width: 100%;
+    height: 1px;
+    margin: 5px 0;
+    background: rgba(197, 161, 90, 0.2);
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .side-navigation {
+        left: 12px;
+        width: 48px;
+        padding: 10px 6px;
+    }
+
+    .side-navigation:hover {
+        width: 155px;
+    }
+
+    .side-nav-item {
+        min-height: 40px;
+        gap: 10px;
+        padding: 0 6px;
+    }
+}
+
+@media (max-width: 600px) {
+    .side-navigation {
+        top: auto;
+        bottom: 15px;
+        left: 50%;
+        flex-direction: row;
+        justify-content: center;
+        width: auto;
+        max-width: calc(100% - 24px);
+        padding: 8px 10px;
+        border-radius: 12px;
+        transform: translateX(-50%);
+    }
+
+    .side-navigation:hover {
+        width: auto;
+    }
+
+    .side-nav-item {
+        justify-content: center;
+        width: 39px;
+        min-height: 39px;
+        padding: 0;
+    }
+
+    .side-nav-label {
+        display: none;
+    }
+
+    .side-nav-divider {
+        width: 1px;
+        height: 25px;
+        margin: 0 2px;
+    }
+}
+
+
+/* =====================================
+   MOVIESPACE - PREMIUM FOOTER
+===================================== */
+
+.site-footer {
+    position: relative;
+    margin-top: 80px;
+    padding: 55px max(6%, calc((100% - 1232px) / 2)) 0;
+    color: #a7adb5;
+    background: #0c0f13;
+    border-top: 1px solid rgba(197, 161, 90, 0.25);
+}
+
+/* Footer Main */
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 70px;
+    padding-bottom: 48px;
+}
+
+/* Brand */
+
+.footer-brand .logo {
+    display: inline-block;
+    margin-bottom: 17px;
+    color: #f5f5f5;
+    font-family: 'Outfit', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.footer-brand .logo span {
+    color: var(--gold);
+}
+
+.footer-brand .logo i {
+    color: var(--gold);
+    font-style: normal;
+}
+
+.footer-brand p {
+    max-width: 340px;
+    color: #858d97;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* Footer Links */
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.footer-links h3 {
+    margin-bottom: 8px;
+    color: #f2f2f2;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.footer-links a {
+    color: #9299a2;
+    font-size: 11px;
+    text-decoration: none;
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+    transform: translateX(4px);
+}
+
+/* Footer Bottom */
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    min-height: 65px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-bottom p {
+    color: #737b85;
+    font-size: 10px;
+}
+
+.footer-bottom span {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
+    .site-footer {
+        padding: 45px 5% 0;
+    }
+
+    .footer-main {
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-footer {
+        margin-top: 55px;
+        padding: 38px 22px 0;
+        padding-bottom: 75px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 20px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-brand p {
+        max-width: 100%;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 9px;
+        padding: 18px 0;
+    }
+
+    .footer-bottom p {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 350px) {
+    .footer-main {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+}
+
+
+/* =====================================
+   MOVIESPACE - SIDEBAR & FOOTER LAYOUT
+===================================== */
+
+/* Desktop Layout */
+
+@media (min-width: 901px) {
+
+    .main-content {
+        padding-left: 78px;
+    }
+
+    .site-footer {
+        margin-left: 78px;
+    }
+
+}
+
+/* Tablet Layout */
+
+@media (max-width: 900px) {
+
+    .main-content {
+        padding-left: 0;
+    }
+
+    .site-footer {
+        margin-left: 0;
+    }
+
+}
+
+/* Mobile Layout */
+
+@media (max-width: 600px) {
+
+    .main-content {
+        padding-bottom: 75px;
+    }
+
+    .site-footer {
+        margin-left: 0;
+        padding-bottom: 90px;
+    }
+
+    .side-navigation {
+        bottom: 15px;
+    }
+
+}
+
+/* Small Screens */
+
+@media (max-width: 380px) {
+
+    .side-navigation {
+        gap: 5px;
+        padding: 7px;
+    }
+
+    .side-nav-item {
+        width: 35px;
+        min-height: 35px;
+    }
+
+}
+
+
+/* =====================================
+   MOVIESPACE - ACTIVE SIDEBAR ITEM
+===================================== */
+
+.side-nav-item {
+    position: relative;
+}
+
+.side-nav-item.active {
+    color: var(--gold);
+    background: rgba(197, 161, 90, 0.13);
+}
+
+.side-nav-item.active .side-nav-icon {
+    color: var(--gold);
+}
+
+.side-nav-item.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    bottom: 9px;
+    width: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+}
+
+.side-nav-item.active .side-nav-label {
+    font-weight: 700;
+}
+
+.side-nav-item:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}

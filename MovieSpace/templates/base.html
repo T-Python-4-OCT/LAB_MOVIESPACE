@@ -10,16 +10,21 @@
     <title>{% block title %}MovieSpace{% endblock %}</title>
 
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 </head>
 
 <body>
 
+    <!-- Header -->
     <header class="site-header">
         <nav class="navbar">
-            <a href="{% url 'manage_movies' %}" class="logo">
+
+            <a href="{% url 'home' %}" class="logo">
                 MOVIE<span>SPACE</span><i>.</i>
             </a>
 
@@ -27,21 +32,119 @@
                 <a href="{% url 'manage_movies' %}">Movies</a>
                 <a href="{% url 'manage_actors' %}">Actors</a>
             </div>
+
         </nav>
     </header>
 
-    <main class="main-content">
-        {% block content %}
-        {% endblock %}
-    </main>
 
-    <footer class="site-footer">
-        <a href="{% url 'manage_movies' %}" class="logo">
-            MOVIE<span>SPACE</span><i>.</i>
+    <!-- Sidebar Navigation -->
+    <aside class="side-navigation">
+
+        <a href="{% url 'home' %}"
+           class="side-nav-item {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+            <span class="side-nav-icon">⌂</span>
+            <span class="side-nav-label">Home</span>
         </a>
 
-        <p>Every movie has a story. Discover yours.</p>
-        <small>© 2026 MovieSpace. All rights reserved.</small>
+        <a href="{% url 'all_movies' %}"
+           class="side-nav-item {% if request.resolver_match.url_name == 'all_movies' or request.resolver_match.url_name == 'movie_detail' %}active{% endif %}">
+            <span class="side-nav-icon">▣</span>
+            <span class="side-nav-label">Explore Movies</span>
+        </a>
+
+        <a href="{% url 'all_actors' %}"
+           class="side-nav-item {% if request.resolver_match.url_name == 'all_actors' or request.resolver_match.url_name == 'actor_detail' %}active{% endif %}">
+            <span class="side-nav-icon">♙</span>
+            <span class="side-nav-label">Explore Actors</span>
+        </a>
+
+        <div class="side-nav-divider"></div>
+
+        <a href="{% url 'manage_movies' %}"
+           class="side-nav-item {% if request.resolver_match.url_name == 'manage_movies' or request.resolver_match.url_name == 'add_movie' or request.resolver_match.url_name == 'edit_movie' or request.resolver_match.url_name == 'delete_movie' %}active{% endif %}">
+            <span class="side-nav-icon">▤</span>
+            <span class="side-nav-label">Manage Movies</span>
+        </a>
+
+        <a href="{% url 'manage_actors' %}"
+           class="side-nav-item {% if request.resolver_match.url_name == 'manage_actors' or request.resolver_match.url_name == 'add_actor' or request.resolver_match.url_name == 'edit_actor' or request.resolver_match.url_name == 'delete_actor' %}active{% endif %}">
+            <span class="side-nav-icon">♧</span>
+            <span class="side-nav-label">Manage Actors</span>
+        </a>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="footer-main">
+
+            <!-- Brand -->
+            <div class="footer-brand">
+
+                <a href="{% url 'home' %}" class="logo">
+                    MOVIE<span>SPACE</span><i>.</i>
+                </a>
+
+                <p>
+                    Your destination for discovering movies,
+                    exploring actors, and experiencing cinema
+                    through every story.
+                </p>
+
+            </div>
+
+
+            <!-- Explore Links -->
+            <div class="footer-links">
+
+                <h3>Explore</h3>
+
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'all_movies' %}">Discover Movies</a>
+                <a href="{% url 'all_actors' %}">Discover Actors</a>
+
+            </div>
+
+
+            <!-- Management Links -->
+            <div class="footer-links">
+
+                <h3>Management</h3>
+
+                <a href="{% url 'manage_movies' %}">Manage Movies</a>
+                <a href="{% url 'add_movie' %}">Add New Movie</a>
+                <a href="{% url 'manage_actors' %}">Manage Actors</a>
+                <a href="{% url 'add_actor' %}">Add New Actor</a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 MovieSpace. All rights reserved.
+            </p>
+
+            <span>
+                EVERY MOVIE HAS A STORY.
+            </span>
+
+        </div>
+
     </footer>
 
 </body>
