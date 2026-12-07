@@ -1,13 +1,13 @@
+
 from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator
-from django.db.models import Count
+from django.db.models import Count, Avg
 from django.views.decorators.http import require_POST
 
 from .models import Movie, Review, MovieImage
 from .forms import MovieForm, ReviewForm
 from actors.models import Actor
 
-# Create your views here.
 
 def manage_movies(request):
     search_query = request.GET.get('search', '').strip()
@@ -88,7 +88,9 @@ def delete_movie(request, movie_id):
 
 
 def home(request):
-    recent_movies = Movie.objects.order_by('-id')[:8]
+    recent_movies = Movie.objects.annotate(
+        average_rating=Avg('reviews__score')
+    ).order_by('-id')[:8]
 
     top_actors = Actor.objects.annotate(
         movie_count=Count('movies')
@@ -107,7 +109,13 @@ def home(request):
 
 def movie_detail(request, movie_id):
     movie = get_object_or_404(
-        Movie.objects.prefetch_related('cast', 'reviews', 'gallery_images'),
+        Movie.objects.prefetch_related(
+            'cast',
+            'reviews',
+            'gallery_images'
+        ).annotate(
+            average_rating=Avg('reviews__score')
+        ),
         id=movie_id
     )
 
@@ -129,9 +137,10 @@ def movie_detail(request, movie_id):
     })
 
 
-
 def all_movies(request):
-    movies = Movie.objects.all().order_by('-release_year')
+    movies = Movie.objects.annotate(
+        average_rating=Avg('reviews__score')
+    ).order_by('-release_year')
 
     search_query = request.GET.get('search', '').strip()
     selected_categories = request.GET.getlist('category')
@@ -159,6 +168,7 @@ def all_movies(request):
         'categories': Movie.Category_Choices,
         'age_ratings': Movie.Age_Rating_Choices,
     })
+
 
 @require_POST
 def delete_movie_image(request, movie_id, image_id):

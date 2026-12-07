@@ -7,7 +7,6 @@
 
 <section class="management-section all-movies-section">
 
-    <!-- Page Heading -->
     <div class="management-header">
         <div>
             <span class="section-label">EXPLORE OUR COLLECTION</span>
@@ -16,12 +15,9 @@
         </div>
     </div>
 
-    <!-- Search and Filters -->
     <form method="GET" class="movie-filter-form" id="movieFilterForm">
 
-        <!-- Search -->
         <div class="filter-search">
-
             <input
                 type="text"
                 name="search"
@@ -29,13 +25,10 @@
                 value="{{ search_query }}"
                 autocomplete="off"
             >
-
         </div>
 
-        <!-- Filter Options -->
         <div class="filter-options">
 
-            <!-- Multiple Categories -->
             <div class="category-multi-select">
 
                 <label class="filter-label">
@@ -66,7 +59,6 @@
 
             </div>
 
-            <!-- Age Rating -->
             <select
                 name="age_rating"
                 onchange="this.form.submit()"
@@ -87,7 +79,6 @@
 
             </select>
 
-            <!-- Reset -->
             <a href="{% url 'all_movies' %}" class="btn-reset">
                 Reset Filters
             </a>
@@ -96,12 +87,10 @@
 
     </form>
 
-    <!-- Results Count -->
     <div class="management-count">
         <span>{{ page_obj.paginator.count }} Movies Found</span>
     </div>
 
-    <!-- Movies Grid -->
     <div class="movie-grid">
 
         {% for movie in movies %}
@@ -160,6 +149,22 @@
                         {{ movie.release_year }}
                     </p>
 
+                    <div class="movie-card-rating">
+
+                        <span class="rating-star">★</span>
+
+                        {% if movie.average_rating %}
+                            <span class="rating-value">
+                                {{ movie.average_rating|floatformat:1 }}
+                            </span>
+                        {% else %}
+                            <span class="rating-empty">
+                                No ratings yet
+                            </span>
+                        {% endif %}
+
+                    </div>
+
                 </div>
 
             </a>
@@ -193,12 +198,10 @@
 
     </div>
 
-    <!-- Pagination -->
     {% if page_obj.has_other_pages %}
 
         <div class="movie-pagination">
 
-            <!-- Previous -->
             {% if page_obj.has_previous %}
 
                 <a
@@ -216,7 +219,6 @@
 
             {% endif %}
 
-            <!-- Page Numbers -->
             <div class="pagination-numbers">
 
                 {% for page_number in page_obj.paginator.page_range %}
@@ -242,7 +244,6 @@
 
             </div>
 
-            <!-- Next -->
             {% if page_obj.has_next %}
 
                 <a
@@ -266,7 +267,6 @@
 
 </section>
 
-<!-- Automatic Search -->
 <script>
     document.addEventListener('DOMContentLoaded', function () {
 

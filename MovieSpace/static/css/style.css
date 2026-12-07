@@ -6219,3 +6219,72 @@ button {
         font-size: 12px;
     }
 }
+
+
+/* Movie Card Average Rating */
+
+.movie-card-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.movie-card-rating .rating-star {
+    color: #d6ad60;
+    font-size: 16px;
+}
+
+.movie-card-rating .rating-value {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.movie-card-rating .rating-empty {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+
+/* Movie Detail Average Rating */
+
+.movie-detail-average-rating {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 22px 0;
+}
+
+.average-rating-stars {
+    color: #d6ad60;
+    font-size: 35px;
+    line-height: 1;
+}
+
+.average-rating-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.average-rating-info strong {
+    color: var(--text-primary);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.average-rating-info strong span {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.average-rating-info small {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.average-rating-info .no-average-rating {
+    font-size: 17px;
+}
