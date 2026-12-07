@@ -1,9 +1,11 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.core.paginator import Paginator
+from django.db.models import Count
+from django.views.decorators.http import require_POST
+
 from .models import Movie, Review, MovieImage
 from .forms import MovieForm, ReviewForm
-from django.db.models import Count
 from actors.models import Actor
-from django.views.decorators.http import require_POST
 
 # Create your views here.
 
@@ -44,6 +46,7 @@ def add_movie(request):
         'form': form,
         'page_title': 'Add New Movie'
     })
+
 
 def edit_movie(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
@@ -101,6 +104,7 @@ def home(request):
         'latest_reviews': latest_reviews,
     })
 
+
 def movie_detail(request, movie_id):
     movie = get_object_or_404(
         Movie.objects.prefetch_related('cast', 'reviews', 'gallery_images'),
@@ -124,6 +128,7 @@ def movie_detail(request, movie_id):
         'review_form': review_form,
     })
 
+
 def all_movies(request):
     movies = Movie.objects.all().order_by('-release_year')
 
@@ -140,14 +145,20 @@ def all_movies(request):
     if selected_age_rating:
         movies = movies.filter(age_rating=selected_age_rating)
 
+    paginator = Paginator(movies, 6)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
     return render(request, 'movies/all_movies.html', {
-        'movies': movies,
+        'movies': page_obj,
+        'page_obj': page_obj,
         'search_query': search_query,
         'selected_category': selected_category,
         'selected_age_rating': selected_age_rating,
         'categories': Movie.Category_Choices,
         'age_ratings': Movie.Age_Rating_Choices,
     })
+
 
 @require_POST
 def delete_movie_image(request, movie_id, image_id):

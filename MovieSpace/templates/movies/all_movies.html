@@ -74,7 +74,9 @@
 
     <!-- Results Count -->
     <div class="management-count">
-        <span>{{ movies|length }} Movies Found</span>
+        <span>
+            {{ page_obj.paginator.count }} Movies Found
+        </span>
     </div>
 
     <!-- Movies Grid -->
@@ -136,32 +138,90 @@
 
         {% empty %}
 
+            <div class="empty-state movie-empty-state">
 
-        <div class="empty-state movie-empty-state">
+                <div class="movie-empty-icon">
+                    <span>⌕</span>
+                </div>
 
-            <div class="movie-empty-icon">
-                <span>⌕</span>
+                <span class="section-label">NOTHING TO DISPLAY</span>
+
+                <h2>No Movies <span>Found.</span></h2>
+
+                <p>
+                    We couldn't find any movies matching your search.
+                    Try adjusting your filters or exploring the full collection.
+                </p>
+
+                <a href="{% url 'all_movies' %}" class="btn-primary">
+                    Explore All Movies
+                </a>
+
             </div>
-        
-            <span class="section-label">NOTHING TO DISPLAY</span>
-        
-            <h2>No Movies <span>Found.</span></h2>
-        
-            <p>
-                We couldn't find any movies matching your search.
-                Try adjusting your filters or exploring the full collection.
-            </p>
-        
-            <a href="{% url 'all_movies' %}" class="btn-primary">
-                Explore All Movies
-            </a>
-        
-        </div>
-        
 
         {% endfor %}
 
     </div>
+
+    <!-- Pagination -->
+    {% if page_obj.has_other_pages %}
+
+        <div class="movie-pagination">
+
+            {% if page_obj.has_previous %}
+                <a
+                    href="?search={{ search_query|urlencode }}&category={{ selected_category|urlencode }}&age_rating={{ selected_age_rating|urlencode }}&page={{ page_obj.previous_page_number }}"
+                    class="pagination-arrow"
+                >
+                     Previous
+                </a>
+            {% else %}
+                <span class="pagination-arrow disabled">
+                Previous
+                </span>
+            {% endif %}
+
+            <div class="pagination-numbers">
+
+                {% for page_number in page_obj.paginator.page_range %}
+
+                    {% if page_obj.number == page_number %}
+
+                        <span class="pagination-number active">
+                            {{ page_number }}
+                        </span>
+
+                    {% else %}
+
+                        <a
+                            href="?search={{ search_query|urlencode }}&category={{ selected_category|urlencode }}&age_rating={{ selected_age_rating|urlencode }}&page={{ page_number }}"
+                            class="pagination-number"
+                        >
+                            {{ page_number }}
+                        </a>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+            {% if page_obj.has_next %}
+                <a
+                    href="?search={{ search_query|urlencode }}&category={{ selected_category|urlencode }}&age_rating={{ selected_age_rating|urlencode }}&page={{ page_obj.next_page_number }}"
+                    class="pagination-arrow"
+                >
+                    Next
+                </a>
+            {% else %}
+                <span class="pagination-arrow disabled">
+                    Next
+                </span>
+            {% endif %}
+
+        </div>
+
+    {% endif %}
 
 </section>
 
