@@ -17,55 +17,79 @@
     </div>
 
     <!-- Search and Filters -->
-    <form method="GET" class="movie-filter-form">
+    <form method="GET" class="movie-filter-form" id="movieFilterForm">
 
+        <!-- Search -->
         <div class="filter-search">
+
             <input
                 type="text"
                 name="search"
                 placeholder="Search movies by title..."
                 value="{{ search_query }}"
+                autocomplete="off"
             >
 
-            <button type="submit" class="btn-primary">
-                Search
-            </button>
         </div>
 
+        <!-- Filter Options -->
         <div class="filter-options">
 
-            <select name="category">
-                <option value="">All Categories</option>
+            <!-- Multiple Categories -->
+            <div class="category-multi-select">
 
-                {% for value, label in categories %}
-                    <option
-                        value="{{ value }}"
-                        {% if selected_category == value %}selected{% endif %}
-                    >
-                        {{ label }}
-                    </option>
-                {% endfor %}
-            </select>
+                <label class="filter-label">
+                    Movie Categories
+                </label>
 
-            <select name="age_rating">
+                <div class="category-checkboxes">
+
+                    {% for value, label in categories %}
+
+                        <label class="category-option">
+
+                            <input
+                                type="checkbox"
+                                name="category"
+                                value="{{ value }}"
+                                {% if value in selected_categories %}checked{% endif %}
+                                onchange="this.form.submit()"
+                            >
+
+                            <span>{{ label }}</span>
+
+                        </label>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            <!-- Age Rating -->
+            <select
+                name="age_rating"
+                onchange="this.form.submit()"
+            >
+
                 <option value="">All Age Ratings</option>
 
                 {% for value, label in age_ratings %}
+
                     <option
                         value="{{ value }}"
                         {% if selected_age_rating == value %}selected{% endif %}
                     >
                         {{ label }}
                     </option>
+
                 {% endfor %}
+
             </select>
 
-            <button type="submit" class="btn-filter">
-                Apply Filters
-            </button>
-
+            <!-- Reset -->
             <a href="{% url 'all_movies' %}" class="btn-reset">
-                Reset
+                Reset Filters
             </a>
 
         </div>
@@ -74,9 +98,7 @@
 
     <!-- Results Count -->
     <div class="management-count">
-        <span>
-            {{ page_obj.paginator.count }} Movies Found
-        </span>
+        <span>{{ page_obj.paginator.count }} Movies Found</span>
     </div>
 
     <!-- Movies Grid -->
@@ -92,14 +114,18 @@
                 <div class="movie-poster">
 
                     {% if movie.feature_image %}
+
                         <img
                             src="{{ movie.feature_image.url }}"
                             alt="{{ movie.title }}"
                         >
+
                     {% else %}
+
                         <div class="movie-poster-placeholder">
                             <span>No Poster Available</span>
                         </div>
+
                     {% endif %}
 
                     <span class="movie-rating">
@@ -125,6 +151,7 @@
                 </div>
 
                 <div class="movie-info">
+
                     <h3>{{ movie.title }}</h3>
 
                     <p>
@@ -132,6 +159,7 @@
                         <span>•</span>
                         {{ movie.release_year }}
                     </p>
+
                 </div>
 
             </a>
@@ -144,7 +172,9 @@
                     <span>⌕</span>
                 </div>
 
-                <span class="section-label">NOTHING TO DISPLAY</span>
+                <span class="section-label">
+                    NOTHING TO DISPLAY
+                </span>
 
                 <h2>No Movies <span>Found.</span></h2>
 
@@ -168,19 +198,25 @@
 
         <div class="movie-pagination">
 
+            <!-- Previous -->
             {% if page_obj.has_previous %}
+
                 <a
-                    href="?search={{ search_query|urlencode }}&category={{ selected_category|urlencode }}&age_rating={{ selected_age_rating|urlencode }}&page={{ page_obj.previous_page_number }}"
+                    href="?search={{ search_query|urlencode }}{% for category in selected_categories %}&category={{ category|urlencode }}{% endfor %}&age_rating={{ selected_age_rating|urlencode }}&page={{ page_obj.previous_page_number }}"
                     class="pagination-arrow"
                 >
-                     Previous
+                    &larr; Previous
                 </a>
+
             {% else %}
+
                 <span class="pagination-arrow disabled">
-                Previous
+                    &larr; Previous
                 </span>
+
             {% endif %}
 
+            <!-- Page Numbers -->
             <div class="pagination-numbers">
 
                 {% for page_number in page_obj.paginator.page_range %}
@@ -194,7 +230,7 @@
                     {% else %}
 
                         <a
-                            href="?search={{ search_query|urlencode }}&category={{ selected_category|urlencode }}&age_rating={{ selected_age_rating|urlencode }}&page={{ page_number }}"
+                            href="?search={{ search_query|urlencode }}{% for category in selected_categories %}&category={{ category|urlencode }}{% endfor %}&age_rating={{ selected_age_rating|urlencode }}&page={{ page_number }}"
                             class="pagination-number"
                         >
                             {{ page_number }}
@@ -206,17 +242,22 @@
 
             </div>
 
+            <!-- Next -->
             {% if page_obj.has_next %}
+
                 <a
-                    href="?search={{ search_query|urlencode }}&category={{ selected_category|urlencode }}&age_rating={{ selected_age_rating|urlencode }}&page={{ page_obj.next_page_number }}"
+                    href="?search={{ search_query|urlencode }}{% for category in selected_categories %}&category={{ category|urlencode }}{% endfor %}&age_rating={{ selected_age_rating|urlencode }}&page={{ page_obj.next_page_number }}"
                     class="pagination-arrow"
                 >
-                    Next
+                    Next &rarr;
                 </a>
+
             {% else %}
+
                 <span class="pagination-arrow disabled">
-                    Next
+                    Next &rarr;
                 </span>
+
             {% endif %}
 
         </div>
@@ -224,5 +265,27 @@
     {% endif %}
 
 </section>
+
+<!-- Automatic Search -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const filterForm = document.getElementById('movieFilterForm');
+        const searchInput = filterForm.querySelector('input[name="search"]');
+
+        let searchTimeout;
+
+        searchInput.addEventListener('input', function () {
+
+            clearTimeout(searchTimeout);
+
+            searchTimeout = setTimeout(function () {
+                filterForm.submit();
+            }, 500);
+
+        });
+
+    });
+</script>
 
 {% endblock %}

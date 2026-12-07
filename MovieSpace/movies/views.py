@@ -129,18 +129,19 @@ def movie_detail(request, movie_id):
     })
 
 
+
 def all_movies(request):
     movies = Movie.objects.all().order_by('-release_year')
 
-    search_query = request.GET.get('search', '')
-    selected_category = request.GET.get('category', '')
+    search_query = request.GET.get('search', '').strip()
+    selected_categories = request.GET.getlist('category')
     selected_age_rating = request.GET.get('age_rating', '')
 
     if search_query:
         movies = movies.filter(title__icontains=search_query)
 
-    if selected_category:
-        movies = movies.filter(category=selected_category)
+    if selected_categories:
+        movies = movies.filter(category__in=selected_categories)
 
     if selected_age_rating:
         movies = movies.filter(age_rating=selected_age_rating)
@@ -153,12 +154,11 @@ def all_movies(request):
         'movies': page_obj,
         'page_obj': page_obj,
         'search_query': search_query,
-        'selected_category': selected_category,
+        'selected_categories': selected_categories,
         'selected_age_rating': selected_age_rating,
         'categories': Movie.Category_Choices,
         'age_ratings': Movie.Age_Rating_Choices,
     })
-
 
 @require_POST
 def delete_movie_image(request, movie_id, image_id):
