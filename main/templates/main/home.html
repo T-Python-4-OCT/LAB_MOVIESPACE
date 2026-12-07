@@ -3,15 +3,53 @@
 {% block title %}Home | MovieSpace{% endblock %}
 
 {% block content %}
-<section class="hero" {% if top_movies %}style="--hero-bg: url('{{ top_movies.0.featured_image.url }}')"{% endif %}>
+{% if top_movies %}
+<section class="hero-carousel" aria-label="Top rated movies">
+    {% for movie in top_movies|slice:":5" %}
+        <article class="slide{% if forloop.first %} active{% endif %}" style="--slide-bg: url('{{ movie.featured_image.url }}')">
+            <div class="slide-content">
+                <span class="hero-eyebrow">Welcome to MovieSpace · #{{ forloop.counter }} Top Rated</span>
+                <h2 class="slide-title">{{ movie.title }}</h2>
+                <div class="badges">
+                    <span>{{ movie.release_year }}</span>
+                    <span>{{ movie.category }}</span>
+                    <span>{{ movie.age_rating }}</span>
+                    {% if movie.avg_score %}<span class="badge-rating">★ {{ movie.avg_score|floatformat:1 }}</span>{% endif %}
+                </div>
+                <p>{{ movie.description|truncatewords:28 }}</p>
+                <div class="hero-actions">
+                    <a href="{% url 'movies:movie_detail' movie.id %}" class="btn btn-primary">View Details</a>
+                    <a href="{% url 'movies:movie_list' %}" class="btn btn-secondary">Browse Movies</a>
+                </div>
+            </div>
+            <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }} poster" class="slide-poster">
+        </article>
+    {% endfor %}
+
+    <button type="button" class="carousel-arrow prev" aria-label="Previous movie">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button type="button" class="carousel-arrow next" aria-label="Next movie">
+        <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+
+    <div class="carousel-dots">
+        {% for movie in top_movies|slice:":5" %}
+            <button type="button" class="carousel-dot{% if forloop.first %} active{% endif %}" aria-label="Show {{ movie.title }}"></button>
+        {% endfor %}
+    </div>
+    <div class="carousel-progress"><span></span></div>
+</section>
+{% else %}
+<section class="hero">
     <span class="hero-eyebrow">Your movie universe</span>
     <h1>Welcome to MovieSpace</h1>
     <p>Discover movies, explore their casts, and share your reviews.</p>
     <div class="hero-actions">
-        <a href="{% url 'movies:movie_list' %}" class="btn btn-primary">Browse Movies</a>
-        <a href="{% url 'actors:actor_list' %}" class="btn btn-secondary">Explore Actors</a>
+        <a href="{% url 'movies:movie_create' %}" class="btn btn-primary">Add the first movie</a>
     </div>
 </section>
+{% endif %}
 
 <!-- Top Rated Movies -->
 <section class="section">

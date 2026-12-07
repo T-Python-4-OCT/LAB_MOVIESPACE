@@ -10,6 +10,8 @@
    7. Search box: clear button + "/" shortcut
    8. Image upload preview
    9. Gallery lightbox
+  10. Home carousel
+  11. Smooth image loading
    ========================================================= */
 
 document.documentElement.classList.add('js');
@@ -24,6 +26,8 @@ document.addEventListener('DOMContentLoaded', function () {
     setupSearchBox();
     setupUploadPreview();
     setupLightbox();
+    setupCarousel();
+    setupImageLoading();
 });
 
 
@@ -347,5 +351,83 @@ function setupLightbox() {
     lightbox.addEventListener('click', function () { lightbox.classList.remove('open'); });
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+}
+
+
+/* ----- 10. Home carousel ----- */
+function setupCarousel() {
+    const carousel = document.querySelector('.hero-carousel');
+    if (!carousel) return;
+
+    const slides = carousel.querySelectorAll('.slide');
+    const dots = carousel.querySelectorAll('.carousel-dot');
+    const bar = carousel.querySelector('.carousel-progress span');
+    const slideTime = 6000;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = 0;
+    let timer = null;
+    let hovering = false;
+
+    carousel.style.setProperty('--slide-time', slideTime + 'ms');
+
+    function show(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach(function (slide, n) { slide.classList.toggle('active', n === current); });
+        dots.forEach(function (dot, n) { dot.classList.toggle('active', n === current); });
+        restartTimer();
+    }
+
+    function restartTimer() {
+        clearInterval(timer);
+        bar.classList.remove('run');
+        if (reduceMotion || slides.length < 2) return;
+        void bar.offsetWidth;            // restart the CSS animation
+        bar.classList.add('run');
+        if (hovering) return;           // the bar waits too (paused in CSS on hover)
+        timer = setInterval(function () { show(current + 1); }, slideTime);
+    }
+
+    carousel.querySelector('.prev').addEventListener('click', function () { show(current - 1); });
+    carousel.querySelector('.next').addEventListener('click', function () { show(current + 1); });
+    dots.forEach(function (dot, n) {
+        dot.addEventListener('click', function () { show(n); });
+    });
+
+    // Pause while the mouse is over the carousel
+    carousel.addEventListener('mouseenter', function () {
+        hovering = true;
+        clearInterval(timer);
+    });
+    carousel.addEventListener('mouseleave', function () {
+        hovering = false;
+        restartTimer();
+    });
+
+    // Swipe on phones
+    let touchStartX = 0;
+    carousel.addEventListener('touchstart', function (e) { touchStartX = e.touches[0].clientX; }, { passive: true });
+    carousel.addEventListener('touchend', function (e) {
+        const distance = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(distance) > 50) show(current + (distance < 0 ? 1 : -1));
+    });
+
+    restartTimer();
+}
+
+
+/* ----- 11. Smooth image loading ----- */
+function setupImageLoading() {
+    const images = document.querySelectorAll('.card img, .detail-image, .gallery-item img, .cast-list img, .slide-poster');
+
+    images.forEach(function (img) {
+        if (img.complete && img.naturalWidth) return;   // already loaded (from cache)
+
+        img.classList.add('img-wait');
+        img.addEventListener('load', function () {
+            img.classList.remove('img-wait');
+            img.classList.add('img-ready');
+        }, { once: true });
+        img.addEventListener('error', function () { img.classList.remove('img-wait'); }, { once: true });
     });
 }
