@@ -729,3 +729,28 @@ input[type="file"]::file-selector-button {
 @media (max-width: 720px) {
     .search-form > .btn { flex: 1; }
 }
+
+/* =========================================================
+   v4: Actor cards — full circular ring (no clipping)
+   ========================================================= */
+.card.actor { padding-top: 22px; }
+.card.actor .card-body { background: transparent; padding-top: 18px; }
+.card.actor img {
+    position: relative; z-index: 1;
+    width: 68%;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.08);
+    padding: 4px;                                   /* gap between photo and ring */
+    background: var(--bg-soft);
+    background-clip: content-box;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04);
+    transform: none;
+    transition: border-color 0.35s, box-shadow 0.45s var(--ease), transform 0.5s var(--ease);
+}
+.card.actor:hover img {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 5px rgba(245, 197, 24, 0.12), 0 0 30px rgba(245, 197, 24, 0.35);
+    transform: scale(1.04);
+}
