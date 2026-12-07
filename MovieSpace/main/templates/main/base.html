@@ -31,6 +31,20 @@
 
     <main class="main-container">
 
+        <!-- Django Messages -->
+        {% if messages %}
+            <div class="messages-container">
+
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">
+                        <span>{{ message }}</span>
+                    </div>
+                {% endfor %}
+
+            </div>
+        {% endif %}
+
+        <!-- Page Content -->
         {% block content %}
         {% endblock %}
 

@@ -46,6 +46,25 @@
                 <p><strong>Age Rating:</strong> {{ movie.age_rating }}</p>
             </div>
 
+            <!-- Average Rating -->
+            <div class="average-rating-box">
+
+                <h3>Average Rating</h3>
+
+                {% if movie.average_rating %}
+                    <p class="average-rating-number">
+                        ★ {{ movie.average_rating|floatformat:1 }} / 5
+                    </p>
+                    <p>
+                        Based on {{ movie.review_count }}
+                        review{{ movie.review_count|pluralize }}
+                    </p>
+                {% else %}
+                    <p>No ratings yet. Be the first to review!</p>
+                {% endif %}
+
+            </div>
+
         </div>
 
     </div>

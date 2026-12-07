@@ -23,6 +23,19 @@
             <span>{{ movie.age_rating }}</span>
         </div>
 
+        <div class="movie-average-rating">
+
+            <span>★</span>
+
+            {% if movie.average_rating %}
+                <strong>{{ movie.average_rating|floatformat:1 }}</strong>
+                <span>/ 5</span>
+            {% else %}
+                <span>No ratings yet</span>
+            {% endif %}
+
+        </div>
+
     </div>
 
 </article>

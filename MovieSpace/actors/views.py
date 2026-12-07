@@ -1,15 +1,23 @@
-from django.shortcuts import render,redirect
+
+from django.shortcuts import render, redirect, get_object_or_404
+from django.core.paginator import Paginator
+from django.contrib import messages
+from django.db.models import Count, Avg
+
 from .form import ActorForm
-from django.shortcuts import get_object_or_404
-from movies.models import Movie, Review
 from actors.models import Actor
+from movies.models import Movie, Review
 
 
 def home(request):
 
-    movies = Movie.objects.all().order_by('-release_year')[:6]
+    movies = Movie.objects.annotate(
+        average_rating=Avg('reviews__score')
+    ).order_by('-release_year')[:6]
 
-    actors = Actor.objects.all()[:6]
+    actors = Actor.objects.annotate(
+        movie_count=Count('movies', distinct=True)
+    )[:6]
 
     reviews = Review.objects.all().order_by('-created_at')[:5]
 
@@ -29,6 +37,9 @@ def add_actor(request):
 
         if form.is_valid():
             form.save()
+
+            messages.success(request, 'Actor added successfully!')
+
             return redirect('all_actors')
 
     else:
@@ -37,29 +48,41 @@ def add_actor(request):
     return render(request, 'actors/add_actor.html', {
         'form': form
     })
-    
+
 
 def all_actors(request):
 
-    actors = Actor.objects.all()
+    actors = Actor.objects.annotate(
+        movie_count=Count('movies', distinct=True)
+    )
 
     search = request.GET.get('search')
 
     if search:
         actors = actors.filter(name__icontains=search)
 
+    paginator = Paginator(actors, 6)
+
+    page_number = request.GET.get('page')
+
+    page_obj = paginator.get_page(page_number)
+
     context = {
-        'actors': actors,
+        'actors': page_obj,
+        'page_obj': page_obj,
         'search': search,
     }
 
     return render(request, 'actors/all_actors.html', context)
 
+
 def actor_detail(request, actor_id):
 
     actor = get_object_or_404(Actor, id=actor_id)
 
-    movies = actor.movies.all()
+    movies = actor.movies.annotate(
+        average_rating=Avg('reviews__score')
+    )
 
     context = {
         'actor': actor,
@@ -67,6 +90,7 @@ def actor_detail(request, actor_id):
     }
 
     return render(request, 'actors/actor_detail.html', context)
+
 
 def edit_actor(request, actor_id):
 
@@ -77,6 +101,9 @@ def edit_actor(request, actor_id):
 
         if form.is_valid():
             form.save()
+
+            messages.success(request, 'Actor updated successfully!')
+
             return redirect('actor_detail', actor_id=actor.id)
 
     else:
@@ -94,6 +121,9 @@ def delete_actor(request, actor_id):
 
     if request.method == 'POST':
         actor.delete()
+
+        messages.success(request, 'Actor deleted successfully!')
+
         return redirect('all_actors')
 
     return render(request, 'actors/delete_actor.html', {

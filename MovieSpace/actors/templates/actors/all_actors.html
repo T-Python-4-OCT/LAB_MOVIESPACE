@@ -35,22 +35,65 @@
 
         <button type="submit">Search</button>
 
-        <a href="{% url 'all_actors' %}" class="reset-link">Reset</a>
+        <a href="{% url 'all_actors' %}" class="reset-link">
+            Reset
+        </a>
 
     </form>
 
     <div class="actor-grid">
 
         {% for actor in actors %}
+
             {% include 'main/partials/actor_card.html' %}
+
         {% empty %}
+
             <div class="empty-state">
                 <h3>No Actors Found</h3>
                 <p>Try another search or add a new actor.</p>
             </div>
+
         {% endfor %}
 
     </div>
+
+    {% if page_obj.has_other_pages %}
+
+        <div class="pagination">
+
+            {% if page_obj.has_previous %}
+
+                <a href="?page=1&search={{ search|default:'' }}">
+                    First
+                </a>
+
+                <a href="?page={{ page_obj.previous_page_number }}&search={{ search|default:'' }}">
+                    Previous
+                </a>
+
+            {% endif %}
+
+            <span>
+                Page {{ page_obj.number }}
+                of {{ page_obj.paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+
+                <a href="?page={{ page_obj.next_page_number }}&search={{ search|default:'' }}">
+                    Next
+                </a>
+
+                <a href="?page={{ page_obj.paginator.num_pages }}&search={{ search|default:'' }}">
+                    Last
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
 
 </section>
 
