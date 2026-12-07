@@ -1,0 +1,320 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ movie.title }} | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="section container">
+
+    <a href="{% url 'all_movies' %}" class="back-link">
+        ← Back to Movies
+    </a>
+
+    <div class="movie-detail">
+
+        <img class="detail-poster"
+             src="{{ movie.featured_image.url }}"
+             alt="{{ movie.title }}">
+
+        <div class="movie-info">
+
+    <h1>{{ movie.title }}</h1>
+
+    <div class="movie-rating">
+        {% if movie.average_rating %}
+            <span class="star">★</span>
+            <strong>{{ movie.average_rating|floatformat:1 }}/5</strong>
+            <span class="reviews-count">
+                ({{ movie.reviews_count }} Reviews)
+            </span>
+        {% else %}
+            <span class="no-rating">No ratings yet</span>
+        {% endif %}
+    </div>
+
+    <div class="movie-meta">
+        <span>{{ movie.release_year }}</span>
+        <span>{{ movie.get_category_display }}</span>
+        <span>{{ movie.age_rating }}</span>
+    </div>
+
+    <h2>Overview</h2>
+
+    <p>{{ movie.description }}</p>
+            <div class="form-actions">
+
+    <a href="{% url 'edit_movie' movie.id %}"
+       class="btn">
+        Edit Movie
+    </a>
+
+    <a href="{% url 'delete_movie' movie.id %}"
+       class="btn-danger">
+        Delete Movie
+    </a>
+
+</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% if trailer_embed_url %}
+<section class="section container">
+    <div class="section-heading">
+        <h2>Movie Trailer</h2>
+    </div>
+
+    <div class="trailer-container">
+        <iframe
+            src="{{ trailer_embed_url }}"
+            title="{{ movie.title }} Trailer"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+    </div>
+</section>
+{% endif %}
+
+<section class="section container">
+
+    <div class="section-heading">
+        <h2>Cast</h2>
+    </div>
+
+    <div class="card-grid">
+
+        {% for actor in actors %}
+
+        <article class="actor-card">
+
+            <a href="{% url 'actor_detail' actor.id %}">
+
+                <img src="{{ actor.avatar.url }}"
+                     alt="{{ actor.name }}">
+
+                <div class="card-body">
+                    <h3>{{ actor.name }}</h3>
+                </div>
+
+            </a>
+
+        </article>
+
+        {% empty %}
+            <p class="empty-message">No cast available.</p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+
+<section class="section container">
+    <div class="section-heading">
+        <h2>Movie Gallery</h2>
+    </div>
+
+    {% if gallery %}
+    <div class="movie-gallery" id="movieGallery">
+
+        <div class="gallery-main">
+            <button type="button" class="gallery-arrow gallery-prev" aria-label="Previous image">‹</button>
+
+            {% for photo in gallery %}
+                <img
+                    src="{{ photo.image.url }}"
+                    alt="{{ movie.title }} - Image {{ forloop.counter }}"
+                    class="gallery-slide {% if forloop.first %}active{% endif %}"
+                >
+            {% endfor %}
+
+            <button type="button" class="gallery-arrow gallery-next" aria-label="Next image">›</button>
+
+            <div class="gallery-counter">
+                <span class="gallery-current">1</span> / {{ gallery|length }}
+            </div>
+        </div>
+
+        <div class="gallery-thumbnails">
+            {% for photo in gallery %}
+                <button type="button"
+                        class="gallery-thumb {% if forloop.first %}active{% endif %}"
+                        data-index="{{ forloop.counter0 }}"
+                        aria-label="Show image {{ forloop.counter }}">
+                    <img src="{{ photo.image.url }}" alt="">
+                </button>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <div class="gallery-lightbox" id="galleryLightbox">
+        <button type="button" class="lightbox-close" aria-label="Close">×</button>
+        <button type="button" class="lightbox-arrow lightbox-prev" aria-label="Previous image">‹</button>
+        <img src="" alt="{{ movie.title }}" id="lightboxImage">
+        <button type="button" class="lightbox-arrow lightbox-next" aria-label="Next image">›</button>
+    </div>
+
+    {% else %}
+        <p class="empty-message">No gallery images yet.</p>
+    {% endif %}
+</section>
+
+
+<section class="section container">
+
+    <div class="section-heading">
+        <h2>Reviews</h2>
+    </div>
+
+    <form method="POST" class="data-form review-form">
+
+        {% csrf_token %}
+
+        <h3>Write a Review</h3>
+
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+
+            <div class="form-group">
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.errors %}
+
+                    <div class="form-errors">
+                        {{ field.errors }}
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+        <button type="submit" class="btn">
+            Submit Review
+        </button>
+
+    </form>
+
+    <div class="reviews-list">
+
+        {% for review in reviews %}
+
+            <article class="review-card">
+
+                <span class="review-score">
+                    ★ {{ review.score }}/5
+                </span>
+
+                <p>{{ review.text }}</p>
+
+                <small>
+                    {{ review.created_at|date:"M d, Y" }}
+                </small>
+
+            </article>
+
+        {% empty %}
+
+            <p class="empty-message">
+                No reviews yet. Be the first to review!
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const gallery = document.getElementById("movieGallery");
+
+    if (!gallery) return;
+
+    const slides = Array.from(gallery.querySelectorAll(".gallery-slide"));
+    const thumbs = Array.from(gallery.querySelectorAll(".gallery-thumb"));
+    const counter = gallery.querySelector(".gallery-current");
+    const lightbox = document.getElementById("galleryLightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+
+    let currentIndex = 0;
+
+    function showImage(index) {
+        currentIndex = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === currentIndex);
+        });
+
+        thumbs.forEach((thumb, i) => {
+            thumb.classList.toggle("active", i === currentIndex);
+        });
+
+        counter.textContent = currentIndex + 1;
+
+        if (lightbox.classList.contains("open")) {
+            lightboxImage.src = slides[currentIndex].src;
+        }
+    }
+
+    gallery.querySelector(".gallery-next").addEventListener("click", () => {
+        showImage(currentIndex + 1);
+    });
+
+    gallery.querySelector(".gallery-prev").addEventListener("click", () => {
+        showImage(currentIndex - 1);
+    });
+
+    thumbs.forEach((thumb, index) => {
+        thumb.addEventListener("click", () => showImage(index));
+    });
+
+    slides.forEach(slide => {
+        slide.addEventListener("click", () => {
+            lightboxImage.src = slides[currentIndex].src;
+            lightbox.classList.add("open");
+        });
+    });
+
+    function closeLightbox() {
+        lightbox.classList.remove("open");
+    }
+
+    lightbox.querySelector(".lightbox-close").addEventListener("click", closeLightbox);
+
+    lightbox.querySelector(".lightbox-next").addEventListener("click", () => {
+        showImage(currentIndex + 1);
+    });
+
+    lightbox.querySelector(".lightbox-prev").addEventListener("click", () => {
+        showImage(currentIndex - 1);
+    });
+
+    lightbox.addEventListener("click", event => {
+        if (event.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", event => {
+        if (!lightbox.classList.contains("open")) return;
+
+        if (event.key === "Escape") closeLightbox();
+        if (event.key === "ArrowRight") showImage(currentIndex + 1);
+        if (event.key === "ArrowLeft") showImage(currentIndex - 1);
+    });
+});
+</script>
+
+{% endblock %}

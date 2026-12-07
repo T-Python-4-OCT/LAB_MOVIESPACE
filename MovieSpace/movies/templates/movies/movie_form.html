@@ -1,0 +1,174 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ page_title }} | MovieSpace{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js@11.0.2/public/assets/styles/choices.min.css">
+
+<section class="section container form-section">
+
+    <a href="{% url 'all_movies' %}" class="back-link">
+        ← Back to Movies
+    </a>
+
+    <div class="section-heading">
+        <h2>{{ page_title }}</h2>
+    </div>
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          class="data-form">
+
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+
+            <div class="form-group">
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.errors %}
+                    <div class="form-errors">
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+        <div class="form-actions">
+
+            <button type="submit" class="btn">
+                {{ button_text }}
+            </button>
+
+            {% if movie %}
+                <a href="{% url 'movie_detail' movie.id %}"
+                   class="btn-secondary">
+                    Cancel
+                </a>
+            {% else %}
+                <a href="{% url 'all_movies' %}"
+                   class="btn-secondary">
+                    Cancel
+                </a>
+            {% endif %}
+
+        </div>
+
+    </form>
+
+    {% if movie %}
+
+    <div class="gallery-manager">
+
+        <div class="section-heading">
+            <h2>Manage Movie Gallery</h2>
+        </div>
+
+        <form method="POST"
+              enctype="multipart/form-data"
+              class="data-form">
+
+            {% csrf_token %}
+
+            {{ gallery_form.non_field_errors }}
+
+            {% for field in gallery_form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    <div class="form-errors">
+                        {{ field.errors }}
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit"
+                    name="add_image"
+                    value="1"
+                    class="btn">
+
+                + Add Image
+
+            </button>
+
+        </form>
+
+        <div class="gallery-grid">
+
+            {% for photo in gallery %}
+
+                <article class="gallery-item">
+
+                    <img src="{{ photo.image.url }}"
+                         alt="{{ movie.title }}">
+
+                    <form method="POST"
+                          action="{% url 'delete_movie_image' movie.id photo.id %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="btn-danger">
+
+                            Remove Image
+
+                        </button>
+
+                    </form>
+
+                </article>
+
+            {% empty %}
+
+                <p class="empty-message">
+                    No gallery images yet.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+{% endif %}
+
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/choices.js@11.0.2/public/assets/scripts/choices.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const castSelect = document.querySelector(".cast-select");
+
+    if (castSelect) {
+        new Choices(castSelect, {
+            removeItemButton: true,
+            searchEnabled: true,
+            searchPlaceholderValue: "Search actors...",
+            placeholder: true,
+            placeholderValue: "Select actors...",
+            itemSelectText: "",
+            shouldSort: false
+        });
+    }
+});
+</script>
+
+{% endblock %}

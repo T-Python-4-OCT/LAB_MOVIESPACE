@@ -1,0 +1,120 @@
+{% extends "main/base.html" %}
+
+{% block title %}Movies | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="section container">
+
+    <div class="section-heading">
+
+    <h2>All Movies</h2>
+
+    <a href="{% url 'add_movie' %}" class="btn">
+        + Add Movie
+    </a>
+
+</div>
+
+   <form method="GET" class="filter-form">
+    <input type="text" name="q" value="{{ q }}" placeholder="Search movies...">
+
+    
+<div class="category-filters">
+    <label for="category-select" class="filter-label">Categories</label>
+
+    <select name="category" id="category-select" multiple>
+        {% for value, label in categories %}
+            <option value="{{ value }}"
+                {% if value in selected_categories %}selected{% endif %}>
+                {{ label }}
+            </option>
+        {% endfor %}
+    </select>
+</div>
+
+    <select name="age_rating">
+        <option value="">All Age Ratings</option>
+        {% for value, label in age_ratings %}
+            <option value="{{ value }}" {% if selected_age_rating == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit" class="btn">Search</button>
+    <a href="{% url 'all_movies' %}" class="btn-secondary">Reset</a>
+</form>
+    <div class="card-grid">
+
+        {% for movie in movies %}
+
+        <article class="movie-card">
+
+            <a href="{% url 'movie_detail' movie.id %}">
+
+                <img src="{{ movie.featured_image.url }}"
+                     alt="{{ movie.title }}">
+
+                <div class="card-body">
+
+                    <h3>{{ movie.title }}</h3>
+
+<div class="movie-rating">
+    {% if movie.average_rating %}
+        <span class="star">★</span>
+        <strong>{{ movie.average_rating|floatformat:1 }}/5</strong>
+        <span class="reviews-count">
+            ({{ movie.reviews_count }} Reviews)
+        </span>
+    {% else %}
+        <span class="no-rating">No ratings yet</span>
+    {% endif %}
+</div>
+
+
+{% if page_obj.has_other_pages %}
+
+{% endif %}
+
+
+<p>
+    {{ movie.release_year }} ·
+    {{ movie.get_category_display }}
+</p>
+
+                    <span class="age-rating">
+                        {{ movie.age_rating }}
+                    </span>
+
+                </div>
+
+            </a>
+
+        </article>
+
+        {% empty %}
+            <p class="empty-message">No movies found.</p>
+        {% endfor %}
+
+    </div>
+<div class="pagination">
+
+    {% if page_obj.has_previous %}
+        <a href="?q={{ q|urlencode }}{% for category in selected_categories %}&category={{ category|urlencode }}{% endfor %}&age_rating={{ selected_age_rating|urlencode }}&page={{ page_obj.previous_page_number }}" class="btn-secondary">
+            Previous
+        </a>
+    {% endif %}
+
+    <span class="page-info">
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+        <a href="?q={{ q|urlencode }}{% for category in selected_categories %}&category={{ category|urlencode }}{% endfor %}&age_rating={{ selected_age_rating|urlencode }}&page={{ page_obj.next_page_number }}" class="btn">
+            Next
+        </a>
+    {% endif %}
+</div>
+
+</section>
+
+{% endblock %}

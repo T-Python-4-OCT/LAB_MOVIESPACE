@@ -1,0 +1,99 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ actor.name }} | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="section container">
+
+    <a href="{% url 'all_actors' %}" class="back-link">
+        ← Back to Actors
+    </a>
+
+    <div class="actor-detail">
+
+        <img class="actor-avatar"
+             src="{{ actor.avatar.url }}"
+             alt="{{ actor.name }}">
+
+        <div class="actor-info">
+
+            <h1>{{ actor.name }}</h1>
+
+            <span class="actor-movie-count">
+                {{ movies.count }} Movies
+            </span>
+
+            <h2>Biography</h2>
+
+            <p>{{ actor.bio }}</p>
+            <div class="form-actions">
+
+    <a href="{% url 'edit_actor' actor.id %}"
+       class="btn">
+        Edit Actor
+    </a>
+
+    <a href="{% url 'delete_actor' actor.id %}"
+       class="btn-danger">
+        Delete Actor
+    </a>
+
+</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="section container">
+
+    <div class="section-heading">
+        <h2>Filmography</h2>
+    </div>
+
+    <div class="card-grid">
+
+        {% for movie in movies %}
+
+        <article class="movie-card">
+
+            <a href="{% url 'movie_detail' movie.id %}">
+
+                <img src="{{ movie.featured_image.url }}"
+                     alt="{{ movie.title }}">
+
+                <div class="card-body">
+
+                    <h3>{{ movie.title }}</h3>
+
+                    <p>
+                        {{ movie.release_year }} ·
+                        {{ movie.get_category_display }}
+                    </p>
+
+                    <span class="age-rating">
+                        {{ movie.age_rating }}
+                    </span>
+
+                </div>
+
+            </a>
+
+        </article>
+
+        {% empty %}
+
+            <p class="empty-message">
+                No movies available for this actor.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

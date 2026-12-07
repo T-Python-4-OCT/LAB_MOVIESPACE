@@ -1,0 +1,172 @@
+{% extends "main/base.html" %}
+
+{% block title %}Home | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-backgrounds" aria-hidden="true">
+        {% for movie in recent_movies %}
+            {% if movie.featured_image %}
+                <img
+                    src="{{ movie.featured_image.url }}"
+                    alt=""
+                    class="hero-bg {% if forloop.first %}active{% endif %}"
+                >
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+        <span class="hero-label">YOUR WORLD OF CINEMA</span>
+
+        <h1>Discover your next<br>favorite movie.</h1>
+
+        <p>
+            Explore movies, discover talented actors
+            and share your reviews.
+        </p>
+
+        <a href="/movies/" class="btn">Explore Movies</a>
+    </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const backgrounds = document.querySelectorAll(".hero-bg");
+    let current = 0;
+
+    if (backgrounds.length > 1) {
+        setInterval(function () {
+            backgrounds[current].classList.remove("active");
+            current = (current + 1) % backgrounds.length;
+            backgrounds[current].classList.add("active");
+        }, 10000);
+    }
+});
+</script>
+
+
+<section class="section container">
+
+    <div class="section-heading">
+        <h2>Recently Released Movies</h2>
+        <a href="/movies/">View All Movies</a>
+    </div>
+
+    <div class="card-grid">
+
+        {% for movie in recent_movies %}
+
+        <article class="movie-card">
+
+            <a href="/movies/{{ movie.id }}/">
+
+                <img src="{{ movie.featured_image.url }}"
+                     alt="{{ movie.title }}">
+
+                <div class="card-body">
+
+                    <h3>{{ movie.title }}</h3>
+
+                    <p>
+                        {{ movie.release_year }} ·
+                        {{ movie.get_category_display }}
+                    </p>
+
+                    <span class="age-rating">
+                        {{ movie.age_rating }}
+                    </span>
+
+                </div>
+
+            </a>
+
+        </article>
+
+        {% empty %}
+            <p class="empty-message">No movies available yet.</p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<section class="section container">
+
+    <div class="section-heading">
+        <h2>Top Actors</h2>
+        <a href="{% url 'all_actors' %}">View All Actors</a>
+    </div>
+
+    <div class="card-grid">
+
+        {% for actor in top_actors %}
+
+        <article class="actor-card">
+
+            <a href="{% url 'actor_detail' actor.id %}">
+
+                <img src="{{ actor.avatar.url }}"
+                     alt="{{ actor.name }}">
+
+                <div class="card-body">
+                    <h3>{{ actor.name }}</h3>
+                    <p>{{ actor.movie_count }} Movies</p>
+                </div>
+
+            </a>
+
+        </article>
+
+        {% empty %}
+            <p class="empty-message">No actors available yet.</p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<section class="section container">
+
+    <div class="section-heading">
+        <h2>Latest Reviews</h2>
+    </div>
+
+    <div class="reviews-list">
+
+        {% for review in latest_reviews %}
+
+        <article class="review-card">
+
+            <span class="review-score">
+                ★ {{ review.score }}/5
+            </span>
+
+            <h3>
+                <a href="/movies/{{ review.movie.id }}/">
+                    {{ review.movie.title }}
+                </a>
+            </h3>
+
+            <p>{{ review.text }}</p>
+
+            <small>
+                {{ review.created_at|date:"M d, Y" }}
+            </small>
+
+        </article>
+
+        {% empty %}
+            <p class="empty-message">No reviews yet.</p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

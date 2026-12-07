@@ -1,0 +1,73 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ page_title }} | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="section container form-section">
+
+    <a href="{% url 'all_actors' %}" class="back-link">
+        ← Back to Actors
+    </a>
+
+    <div class="section-heading">
+        <h2>{{ page_title }}</h2>
+    </div>
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          class="data-form">
+
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+
+            <div class="form-group">
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.errors %}
+                    <div class="form-errors">
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+        <div class="form-actions">
+
+            <button type="submit" class="btn">
+                {{ button_text }}
+            </button>
+
+            {% if actor %}
+
+                <a href="{% url 'actor_detail' actor.id %}"
+                   class="btn-secondary">
+                    Cancel
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'all_actors' %}"
+                   class="btn-secondary">
+                    Cancel
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

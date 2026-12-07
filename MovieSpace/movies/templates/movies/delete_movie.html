@@ -1,0 +1,43 @@
+{% extends "main/base.html" %}
+
+{% block title %}Delete Movie | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="section container form-section">
+
+    <div class="delete-box">
+
+        <h1>Delete Movie</h1>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ movie.title }}</strong>?
+        </p>
+
+        <p>This action cannot be undone.</p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-actions">
+
+                <button type="submit" class="btn-danger">
+                    Delete Movie
+                </button>
+
+                <a href="{% url 'movie_detail' movie.id %}"
+                   class="btn-secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}
