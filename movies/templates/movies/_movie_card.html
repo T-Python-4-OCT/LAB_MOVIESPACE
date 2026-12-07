@@ -2,7 +2,13 @@
   <div class="poster">
     <img src="{{ movie.featured_image.url }}" alt="" loading="lazy">
     {% if movie.avg_score %}
-      <span class="rating-badge"><i class="ti ti-star" aria-hidden="true"></i> {{ movie.avg_score|floatformat:1 }}</span>
+      <span class="rating-badge">
+        <i class="ti ti-star" aria-hidden="true"></i> {{ movie.avg_score|floatformat:1 }}
+      </span>
+    {% else %}
+      <span class="rating-badge no-rating">
+        <i class="ti ti-star" aria-hidden="true"></i> No rating
+      </span>
     {% endif %}
   </div>
   <p class="movie-card-title">{{ movie.title }}</p>

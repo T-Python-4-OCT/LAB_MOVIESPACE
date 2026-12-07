@@ -3,7 +3,7 @@
 {% block title %}MovieSpace | Actors{% endblock %}
 
 {% block content %}
-    <div class="page-head">
+  <div class="page-head">
     <h1 class="page-title">All Actors</h1>
     <a href="{% url 'actors:add_actor' %}" class="btn">
       <i class="ti ti-plus" aria-hidden="true"></i> Add Actor
@@ -23,12 +23,16 @@
     </div>
   </form>
 
-  {% if actors %}
+  <p class="result-count">{{ page_obj.paginator.count }} actor{{ page_obj.paginator.count|pluralize }}</p>
+
+  {% if page_obj.object_list %}
     <div class="actor-grid">
-      {% for actor in actors %}
+      {% for actor in page_obj %}
         {% include "actors/_actor_card.html" %}
       {% endfor %}
     </div>
+
+    {% include "main/_pagination.html" %}
   {% else %}
     <div class="empty">
       {% if q %}

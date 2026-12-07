@@ -25,6 +25,23 @@
     </nav>
   </header>
 
+  {% if messages %}
+    <div class="messages" role="status">
+      {% for message in messages %}
+        <div class="message {{ message.tags }}">
+          {% if message.tags == "success" %}
+            <i class="ti ti-circle-check" aria-hidden="true"></i>
+          {% elif message.tags == "error" %}
+            <i class="ti ti-alert-circle" aria-hidden="true"></i>
+          {% else %}
+            <i class="ti ti-info-circle" aria-hidden="true"></i>
+          {% endif %}
+          <span>{{ message }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
   <main class="container page">
     {% block content %}{% endblock %}
   </main>

@@ -1,8 +1,12 @@
 from django.shortcuts import render, redirect
 from django.http import HttpRequest
+from django.contrib import messages
+from django.core.paginator import Paginator
 from django.db.models import Count, Avg
 from .models import Actor
 from .forms import ActorForm
+
+ACTORS_PER_PAGE = 6
 
 
 def all_actors(request: HttpRequest):
@@ -13,8 +17,15 @@ def all_actors(request: HttpRequest):
     if q:
         actors = actors.filter(name__icontains=q)
 
+    paginator = Paginator(actors, ACTORS_PER_PAGE)
+    page_obj = paginator.get_page(request.GET.get("page"))
+
+    params = request.GET.copy()
+    params.pop("page", None)
+
     return render(request, "actors/all_actors.html", {
-        "actors": actors,
+        "page_obj": page_obj,
+        "query_string": params.urlencode(),
         "q": q,
     })
 
@@ -22,6 +33,7 @@ def all_actors(request: HttpRequest):
 def actor_detail(request: HttpRequest, actor_id: int):
     actor = Actor.objects.filter(id=actor_id).first()
     if actor is None:
+        messages.error(request, "That actor doesn't exist.")
         return redirect("actors:all_actors")
 
     movies = actor.movies.annotate(avg_score=Avg("reviews__score")).order_by("-release_year")
@@ -37,7 +49,9 @@ def add_actor(request: HttpRequest):
         form = ActorForm(request.POST, request.FILES)
         if form.is_valid():
             actor = form.save()
+            messages.success(request, f"{actor.name} was added.")
             return redirect("actors:actor_detail", actor_id=actor.id)
+        messages.error(request, "The actor wasn't saved. Check the fields below.")
     else:
         form = ActorForm()
 
@@ -50,13 +64,16 @@ def add_actor(request: HttpRequest):
 def update_actor(request: HttpRequest, actor_id: int):
     actor = Actor.objects.filter(id=actor_id).first()
     if actor is None:
+        messages.error(request, "That actor doesn't exist.")
         return redirect("actors:all_actors")
 
     if request.method == "POST":
         form = ActorForm(request.POST, request.FILES, instance=actor)
         if form.is_valid():
             form.save()
+            messages.success(request, f"{actor.name} was updated.")
             return redirect("actors:actor_detail", actor_id=actor.id)
+        messages.error(request, "Your changes weren't saved. Check the fields below.")
     else:
         form = ActorForm(instance=actor)
 
@@ -70,10 +87,13 @@ def update_actor(request: HttpRequest, actor_id: int):
 def delete_actor(request: HttpRequest, actor_id: int):
     actor = Actor.objects.filter(id=actor_id).first()
     if actor is None:
+        messages.error(request, "That actor doesn't exist.")
         return redirect("actors:all_actors")
 
     if request.method == "POST":
+        name = actor.name
         actor.delete()
+        messages.success(request, f"{name} was deleted.")
         return redirect("actors:all_actors")
 
     return render(request, "actors/actor_confirm_delete.html", {

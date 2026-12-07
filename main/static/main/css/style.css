@@ -1,4 +1,3 @@
-/* ===== الألوان والمتغيرات ===== */
 :root {
   --bg: #0f1115;
   --surface: #171a21;
@@ -17,7 +16,6 @@
   --radius-sm: 8px;
 }
 
-/* ===== الأساسيات ===== */
 * { box-sizing: border-box; }
 
 html,
@@ -63,7 +61,6 @@ summary:focus-visible {
 
 .muted { color: var(--muted); }
 
-/* ===== شريط التنقل ===== */
 .site-nav {
   background: var(--nav);
   border-bottom: 1px solid var(--line);
@@ -108,7 +105,6 @@ summary:focus-visible {
   border-bottom-color: var(--accent);
 }
 
-/* ===== الفوتر ===== */
 .site-footer {
   background: var(--nav);
   border-top: 1px solid var(--line);
@@ -126,7 +122,6 @@ summary:focus-visible {
 
 .footer-inner strong { color: var(--text); font-weight: 600; }
 
-/* ===== العناوين ===== */
 .page-head {
   display: flex;
   align-items: center;
@@ -167,7 +162,6 @@ summary:focus-visible {
   font-weight: 500;
 }
 
-/* ===== رابط الرجوع ===== */
 .back-link {
   display: inline-flex;
   align-items: center;
@@ -179,7 +173,6 @@ summary:focus-visible {
 
 .back-link:hover { color: var(--text); }
 
-/* ===== الأزرار ===== */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -216,7 +209,6 @@ summary:focus-visible {
 
 .btn-sm { min-height: 36px; padding: 0 12px; font-size: 14px; }
 
-/* ===== الوسوم (Horror, 16+) ===== */
 .tag {
   display: inline-block;
   padding: 2px 10px;
@@ -227,7 +219,6 @@ summary:focus-visible {
   font-size: 13px;
 }
 
-/* ===== بطاقة الفيلم ===== */
 .movie-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
@@ -279,7 +270,6 @@ summary:focus-visible {
 
 .movie-card-meta { margin: 0; color: var(--muted); font-size: 13px; }
 
-/* ===== بطاقة الممثل ===== */
 .actor-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -310,7 +300,6 @@ summary:focus-visible {
 .actor-card-name { margin: 0; font-weight: 600; }
 .actor-card-meta { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 
-/* ===== بطاقة المراجعة ===== */
 .review-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -332,7 +321,6 @@ summary:focus-visible {
 .review-meta { margin: 0; color: var(--muted); font-size: 13px; }
 .review-meta a { color: var(--accent-text); font-weight: 500; }
 
-/* ===== حالة "لا توجد نتائج" ===== */
 .empty {
   padding: 48px 20px;
   border: 1px dashed var(--line-2);
@@ -350,7 +338,6 @@ summary:focus-visible {
 
 .empty a { color: var(--accent-text); }
 
-/* ===== الفورمات ===== */
 .form-card {
   max-width: 720px;
   padding: 28px;
@@ -448,7 +435,6 @@ summary:focus-visible {
   background: var(--surface-2);
 }
 
-/* ===== اختيار الممثلين (قائمة منسدلة) ===== */
 .cast-dropdown { position: relative; }
 
 .cast-summary {
@@ -506,7 +492,6 @@ summary:focus-visible {
 
 .cast-none { margin: 8px 10px; }
 
-/* ===== شريط البحث والفلاتر ===== */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -522,7 +507,6 @@ summary:focus-visible {
 .filter-bar .field { flex: 1; min-width: 180px; margin: 0; }
 .filter-actions { display: flex; gap: 12px; }
 
-/* ===== صفحة الممثل ===== */
 .actor-profile {
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr);
@@ -561,7 +545,6 @@ summary:focus-visible {
 
 .profile-actions { display: flex; gap: 8px; }
 
-/* ===== صفحة تأكيد الحذف ===== */
 .confirm-card {
   max-width: 520px;
   margin: 40px auto;
@@ -583,7 +566,6 @@ summary:focus-visible {
   margin-top: 24px;
 }
 
-/* ===== صفحة الفيلم ===== */
 .movie-hero {
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr);
@@ -662,7 +644,6 @@ summary:focus-visible {
   object-fit: cover;
 }
 
-/* ===== معرض الصور في صفحة الفيلم (Bento) ===== */
 .photo-count { color: var(--muted); font-size: 14px; }
 
 .gallery-bento {
@@ -744,7 +725,6 @@ summary:focus-visible {
 
 .all-photos-grid .bento-item { aspect-ratio: 16 / 9; }
 
-/* ===== النجوم في فورم المراجعة ===== */
 .rating-box {
   display: flex;
   flex-wrap: wrap;
@@ -812,7 +792,6 @@ summary:focus-visible {
 .rating-box:has(label[for="star-4"]:hover) .m-4,
 .rating-box:has(label[for="star-5"]:hover) .m-5 { display: inline; color: var(--star); }
 
-/* ===== المراجعات ===== */
 .reviews-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 360px;
@@ -824,7 +803,6 @@ summary:focus-visible {
 
 .review-form { max-width: none; padding: 22px; }
 
-/* ===== إدارة الـ gallery (صفحة Edit Movie) ===== */
 .gallery-manager { margin-top: 24px; }
 
 .gallery-intro { margin: -8px 0 18px; font-size: 14px; }
@@ -876,7 +854,6 @@ summary:focus-visible {
 
 .gallery-upload .field { flex: 1; min-width: 220px; margin: 0; }
 
-/* ===== الصفحة الرئيسية: خلفية الفيلم المميز ===== */
 .home-backdrop {
   position: relative;
   width: 100vw;
@@ -961,7 +938,6 @@ summary:focus-visible {
 
 .home-welcome { margin-bottom: 48px; }
 
-/* ===== الصفحة الرئيسية: الصفوف اللي تنسحب ===== */
 .scroll-row {
   display: grid;
   grid-auto-flow: column;
@@ -982,7 +958,6 @@ summary:focus-visible {
 .scroll-row::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 999px; }
 .scroll-row::-webkit-scrollbar-track { background: transparent; }
 
-/* ===== الشاشات المتوسطة ===== */
 @media (max-width: 860px) {
   .movie-hero { grid-template-columns: 1fr; }
   .movie-hero-poster { max-width: 260px; }
@@ -1002,7 +977,6 @@ summary:focus-visible {
   .scroll-row.actor-row { grid-auto-columns: 140px; }
 }
 
-/* ===== الجوال ===== */
 @media (max-width: 640px) {
   .container { padding: 0 18px; }
   .nav-links { gap: 18px; }
@@ -1028,7 +1002,6 @@ summary:focus-visible {
   .gallery-bento .bento-item:nth-child(2) { grid-column: auto; }
 }
 
-/* ===== خلفية سينمائية ===== */
 .site-nav,
 .page,
 .site-footer {
@@ -1045,7 +1018,6 @@ body::before {
   background: radial-gradient(ellipse 60% 35% at 50% 0%, rgba(224, 36, 60, 0.09), transparent 70%);
 }
 
-/* ===== النافذة المنبثقة للصور (Lightbox) ===== */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -1142,4 +1114,113 @@ body:has(.lightbox:target) .page { z-index: 50; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
+}
+
+.featured-until {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 36px 0 8px;
+}
+
+.page-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+a.page-link:hover { border-color: var(--accent); color: var(--text); }
+
+.page-link.current {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.page-link.disabled { color: var(--muted); opacity: 0.4; }
+
+.page-info {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.filter-dropdown .cast-options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+.rating-badge.no-rating { color: var(--muted); font-weight: 500; }
+.rating-badge.no-rating i { color: var(--muted); }
+
+.messages {
+  position: fixed;
+  top: 84px;
+  left: 50%;
+  z-index: 200;
+  display: grid;
+  gap: 10px;
+  width: min(440px, calc(100% - 32px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  font-size: 15px;
+  animation: message-life 4.5s ease forwards;
+}
+
+.message i { font-size: 20px; }
+
+.message.success { border-color: rgba(46, 204, 113, 0.45); }
+.message.success i { color: #2ecc71; }
+
+.message.error { border-color: rgba(224, 36, 60, 0.6); }
+.message.error i { color: var(--accent-text); }
+
+.message.warning i,
+.message.info i { color: var(--star); }
+
+@keyframes message-life {
+  0%   { opacity: 0; transform: translateY(-12px); }
+  8%   { opacity: 1; transform: translateY(0); }
+  85%  { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-12px); visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message { animation: none; }
 }
