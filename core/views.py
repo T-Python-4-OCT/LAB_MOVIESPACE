@@ -10,7 +10,7 @@ from reviews.models import Review
 def home(request):
     movie_list = Movie.objects.order_by("-release_year", "title")
     featured_movie = movie_list.first()
-    recent_movies = movie_list.exclude(pk=featured_movie.pk)[:12] if featured_movie else movie_list[:6]
+    recent_movies = movie_list.exclude(pk=featured_movie.pk)[:5] if featured_movie else movie_list[:6]
 
     top_actors = Actor.objects.annotate(
         movie_count=Count("movies")
