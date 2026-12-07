@@ -14,7 +14,7 @@
     <section class="movie-hero">
         <div class="detail-poster-frame">
             {% if movie.image_url %}
-                <img src="{{ movie.image_url }}" alt="{{ movie.title }} poster" onerror="this.onerror=null;this.src='{% static 'images/poster-placeholder.svg' %}';">
+                <img src="{{ movie.image_url }}" alt="{{ movie.title }} poster" data-placeholder="{% static 'images/poster-placeholder.svg' %}" onerror="this.onerror=null; this.src=this.dataset.placeholder;">
             {% else %}
                 <div class="poster-placeholder">No poster available</div>
             {% endif %}
@@ -54,7 +54,7 @@
             {% for actor in movie.cast.all %}
                 <a class="cast-card" href="{% url 'actors:detail' actor.pk %}">
                     {% if actor.image_url %}
-                        <img src="{{ actor.image_url }}" alt="{{ actor.name }}" loading="lazy" onerror="this.onerror=null;this.src='{% static 'images/avatar-placeholder.svg' %}';">
+                        <img src="{{ actor.image_url }}" alt="{{ actor.name }}" loading="lazy" data-placeholder="{% static 'images/avatar-placeholder.svg' %}" onerror="this.onerror=null; this.src=this.dataset.placeholder;">
                     {% else %}
                         <img src="{% static 'images/avatar-placeholder.svg' %}" alt="" loading="lazy">
                     {% endif %}

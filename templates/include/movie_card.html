@@ -1,7 +1,7 @@
 {% load static %}
 <a class="movie-card" href="{% url 'movies:detail' movie.pk %}">
     {% if movie.image_url %}
-        <img src="{{ movie.image_url }}" alt="{{ movie.title }} poster" onerror="this.onerror=null;this.src='{% static 'images/poster-placeholder.svg' %}';">
+        <img src="{{ movie.image_url }}" alt="{{ movie.title }} poster" data-placeholder="{% static 'images/poster-placeholder.svg' %}" onerror="this.onerror=null; this.src=this.dataset.placeholder;">
     {% else %}
         <div class="poster-placeholder">{{ placeholder_text }}</div>
     {% endif %}
