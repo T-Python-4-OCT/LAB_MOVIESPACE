@@ -33,6 +33,7 @@
     <div class="grid">
         {% for movie in movies %}
             <a href="{% url 'movies:movie_detail' movie.id %}" class="card">
+                <span class="card-badge">{{ movie.age_rating }}</span>
                 <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
                 <div class="card-body">
                     <h3>{{ movie.title }}</h3>

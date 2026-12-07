@@ -3,30 +3,33 @@
 {% block title %}Home | MovieSpace{% endblock %}
 
 {% block content %}
-<section class="hero">
+<section class="hero" {% if top_movies %}style="--hero-bg: url('{{ top_movies.0.featured_image.url }}')"{% endif %}>
+    <span class="hero-eyebrow">Your movie universe</span>
     <h1>Welcome to MovieSpace</h1>
     <p>Discover movies, explore their casts, and share your reviews.</p>
+    <div class="hero-actions">
+        <a href="{% url 'movies:movie_list' %}" class="btn btn-primary">Browse Movies</a>
+        <a href="{% url 'actors:actor_list' %}" class="btn btn-secondary">Explore Actors</a>
+    </div>
 </section>
 
 <!-- Top Rated Movies -->
 <section class="section">
     <div class="section-header">
         <h2 class="section-title">Top Rated Movies</h2>
-        <a href="{% url 'movies:movie_list' %}">View all movies →</a>
+        <a href="{% url 'movies:movie_list' %}" class="section-link">View all movies →</a>
     </div>
 
     <div class="grid">
         {% for movie in top_movies %}
             <a href="{% url 'movies:movie_detail' movie.id %}" class="card">
+                <span class="card-badge">{{ movie.age_rating }}</span>
+                {% if movie.avg_score %}<span class="card-rating">★ {{ movie.avg_score|floatformat:1 }}</span>{% endif %}
                 <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
                 <div class="card-body">
                     <h3>{{ movie.title }}</h3>
                     <p class="muted">{{ movie.release_year }} · {{ movie.category }}</p>
-                    {% if movie.avg_score %}
-                        <p class="score">★ {{ movie.avg_score|floatformat:1 }} / 5</p>
-                    {% else %}
-                        <p class="muted">No reviews yet</p>
-                    {% endif %}
+                    {% if not movie.avg_score %}<p class="muted">No reviews yet</p>{% endif %}
                 </div>
             </a>
         {% empty %}
@@ -39,7 +42,7 @@
 <section class="section">
     <div class="section-header">
         <h2 class="section-title">Top Actors</h2>
-        <a href="{% url 'actors:actor_list' %}">View all actors →</a>
+        <a href="{% url 'actors:actor_list' %}" class="section-link">View all actors →</a>
     </div>
 
     <div class="grid">
