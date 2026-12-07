@@ -1,6 +1,9 @@
+from django.contrib import messages
+from django.db.models import Avg
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Movie, MovieImage
+
 from .forms import MovieForm, ReviewForm, MovieImageForm
+from .models import Movie, MovieImage
 
 
 def movie_list(request):
@@ -36,19 +39,20 @@ def movie_detail(request, movie_id):
             review = review_form.save(commit=False)
             review.movie = movie
             review.save()
+            messages.success(request, 'Thanks! Your review was posted.')
             return redirect('movies:movie_detail', movie_id=movie.id)
     else:
         review_form = ReviewForm()
 
-    cast = movie.cast.all().order_by('name')
     reviews = movie.reviews.all().order_by('-created_at')
-    images = movie.images.all()
+    avg_score = reviews.aggregate(Avg('score'))['score__avg']
 
     return render(request, 'movies/movie_detail.html', {
         'movie': movie,
-        'cast': cast,
+        'cast': movie.cast.all().order_by('name'),
+        'images': movie.images.all(),
         'reviews': reviews,
-        'images': images,
+        'avg_score': avg_score,
         'review_form': review_form,
     })
 
@@ -58,6 +62,7 @@ def movie_create(request):
         form = MovieForm(request.POST, request.FILES)
         if form.is_valid():
             movie = form.save()
+            messages.success(request, f'"{movie.title}" was added.')
             return redirect('movies:movie_detail', movie_id=movie.id)
     else:
         form = MovieForm()
@@ -70,11 +75,16 @@ def movie_create(request):
 
 def movie_update(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
+    old_image = movie.featured_image.name
 
     if request.method == 'POST':
         form = MovieForm(request.POST, request.FILES, instance=movie)
         if form.is_valid():
             form.save()
+            # A new image was uploaded: remove the old file from media/
+            if 'featured_image' in form.changed_data:
+                movie.featured_image.storage.delete(old_image)
+            messages.success(request, f'"{movie.title}" was updated.')
             return redirect('movies:movie_detail', movie_id=movie.id)
     else:
         form = MovieForm(instance=movie)
@@ -92,7 +102,13 @@ def movie_delete(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
 
     if request.method == 'POST':
+        title = movie.title
+        # Remove the image files first; the database rows are removed by CASCADE
+        for movie_image in movie.images.all():
+            movie_image.image.delete(save=False)
+        movie.featured_image.delete(save=False)
         movie.delete()
+        messages.success(request, f'"{title}" was deleted.')
         return redirect('movies:movie_list')
 
     return render(request, 'movies/movie_confirm_delete.html', {'movie': movie})
@@ -109,6 +125,7 @@ def gallery_add(request, movie_id):
         movie_image = image_form.save(commit=False)
         movie_image.movie = movie
         movie_image.save()
+        messages.success(request, 'Image added to the gallery.')
         return redirect('movies:movie_update', movie_id=movie.id)
 
     # Invalid upload: show the edit page again with the error
@@ -128,5 +145,6 @@ def gallery_delete(request, image_id):
     if request.method == 'POST':
         movie_image.image.delete(save=False)
         movie_image.delete()
+        messages.success(request, 'Image removed from the gallery.')
 
     return redirect('movies:movie_update', movie_id=movie_id)

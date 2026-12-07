@@ -13,6 +13,9 @@
             <span>{{ movie.release_year }}</span>
             <span>{{ movie.category }}</span>
             <span>{{ movie.age_rating }}</span>
+            {% if avg_score %}
+                <span class="badge-rating">★ {{ avg_score|floatformat:1 }} <small>({{ reviews|length }} review{{ reviews|length|pluralize }})</small></span>
+            {% endif %}
         </div>
 
         <p>{{ movie.description|linebreaks }}</p>

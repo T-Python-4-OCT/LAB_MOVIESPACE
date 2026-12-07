@@ -37,6 +37,18 @@
         </div>
     </header>
 
+    {% if messages %}
+        <div class="toasts">
+            {% for message in messages %}
+                <div class="toast toast-{{ message.tags }}" role="status">
+                    <span class="toast-icon">✓</span>
+                    <span>{{ message }}</span>
+                    <button type="button" class="toast-close" aria-label="Close">✕</button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
     <main class="container page">
         {% block content %}{% endblock %}
     </main>
