@@ -10,7 +10,12 @@
     </div>
 
     <form method="get" class="search-form">
-        <input type="search" name="q" value="{{ query }}" placeholder="Search by title...">
+        <div class="search-field">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" name="q" value="{{ query }}" placeholder="Search movies by title...">
+            <span class="search-kbd">/</span>
+            <button type="button" class="search-clear" aria-label="Clear search">✕</button>
+        </div>
 
         <select name="category">
             <option value="">All Categories</option>
@@ -29,6 +34,11 @@
         <button type="submit" class="btn btn-primary">Search</button>
         <a href="{% url 'movies:movie_list' %}" class="btn btn-secondary">Reset</a>
     </form>
+
+    <p class="results-info">
+        <span class="dot"></span>
+        <span><strong>{{ movies|length }}</strong> movie{{ movies|length|pluralize }} {% if query or category or age_rating %}found{% else %}in the collection{% endif %}</span>
+    </p>
 
     <div class="grid">
         {% for movie in movies %}

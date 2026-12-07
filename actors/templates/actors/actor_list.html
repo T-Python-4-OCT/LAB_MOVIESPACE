@@ -10,9 +10,19 @@
     </div>
 
     <form method="get" class="search-form">
-        <input type="search" name="q" value="{{ query }}" placeholder="Search actors by name...">
+        <div class="search-field">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" name="q" value="{{ query }}" placeholder="Search actors by name...">
+            <span class="search-kbd">/</span>
+            <button type="button" class="search-clear" aria-label="Clear search">✕</button>
+        </div>
         <button type="submit" class="btn btn-primary">Search</button>
     </form>
+
+    <p class="results-info">
+        <span class="dot"></span>
+        <span><strong>{{ actors|length }}</strong> actor{{ actors|length|pluralize }} {% if query %}found{% else %}on MovieSpace{% endif %}</span>
+    </p>
 
     <div class="grid">
         {% for actor in actors %}

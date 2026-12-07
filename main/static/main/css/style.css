@@ -587,3 +587,145 @@ input[type="file"]::file-selector-button {
     .nav-links { border-radius: 16px; padding: 10px; }
     .nav-links a.active { color: #000; background: var(--accent) !important; border-radius: 12px; }
 }
+
+/* =========================================================
+   v3: smooth page transitions, custom dropdowns, search, card effects
+   ========================================================= */
+
+/* Smooth fade-in for every page */
+@keyframes pageIn { from { opacity: 0; transform: translateY(12px); } }
+.page { animation: pageIn 0.5s var(--ease) both; }
+
+/* Toolbar */
+.search-form {
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.025));
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    position: relative; z-index: 20;
+}
+.search-form > .btn { height: 48px; }
+
+/* Search input with icon + clear button */
+.search-field { position: relative; flex: 2; min-width: 240px; }
+.search-field > svg {
+    position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+    width: 19px; height: 19px;
+    fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round;
+    pointer-events: none; transition: stroke 0.2s;
+}
+.search-field:focus-within > svg { stroke: var(--accent); }
+.search-field input[type="search"] {
+    width: 100%; height: 48px;
+    padding: 0 76px 0 46px;
+    border-radius: 14px;
+    font-size: 0.98rem; font-weight: 500;
+}
+.search-field input[type="search"]::-webkit-search-cancel-button { display: none; }
+.search-field input::placeholder { color: #6e6e7e; }
+.search-kbd {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    font-size: 0.75rem; font-weight: 700; color: var(--muted);
+    padding: 2px 8px; border: 1px solid var(--border); border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    pointer-events: none; transition: opacity 0.2s;
+}
+.search-clear {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%) scale(0.6);
+    width: 28px; height: 28px; border-radius: 50%;
+    border: none; cursor: pointer;
+    background: rgba(255, 255, 255, 0.1); color: var(--text);
+    font-size: 0.9rem; line-height: 1;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s, transform 0.25s var(--ease), background 0.2s;
+}
+.search-clear:hover { background: var(--danger); }
+.search-field.has-text .search-clear { opacity: 1; pointer-events: auto; transform: translateY(-50%) scale(1); }
+.search-field.has-text .search-kbd, .search-field:focus-within .search-kbd { opacity: 0; }
+
+/* Custom dropdown */
+.cselect { position: relative; flex: 1; min-width: 180px; }
+.cselect-native { display: none !important; }
+.cselect-btn {
+    width: 100%; height: 48px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 0 16px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.35);
+    color: var(--muted);
+    font: inherit; font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; text-align: left;
+    transition: border-color 0.2s, box-shadow 0.2s, color 0.2s, background 0.2s;
+}
+.cselect-btn:hover { border-color: rgba(255, 255, 255, 0.22); color: var(--text); }
+.cselect-btn.has-value { color: var(--text); border-color: rgba(245, 197, 24, 0.45); background: rgba(245, 197, 24, 0.07); }
+.cselect-btn:focus-visible, .cselect.open .cselect-btn { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(245, 197, 24, 0.15); color: var(--text); }
+.cselect-btn svg, .cselect-menu svg { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cselect-btn svg { transition: transform 0.35s var(--ease); }
+.cselect.open .cselect-btn svg { transform: rotate(180deg); color: var(--accent); }
+
+.cselect-menu {
+    position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 60;
+    list-style: none;
+    padding: 6px;
+    max-height: 290px; overflow-y: auto;
+    background: rgba(20, 20, 28, 0.96);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    opacity: 0; visibility: hidden;
+    transform: translateY(-6px) scale(0.97);
+    transform-origin: top center;
+    transition: opacity 0.2s, transform 0.3s var(--ease), visibility 0.2s;
+}
+.cselect.open .cselect-menu { opacity: 1; visibility: visible; transform: none; }
+.cselect-menu li {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: #c9c9d6; font-weight: 500; font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, padding-left 0.2s var(--ease);
+}
+.cselect-menu li svg { opacity: 0; color: var(--accent); transform: scale(0.5); transition: opacity 0.2s, transform 0.25s var(--ease); }
+.cselect-menu li:hover, .cselect-menu li.hover { background: rgba(255, 255, 255, 0.07); color: #fff; padding-left: 16px; }
+.cselect-menu li.selected { color: var(--accent); font-weight: 700; background: rgba(245, 197, 24, 0.1); }
+.cselect-menu li.selected svg { opacity: 1; transform: none; }
+.cselect-menu::-webkit-scrollbar { width: 6px; }
+.cselect-menu::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 6px; }
+
+/* Dropdowns inside normal forms (Add/Edit Movie) */
+.form-box .cselect { max-width: 100%; }
+
+/* Results count */
+.results-info { display: flex; align-items: center; gap: 10px; margin: -12px 0 22px; color: var(--muted); font-size: 0.92rem; }
+.results-info strong { color: var(--text); }
+.results-info .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: pulse 2s infinite; }
+@keyframes pulse { 50% { opacity: 0.35; } }
+
+/* Cards: 3D tilt + mouse light */
+.card { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; transform-style: preserve-3d; }
+.card:hover { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-8px); }
+.card::after {
+    content: "";
+    position: absolute; inset: 0; z-index: 3;
+    border-radius: inherit;
+    background: radial-gradient(400px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.12), transparent 40%);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+}
+.card:hover::after { opacity: 1; }
+
+/* Nicer scrollbar for the whole page */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #2a2a35; border-radius: 10px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: #3a3a48; }
+
+@media (max-width: 720px) {
+    .search-form > .btn { flex: 1; }
+}

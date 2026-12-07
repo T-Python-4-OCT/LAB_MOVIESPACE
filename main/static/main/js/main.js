@@ -132,3 +132,142 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 });
+
+
+// =========================================================
+// v3: custom dropdowns, smarter search, card effects
+// =========================================================
+document.addEventListener('DOMContentLoaded', function () {
+
+    const chevron = '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+    const check = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
+
+    // 1) Replace normal <select> menus with a styled dropdown
+    //    (the real <select> stays hidden inside the form, so Django receives the same data)
+    document.querySelectorAll('select:not([multiple]):not([name="score"])').forEach(function (select) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'cselect';
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'cselect-btn';
+        button.setAttribute('aria-haspopup', 'listbox');
+        button.innerHTML = '<span class="cselect-label"></span>' + chevron;
+
+        const menu = document.createElement('ul');
+        menu.className = 'cselect-menu';
+        menu.setAttribute('role', 'listbox');
+
+        Array.from(select.options).forEach(function (option, index) {
+            const item = document.createElement('li');
+            item.setAttribute('role', 'option');
+            item.dataset.index = index;
+            item.innerHTML = '<span>' + (option.text === '---------' ? 'Choose…' : option.text) + '</span>' + check;
+            item.addEventListener('click', function () { choose(index); });
+            menu.appendChild(item);
+        });
+
+        function label() {
+            const option = select.options[select.selectedIndex];
+            const text = !option || option.text === '---------' ? 'Choose…' : option.text;
+            button.querySelector('.cselect-label').textContent = text;
+            button.classList.toggle('has-value', !!select.value);
+            menu.querySelectorAll('li').forEach(function (li) {
+                li.classList.toggle('selected', Number(li.dataset.index) === select.selectedIndex);
+            });
+        }
+
+        let highlighted = -1;
+        function highlight(i) {
+            const items = menu.querySelectorAll('li');
+            highlighted = (i + items.length) % items.length;
+            items.forEach(function (li, n) { li.classList.toggle('hover', n === highlighted); });
+            items[highlighted].scrollIntoView({ block: 'nearest' });
+        }
+
+        function open() {
+            document.querySelectorAll('.cselect.open').forEach(function (other) { if (other !== wrapper) other.classList.remove('open'); });
+            wrapper.classList.add('open');
+            highlight(select.selectedIndex);
+        }
+        function close() { wrapper.classList.remove('open'); }
+
+        function choose(index) {
+            select.selectedIndex = index;
+            select.dispatchEvent(new Event('change'));
+            label();
+            close();
+            button.focus();
+        }
+
+        button.addEventListener('click', function () {
+            wrapper.classList.contains('open') ? close() : open();
+        });
+        button.addEventListener('keydown', function (e) {
+            const isOpen = wrapper.classList.contains('open');
+            if (e.key === 'ArrowDown') { e.preventDefault(); isOpen ? highlight(highlighted + 1) : open(); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); isOpen ? highlight(highlighted - 1) : open(); }
+            else if (e.key === 'Enter' && isOpen) { e.preventDefault(); choose(highlighted); }
+            else if (e.key === 'Escape') { close(); }
+        });
+        document.addEventListener('click', function (e) {
+            if (!wrapper.contains(e.target)) close();
+        });
+
+        // Hidden fields can't show the browser's "required" bubble; Django still validates them
+        select.removeAttribute('required');
+        select.classList.add('cselect-native');
+        select.parentNode.insertBefore(wrapper, select);
+        wrapper.appendChild(select);
+        wrapper.appendChild(button);
+        wrapper.appendChild(menu);
+        label();
+
+        if (select.id) {
+            const fieldLabel = document.querySelector('label[for="' + select.id + '"]');
+            if (fieldLabel) {
+                fieldLabel.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); button.focus(); open(); });
+            }
+        }
+    });
+
+    // 2) Search box: clear button + press "/" to jump to search
+    document.querySelectorAll('.search-field').forEach(function (field) {
+        const input = field.querySelector('input');
+        const clear = field.querySelector('.search-clear');
+        function toggleClear() { field.classList.toggle('has-text', input.value.length > 0); }
+        input.addEventListener('input', toggleClear);
+        toggleClear();
+        clear.addEventListener('click', function () {
+            input.value = '';
+            toggleClear();
+            input.focus();
+        });
+    });
+    document.addEventListener('keydown', function (e) {
+        const search = document.querySelector('.search-field input');
+        if (e.key === '/' && search && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+            e.preventDefault();
+            search.focus();
+        }
+    });
+
+    // 3) Cards: soft 3D tilt + light that follows the mouse
+    if (window.matchMedia('(hover: hover)').matches) {
+        document.querySelectorAll('.card').forEach(function (card) {
+            card.addEventListener('mousemove', function (e) {
+                const box = card.getBoundingClientRect();
+                const x = (e.clientX - box.left) / box.width;
+                const y = (e.clientY - box.top) / box.height;
+                card.style.setProperty('--mx', (x * 100) + '%');
+                card.style.setProperty('--my', (y * 100) + '%');
+                card.style.setProperty('--ry', ((x - 0.5) * 10) + 'deg');
+                card.style.setProperty('--rx', ((0.5 - y) * 10) + 'deg');
+            });
+            card.addEventListener('mouseleave', function () {
+                card.style.setProperty('--rx', '0deg');
+                card.style.setProperty('--ry', '0deg');
+            });
+        });
+    }
+});
