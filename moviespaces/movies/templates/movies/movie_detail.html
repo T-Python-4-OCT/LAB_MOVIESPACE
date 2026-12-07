@@ -1,0 +1,112 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ movie.title }}{% endblock %}
+{% block body_class %}has-hero{% endblock %}
+
+{% block content %}
+  {% include "movies/partials/hero.html" with gallery_first=gallery.0 gallery_count=gallery|length %}
+
+  {# The featured image in the same viewer (only the X: it is not part of the gallery) #}
+  <div class="lightbox" id="poster" role="dialog" aria-label="{{ movie.title }} featured image">
+    <a class="lightbox-backdrop" href="#" aria-label="Close" tabindex="-1"></a>
+    <figure>
+      <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }} featured image" loading="lazy">
+      <figcaption>{{ movie.title }}</figcaption>
+    </figure>
+    <a class="lightbox-btn lightbox-close" href="#" aria-label="Close"><i class="bi bi-x-lg"></i></a>
+  </div>
+
+  <div class="container">
+    {# The gallery: below the movie information #}
+    <section class="section" id="gallery">
+      <div class="section-head">
+        <h2>Gallery <small>{{ gallery|length }} photo{{ gallery|length|pluralize }}</small></h2>
+        <a class="view-all" href="{% url 'movies:edit' movie.id %}#gallery">Manage gallery <i class="bi bi-arrow-right-circle-fill"></i></a>
+      </div>
+      {% if gallery %}
+        <div class="gallery-grid">
+          {% for picture in gallery %}
+            <a class="gallery-item" href="#photo-{{ forloop.counter }}" title="Open the photo">
+              <img src="{{ picture.image.url }}" alt="{{ movie.title }} photo {{ forloop.counter }}" loading="lazy">
+              <span class="zoom-icon"><i class="bi bi-arrows-fullscreen"></i></span>
+            </a>
+          {% endfor %}
+        </div>
+
+        {% comment %}
+        The photo viewer, with CSS only (no JavaScript): each photo has a hidden box with an id (#photo-1, #photo-2 ...).
+        A link to "#photo-2" puts it in the URL, and the CSS rule .lightbox:target shows that box.
+        X goes back to "#gallery" (closes it), and the arrows go to the photo before / after (they loop around).
+        {% endcomment %}
+        {% for picture in gallery %}
+          <div class="lightbox" id="photo-{{ forloop.counter }}" role="dialog" aria-label="Photo {{ forloop.counter }} of {{ gallery|length }}">
+            <a class="lightbox-backdrop" href="#gallery" aria-label="Close" tabindex="-1"></a>
+            <figure>
+              <img src="{{ picture.image.url }}" alt="{{ movie.title }} photo {{ forloop.counter }}" loading="lazy">
+              <figcaption>{{ movie.title }} &middot; {{ forloop.counter }} / {{ gallery|length }}</figcaption>
+            </figure>
+            <a class="lightbox-btn lightbox-close" href="#gallery" aria-label="Close"><i class="bi bi-x-lg"></i></a>
+            {% if gallery|length > 1 %}
+              <a class="lightbox-btn lightbox-prev" aria-label="Previous photo"
+                 href="#photo-{% if forloop.first %}{{ gallery|length }}{% else %}{{ forloop.counter|add:'-1' }}{% endif %}"><i class="bi bi-chevron-left"></i></a>
+              <a class="lightbox-btn lightbox-next" aria-label="Next photo"
+                 href="#photo-{% if forloop.last %}1{% else %}{{ forloop.counter|add:'1' }}{% endif %}"><i class="bi bi-chevron-right"></i></a>
+            {% endif %}
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="empty">No gallery images yet. <a href="{% url 'movies:edit' movie.id %}#gallery">Add images from Edit Movie</a>.</p>
+      {% endif %}
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="section-head">
+        <h2>Reviews <small>{{ reviews|length }}</small></h2>
+      </div>
+      <div class="reviews-layout">
+        <div class="review-list">
+          {% for review in reviews %}
+            {% include "movies/partials/review_card.html" %}
+          {% empty %}
+            <p class="empty">No reviews yet. Be the first to review {{ movie.title }}!</p>
+          {% endfor %}
+        </div>
+
+        {# The review form: POST to this same page, with the CSRF token #}
+        <form class="card review-form" id="review-form" method="post" action="{% url 'movies:detail' movie.id %}#review-form">
+          {% csrf_token %}
+          <h3>Write a Review</h3>
+          <div class="field {% if review_form.score.errors %}has-error{% endif %}">
+            <span class="label-text">{{ review_form.score.label }}</span>
+            <div class="score-options">
+              {% for radio in review_form.score %}
+                <label class="score-option" title="{{ radio.choice_label }}">
+                  {{ radio.tag }}
+                  <span><i class="bi bi-star-fill"></i> {{ radio.data.value }}</span>
+                </label>
+              {% endfor %}
+            </div>
+            <p class="help">1 = Bad &middot; 3 = Good &middot; 5 = Excellent</p>
+            {% for error in review_form.score.errors %}<p class="error"><i class="bi bi-exclamation-circle"></i> {{ error }}</p>{% endfor %}
+          </div>
+          {% include "main/partials/field.html" with field=review_form.text %}
+          <button class="btn btn-yellow" type="submit"><span class="btn-icon"><i class="bi bi-send-fill"></i></span> Post Review</button>
+        </form>
+      </div>
+    </section>
+
+    {% if more_movies %}
+      <section class="section">
+        <div class="section-head">
+          <h2>You Might Also Like</h2>
+          <a class="view-all" href="{% url 'movies:all' %}?category={{ movie.category }}">View all <i class="bi bi-arrow-right-circle-fill"></i></a>
+        </div>
+        <div class="movie-grid">
+          {% for movie in more_movies %}
+            {% include "movies/partials/movie_card.html" %}
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  </div>
+{% endblock %}

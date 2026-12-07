@@ -1,0 +1,8 @@
+{# Messages after saving or deleting, e.g. "Inception was updated." #}
+{% if messages %}
+  <div class="container messages">
+    {% for message in messages %}
+      <p class="message message-{{ message.tags }}"><i class="bi bi-check-circle-fill"></i> {{ message }}</p>
+    {% endfor %}
+  </div>
+{% endif %}

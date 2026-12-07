@@ -1,0 +1,130 @@
+{% extends "main/base.html" %}
+
+{% block title %}Home{% endblock %}
+{% block body_class %}has-hero{% endblock %}
+
+{% block content %}
+  {# The welcome header: a wall of posters behind, a search box, the site's numbers and the top 3 posters #}
+  <section class="home-hero">
+    <div class="poster-wall" aria-hidden="true">
+      {% for movie in poster_wall %}<img src="{{ movie.featured_image.url }}" alt="">{% endfor %}
+      {% for movie in poster_wall %}<img src="{{ movie.featured_image.url }}" alt="">{% endfor %}
+    </div>
+    <div class="home-shade"></div>
+
+    <div class="container home-hero-grid">
+      <div class="home-intro">
+        <p class="eyebrow"><i class="bi bi-camera-reels-fill"></i> Welcome to MovieSpaces</p>
+        <h1 class="home-title">Discover movies.<br><span>Meet the cast.</span><br>Share your review.</h1>
+        <p class="home-lead">Search the movies, see who plays in them, and tell everyone what you think. No account needed.</p>
+
+        <form class="home-search" method="get" action="{% url 'movies:all' %}" role="search">
+          <i class="bi bi-search"></i>
+          {{ search_form.q }}
+          {{ search_form.category }}
+          <button class="btn btn-yellow" type="submit"><span class="btn-icon"><i class="bi bi-arrow-right"></i></span> Search</button>
+        </form>
+
+        <div class="home-stats">
+          <a href="{% url 'movies:all' %}"><b>{{ counts.movies }}</b><span>Movies</span></a>
+          <a href="{% url 'actors:all' %}"><b>{{ counts.actors }}</b><span>Actors</span></a>
+          <a href="#latest-reviews"><b>{{ counts.reviews }}</b><span>Reviews</span></a>
+        </div>
+      </div>
+
+      {% if top_movies %}
+        <div class="poster-fan">
+          {% for movie in top_movies|slice:":3" %}
+            <a class="fan-card fan-{{ forloop.counter }}" href="{% url 'movies:detail' movie.id %}" title="{{ movie.title }}">
+              <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }} poster">
+              {% if forloop.first %}<span class="fan-badge"><i class="bi bi-trophy-fill"></i> #1 Top rated</span>{% endif %}
+            </a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <div class="container">
+    {% if not top_movies %}
+      <div class="empty-state section">
+        <i class="bi bi-camera-reels"></i>
+        <h2>No movies yet</h2>
+        <p>Add the first movie to MovieSpaces.</p>
+        <a class="btn btn-yellow" href="{% url 'movies:add' %}"><span class="btn-icon"><i class="bi bi-plus-lg"></i></span> Add Movie</a>
+      </div>
+    {% endif %}
+
+    {% if categories %}
+      <section class="section">
+        <div class="section-head">
+          <h2>Browse by Category</h2>
+        </div>
+        <div class="category-chips">
+          {% for value, label, total in categories %}
+            <a class="category-chip" href="{% url 'movies:all' %}?category={{ value }}">{{ label }} <span>{{ total }}</span></a>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if top_movies %}
+      <section class="section">
+        <div class="section-head">
+          <h2>Top Rated Movies</h2>
+          <a class="view-all" href="{% url 'movies:all' %}">View all <i class="bi bi-arrow-right-circle-fill"></i></a>
+        </div>
+        <div class="movie-grid">
+          {% for movie in top_movies %}
+            {% include "movies/partials/movie_card.html" %}
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if recent_movies %}
+      <section class="section">
+        <div class="section-head">
+          <h2>Recently Released</h2>
+          <a class="view-all" href="{% url 'movies:all' %}">View all <i class="bi bi-arrow-right-circle-fill"></i></a>
+        </div>
+        <div class="movie-grid">
+          {% for movie in recent_movies %}
+            {% include "movies/partials/movie_card.html" %}
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Top Actors</h2>
+        <a class="view-all" href="{% url 'actors:all' %}">View all <i class="bi bi-arrow-right-circle-fill"></i></a>
+      </div>
+      {% if top_actors %}
+        <div class="actor-grid">
+          {% for actor in top_actors %}
+            {% include "actors/partials/actor_card.html" %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="empty">No actors in movies yet.</p>
+      {% endif %}
+    </section>
+
+    <section class="section" id="latest-reviews">
+      <div class="section-head">
+        <h2>Latest Reviews</h2>
+      </div>
+      {% if latest_reviews %}
+        <div class="review-grid">
+          {% for review in latest_reviews %}
+            {% include "movies/partials/review_card.html" with show_movie=True %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="empty">No reviews yet. Open a movie and be the first to review it!</p>
+      {% endif %}
+    </section>
+  </div>
+{% endblock %}

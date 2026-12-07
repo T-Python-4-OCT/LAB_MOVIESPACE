@@ -1,0 +1,6 @@
+{# One actor card (Home, All Actors): needs "actor" with movie_count #}
+<a class="actor-card" href="{% url 'actors:detail' actor.id %}">
+  <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}" loading="lazy">
+  <h3>{{ actor.name }}</h3>
+  <p>{{ actor.movie_count }} movie{{ actor.movie_count|pluralize }}</p>
+</a>
