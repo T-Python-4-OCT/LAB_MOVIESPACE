@@ -6288,3 +6288,121 @@ button {
 .average-rating-info .no-average-rating {
     font-size: 17px;
 }
+
+
+/* Django Messages */
+
+.messages-container {
+    width: 100%;
+    max-width: 1232px;
+    margin: 0 auto 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.alert-message {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px 18px;
+    border-radius: 9px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    animation: messageSlideIn 0.35s ease;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.alert-message-icon {
+    width: 27px;
+    height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.alert-message-text {
+    flex: 1;
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.alert-message-close {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 22px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.alert-message-close:hover {
+    color: var(--text-primary);
+}
+
+.alert-success {
+    border-left: 3px solid #4caf7d;
+}
+
+.alert-success .alert-message-icon {
+    background: rgba(76, 175, 125, 0.13);
+    color: #4caf7d;
+}
+
+.alert-error {
+    border-left: 3px solid #e06464;
+}
+
+.alert-error .alert-message-icon {
+    background: rgba(224, 100, 100, 0.13);
+    color: #e06464;
+}
+
+.alert-warning {
+    border-left: 3px solid #d6ad60;
+}
+
+.alert-warning .alert-message-icon {
+    background: rgba(214, 173, 96, 0.13);
+    color: #d6ad60;
+}
+
+.alert-info {
+    border-left: 3px solid #65a8d8;
+}
+
+.alert-info .alert-message-icon {
+    background: rgba(101, 168, 216, 0.13);
+    color: #65a8d8;
+}
+
+.alert-hidden {
+    opacity: 0;
+    transform: translateY(-8px);
+}
+
+@keyframes messageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .messages-container {
+        padding: 0 15px;
+    }
+
+    .alert-message {
+        padding: 13px;
+    }
+}

@@ -78,6 +78,48 @@
     <!-- Main Content -->
     <main class="main-content">
 
+        <!-- Django Messages -->
+        {% if messages %}
+
+            <div class="messages-container">
+
+                {% for message in messages %}
+
+                    <div class="alert-message alert-{{ message.tags }}">
+
+                        <span class="alert-message-icon">
+                            {% if message.tags == 'success' %}
+                                ✓
+                            {% elif message.tags == 'error' %}
+                                !
+                            {% elif message.tags == 'warning' %}
+                                ⚠
+                            {% else %}
+                                i
+                            {% endif %}
+                        </span>
+
+                        <span class="alert-message-text">
+                            {{ message }}
+                        </span>
+
+                        <button
+                            type="button"
+                            class="alert-message-close"
+                            aria-label="Close message"
+                            onclick="this.parentElement.remove()"
+                        >
+                            &times;
+                        </button>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
         {% block content %}
         {% endblock %}
 
@@ -89,7 +131,6 @@
 
         <div class="footer-main">
 
-            <!-- Brand -->
             <div class="footer-brand">
 
                 <a href="{% url 'home' %}" class="logo">
@@ -104,8 +145,6 @@
 
             </div>
 
-
-            <!-- Explore Links -->
             <div class="footer-links">
 
                 <h3>Explore</h3>
@@ -116,8 +155,6 @@
 
             </div>
 
-
-            <!-- Management Links -->
             <div class="footer-links">
 
                 <h3>Management</h3>
@@ -131,8 +168,6 @@
 
         </div>
 
-
-        <!-- Footer Bottom -->
         <div class="footer-bottom">
 
             <p>
@@ -146,6 +181,30 @@
         </div>
 
     </footer>
+
+
+    <!-- Auto Dismiss Messages -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const messages = document.querySelectorAll('.alert-message');
+
+            messages.forEach(function (message) {
+
+                setTimeout(function () {
+
+                    message.classList.add('alert-hidden');
+
+                    setTimeout(function () {
+                        message.remove();
+                    }, 400);
+
+                }, 4000);
+
+            });
+
+        });
+    </script>
 
 </body>
 </html>

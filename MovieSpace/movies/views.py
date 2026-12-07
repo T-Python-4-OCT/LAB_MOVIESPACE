@@ -3,6 +3,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator
 from django.db.models import Count, Avg
 from django.views.decorators.http import require_POST
+from django.contrib import messages
 
 from .models import Movie, Review, MovieImage
 from .forms import MovieForm, ReviewForm
@@ -38,7 +39,15 @@ def add_movie(request):
                     image=image
                 )
 
+            messages.success(
+                request,
+                f'"{movie.title}" has been added successfully!'
+            )
+
             return redirect('manage_movies')
+
+        messages.error(request, 'Please correct the errors in the form.')
+
     else:
         form = MovieForm()
 
@@ -65,7 +74,15 @@ def edit_movie(request, movie_id):
                     image=image
                 )
 
+            messages.success(
+                request,
+                f'"{movie.title}" has been updated successfully!'
+            )
+
             return redirect('manage_movies')
+
+        messages.error(request, 'Please correct the errors in the form.')
+
     else:
         form = MovieForm(instance=movie)
 
@@ -79,7 +96,14 @@ def delete_movie(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
 
     if request.method == 'POST':
+        movie_title = movie.title
         movie.delete()
+
+        messages.success(
+            request,
+            f'"{movie_title}" has been deleted successfully!'
+        )
+
         return redirect('manage_movies')
 
     return render(request, 'movies/confirm_delete.html', {
@@ -127,7 +151,18 @@ def movie_detail(request, movie_id):
             review.movie = movie
             review.save()
 
+            messages.success(
+                request,
+                'Your review has been submitted successfully!'
+            )
+
             return redirect('movie_detail', movie_id=movie.id)
+
+        messages.error(
+            request,
+            'Please correct the errors in your review.'
+        )
+
     else:
         review_form = ReviewForm()
 
@@ -179,5 +214,10 @@ def delete_movie_image(request, movie_id, image_id):
     )
 
     gallery_image.delete()
+
+    messages.success(
+        request,
+        'Gallery image has been deleted successfully!'
+    )
 
     return redirect('edit_movie', movie_id=movie_id)

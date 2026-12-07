@@ -1,6 +1,7 @@
 
 from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator
+from django.contrib import messages
 
 from .models import Actor
 from .forms import ActorForm
@@ -19,8 +20,20 @@ def add_actor(request):
         form = ActorForm(request.POST, request.FILES)
 
         if form.is_valid():
-            form.save()
+            actor = form.save()
+
+            messages.success(
+                request,
+                f'"{actor.name}" has been added successfully!'
+            )
+
             return redirect('manage_actors')
+
+        messages.error(
+            request,
+            'Please correct the errors in the form.'
+        )
+
     else:
         form = ActorForm()
 
@@ -41,8 +54,20 @@ def edit_actor(request, actor_id):
         )
 
         if form.is_valid():
-            form.save()
+            actor = form.save()
+
+            messages.success(
+                request,
+                f'"{actor.name}" has been updated successfully!'
+            )
+
             return redirect('manage_actors')
+
+        messages.error(
+            request,
+            'Please correct the errors in the form.'
+        )
+
     else:
         form = ActorForm(instance=actor)
 
@@ -56,7 +81,14 @@ def delete_actor(request, actor_id):
     actor = get_object_or_404(Actor, id=actor_id)
 
     if request.method == 'POST':
+        actor_name = actor.name
         actor.delete()
+
+        messages.success(
+            request,
+            f'"{actor_name}" has been deleted successfully!'
+        )
+
         return redirect('manage_actors')
 
     return render(request, 'actors/confirm_delete.html', {
