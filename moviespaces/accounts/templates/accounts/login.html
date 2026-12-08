@@ -1,0 +1,15 @@
+{% extends "main/base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<div class="container page"><div class="card form-card auth-card">
+  <p class="eyebrow">Welcome back</p><h1>Log in</h1>
+  {% if form.non_field_errors %}<p class="error">{{ form.non_field_errors }}</p>{% endif %}
+  <form method="post" action="{% url 'accounts:login' %}">
+    {% csrf_token %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    {% for field in form %}{% include "main/partials/field.html" with field=field %}{% endfor %}
+    <button class="btn btn-yellow" type="submit">Log in</button>
+  </form>
+  <p class="muted">No account? <a href="{% url 'accounts:register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Register here</a>.</p>
+</div></div>
+{% endblock %}

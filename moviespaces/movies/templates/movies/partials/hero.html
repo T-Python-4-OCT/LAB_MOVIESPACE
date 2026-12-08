@@ -18,9 +18,9 @@ Needs: movie (with avg_score and review_count), cast (actors with movie_count), 
       </div>
 
       <div class="actions">
-        <a class="btn btn-yellow" href="#review-form"><span class="btn-icon"><i class="bi bi-star-fill"></i></span> Write a Review</a>
-        <a class="btn btn-dark" href="{% url 'movies:edit' movie.id %}"><span class="btn-icon"><i class="bi bi-pencil"></i></span> Edit Movie</a>
-        <a class="btn btn-dark btn-danger" href="{% url 'movies:delete' movie.id %}"><span class="btn-icon"><i class="bi bi-trash3"></i></span> Delete</a>
+        <a class="btn btn-yellow" href="{% if user.is_authenticated %}#review-form{% else %}{% url 'accounts:login' %}?next={{ request.path|urlencode }}%23reviews{% endif %}"><span class="btn-icon"><i class="bi bi-star-fill"></i></span> Write a Review</a>
+        {% if user.is_staff or user.is_superuser %}<a class="btn btn-dark" href="{% url 'movies:edit' movie.id %}"><span class="btn-icon"><i class="bi bi-pencil"></i></span> Edit Movie</a>
+        <a class="btn btn-dark btn-danger" href="{% url 'movies:delete' movie.id %}"><span class="btn-icon"><i class="bi bi-trash3"></i></span> Delete</a>{% endif %}
       </div>
 
       <div class="hero-info">

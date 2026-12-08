@@ -1,6 +1,8 @@
 """Views of the movies app: all movies (search + filters), details (+ reviews), add, edit (+ gallery), delete."""
 
 from django.contrib import messages
+from django.contrib.auth.views import redirect_to_login
+from main.access import admin_required
 from django.core.paginator import Paginator
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -64,9 +66,12 @@ def movie_detail(request: HttpRequest, movie_id: int) -> HttpResponse:
     # The review form is sent to this same page (POST)
     review_form = ReviewForm(request.POST or None)
     if request.method == "POST":
+        if not request.user.is_authenticated:
+            return redirect_to_login(request.get_full_path(), "accounts:login")
         if review_form.is_valid():
             review = review_form.save(commit=False)
             review.movie = movie
+            review.user = request.user
             review.save()
             messages.success(request, "Thank you! Your review was posted.")
             return redirect(reverse("movies:detail", args=[movie.id]) + "#reviews")
@@ -80,12 +85,13 @@ def movie_detail(request: HttpRequest, movie_id: int) -> HttpResponse:
         "movie": movie,
         "cast": cast_with_counts(movie),
         "gallery": movie.gallery.all(),
-        "reviews": reviews_with_movie_scores().filter(movie=movie),
+        "reviews": reviews_with_movie_scores().filter(movie=movie).select_related("user"),
         "review_form": review_form,
         "more_movies": same + list(others),
     })
 
 
+@admin_required
 def add_movie(request: HttpRequest) -> HttpResponse:
     # request.FILES has the uploaded image (the <form> needs enctype="multipart/form-data")
     form = MovieForm(request.POST or None, request.FILES or None)
@@ -96,6 +102,7 @@ def add_movie(request: HttpRequest) -> HttpResponse:
     return render(request, "movies/movie_form.html", {"form": form})
 
 
+@admin_required
 def edit_movie(request: HttpRequest, movie_id: int) -> HttpResponse:
     movie = get_object_or_404(Movie, id=movie_id)
     old_image = movie.featured_image.name
@@ -119,6 +126,7 @@ def render_edit_page(request, movie, form, gallery_form):
     })
 
 
+@admin_required
 @require_POST
 def add_gallery_images(request: HttpRequest, movie_id: int) -> HttpResponse:
     movie = get_object_or_404(Movie, id=movie_id)
@@ -133,6 +141,7 @@ def add_gallery_images(request: HttpRequest, movie_id: int) -> HttpResponse:
     return render_edit_page(request, movie, MovieForm(instance=movie), gallery_form)
 
 
+@admin_required
 @require_POST
 def remove_gallery_image(request: HttpRequest, image_id: int) -> HttpResponse:
     picture = get_object_or_404(MovieImage, id=image_id)
@@ -143,6 +152,7 @@ def remove_gallery_image(request: HttpRequest, image_id: int) -> HttpResponse:
     return redirect(reverse("movies:edit", args=[movie_id]) + "#gallery")
 
 
+@admin_required
 def delete_movie(request: HttpRequest, movie_id: int) -> HttpResponse:
     """GET: the confirmation page.  POST: delete the movie (its reviews and gallery go with it: CASCADE)."""
     movie = get_object_or_404(Movie, id=movie_id)

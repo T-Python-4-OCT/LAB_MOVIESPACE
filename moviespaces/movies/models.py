@@ -1,5 +1,6 @@
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.conf import settings
 
 from actors.models import Actor
 
@@ -68,6 +69,12 @@ class Review(models.Model):
         FIVE = 5, "5 - Excellent"
 
     movie = models.ForeignKey(Movie, on_delete=models.CASCADE, related_name="reviews")
+    # Nullable ONLY to preserve legacy reviews created before authentication existed.
+    # Every new review is assigned request.user by the view.
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
+        related_name="movie_reviews",
+    )
     text = models.TextField()
     score = models.PositiveSmallIntegerField(
         choices=Score.choices, validators=[MinValueValidator(1), MaxValueValidator(5)]

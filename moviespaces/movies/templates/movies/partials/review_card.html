@@ -7,6 +7,7 @@
     </a>
   {% endif %}
   <div class="review-top">
+    <span class="review-author"><i class="bi bi-person-circle"></i> {% if review.user %}{{ review.user.username }}{% else %}Legacy review{% endif %}</span>
     {% include "movies/partials/stars.html" with score=review.score %}
     <b>{{ review.score }}/5</b>
     <time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|timesince }} ago</time>

@@ -1,6 +1,7 @@
 """Views of the actors app: all actors (search), details, add, edit, delete."""
 
 from django.contrib import messages
+from main.access import admin_required
 from django.core.paginator import Paginator
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -35,6 +36,7 @@ def actor_detail(request: HttpRequest, actor_id: int) -> HttpResponse:
     return render(request, "actors/actor_detail.html", {"actor": actor, "movies": movies})
 
 
+@admin_required
 def add_actor(request: HttpRequest) -> HttpResponse:
     form = ActorForm(request.POST or None, request.FILES or None)
     if request.method == "POST" and form.is_valid():
@@ -44,6 +46,7 @@ def add_actor(request: HttpRequest) -> HttpResponse:
     return render(request, "actors/actor_form.html", {"form": form})
 
 
+@admin_required
 def edit_actor(request: HttpRequest, actor_id: int) -> HttpResponse:
     actor = get_object_or_404(Actor, id=actor_id)
     old_avatar = actor.avatar.name
@@ -57,6 +60,7 @@ def edit_actor(request: HttpRequest, actor_id: int) -> HttpResponse:
     return render(request, "actors/actor_form.html", {"form": form, "actor": actor})
 
 
+@admin_required
 def delete_actor(request: HttpRequest, actor_id: int) -> HttpResponse:
     """GET: the confirmation page.  POST: delete the actor (they are removed from the movies' cast)."""
     actor = get_object_or_404(Actor, id=actor_id)

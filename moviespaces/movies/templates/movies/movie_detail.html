@@ -21,7 +21,7 @@
     <section class="section" id="gallery">
       <div class="section-head">
         <h2>Gallery <small>{{ gallery|length }} photo{{ gallery|length|pluralize }}</small></h2>
-        <a class="view-all" href="{% url 'movies:edit' movie.id %}#gallery">Manage gallery <i class="bi bi-arrow-right-circle-fill"></i></a>
+        {% if user.is_staff or user.is_superuser %}<a class="view-all" href="{% url 'movies:edit' movie.id %}#gallery">Manage gallery <i class="bi bi-arrow-right-circle-fill"></i></a>{% endif %}
       </div>
       {% if gallery %}
         <div class="gallery-grid">
@@ -55,7 +55,7 @@
           </div>
         {% endfor %}
       {% else %}
-        <p class="empty">No gallery images yet. <a href="{% url 'movies:edit' movie.id %}#gallery">Add images from Edit Movie</a>.</p>
+        <p class="empty">No gallery images yet.{% if user.is_staff or user.is_superuser %} <a href="{% url 'movies:edit' movie.id %}#gallery">Add images from Edit Movie</a>.{% endif %}</p>
       {% endif %}
     </section>
 
@@ -73,6 +73,7 @@
         </div>
 
         {# The review form: POST to this same page, with the CSRF token #}
+        {% if user.is_authenticated %}
         <form class="card review-form" id="review-form" method="post" action="{% url 'movies:detail' movie.id %}#review-form">
           {% csrf_token %}
           <h3>Write a Review</h3>
@@ -92,6 +93,13 @@
           {% include "main/partials/field.html" with field=review_form.text %}
           <button class="btn btn-yellow" type="submit"><span class="btn-icon"><i class="bi bi-send-fill"></i></span> Post Review</button>
         </form>
+        {% else %}
+        <div class="card review-form" id="review-form">
+          <h3>Want to rate this movie?</h3>
+          <p>Please <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}%23reviews">log in</a> or
+            <a href="{% url 'accounts:register' %}?next={{ request.path|urlencode }}%23reviews">register</a> to add a review and rating.</p>
+        </div>
+        {% endif %}
       </div>
     </section>
 

@@ -1,4 +1,5 @@
 from django.test import TestCase
+from django.contrib.auth import get_user_model
 from django.urls import reverse
 
 from movies.models import Movie, Review
@@ -47,6 +48,8 @@ class MovieLabTests(TestCase):
 
     def test_success_message_after_review(self):
         movie = Movie.objects.first()
+        user = get_user_model().objects.create_user("reviewer_lab", password="strong-test-pass-123")
+        self.client.force_login(user)
         response = self.client.post(reverse("movies:detail", args=[movie.pk]), {
             "score": 5, "text": "An excellent movie to watch!",
         }, follow=True)
@@ -55,6 +58,8 @@ class MovieLabTests(TestCase):
 
     def test_invalid_review_has_error_message(self):
         movie = Movie.objects.first()
+        user = get_user_model().objects.create_user("reviewer_invalid", password="strong-test-pass-123")
+        self.client.force_login(user)
         response = self.client.post(reverse("movies:detail", args=[movie.pk]), {
             "score": 5, "text": "short",
         })
