@@ -313,5 +313,12 @@
   "Language": "اللغة",
   "FEATURE PRESENTATION": "على شاشة MovieSpace",
   "THE MOVIESPACE COLLECTION": "اكتشف المجموعة",
-  "Watch trailer": "شاهد الإعلان"
+  "Watch trailer": "شاهد الإعلان",
+  "Pagination": "التنقل بين الصفحات",
+  "Categories": "أنواع الأفلام",
+  "Select one or more categories": "اختر نوعًا واحدًا أو أكثر",
+  "Movie added successfully.": "أُضيف الفيلم بنجاح.",
+  "Movie updated successfully.": "تم تحديث الفيلم بنجاح.",
+  "Actor added successfully.": "أُضيف الممثل بنجاح.",
+  "Actor updated successfully.": "تم تحديث الممثل بنجاح."
 }

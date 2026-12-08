@@ -22,14 +22,19 @@
              placeholder="{% tr "Search by title…" %}">
     </div>
     <div>
-      <label for="category">{% tr "Category" %}</label>
-      <select id="category" name="category">
-        <option value="">{% tr "All categories" %}</option>
+      <label id="category-label">{% tr "Category" %}</label>
+      <details class="category-picker">
+        <summary aria-labelledby="category-label category-selection" title="{% tr 'Select one or more categories' %}">
+          <span id="category-selection">{% if not selected_categories %}{% tr "All categories" %}{% elif selected_categories|length == 1 %}{{ selected_categories.0|ui }}{% else %}{% tr "Categories" %} ({{ selected_categories|length }}){% endif %}</span>
+          <span aria-hidden="true">&#8964;</span>
+        </summary>
+        <fieldset class="category-options">
+          <legend>{% tr "Select one or more categories" %}</legend>
         {% for value,label in categories %}
-          <option value="{{ value }}" {% if category == value %}selected{% endif %}>{{ label|ui }}
-          </option>
+          <label><input type="checkbox" name="category" value="{{ value }}" {% if value in selected_categories %}checked{% endif %}><span>{{ label|ui }}</span></label>
         {% endfor %}
-      </select>
+        </fieldset>
+      </details>
     </div>
     <div>
       <label for="rating">{% tr "Age rating" %}</label>
@@ -64,11 +69,5 @@
       </div>
     {% endfor %}
   </div>
-  {% if page_obj.has_other_pages %}
-    <nav class="movie-pagination" aria-label="{% tr "Movie pages" %}">
-      {% if page_obj.has_previous %}<a class="button ghost" href="?{{ pagination_query }}&amp;page={{ page_obj.previous_page_number }}">{% tr "← Previous" %}</a>{% endif %}
-      <span>{% tr "Page" %} {{ page_obj.number }} {% tr "of" %} {{ page_obj.paginator.num_pages }}</span>
-      {% if page_obj.has_next %}<a class="button ghost" href="?{{ pagination_query }}&amp;page={{ page_obj.next_page_number }}">{% tr "Next →" %}</a>{% endif %}
-    </nav>
-  {% endif %}
+  {% include "includes/pagination.html" %}
 {% endblock %}

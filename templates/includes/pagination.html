@@ -1,0 +1,8 @@
+{% load language %}
+{% if page_obj.has_other_pages %}
+  <nav class="movie-pagination" aria-label="{% tr 'Pagination' %}">
+    {% if page_obj.has_previous %}<a class="button ghost" href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">{% tr "← Previous" %}</a>{% endif %}
+    <span>{% tr "Page" %} {{ page_obj.number }} {% tr "of" %} {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a class="button ghost" href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}">{% tr "Next →" %}</a>{% endif %}
+  </nav>
+{% endif %}

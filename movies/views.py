@@ -75,19 +75,21 @@ def watchlist(request):
 def movie_list(request):
     movies = Movie.objects.annotate(average_score=Avg("reviews__score"))
     query = request.GET.get("q", "").strip()
-    category = request.GET.get("category", "")
+    selected_categories = list(
+        dict.fromkeys(value for value in request.GET.getlist("category") if value)
+    )
     age_rating = request.GET.get("age_rating", "")
     sort = request.GET.get("sort", "newest")
     if sort not in SORT_FIELDS:
         sort = "newest"
     if query:
         movies = movies.filter(name_query(query, "movies"))
-    if category:
-        movies = movies.filter(category=category)
+    if selected_categories:
+        movies = movies.filter(category__in=selected_categories)
     if age_rating:
         movies = movies.filter(age_rating=age_rating)
     movies = movies.order_by(*SORT_FIELDS[sort])
-    page = Paginator(movies, 12).get_page(request.GET.get("page"))
+    page = Paginator(movies, 10).get_page(request.GET.get("page"))
     filters = request.GET.copy()
     filters.pop("page", None)
     return render(
@@ -98,7 +100,7 @@ def movie_list(request):
             "page_obj": page,
             "pagination_query": filters.urlencode(),
             "q": query,
-            "category": category,
+            "selected_categories": selected_categories,
             "rating": age_rating,
             "categories": Movie.CATEGORIES,
             "ratings": Movie.AGE_RATINGS,
@@ -194,8 +196,12 @@ def movie_form(request, pk=None):
         instance=movie,
     )
     if request.method == "POST" and form.is_valid():
+        created = movie is None
         movie = form.save()
-        messages.success(request, text("Movie saved."))
+        messages.success(
+            request,
+            text("Movie added successfully." if created else "Movie updated successfully."),
+        )
         return redirect("movie_edit", pk=movie.pk)
     return render(
         request,

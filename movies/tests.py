@@ -60,12 +60,12 @@ class MovieSpaceTests(TestCase):
         ])
         params = {"q": "Page film", "category": "Drama", "sort": "title"}
         first = self.client.get(reverse("movie_list"), params)
-        self.assertEqual(len(first.context["movies"]), 12)
+        self.assertEqual(len(first.context["movies"]), 10)
         self.assertEqual(first.context["page_obj"].paginator.count, 14)
         self.assertEqual(first.context["movies"][0].title, "Page film 00")
         self.assertContains(first, "q=Page+film&amp;category=Drama&amp;sort=title&amp;page=2")
         second = self.client.get(reverse("movie_list"), {**params, "page": 2})
-        self.assertEqual([movie.title for movie in second.context["movies"]], ["Page film 12", "Page film 13"])
+        self.assertEqual([movie.title for movie in second.context["movies"]], ["Page film 10", "Page film 11", "Page film 12", "Page film 13"])
         invalid = self.client.get(reverse("movie_list"), {**params, "page": "bad"})
         self.assertEqual(invalid.context["page_obj"].number, 1)
 
@@ -283,7 +283,7 @@ class MovieSpaceTests(TestCase):
         self.assertNotContains(response, "Night Garden")
         self.assertContains(response, 'value="nIgHt"')
         self.assertContains(
-            response, '<option value="Horror" selected>Horror</option>', html=True
+            response, '<input type="checkbox" name="category" value="Horror" checked>', html=True
         )
         self.assertContains(self.client.get(reverse("movie_list")), "Night Garden")
         self.assertContains(

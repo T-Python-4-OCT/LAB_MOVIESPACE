@@ -35,8 +35,6 @@
       {{ movie.age_rating }}
       {% if movie.runtime_minutes %}<span>·</span> {{ movie.runtime_minutes }} {% tr "min" %}{% endif %}
     </p>
-    {% if movie.average_score %}
-      <p class="community-rating">{% tr "MovieSpace ★" %} {{ movie.average_score|floatformat:1 }}/5</p>
-    {% endif %}
+    <p class="community-rating">{% tr "MovieSpace ★" %} {% if movie.average_score != None %}<bdi>{{ movie.average_score|floatformat:1 }}/5</bdi>{% else %}{% tr "No ratings yet" %}{% endif %}</p>
   </div>
 </article>

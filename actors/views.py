@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.core.paginator import Paginator
 from django.db.models import Avg
 from django.shortcuts import get_object_or_404, redirect, render
 
@@ -9,8 +10,20 @@ from movies.localization import name_query, text
 
 def actor_list(request):
     query = request.GET.get("q", "").strip()
-    actors = Actor.objects.filter(name_query(query, "actors"))
-    return render(request, "actors/list.html", {"actors": actors, "q": query})
+    actors = Actor.objects.filter(name_query(query, "actors")).order_by("name", "pk")
+    page = Paginator(actors, 10).get_page(request.GET.get("page"))
+    filters = request.GET.copy()
+    filters.pop("page", None)
+    return render(
+        request,
+        "actors/list.html",
+        {
+            "actors": page,
+            "q": query,
+            "page_obj": page,
+            "pagination_query": filters.urlencode(),
+        },
+    )
 
 
 def actor_detail(request, pk):
@@ -34,8 +47,12 @@ def actor_form(request, pk=None):
         instance=actor,
     )
     if request.method == "POST" and form.is_valid():
+        created = actor is None
         actor = form.save()
-        messages.success(request, text("Actor saved."))
+        messages.success(
+            request,
+            text("Actor added successfully." if created else "Actor updated successfully."),
+        )
         return redirect("actor_detail", pk=actor.pk)
     return render(request, "form.html", {"form": form, "item": actor, "kind": "Actor"})
 
