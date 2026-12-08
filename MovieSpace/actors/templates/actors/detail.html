@@ -1,78 +1,48 @@
 {% extends 'base.html' %}
-
 {% block content %}
-
 <div class="wrap page">
-
     <div class="breadcrumb">
-
         <a href="{% url 'actors:list' %}">
             Actors
         </a>
-
         / {{ actor.name }}
-
     </div>
-
     <div class="actor-profile panel">
-
-        <img src="{{ actor.avatar.url }}"
-             alt="{{ actor.name }}">
-
+        {% if actor.avatar %}
+            <img src="{{ actor.avatar.url }}"
+                 alt="{{ actor.name }}">
+        {% endif %}
         <div>
-
             <span class="eyebrow">
                 ACTOR PROFILE
             </span>
-
             <h1>{{ actor.name }}</h1>
-
             <p>
                 {{ actor.bio|linebreaksbr }}
             </p>
-
-            <div class="actions">
-
-                <a class="button subtle"
-                   href="{% url 'actors:edit' actor.pk %}">
-
-                    Edit actor
-
-                </a>
-
-                <a class="button danger-outline"
-                   href="{% url 'actors:delete' actor.pk %}">
-
-                    Delete
-
-                </a>
-
-            </div>
-
+            {% if user.is_superuser %}
+                <div class="actions">
+                    <a class="button subtle"
+                       href="{% url 'actors:edit' actor.pk %}">
+                        Edit actor
+                    </a>
+                    <a class="button danger-outline"
+                       href="{% url 'actors:delete' actor.pk %}">
+                        Delete
+                    </a>
+                </div>
+            {% endif %}
         </div>
-
     </div>
-
     <section>
-
         <h2>Filmography</h2>
-
         <div class="movie-grid">
-
             {% for movie in movies %}
-
                 {% include 'movie_card.html' %}
-
             {% empty %}
-
                 <p>No movies yet.</p>
-
             {% endfor %}
-
         </div>
-
     </section>
-
 </div>
-
 {% endblock %}

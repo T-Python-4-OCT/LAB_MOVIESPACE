@@ -1,0 +1,11 @@
+<article class="panel {% if show_movie %}review-card{% else %}review{% endif %}">
+    {% if show_movie %}
+        <a class="card-title" href="{% url 'movies:detail' review.movie.pk %}">
+            {{ review.movie.title }}
+        </a>
+    {% endif %}
+    {% include 'review_user.html' with reviewer=review.user only %}
+    <span class="rating">★ {{ review.score }}/5</span>
+    <p dir="auto">{{ review.text }}</p>
+    <small class="meta">{{ review.created_at|date:'M d, Y' }}</small>
+</article>

@@ -1,12 +1,18 @@
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
+from django.contrib.auth.views import redirect_to_login
 from django.shortcuts import render, redirect, get_object_or_404
 from django.db.models import Avg
 from django.core.paginator import Paginator
 from django.views.decorators.http import require_POST
-from django.contrib import messages
+from django.views.decorators.cache import never_cache
+
 from .models import Movie, MovieImage
 from .forms import MovieForm, ReviewForm, GalleryForm
 
 
+@never_cache
 def list_view(request):
     q = request.GET.get('q', '')
     selected_categories = request.GET.getlist('category')
@@ -20,13 +26,14 @@ def list_view(request):
         movies = movies.filter(title__icontains=q)
 
     if selected_categories:
-        movies = movies.filter(category__in=selected_categories)
+        movies = movies.filter(
+            category__in=selected_categories
+        )
 
     if age:
         movies = movies.filter(age_rating=age)
 
     paginator = Paginator(movies, 5)
-
     page_obj = paginator.get_page(request.GET.get('page'))
 
     return render(request, 'movies/list.html', {
@@ -40,6 +47,7 @@ def list_view(request):
     })
 
 
+@never_cache
 def detail_view(request, pk):
     movie = get_object_or_404(
         Movie.objects.annotate(
@@ -48,6 +56,17 @@ def detail_view(request, pk):
         pk=pk
     )
 
+    if request.method == 'POST':
+        if not request.user.is_authenticated:
+            messages.warning(
+                request,
+                'Please sign in to write a review.'
+            )
+
+            return redirect_to_login(
+                request.get_full_path()
+            )
+
     form = ReviewForm(
         request.POST if request.method == 'POST' else None
     )
@@ -55,21 +74,34 @@ def detail_view(request, pk):
     if request.method == 'POST' and form.is_valid():
         review = form.save(commit=False)
         review.movie = movie
+        review.user = request.user
         review.save()
 
-        messages.success(request, 'Review added successfully.')
+        messages.success(
+            request,
+            'Review added successfully.'
+        )
 
         return redirect('movies:detail', pk=pk)
+
+    reviews = movie.reviews.select_related(
+        'user'
+    ).order_by('-created_at')
 
     return render(request, 'movies/detail.html', {
         'movie': movie,
         'form': form,
-        'reviews': movie.reviews.order_by('-created_at'),
+        'reviews': reviews,
         'rating': movie.rating
     })
 
 
+@never_cache
+@login_required
 def add_view(request):
+    if not request.user.is_superuser:
+        raise PermissionDenied
+
     form = MovieForm(
         request.POST if request.method == 'POST' else None,
         request.FILES if request.method == 'POST' else None
@@ -78,7 +110,10 @@ def add_view(request):
     if request.method == 'POST' and form.is_valid():
         movie = form.save()
 
-        messages.success(request, 'Movie added successfully.')
+        messages.success(
+            request,
+            'Movie added successfully.'
+        )
 
         return redirect('movies:detail', pk=movie.pk)
 
@@ -88,17 +123,18 @@ def add_view(request):
     })
 
 
+@never_cache
+@login_required
 def edit_view(request, pk):
+    if not request.user.is_superuser:
+        raise PermissionDenied
+
     movie = get_object_or_404(Movie, pk=pk)
-
     form = MovieForm(instance=movie)
-
     gallery_form = GalleryForm()
 
     if request.method == 'POST':
-
         if request.POST.get('action') == 'gallery':
-
             gallery_form = GalleryForm(
                 request.POST,
                 request.FILES
@@ -117,7 +153,6 @@ def edit_view(request, pk):
                 return redirect('movies:edit', pk=pk)
 
         else:
-
             form = MovieForm(
                 request.POST,
                 request.FILES,
@@ -142,8 +177,12 @@ def edit_view(request, pk):
     })
 
 
+@login_required
 @require_POST
 def remove_image_view(request, pk, image_pk):
+    if not request.user.is_superuser:
+        raise PermissionDenied
+
     image = get_object_or_404(
         MovieImage,
         pk=image_pk,
@@ -160,13 +199,21 @@ def remove_image_view(request, pk, image_pk):
     return redirect('movies:edit', pk=pk)
 
 
+@never_cache
+@login_required
 def delete_view(request, pk):
+    if not request.user.is_superuser:
+        raise PermissionDenied
+
     movie = get_object_or_404(Movie, pk=pk)
 
     if request.method == 'POST':
         movie.delete()
 
-        messages.success(request, 'Movie deleted successfully.')
+        messages.success(
+            request,
+            'Movie deleted successfully.'
+        )
 
         return redirect('movies:list')
 

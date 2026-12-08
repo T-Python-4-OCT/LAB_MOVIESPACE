@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Register · MovieSpace
+{% endblock %}
+
+{% block content %}
+
+<div class="auth-page">
+
+    <div class="auth-card">
+
+        <a class="auth-logo" href="{% url 'main:home' %}">
+            MovieSpace
+        </a>
+
+        <h1>Create account</h1>
+
+        <p class="auth-subtitle">
+            Join MovieSpace and explore your favorite movies.
+        </p>
+
+        <form method="post" class="form">
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+
+                <div class="auth-field">
+
+                    {{ field.label_tag }}
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <span class="field-error">
+                            {{ error }}
+                        </span>
+                    {% endfor %}
+
+                    {% if field.help_text %}
+                        <div class="helptext">
+                            {{ field.help_text|safe }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="button full">
+                Create Account
+            </button>
+
+        </form>
+
+        <div class="auth-divider"></div>
+
+        <p class="auth-bottom">
+
+            Already have an account?
+
+            <a href="{% url 'accounts:login' %}">
+                Sign In
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

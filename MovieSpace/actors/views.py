@@ -1,11 +1,16 @@
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
 from django.shortcuts import render, redirect, get_object_or_404
 from django.db.models import Avg
 from django.core.paginator import Paginator
-from django.contrib import messages
+from django.views.decorators.cache import never_cache
+
 from .models import Actor
 from .forms import ActorForm
 
 
+@never_cache
 def list_view(request):
     q = request.GET.get('q', '')
 
@@ -14,7 +19,6 @@ def list_view(request):
     ).order_by('name', 'pk')
 
     paginator = Paginator(actors, 15)
-
     page_obj = paginator.get_page(request.GET.get('page'))
 
     return render(request, 'actors/list.html', {
@@ -24,6 +28,7 @@ def list_view(request):
     })
 
 
+@never_cache
 def detail_view(request, pk):
     actor = get_object_or_404(Actor, pk=pk)
 
@@ -37,7 +42,12 @@ def detail_view(request, pk):
     })
 
 
+@never_cache
+@login_required
 def add_view(request):
+    if not request.user.is_superuser:
+        raise PermissionDenied
+
     form = ActorForm(
         request.POST if request.method == 'POST' else None,
         request.FILES if request.method == 'POST' else None
@@ -46,7 +56,10 @@ def add_view(request):
     if request.method == 'POST' and form.is_valid():
         actor = form.save()
 
-        messages.success(request, 'Actor added successfully.')
+        messages.success(
+            request,
+            'Actor added successfully.'
+        )
 
         return redirect('actors:detail', pk=actor.pk)
 
@@ -56,7 +69,12 @@ def add_view(request):
     })
 
 
+@never_cache
+@login_required
 def edit_view(request, pk):
+    if not request.user.is_superuser:
+        raise PermissionDenied
+
     actor = get_object_or_404(Actor, pk=pk)
 
     form = ActorForm(
@@ -68,7 +86,10 @@ def edit_view(request, pk):
     if request.method == 'POST' and form.is_valid():
         form.save()
 
-        messages.success(request, 'Actor updated successfully.')
+        messages.success(
+            request,
+            'Actor updated successfully.'
+        )
 
         return redirect('actors:detail', pk=actor.pk)
 
@@ -79,13 +100,21 @@ def edit_view(request, pk):
     })
 
 
+@never_cache
+@login_required
 def delete_view(request, pk):
+    if not request.user.is_superuser:
+        raise PermissionDenied
+
     actor = get_object_or_404(Actor, pk=pk)
 
     if request.method == 'POST':
         actor.delete()
 
-        messages.success(request, 'Actor deleted successfully.')
+        messages.success(
+            request,
+            'Actor deleted successfully.'
+        )
 
         return redirect('actors:list')
 

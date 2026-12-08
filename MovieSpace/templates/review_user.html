@@ -1,0 +1,20 @@
+<div class="review-user">
+    <span class="review-avatar">
+        {% if reviewer.is_superuser %}
+            A
+        {% elif reviewer %}
+            {{ reviewer.username|first|upper }}
+        {% else %}
+            U
+        {% endif %}
+    </span>
+    <div class="review-user-info">
+        {% if reviewer.is_superuser %}
+            <strong>Admin</strong>
+        {% elif reviewer %}
+            <strong>{{ reviewer.username }}</strong>
+        {% else %}
+            <strong>Anonymous</strong>
+        {% endif %}
+    </div>
+</div>
