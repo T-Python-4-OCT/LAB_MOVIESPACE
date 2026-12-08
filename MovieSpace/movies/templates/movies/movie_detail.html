@@ -12,6 +12,15 @@
             <span class="badge">{{ movie.category }}</span>
             <span class="badge">{{ movie.age_rating }}</span>
         </p>
+
+        {% if average_rating %}
+        <p class="avg-rating">
+            <span class="star">&#9733;</span> <strong>{{ average_rating|floatformat:1 }}</strong> / 5 average rating
+        </p>
+        {% else %}
+        <p class="avg-rating"><span class="no-rating">No ratings yet</span></p>
+        {% endif %}
+
         <p>{{ movie.description }}</p>
         <div class="actions">
             <a href="{% url 'movies:edit' movie.id %}" class="btn btn-outline">Edit</a>
@@ -57,6 +66,7 @@
 {% empty %}
 <p class="card-meta">No reviews yet.</p>
 {% endfor %}
+
 <h2 class="section-title" id="review-form">Write a Review</h2>
 <div class="form-card review-form">
     <form method="post" action="{% url 'movies:detail' movie.id %}#review-form">

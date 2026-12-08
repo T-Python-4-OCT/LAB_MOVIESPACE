@@ -4,6 +4,13 @@
         <div class="card-body">
             <p class="card-title">{{ movie.title }}</p>
             <p class="card-meta">{{ movie.release_year }}</p>
+            <p class="card-rating">
+                {% if movie.avg_rating %}
+                <span class="star">&#9733;</span> {{ movie.avg_rating|floatformat:1 }}
+                {% else %}
+                <span class="no-rating">No ratings yet</span>
+                {% endif %}
+            </p>
             <span class="badge">{{ movie.category }}</span><span class="badge">{{ movie.age_rating }}</span>
         </div>
     </a>

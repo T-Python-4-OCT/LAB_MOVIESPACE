@@ -1,3 +1,5 @@
+from django.contrib import messages
+from django.core.paginator import Paginator
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Actor
 from .forms import ActorForm
@@ -5,10 +7,22 @@ from .forms import ActorForm
 
 def actor_list(request):
     q = request.GET.get('q', '').strip()
-    actors = Actor.objects.all().order_by('name')
+    actors = Actor.objects.all().order_by('name', 'id')
     if q:
         actors = actors.filter(name__icontains=q)
-    return render(request, 'actors/actor_list.html', {'actors': actors, 'q': q})
+
+    paginator = Paginator(actors, 5)
+    page_obj = paginator.get_page(request.GET.get('page'))
+
+    params = request.GET.copy()
+    params.pop('page', None)
+    query = params.urlencode()
+
+    return render(request, 'actors/actor_list.html', {
+        'page_obj': page_obj,
+        'query': query,
+        'q': q,
+    })
 
 
 def actor_detail(request, actor_id):
@@ -21,7 +35,9 @@ def actor_add(request):
         form = ActorForm(request.POST, request.FILES)
         if form.is_valid():
             actor = form.save()
+            messages.success(request, f'Actor "{actor.name}" was added successfully.')
             return redirect('actors:detail', actor_id=actor.id)
+        messages.error(request, 'Please fix the errors below.')
     else:
         form = ActorForm()
     return render(request, 'actors/actor_form.html', {
@@ -37,7 +53,9 @@ def actor_edit(request, actor_id):
         form = ActorForm(request.POST, request.FILES, instance=actor)
         if form.is_valid():
             form.save()
+            messages.success(request, f'Actor "{actor.name}" was updated successfully.')
             return redirect('actors:detail', actor_id=actor.id)
+        messages.error(request, 'Please fix the errors below.')
     else:
         form = ActorForm(instance=actor)
     return render(request, 'actors/actor_form.html', {
@@ -51,6 +69,8 @@ def actor_edit(request, actor_id):
 def actor_delete(request, actor_id):
     actor = get_object_or_404(Actor, id=actor_id)
     if request.method == 'POST':
+        name = actor.name
         actor.delete()
+        messages.success(request, f'Actor "{name}" was deleted.')
         return redirect('actors:list')
     return render(request, 'actors/actor_confirm_delete.html', {'actor': actor})

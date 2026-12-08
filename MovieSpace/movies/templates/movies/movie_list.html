@@ -11,13 +11,6 @@
 <form method="get" class="filter-bar">
     <input type="text" name="q" value="{{ q }}" placeholder="Search movies by title">
 
-    <select name="category">
-        <option value="">All Categories</option>
-        {% for value, label in categories %}
-        <option value="{{ value }}" {% if value == category %}selected{% endif %}>{{ label }}</option>
-        {% endfor %}
-    </select>
-
     <select name="age_rating">
         <option value="">All Age Ratings</option>
         {% for value, label in age_ratings %}
@@ -27,17 +20,28 @@
 
     <button type="submit" class="btn">Search</button>
     <a href="{% url 'movies:list' %}" class="btn btn-outline">Reset</a>
+
+    <div class="category-filter">
+        <span class="filter-label">Categories </span>
+        {% for value, label in categories %}
+        <label class="chip">
+            <input type="checkbox" name="category" value="{{ value }}" {% if value in selected_categories %}checked{% endif %}>
+            {{ label }}
+        </label>
+        {% endfor %}
+    </div>
 </form>
 
-{% if movies %}
+{% if page_obj %}
 <div class="grid">
-    {% for movie in movies %}
+    {% for movie in page_obj %}
         {% include 'movies/movie_card.html' %}
     {% endfor %}
 </div>
+{% include 'main/pagination.html' %}
 {% else %}
 <p class="empty-state">
-    {% if q or category or age_rating %}No movies match your search or filters.{% else %}No movies yet.{% endif %}
+    {% if q or selected_categories or age_rating %}No movies match your search or filters.{% else %}No movies yet.{% endif %}
 </p>
 {% endif %}
 {% endblock %}

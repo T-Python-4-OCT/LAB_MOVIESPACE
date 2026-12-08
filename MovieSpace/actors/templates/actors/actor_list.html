@@ -14,9 +14,9 @@
     <a href="{% url 'actors:list' %}" class="btn btn-outline">Reset</a>
 </form>
 
-{% if actors %}
+{% if page_obj %}
 <div class="grid">
-    {% for actor in actors %}
+    {% for actor in page_obj %}
     <div class="card actor-card">
         <a href="{% url 'actors:detail' actor.id %}">
             <img class="avatar" src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
@@ -25,6 +25,7 @@
     </div>
     {% endfor %}
 </div>
+{% include 'main/pagination.html' %}
 {% else %}
 <p class="empty-state">
     {% if q %}No actors match your search.{% else %}No actors yet. Add the first one!{% endif %}
