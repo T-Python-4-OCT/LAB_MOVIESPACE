@@ -16,4 +16,5 @@
                 {% include 'include/actor_card.html' with actor=actor film_count=actor.movies.count %}
             {% empty %}<p class="empty-message">No actors match that name.</p>{% endfor %}
         </section>
+        {% include 'include/pagination.html' with page_obj=actors item_name="actors" pagination_query=pagination_query %}
 {% endblock %}

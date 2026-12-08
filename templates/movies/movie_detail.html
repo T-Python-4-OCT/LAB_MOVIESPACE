@@ -79,7 +79,11 @@
             <div class="film-gallery" data-film-gallery>
                 {% for photo in movie.gallery.all %}
                     <figure class="gallery-slide">
-                        <img src="{{ photo.image.url }}" alt="{{ photo.caption|default:movie.title }}" loading="lazy">
+                        {% if photo.external_url %}
+                        <img src="{{ photo.external_url }}" alt="{{ photo.caption|default:movie.title }}" loading="lazy" data-placeholder="{{ movie.image_url }}" onerror="this.onerror=null; this.src=this.dataset.placeholder;">
+                        {% else %}
+                        <img src="{{ photo.image.url }}" alt="{{ photo.caption|default:movie.title }}" loading="lazy" data-placeholder="{{ movie.image_url }}" onerror="this.onerror=null; this.src=this.dataset.placeholder;">
+                        {% endif %}
                         <figcaption><span>{{ forloop.counter|stringformat:"02d" }}</span>{{ photo.caption|default:movie.title }}</figcaption>
                     </figure>
                 {% endfor %}

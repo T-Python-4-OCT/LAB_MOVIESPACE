@@ -60,7 +60,8 @@ class MovieCredit(models.Model):
 
 class MovieImage(models.Model):
     movie = models.ForeignKey(Movie, on_delete=models.CASCADE, related_name="gallery")
-    image = models.ImageField(upload_to="movies/gallery/")
+    image = models.ImageField(upload_to="movies/gallery/", blank=True)
+    external_url = models.URLField(blank=True, help_text="Or enter an image URL.")
     caption = models.CharField(max_length=160, blank=True)
 
     def __str__(self):

@@ -8,12 +8,14 @@
             <label>Search title
                 <input type="search" name="q" value="{{ query }}" placeholder="Type part of a title">
             </label>
-            <label>Category
-                <select name="category">
-                    <option value="">All categories</option>
-                    {% for value, label in categories %}<option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
-                </select>
-            </label>
+            <fieldset class="category-filter">
+                <legend>Category (choose one or more)</legend>
+                <div class="category-options">
+                    {% for value, label in categories %}
+                        <label class="category-option"><input type="checkbox" name="category" value="{{ value }}" {% if value in selected_categories %}checked{% endif %}> {{ label }}</label>
+                    {% endfor %}
+                </div>
+            </fieldset>
             <label>Age rating
                 <select name="age_rating">
                     <option value="">All ratings</option>
@@ -28,4 +30,5 @@
                 {% include 'include/movie_card.html' with movie=movie placeholder_text="No poster" %}
             {% empty %}<p class="empty-message">No movies match your search and filters.</p>{% endfor %}
         </section>
+        {% include 'include/pagination.html' with page_obj=movies item_name="movies" pagination_query=pagination_query %}
 {% endblock %}

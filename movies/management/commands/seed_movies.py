@@ -36,6 +36,16 @@ ACTOR_IMAGES = {
     "Christoph Waltz": "https://media.press.amazonmgmstudios.com/userfiles/files/Bios/Consultant_The/Season_1/Christoph_Waltz_Headshot_4222_thumb.JPG",
     "Kerry Washington": "https://osn-artwork.anghcdn.co/crew_profile_2354/crew_artwork_h50ibjjpR9lF566PHoV7u7CuWGY.jpg?width=1280",
     "Samuel L. Jackson": "https://image.tmdb.org/t/p/original/g7A8aHOOj8VFrJbJoH95csIPjsy.jpg",
+    "Keanu Reeves": "https://xml-epgservice.cdnvideo.ru/EPGService/hs/xmldata/852f4b92-cae5-463e-aad6-cd8844c5a49/perspic/7365?height=800&width=600",
+    "Laurence Fishburne": "https://image.tmdb.org/t/p/original/iwx7h0AfWMm9K4sMmhru3ShSra.jpg",
+    "Carrie-Anne Moss": "https://is1-ssl.mzstatic.com/image/thumb/a69YkeRpEbJ-HcfEXZg34g/450x450ve.webp",
+    "Hugo Weaving": "https://image.tmdb.org/t/p/original/kkkZx3qoLA8oilMSCGT4soDqXPu.jpg",
+    "Joe Pantoliano": "https://media.vanityfair.com/photos/5ead97a2c135d48f5b120954/master/pass/joe-pantoliano.jpg",
+    "Marlon Brando": "https://image.tmdb.org/t/p/original/vklkhX4QlRKnEG8ylhWzoBdcuev.jpg",
+    "Al Pacino": "https://ca-times.brightspotcdn.com/dims4/default/a469c24/2147483647/strip/true/crop/2048x1152%2B0%2B107/resize/1200x675%21/quality/75/?url=https%3A%2F%2Fcalifornia-times-brightspot.s3.amazonaws.com%2F48%2Ff9%2F323abcf91726d4bfc01ac2aed81e%2F2367517-ca-1113-al-pacino-04-rrd-jpg-20150114",
+    "Diane Keaton": "https://images4.cinefil.com/stars/1126718.webp",
+    "James Caan": "https://static.independent.co.uk/2022/07/08/15/GettyImages-104079221.jpg",
+    "Robert Duvall": "https://m.media-amazon.com/images/M/MV5BMTk5MTkyMjc3N15BMl5BanBnXkFtZTgwNDYxMTg5MzE%40._V1_FMjpg_UX1000_.jpg",
 }
 
 
@@ -90,6 +100,25 @@ MOVIE_GALLERY = {
     ],
 }
 
+REMOTE_MOVIE_GALLERY = {
+    "The Matrix": [
+        ("Morpheus makes a call", "https://m.media-amazon.com/images/M/MV5BM2VlNGY5OGMtZDk1Ni00ZDQ1LTkxMjItZDYyNjUyOTg1ZjljXkEyXkFqcGc%40._V1_.jpg"),
+        ("Agents interrogate Morpheus", "https://m.media-amazon.com/images/M/MV5BOGVlOTNiZDktZjNiYi00ZjgwLTliOWYtNjQ0YzFlZTY5ZWViXkEyXkFqcGc%40._V1_QL75_UX1066_.jpg"),
+        ("Neo reaches for a phone", "https://screenmusings.org/movie/blu-ray/The-Matrix/images/The-Matrix-093.jpg"),
+        ("The interrogation room", "https://ilarge.lisimg.com/image/5679001/740full-the-matrix-screenshot.jpg"),
+        ("Neo faces danger in the car", "https://kalafudra.com/wp-content/uploads/2021/11/thematrix2.jpg"),
+        ("Trinity stands in a phone booth", "https://i.pinimg.com/originals/7d/ba/11/7dba116ecabed2733d9ab536342c8a8a.jpg"),
+    ],
+    "The Godfather": [
+        ("Bonasera asks Don Corleone for justice", "https://m.media-amazon.com/images/M/MV5BODUxZGZhY2UtZTE4Yy00OWY1LWJiZmQtYjFjMGRhMmM2MDU1XkEyXkFqcGc%40._V1_.jpg"),
+        ("Michael Corleone in shadow", "https://m.media-amazon.com/images/M/MV5BZDA2NmQ4NzYtZDY5My00YzI1LThmMWEtNzRhMWQxYWI5YTBiXkEyXkFqcGdeQXVyNjUwNzk3NDc%40._V1_.jpg"),
+        ("Don Corleone receives a visitor", "https://media.newyorker.com/photos/594044d90c240c2a1fd678ce/master/w_2560%2Cc_limit/970324_ra409.jpg"),
+        ("Michael faces a turning point", "https://tn.com.ar/resizer/v2/michael-al-pacino-en-la-escena-del-restaurante-donde-asesina-a-un-rival-mafioso-y-a-un-capitan-de-la-policia-foto-archivo-7YYAUTJ2BJGJVHYA3VB5MN4WQU.jpg?auth=713be083828ea205230fe5b97e0c613f8fe1b147d6f19c43496ee995824fa6bf&width=1440"),
+        ("Michael at the restaurant", "https://antiheroicblog.wordpress.com/wp-content/uploads/2017/05/michael-shoots.jpg?crop=1&h=518&w=800"),
+        ("Don Corleone in his office", "https://bucket-image.inkmaginecms.com/version/mobile/cabinet/2023/08/18bde630-29bd-4aa1-a3ad-b04839050ed1.jpg"),
+    ],
+}
+
 FILMS = [
     {
         "title": "Inception", "year": 2010, "category": "Sci-Fi", "rating": "PG-13",
@@ -133,11 +162,25 @@ FILMS = [
         "director": "Quentin Tarantino",
         "cast": ["Jamie Foxx", "Christoph Waltz", "Leonardo DiCaprio", "Kerry Washington", "Samuel L. Jackson"],
     },
+    {
+        "title": "The Matrix", "year": 1999, "category": "Sci-Fi", "rating": "18+",
+        "poster": "https://m.media-amazon.com/images/M/MV5BN2NmN2VhMTQtMDNiOS00NDlhLTliMjgtODE2ZTY0ODQyNDRhXkEyXkFqcGc@._V1_.jpg",
+        "description": "A computer hacker discovers that reality is a simulated world and joins a rebellion against the machines.",
+        "director": "Lana and Lilly Wachowski",
+        "cast": ["Keanu Reeves", "Laurence Fishburne", "Carrie-Anne Moss", "Hugo Weaving", "Joe Pantoliano"],
+    },
+    {
+        "title": "The Godfather", "year": 1972, "category": "Crime", "rating": "18+",
+        "poster": "https://m.media-amazon.com/images/M/MV5BM2MyNjYxNmUtYTAwNi00MTYxLWJmNWYtYzZlODY3ZTk3OTFlXkEyXkFqcGdeQXVyNzkwMjQ5NzM@._V1_.jpg",
+        "description": "The aging head of a crime family passes control of his empire to his reluctant youngest son.",
+        "director": "Francis Ford Coppola",
+        "cast": ["Marlon Brando", "Al Pacino", "James Caan", "Diane Keaton", "Robert Duvall"],
+    },
 ]
 
 
 class Command(BaseCommand):
-    help = "Add six MovieSpace films, their cast, directors, and IMDb poster URLs."
+    help = "Add eight MovieSpace films, their cast, directors, and IMDb poster URLs."
 
     def handle(self, *args, **options):
         for item in FILMS:
@@ -181,6 +224,12 @@ class Command(BaseCommand):
                         caption=caption,
                         defaults={"image": f"movies/gallery/{filename}"},
                     )
+            for caption, image_url in REMOTE_MOVIE_GALLERY.get(item["title"], []):
+                MovieImage.objects.update_or_create(
+                    movie=movie,
+                    caption=caption,
+                    defaults={"image": "", "external_url": image_url},
+                )
             movie.credits.filter(role="Director").delete()
             MovieCredit.objects.create(
                 movie=movie, person_name=item["director"], role="Director"

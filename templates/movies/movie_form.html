@@ -15,7 +15,7 @@
     <div class="gallery-grid">
         {% for photo in movie.gallery.all %}
         <figure>
-            <img src="{{ photo.image.url }}" alt="{{ photo.caption|default:movie.title }}">
+            {% if photo.external_url %}<img src="{{ photo.external_url }}" alt="{{ photo.caption|default:movie.title }}">{% else %}<img src="{{ photo.image.url }}" alt="{{ photo.caption|default:movie.title }}">{% endif %}
             {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
             <form method="post" action="{% url 'movies:gallery_delete' movie.pk photo.pk %}">
                 {% csrf_token %}

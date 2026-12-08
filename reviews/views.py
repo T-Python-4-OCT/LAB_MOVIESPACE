@@ -1,4 +1,5 @@
 from django.shortcuts import get_object_or_404, redirect, render
+from django.contrib import messages
 from movies.models import Movie
 from .forms import ReviewForm
 from .models import Review
@@ -19,6 +20,8 @@ def review_add(request, pk):
         review = form.save(commit=False)
         review.movie = movie
         review.save()
+        messages.success(request, "Your review was submitted successfully.")
         return redirect("movies:detail", pk=movie.pk)
 
     return render(request, "movies/movie_detail.html", {"movie": movie, "review_form": form})
+
