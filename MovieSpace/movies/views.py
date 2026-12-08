@@ -131,6 +131,7 @@ def home(request):
     })
 
 
+
 def movie_detail(request, movie_id):
     movie = get_object_or_404(
         Movie.objects.prefetch_related(
@@ -144,6 +145,14 @@ def movie_detail(request, movie_id):
     )
 
     if request.method == 'POST':
+
+        if not request.user.is_authenticated:
+            messages.warning(
+                request,
+                'You must sign in to submit a review.'
+            )
+            return redirect('accounts:sign_in')
+
         review_form = ReviewForm(request.POST)
 
         if review_form.is_valid():
@@ -170,6 +179,7 @@ def movie_detail(request, movie_id):
         'movie': movie,
         'review_form': review_form,
     })
+
 
 
 def all_movies(request):

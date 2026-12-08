@@ -33,6 +33,39 @@
                 <a href="{% url 'manage_actors' %}">Actors</a>
             </div>
 
+            <!-- Account Navigation -->
+            <div class="account-nav">
+
+                {% if request.user.is_authenticated %}
+
+                    <div class="account-user">
+                        <span class="account-user-icon">♙</span>
+                        <span>{{ request.user.username }}</span>
+                    </div>
+
+                    <form method="POST" action="{% url 'accounts:log_out' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="account-logout-btn">
+                            Logout
+                        </button>
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'accounts:sign_in' %}"
+                       class="account-signin-btn">
+                        Sign In
+                    </a>
+
+                    <a href="{% url 'accounts:sign_up' %}"
+                       class="account-signup-btn">
+                        Sign Up
+                    </a>
+
+                {% endif %}
+
+            </div>
+
         </nav>
     </header>
 

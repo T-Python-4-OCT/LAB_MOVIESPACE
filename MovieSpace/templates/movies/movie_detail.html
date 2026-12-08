@@ -185,37 +185,78 @@
 
 </section>
 
+
 <!-- Add Review Section -->
 <section class="detail-section review-form-section">
 
-    <div class="section-heading">
-        <span class="section-label">SHARE YOUR THOUGHTS</span>
-        <h2>Write a <span>Review.</span></h2>
-        <p>Tell us what you think about this movie.</p>
-    </div>
+    {% if request.user.is_authenticated %}
 
-    <form method="POST" class="review-form">
-        {% csrf_token %}
-
-        <div class="form-field">
-            <label for="{{ review_form.score.id_for_label }}">Your Rating</label>
-            {{ review_form.score }}
-            {{ review_form.score.errors }}
+        <div class="section-heading">
+            <span class="section-label">SHARE YOUR THOUGHTS</span>
+            <h2>Write a <span>Review.</span></h2>
+            <p>Tell us what you think about this movie.</p>
         </div>
 
-        <div class="form-field">
-            <label for="{{ review_form.text.id_for_label }}">Your Review</label>
-            {{ review_form.text }}
-            {{ review_form.text.errors }}
+        <form method="POST" class="review-form">
+            {% csrf_token %}
+
+            <div class="form-field">
+                <label for="{{ review_form.score.id_for_label }}">
+                    Your Rating
+                </label>
+
+                {{ review_form.score }}
+                {{ review_form.score.errors }}
+            </div>
+
+            <div class="form-field">
+                <label for="{{ review_form.text.id_for_label }}">
+                    Your Review
+                </label>
+
+                {{ review_form.text }}
+                {{ review_form.text.errors }}
+            </div>
+
+            <button type="submit" class="btn-primary">
+                Submit Review
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <div class="review-login-prompt">
+
+            <span class="section-label">JOIN THE COMMUNITY</span>
+
+            <h2>Share Your <span>Opinion.</span></h2>
+
+            <p>
+                Sign in to your MovieSpace account to rate movies
+                and share your thoughts with the community.
+            </p>
+
+            <div class="review-login-actions">
+
+                <a href="{% url 'accounts:sign_in' %}"
+                   class="account-signup-btn">
+                    Sign In
+                </a>
+
+                <a href="{% url 'accounts:sign_up' %}"
+                   class="account-signin-btn">
+                    Create Account
+                </a>
+
+            </div>
+
         </div>
 
-        <button type="submit" class="btn-primary">
-            Submit Review
-        </button>
-
-    </form>
+    {% endif %}
 
 </section>
+
 
 <!-- Movie Reviews -->
 <section class="detail-section reviews-section">
