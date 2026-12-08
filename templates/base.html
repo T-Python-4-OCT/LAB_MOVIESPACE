@@ -1,0 +1,72 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#08090c">
+
+    <title>
+        {% block title %}MovieSpace{% endblock %}
+    </title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="{% static 'images/favicon.svg' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'vendor/bootstrap-icons/font/bootstrap-icons.min.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/base.css' %}">
+
+    {% block extra_css %}{% endblock %}
+
+    <link rel="stylesheet"
+          href="{% static 'css/cinema.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/streaming.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/messages.css' %}">
+
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+
+    {% include "components/navbar.html" %}
+
+    <main class="main-content">
+
+        {% include "components/messages.html" %}
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+    {% include "components/footer.html" %}
+
+    {% include "components/trailer_dialog.html" %}
+
+    <script src="{% static 'js/main.js' %}" defer></script>
+
+    <script src="{% static 'js/cinema.js' %}" defer></script>
+
+    <script src="{% static 'vendor/gsap/gsap.min.js' %}" defer></script>
+
+    <script src="{% static 'js/editorial-motion.js' %}" defer></script>
+
+    <script src="{% static 'js/messages.js' %}" defer></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

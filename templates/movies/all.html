@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}All Movies | MovieSpace{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'css/cards.css' %}">
+<link rel="stylesheet" href="{% static 'css/catalog.css' %}">
+<link rel="stylesheet" href="{% static 'css/pagination.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<section class="container page-section">
+
+    <div class="catalog-heading">
+
+        <div class="page-heading">
+
+            <h1>All Movies</h1>
+
+        </div>
+
+        {% if user.is_superuser %}
+
+            <a href="{% url 'movie_create' %}"
+               class="btn btn-primary">
+
+                {% include "components/icon.html" with name="plus" only %}
+
+                Add Movie
+
+            </a>
+
+        {% endif %}
+
+    </div>
+
+    <div class="film-catalog">
+
+        <form method="get"
+              class="catalog-filters film-filters"
+              aria-label="Filter movies">
+
+            <div class="filter-field">
+
+                <label for="film-search">
+                    Find a film
+                </label>
+
+                <div class="filter-search">
+
+                    {% include "components/icon.html" with name="search" only %}
+
+                    <input id="film-search"
+                           type="search"
+                           name="search"
+                           value="{{ search }}"
+                           placeholder="Search title">
+
+                </div>
+
+            </div>
+
+            <div class="filter-field">
+
+                <label id="category-label">
+                    Categories
+                </label>
+
+                <details class="category-picker">
+
+                    <summary aria-labelledby="category-label">
+
+                        {% if selected_categories %}
+
+                            {{ selected_categories|length }} selected
+
+                        {% else %}
+
+                            All Categories
+
+                        {% endif %}
+
+                    </summary>
+
+                    <div class="category-options">
+
+                        {% for value, label in categories %}
+
+                            <label>
+
+                                <input type="checkbox"
+                                       name="category"
+                                       value="{{ value }}"
+                                       {% if value in selected_categories %}checked{% endif %}>
+
+                                {{ label }}
+
+                            </label>
+
+                        {% endfor %}
+
+                    </div>
+
+                </details>
+
+            </div>
+
+            <div class="filter-field">
+
+                <label for="age-rating">
+                    Age rating
+                </label>
+
+                <select id="age-rating" name="age_rating">
+
+                    <option value="">
+                        All ages
+                    </option>
+
+                    {% for value, label in age_ratings %}
+
+                        <option value="{{ value }}"
+                            {% if selected_age_rating == value %}selected{% endif %}>
+
+                            {{ label }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="filter-actions">
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    Apply Filters
+
+                </button>
+
+                <a href="{% url 'movie_list' %}"
+                   class="btn btn-outline">
+
+                    Reset
+
+                </a>
+
+            </div>
+
+        </form>
+
+        <div class="film-results">
+
+            <p class="catalog-results">
+
+                {{ page_obj.paginator.count }}
+                film{{ page_obj.paginator.count|pluralize }}
+
+            </p>
+
+            {% if movies %}
+
+                <div class="movies-grid">
+
+                    {% for movie in movies %}
+
+                        {% include "components/movie_card.html" with movie=movie only %}
+
+                    {% endfor %}
+
+                </div>
+
+                {% include "components/pagination.html" %}
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <h2>No movies found</h2>
+
+                    <p>
+                        Try changing your search or filters.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script src="{% static 'js/pagination.js' %}" defer></script>
+
+{% endblock %}

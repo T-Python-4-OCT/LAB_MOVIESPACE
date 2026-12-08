@@ -1,0 +1,87 @@
+{% if page_obj.paginator.num_pages > 1 %}
+
+<nav class="pagination-wrapper"
+     aria-label="Pagination">
+
+    <div class="pagination">
+
+        {% if page_obj.has_previous %}
+
+            <a class="pagination-link"
+               href="{% querystring request.GET page=1 %}"
+               aria-label="First page">
+                «
+            </a>
+
+            <a class="pagination-link"
+               href="{% querystring request.GET page=page_obj.previous_page_number %}"
+               aria-label="Previous page">
+                ‹
+            </a>
+
+        {% else %}
+
+            <span class="pagination-link disabled">«</span>
+            <span class="pagination-link disabled">‹</span>
+
+        {% endif %}
+
+
+        {% for number in page_obj.paginator.page_range %}
+
+            {% if number == page_obj.number %}
+
+                <span class="pagination-link active"
+                      aria-current="page">
+
+                    {{ number }}
+
+                </span>
+
+            {% else %}
+
+                <a class="pagination-link"
+                   href="{% querystring request.GET page=number %}">
+
+                    {{ number }}
+
+                </a>
+
+            {% endif %}
+
+        {% endfor %}
+
+
+        {% if page_obj.has_next %}
+
+            <a class="pagination-link"
+               href="{% querystring request.GET page=page_obj.next_page_number %}"
+               aria-label="Next page">
+                ›
+            </a>
+
+            <a class="pagination-link"
+               href="{% querystring request.GET page=page_obj.paginator.num_pages %}"
+               aria-label="Last page">
+                »
+            </a>
+
+        {% else %}
+
+            <span class="pagination-link disabled">›</span>
+            <span class="pagination-link disabled">»</span>
+
+        {% endif %}
+
+    </div>
+
+    <p class="pagination-info" aria-live="polite">
+
+        Showing {{ page_obj.start_index }}–{{ page_obj.end_index }}
+        of {{ page_obj.paginator.count }} results
+
+    </p>
+
+</nav>
+
+{% endif %}
