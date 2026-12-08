@@ -8,7 +8,7 @@ from movies.models import Movie, Review
 
 
 def home_view(request: HttpRequest):
-    rated = Movie.objects.annotate(avg_score=Avg("reviews__score"), reviews_count=Count("reviews"))
+    rated = Movie.objects.annotate(avg_score=Avg("reviews__score"), reviews_count=Count("reviews", distinct=True))
 
     # Trailer player at the top: the best-rated movies that have a trailer.
     # The first one is shown right away; JavaScript plays the rest one after another.
@@ -41,7 +41,7 @@ def home_view(request: HttpRequest):
     top_movies = rated.order_by(F("avg_score").desc(nulls_last=True), "-reviews_count", "-release_year")[0:6]
     recent_movies = rated.order_by("-release_year", "title")[0:6]
     # Actors ranked by how many movies they appear in
-    top_actors = Actor.objects.annotate(movies_count=Count("movies")).order_by("-movies_count", "name")[0:6]
+    top_actors = Actor.objects.annotate(movies_count=Count("movies", distinct=True)).order_by("-movies_count", "name")[0:6]
     latest_reviews = Review.objects.select_related("movie")[0:6]
 
     return render(request, "main/index.html", {

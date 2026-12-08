@@ -561,3 +561,65 @@ msgstr "شاهد الإعلان"
 
 msgid "Trailers"
 msgstr "الإعلانات"
+
+msgid "Categories"
+msgstr "التصنيفات"
+
+msgid "choose one or more"
+msgstr "اختر تصنيفًا أو أكثر"
+
+#, python-format
+msgid "Page %(number)s of %(total)s"
+msgstr "صفحة %(number)s من %(total)s"
+
+msgid "No reviews yet"
+msgstr "لا توجد مراجعات بعد"
+
+#, python-format
+msgid "Thanks! Your review of “%(title)s” was posted."
+msgstr "شكرًا! تم نشر مراجعتك لفيلم “%(title)s”."
+
+msgid "Your review was not posted. Please fix the errors below."
+msgstr "لم تُنشر مراجعتك. يرجى تصحيح الأخطاء أدناه."
+
+#, python-format
+msgid "“%(title)s” was added."
+msgstr "تمت إضافة “%(title)s”."
+
+msgid "The movie was not saved. Please fix the errors below."
+msgstr "لم يتم حفظ الفيلم. يرجى تصحيح الأخطاء أدناه."
+
+#, python-format
+msgid "Changes to “%(title)s” were saved."
+msgstr "تم حفظ التعديلات على “%(title)s”."
+
+msgid "The changes were not saved. Please fix the errors below."
+msgstr "لم يتم حفظ التعديلات. يرجى تصحيح الأخطاء أدناه."
+
+msgid "The image was added to the gallery."
+msgstr "تمت إضافة الصورة إلى المعرض."
+
+msgid "The image was not uploaded. Please choose a valid image file."
+msgstr "لم يتم رفع الصورة. اختر ملف صورة صالحًا."
+
+msgid "The image was removed from the gallery."
+msgstr "تمت إزالة الصورة من المعرض."
+
+#, python-format
+msgid "“%(title)s” was deleted."
+msgstr "تم حذف “%(title)s”."
+
+#, python-format
+msgid "“%(name)s” was added."
+msgstr "تمت إضافة “%(name)s”."
+
+msgid "The actor was not saved. Please fix the errors below."
+msgstr "لم يتم حفظ الممثل. يرجى تصحيح الأخطاء أدناه."
+
+#, python-format
+msgid "Changes to “%(name)s” were saved."
+msgstr "تم حفظ التعديلات على “%(name)s”."
+
+#, python-format
+msgid "“%(name)s” was deleted."
+msgstr "تم حذف “%(name)s”."

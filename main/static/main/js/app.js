@@ -433,12 +433,32 @@
     /* ---------------- 4. Filters apply on change ---------------- */
     function initAutoSubmit() {
         $$("form[data-autosubmit]").forEach((form) => {
-            $$("select", form).forEach((select) => {
+            $$("select, input[type=checkbox]", form).forEach((select) => {
                 select.addEventListener("change", () => {
                     form.classList.add("is-loading");
                     form.requestSubmit ? form.requestSubmit() : form.submit();
                 });
             });
+        });
+    }
+
+    /* ---------------- 4b. Django messages: close button + success alerts hide by themselves ---------------- */
+    function initMessages() {
+        $$("[data-messages] .alert").forEach((alert) => {
+            const close = () => {
+                alert.classList.add("hide");
+                setTimeout(() => {
+                    const box = alert.parentElement;
+                    alert.remove();
+                    if (box && !box.children.length) box.remove();
+                }, 300);
+            };
+            const button = $("[data-dismiss]", alert);
+            if (button) {
+                button.hidden = false;
+                button.addEventListener("click", close);
+            }
+            if (alert.classList.contains("alert-success")) setTimeout(close, 6000);
         });
     }
 
@@ -567,6 +587,7 @@
         initHero();
         initLightbox();
         initAutoSubmit();
+        initMessages();
         initStarInput();
         initImagePreview();
         initReadMore();

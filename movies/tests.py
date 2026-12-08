@@ -46,12 +46,91 @@ class MovieSpaceTests(TestCase):
         res = self.client.get(url, {"search": "night", "category": "horror", "age_rating": "16+"})
         self.assertEqual(list(res.context["movies"]), [self.night])
         self.assertContains(res, 'value="night"')
-        self.assertContains(res, '<option value="horror" selected>')
+        self.assertContains(res, 'value="horror" checked')
         res = self.client.get(url, {"category": "horror"})
         self.assertEqual(set(res.context["movies"]), {self.night, self.dark})
         res = self.client.get(url, {"search": "zzz"})
         self.assertContains(res, "No movies match")
         self.assertEqual(len(self.client.get(url).context["movies"]), 3)
+
+    def test_multi_category_filter(self):
+        url = reverse("movies:all_movies_view")
+        # Horror OR Comedy -> all three movies
+        res = self.client.get(url, {"category": ["horror", "comedy"]})
+        self.assertEqual(set(res.context["movies"]), {self.night, self.diner, self.dark})
+        self.assertContains(res, 'value="horror" checked')
+        self.assertContains(res, 'value="comedy" checked')
+        self.assertNotContains(res, 'value="drama" checked')
+        # combined with the title search and the age rating
+        res = self.client.get(url, {"category": ["horror", "comedy"], "search": "night", "age_rating": "PG-13"})
+        self.assertEqual(list(res.context["movies"]), [self.diner])
+        # unknown values are ignored
+        res = self.client.get(url, {"category": ["nope"]})
+        self.assertEqual(len(res.context["movies"]), 3)
+        # page links keep every selected category
+        for i in range(10):
+            Movie.objects.create(title=f"Scary {i}", description="d", release_year=2001, category="horror", age_rating="R")
+        res = self.client.get(url, {"category": ["horror", "comedy"], "search": ""})
+        self.assertContains(res, "category=horror&amp;category=comedy&amp;search=&page=2")
+
+    def test_actor_pagination_keeps_search(self):
+        for i in range(8):
+            Actor.objects.create(name=f"Sam Extra {i}", bio="b")
+        url = reverse("actors:all_actors_view")
+        res = self.client.get(url, {"search": "sam"})
+        self.assertEqual(res.context["total"], 8)
+        self.assertEqual(len(res.context["actors"]), 6)
+        self.assertContains(res, "Page 1 of 2")
+        self.assertContains(res, "?search=sam&page=2")
+        res = self.client.get(url, {"search": "sam", "page": 2})
+        self.assertEqual(len(res.context["actors"]), 2)
+
+    def test_average_rating_display(self):
+        detail = reverse("movies:movie_detail_view", args=[self.night.id])
+        res = self.client.get(detail)
+        self.assertIsNone(res.context["avg_score"])
+        self.assertContains(res, "No reviews yet")
+        Review.objects.create(movie=self.night, text="a", score=4)
+        Review.objects.create(movie=self.night, text="b", score=3)
+        Review.objects.create(movie=self.night, text="c", score=4)
+        res = self.client.get(detail)
+        self.assertContains(res, "<strong>3.7</strong>")
+        # cards on the All Movies page show the average too
+        res = self.client.get(reverse("movies:all_movies_view"), {"search": "watchers"})
+        self.assertEqual(round(res.context["movies"][0].avg_score, 1), 3.7)
+        self.assertContains(res, "<strong>3.7</strong>")
+
+    def test_messages_feedback(self):
+        res = self.client.post(reverse("movies:add_movie_view"), {
+            "title": "Msg Movie", "description": "x", "release_year": 2020, "category": "action", "age_rating": "PG",
+        }, follow=True)
+        self.assertContains(res, "alert-success")
+        self.assertContains(res, "“Msg Movie” was added.")
+        movie = Movie.objects.get(title="Msg Movie")
+
+        res = self.client.post(reverse("movies:movie_detail_view", args=[movie.id]), {"score": 5, "text": "Great"}, follow=True)
+        self.assertContains(res, "Your review of “Msg Movie” was posted.")
+        res = self.client.post(reverse("movies:movie_detail_view", args=[movie.id]), {"text": ""})
+        self.assertContains(res, "alert-danger")  # messages.error -> "danger" via MESSAGE_TAGS
+
+        res = self.client.post(reverse("movies:add_gallery_image_view", args=[movie.id]), {"image": make_image()}, follow=True)
+        self.assertContains(res, "The image was added to the gallery.")
+        image = movie.gallery.first()
+        res = self.client.post(reverse("movies:delete_gallery_image_view", args=[movie.id, image.id]), follow=True)
+        self.assertContains(res, "The image was removed from the gallery.")
+
+        res = self.client.post(reverse("movies:delete_movie_view", args=[movie.id]), follow=True)
+        self.assertContains(res, "“Msg Movie” was deleted.")
+
+        res = self.client.post(reverse("actors:add_actor_view"), {"name": "Msg Actor", "bio": "b"}, follow=True)
+        self.assertContains(res, "“Msg Actor” was added.")
+        actor = Actor.objects.get(name="Msg Actor")
+        res = self.client.post(reverse("actors:update_actor_view", args=[actor.id]), {"name": "Msg Actor 2", "bio": "b"}, follow=True)
+        self.assertContains(res, "Changes to “Msg Actor 2” were saved.")
+        res = self.client.post(reverse("actors:add_actor_view"), {"name": ""})
+        self.assertContains(res, "alert-danger")
+        res = self.client.post(reverse("actors:delete_actor_view", args=[actor.id]), follow=True)
+        self.assertContains(res, "“Msg Actor 2” was deleted.")
 
     def test_actor_search(self):
         url = reverse("actors:all_actors_view")
@@ -161,10 +240,11 @@ class MovieSpaceTests(TestCase):
         self.assertEqual(list(res.context["movies"])[0], self.diner)
         for i in range(12):
             Movie.objects.create(title=f"Extra {i}", description="d", release_year=2000, category="drama", age_rating="PG")
-        res = self.client.get(url, {"search": "", "page": 2})
-        self.assertEqual(res.context["page"].number, 2)
-        self.assertEqual(len(res.context["movies"]), 3)
-        self.assertContains(res, "?search=&page=1")  # filters kept in page links
+        res = self.client.get(url, {"search": "", "page": 3})
+        self.assertEqual(res.context["page"].number, 3)
+        self.assertEqual(len(res.context["movies"]), 3)  # 15 movies, 6 per page
+        self.assertContains(res, "Page 3 of 3")
+        self.assertContains(res, "?search=&page=2")  # filters kept in page links
 
     def test_top_10_only_rated_movies(self):
         Review.objects.create(movie=self.diner, text="t", score=3)

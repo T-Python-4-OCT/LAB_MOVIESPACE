@@ -21,7 +21,7 @@
                     <p class="big-rating"><span class="star">★</span> <strong>{{ avg_score|floatformat:1 }}</strong><span class="muted">/5</span></p>
                     <p class="muted small">{% blocktranslate count n=reviews|length %}{{ n }} review{% plural %}{{ n }} reviews{% endblocktranslate %}</p>
                 {% else %}
-                    <p class="big-rating"><span class="star-off">☆</span> <span class="muted small">{% translate "Not rated yet" %}</span></p>
+                    <p class="big-rating"><span class="star-off">☆</span> <span class="muted small">{% translate "No reviews yet" %}</span></p>
                 {% endif %}
             </div>
             <div class="rating-block">

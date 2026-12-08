@@ -8,8 +8,8 @@
     <title>{% block title %}MovieSpace{% endblock %} | MovieSpace</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'main/css/style.css' %}?v=9">
-    <script src="{% static 'main/js/app.js' %}?v=5" defer></script>
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}?v=10">
+    <script src="{% static 'main/js/app.js' %}?v=6" defer></script>
 </head>
 <body>
     <header class="navbar-wrap">
@@ -47,6 +47,18 @@
             </nav>
         </div>
     </header>
+
+    {% if messages %}
+    <div class="messages container" role="status" data-messages>
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                <span class="alert-icon" aria-hidden="true">{% if message.tags == 'success' %}✓{% elif message.tags == 'danger' %}!{% else %}i{% endif %}</span>
+                <span class="alert-text">{{ message }}</span>
+                <button type="button" class="alert-close" aria-label="{% translate 'Close' %}" data-dismiss hidden>×</button>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
 
     <main class="container">
         {% block content %}{% endblock %}

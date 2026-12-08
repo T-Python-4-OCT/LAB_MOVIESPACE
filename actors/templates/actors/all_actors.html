@@ -8,7 +8,7 @@
     <div class="page-head">
         <div>
             <h1 class="page-title">{% translate "All Actors" %}</h1>
-            <p class="muted">{% blocktranslate count n=actors|length %}{{ n }} actor found{% plural %}{{ n }} actors found{% endblocktranslate %}</p>
+            <p class="muted">{% blocktranslate count n=total %}{{ n }} actor found{% plural %}{{ n }} actors found{% endblocktranslate %}</p>
         </div>
         <a href="{% url 'actors:add_actor_view' %}" class="btn btn-accent">+ {% translate "Add Actor" %}</a>
     </div>
@@ -35,5 +35,7 @@
             </div>
         {% endfor %}
     </div>
+
+    {% include 'main/partials/pagination.html' %}
 </section>
 {% endblock %}

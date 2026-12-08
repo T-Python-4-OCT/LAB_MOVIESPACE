@@ -14,7 +14,7 @@
     <div class="card-body">
         <div class="rating-line">
             {% if movie.avg_score %}<span class="star">★</span> <strong>{{ movie.avg_score|floatformat:1 }}</strong>
-            {% else %}<span class="star-off">☆</span> <span class="muted small">{% translate "Not rated" %}</span>{% endif %}
+            {% else %}<span class="star-off">☆</span> <span class="muted small">{% translate "No reviews yet" %}</span>{% endif %}
             {% include 'main/partials/like_button.html' %}
         </div>
         <h3 class="movie-card-title"><a href="{% url 'movies:movie_detail_view' movie.id %}">{% if rank %}{{ rank }}. {% endif %}{{ movie.title }}</a></h3>

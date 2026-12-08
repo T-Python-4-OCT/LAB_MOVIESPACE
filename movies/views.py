@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.core.paginator import Paginator
 from django.db.models import Avg, Count, F
 from django.http import HttpRequest, JsonResponse
@@ -12,7 +13,7 @@ from actors.models import Actor
 
 from .models import Casting, Movie, MovieImage
 
-MOVIES_PER_PAGE = 12
+MOVIES_PER_PAGE = 6
 
 # value -> (label, ordering)
 SORT_OPTIONS = {
@@ -37,10 +38,10 @@ def all_movies_view(request: HttpRequest):
     if search:
         movies = movies.filter(title__icontains=search)
 
-    # Category filter
-    category = request.GET.get("category", "")
-    if category in Movie.Category.values:
-        movies = movies.filter(category=category)
+    # Category filter: several checkboxes share name="category" (e.g. Horror OR Action)
+    categories = [value for value in request.GET.getlist("category") if value in Movie.Category.values]
+    if categories:
+        movies = movies.filter(category__in=categories)
 
     # Age rating filter
     age_rating = request.GET.get("age_rating", "")
@@ -53,7 +54,7 @@ def all_movies_view(request: HttpRequest):
         sort = "newest"
     movies = movies.order_by(*SORT_OPTIONS[sort][1])
 
-    # Pagination: keep the current search/filters/sort in the page links
+    # Pagination (after annotate): keep the current search/filters/sort in the page links
     page = Paginator(movies, MOVIES_PER_PAGE).get_page(request.GET.get("page"))
     query = request.GET.copy()
     query.pop("page", None)
@@ -66,11 +67,11 @@ def all_movies_view(request: HttpRequest):
         "age_ratings": Movie.AgeRating.choices,
         "sort_options": [(value, label) for value, (label, _ordering) in SORT_OPTIONS.items()],
         "search": search,
-        "selected_category": category,
+        "selected_categories": categories,
         "selected_age_rating": age_rating,
         "selected_sort": sort,
         "query_string": query.urlencode(),
-        "is_filtered": bool(search or category or age_rating),
+        "is_filtered": bool(search or categories or age_rating),
     })
 
 
@@ -105,7 +106,9 @@ def movie_detail_view(request: HttpRequest, movie_id: int):
             review = review_form.save(commit=False)
             review.movie = movie
             review.save()
+            messages.success(request, _("Thanks! Your review of “%(title)s” was posted.") % {"title": movie.title})
             return redirect(reverse("movies:movie_detail_view", args=[movie.id]) + "#reviews")
+        messages.error(request, _("Your review was not posted. Please fix the errors below."))
     else:
         review_form = ReviewForm()
 
@@ -132,7 +135,9 @@ def add_movie_view(request: HttpRequest):
         form = MovieForm(request.POST, request.FILES)
         if form.is_valid():
             movie = form.save()
+            messages.success(request, _("“%(title)s” was added.") % {"title": movie.title})
             return redirect("movies:movie_detail_view", movie_id=movie.id)
+        messages.error(request, _("The movie was not saved. Please fix the errors below."))
     else:
         form = MovieForm()
 
@@ -156,7 +161,9 @@ def update_movie_view(request: HttpRequest, movie_id: int):
         form = MovieForm(request.POST, request.FILES, instance=movie)
         if form.is_valid():
             form.save()
+            messages.success(request, _("Changes to “%(title)s” were saved.") % {"title": movie.title})
             return redirect("movies:movie_detail_view", movie_id=movie.id)
+        messages.error(request, _("The changes were not saved. Please fix the errors below."))
     else:
         form = MovieForm(instance=movie)
 
@@ -171,8 +178,10 @@ def add_gallery_image_view(request: HttpRequest, movie_id: int):
         image = image_form.save(commit=False)
         image.movie = movie
         image.save()
+        messages.success(request, _("The image was added to the gallery."))
         return redirect(reverse("movies:update_movie_view", args=[movie.id]) + "#gallery")
 
+    messages.error(request, _("The image was not uploaded. Please choose a valid image file."))
     return _render_edit_page(request, movie, MovieForm(instance=movie), image_form)
 
 
@@ -181,6 +190,7 @@ def delete_gallery_image_view(request: HttpRequest, movie_id: int, image_id: int
     image = get_object_or_404(MovieImage, pk=image_id, movie_id=movie_id)
     image.image.delete(save=False)  # remove the file from media/ too
     image.delete()
+    messages.success(request, _("The image was removed from the gallery."))
     return redirect(reverse("movies:update_movie_view", args=[movie_id]) + "#gallery")
 
 
@@ -188,7 +198,9 @@ def delete_movie_view(request: HttpRequest, movie_id: int):
     movie = get_object_or_404(Movie, pk=movie_id)
 
     if request.method == "POST":
+        title = movie.title  # keep the name for the message before the movie is gone
         movie.delete()  # reviews and gallery records are removed by CASCADE
+        messages.success(request, _("“%(title)s” was deleted.") % {"title": title})
         return redirect("movies:all_movies_view")
 
     return render(request, "main/confirm_delete.html", {
