@@ -14,6 +14,17 @@ class ActorTests(MediaTestCase):
         res = self.client.get(reverse("actors:actor_list"), {"q": "nobody"})
         self.assertContains(res, "No actors match")
 
+    def test_six_actors_per_page(self):
+        for i in range(1, 9):  # 8 actors -> pages of 6 and 2
+            self.make_actor(f"Actor {i}")
+        url = reverse("actors:actor_list")
+        page1 = self.client.get(url)
+        self.assertEqual(len(page1.context["actors"]), 6)
+        self.assertContains(page1, "Next")
+        page2 = self.client.get(url, {"page": 2})
+        self.assertEqual([a.name for a in page2.context["actors"]], ["Actor 7", "Actor 8"])
+        self.assertContains(page2, "7.")  # numbering continues on the next page
+
     def test_empty_state(self):
         self.assertContains(self.client.get(reverse("actors:actor_list")), "No actors yet")
 

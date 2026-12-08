@@ -1,5 +1,6 @@
 """Actors app — function-based views only."""
 from django.contrib import messages
+from django.core.paginator import Paginator
 from django.db.models import Avg, Count, F, Prefetch
 from django.shortcuts import get_object_or_404, redirect, render
 
@@ -9,8 +10,11 @@ from .forms import ActorForm
 from .models import Actor, Director
 
 
+ACTORS_PER_PAGE = 6
+
+
 def actor_list(request):
-    """All Actors, with a partial, case-insensitive name search (GET ?q=)."""
+    """All Actors, with a partial, case-insensitive name search (GET ?q=) and pagination (?page=), 6 per page."""
     q = request.GET.get("q", "").strip()
     newest_first = Prefetch("movies", queryset=Movie.objects.order_by("-release_year"))
     actors = Actor.objects.annotate(movie_count=Count("movies")).prefetch_related(newest_first)
@@ -19,8 +23,9 @@ def actor_list(request):
     directors = Director.objects.annotate(movie_count=Count("movies")).prefetch_related(newest_first)
     if q:
         directors = directors.filter(name__icontains=q)
+    page_obj = Paginator(actors.order_by("name"), ACTORS_PER_PAGE).get_page(request.GET.get("page"))
     return render(request, "actors/actor_list.html", {
-        "actors": actors.order_by("name"), "directors": directors.order_by("name"),
+        "actors": page_obj, "page_obj": page_obj, "directors": directors.order_by("name"),
         "q": q, "total": Actor.objects.count(),
     })
 

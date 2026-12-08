@@ -21,13 +21,13 @@
         <label for="q">Title</label>
         <input type="search" id="q" name="q" value="{{ q }}" placeholder="Search by title…">
       </div>
-      <div class="field">
-        <label for="category">Genre</label>
-        <select id="category" name="category">
-          <option value="">All Categories</option>
-          {% for value, label in categories %}<option value="{{ value }}" {% if value == category %}selected{% endif %}>{{ label }}</option>{% endfor %}
-        </select>
-      </div>
+      {# Checkboxes with the same name: the URL gets ?category=horror&category=action -> horror OR action movies #}
+      <fieldset class="field check-group">
+        <legend>Genres <small class="muted">(choose one or more)</small></legend>
+        {% for value, label in categories %}
+          <label class="check"><input type="checkbox" name="category" value="{{ value }}" {% if value in selected_categories %}checked{% endif %}>{{ label }}</label>
+        {% endfor %}
+      </fieldset>
       <div class="field">
         <label for="age_rating">Age rating</label>
         <select id="age_rating" name="age_rating">
@@ -49,15 +49,15 @@
 
     <div>
       <div class="chips quick-genres" aria-label="Genres">
-        <a class="chip{% if not category %} is-on{% endif %}" href="?{% if q %}q={{ q|urlencode }}&amp;{% endif %}sort={{ sort }}">All</a>
+        <a class="chip{% if not selected_categories %} is-on{% endif %}" href="?{% if q %}q={{ q|urlencode }}&amp;{% endif %}sort={{ sort }}">All</a>
         {% for value, label in categories %}
-          <a class="chip{% if value == category %} is-on{% endif %}" href="?category={{ value }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}&amp;sort={{ sort }}">{{ label }}</a>
+          <a class="chip{% if value in selected_categories %} is-on{% endif %}" href="?category={{ value }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}&amp;sort={{ sort }}">{{ label }}</a>
         {% endfor %}
       </div>
 
       <div class="results-bar">
         {% if is_filtered %}
-          <p class="results-note"><strong>{{ movies|length }}</strong> of {{ total }} movie{{ total|pluralize }} match{% if movies|length == 1 %}es{% endif %} your search.</p>
+          <p class="results-note"><strong>{{ page_obj.paginator.count }}</strong> of {{ total }} movie{{ total|pluralize }} match{% if page_obj.paginator.count == 1 %}es{% endif %} your search.</p>
         {% else %}
           <p class="results-note"><strong>{{ total }}</strong> movie{{ total|pluralize }}</p>
         {% endif %}
@@ -69,13 +69,14 @@
 
       {% if movies %}
         <ol class="result-list" data-results>
-          {% for movie in movies %}{% include "partials/_list_item.html" with num=forloop.counter %}{% endfor %}
+          {% for movie in movies %}{% include "partials/_list_item.html" with num=page_obj.start_index|add:forloop.counter0 %}{% endfor %}
         </ol>
+        {% include "partials/_pagination.html" %}
       {% elif is_filtered %}
         <div class="empty" style="margin-top:16px">
           <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
           <h3>No movies match your filters</h3>
-          <p>Try a different title, or choose another genre or age rating.</p>
+          <p>Try a different title, or choose other genres or another age rating.</p>
           <a class="btn btn-gold" href="{% url 'movies:movie_list' %}">Reset filters</a>
         </div>
       {% else %}

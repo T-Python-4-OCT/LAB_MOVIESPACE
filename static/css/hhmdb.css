@@ -766,3 +766,22 @@ input[type=file]::file-selector-button { border: 0; background: var(--chip); col
   .page-head h1 { font-size: 28px; }
   .to-top .label { display: none; }
 }
+
+/* ---------- pagination (All Movies, All Actors) ---------- */
+.pagination { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin: 28px 0 6px; }
+.page-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 38px; height: 38px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: var(--radius); color: var(--fg); font-size: 14px; font-weight: 600; transition: background .15s;
+}
+.page-link .icon { width: 16px; height: 16px; }
+a.page-link:hover { background: var(--chip); text-decoration: none; }
+.page-link.is-current { background: var(--yellow); border-color: var(--yellow); color: #000; }
+.page-link.is-disabled { opacity: .4; cursor: default; }
+.page-info { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+
+/* ---------- multi-genre checkboxes (All Movies filter) ---------- */
+.check-group { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+.check-group legend { font-weight: 600; font-size: 14px; margin-bottom: 8px; padding: 0; }
+.check-group legend small { font-weight: 400; }
+.check-group > .check { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 400; cursor: pointer; }
+.check input { width: 16px; height: 16px; accent-color: var(--yellow); margin: 0; }

@@ -24,17 +24,17 @@
   </form>
 
   <nav class="tabs" aria-label="Sections">
-    <a class="is-on" href="#actors">Actors <span class="muted">({{ actors|length }})</span></a>
+    <a class="is-on" href="#actors">Actors <span class="muted">({{ page_obj.paginator.count }})</span></a>
     <a href="#directors">Directors <span class="muted">({{ directors|length }})</span></a>
   </nav>
-  {% if q %}<p class="results-note" style="margin:10px 0"><strong>{{ actors|length }}</strong> actor{{ actors|length|pluralize }} found for “{{ q }}”.</p>{% else %}<p class="results-note" style="margin:10px 0">{{ total }} actor{{ total|pluralize }}</p>{% endif %}
+  {% if q %}<p class="results-note" style="margin:10px 0"><strong>{{ page_obj.paginator.count }}</strong> actor{{ page_obj.paginator.count|pluralize }} found for “{{ q }}”.</p>{% else %}<p class="results-note" style="margin:10px 0">{{ total }} actor{{ total|pluralize }}</p>{% endif %}
 
   <section id="actors">
   {% if actors %}
     <ol class="people-list">
       {% for actor in actors %}
         <li class="people-item">
-          <span class="num">{{ forloop.counter }}.</span>
+          <span class="num">{{ page_obj.start_index|add:forloop.counter0 }}.</span>
           <a class="face" href="{{ actor.get_absolute_url }}" tabindex="-1" aria-hidden="true">{% if actor.avatar %}<img src="{{ actor.avatar.url }}" alt="" loading="lazy" width="72" height="72">{% else %}<span class="initials">{{ actor.name|initials }}</span>{% endif %}</a>
           <div>
             <a class="name" href="{{ actor.get_absolute_url }}">{{ actor.name }}</a>
@@ -44,6 +44,7 @@
         </li>
       {% endfor %}
     </ol>
+    {% include "partials/_pagination.html" with anchor="#actors" %}
   {% else %}
     <div class="empty">
       <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>

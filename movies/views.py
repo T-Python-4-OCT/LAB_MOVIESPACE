@@ -1,5 +1,6 @@
 """Movies app — function-based views only."""
 from django.contrib import messages
+from django.core.paginator import Paginator
 from django.db.models import Avg, Count, F, Prefetch
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
@@ -14,6 +15,8 @@ def movies_with_ratings():
     """Every movie with its average score and number of reviews (ORM aggregation)."""
     return Movie.objects.annotate(avg_score=Avg("reviews__score"), review_count=Count("reviews", distinct=True))
 
+
+MOVIES_PER_PAGE = 6
 
 SORTS = {  # ?sort=  ->  (label, ordering)
     "year": ("Release year", ["-release_year", "title"]),
@@ -30,9 +33,14 @@ def cast_in_billing_order():
 
 
 def movie_list(request):
-    """All Movies: title search + category + age rating filters, alone or together, and a sort order (GET)."""
+    """All Movies: title search + one or more categories + age rating filters, a sort order and pagination (GET).
+
+    ?category=horror&category=action  ->  horror OR action movies.
+    ?page=2                           ->  the next 6 movies (the filters stay in the URL).
+    """
     q = request.GET.get("q", "").strip()
-    category = request.GET.get("category", "")
+    # getlist: the category checkboxes can send the same key many times; unknown values are ignored
+    selected_categories = [c for c in request.GET.getlist("category") if c in Movie.Category.values]
     age_rating = request.GET.get("age_rating", "")
     sort = request.GET.get("sort", "year")
     if sort not in SORTS:
@@ -41,25 +49,27 @@ def movie_list(request):
     movies = movies_with_ratings()
     if q:
         movies = movies.filter(title__icontains=q)
-    if category in Movie.Category.values:
-        movies = movies.filter(category=category)
-    else:
-        category = ""
+    if selected_categories:
+        movies = movies.filter(category__in=selected_categories)  # horror OR action OR ...
     if age_rating in Movie.AgeRating.values:
         movies = movies.filter(age_rating=age_rating)
     else:
         age_rating = ""
 
+    movies = movies.select_related("director").prefetch_related(cast_in_billing_order()).order_by(*SORTS[sort][1])
+    page_obj = Paginator(movies, MOVIES_PER_PAGE).get_page(request.GET.get("page"))  # bad/too-big page -> a valid one
+
     return render(request, "movies/movie_list.html", {
-        "movies": movies.select_related("director").prefetch_related(cast_in_billing_order()).order_by(*SORTS[sort][1]),
+        "movies": page_obj,          # only the 6 movies of this page
+        "page_obj": page_obj,
         "sort": sort,
         "sorts": [(key, label) for key, (label, _) in SORTS.items()],
         "q": q,
-        "category": category,
+        "selected_categories": selected_categories,
         "age_rating": age_rating,
         "categories": Movie.Category.choices,
         "age_ratings": Movie.AgeRating.choices,
-        "is_filtered": bool(q or category or age_rating),
+        "is_filtered": bool(q or selected_categories or age_rating),
         "total": Movie.objects.count(),
     })
 

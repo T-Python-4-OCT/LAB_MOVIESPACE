@@ -31,7 +31,7 @@ class MovieListTests(MediaTestCase):
     def test_filters_are_kept_in_the_form(self):
         res = self.client.get(self.url, {"q": "night", "category": "horror", "age_rating": "16+"})
         self.assertContains(res, 'value="night"')
-        self.assertContains(res, '<option value="horror" selected>')
+        self.assertContains(res, 'name="category" value="horror" checked')
         self.assertContains(res, '<option value="16+" selected>')
 
     def test_reset_shows_everything(self):                                    # check 6
@@ -47,6 +47,41 @@ class MovieListTests(MediaTestCase):
 
     def test_unknown_filter_values_are_ignored(self):
         self.assertEqual(len(self.titles(category="western", age_rating="99")), 4)
+
+    def test_filter_by_more_than_one_category(self):
+        # ?category=horror&category=comedy -> horror OR comedy movies
+        self.assertEqual(self.titles(category=["horror", "comedy"]), ["Good Night Moon", "Night Hollow", "Night Train"])
+        res = self.client.get(self.url, {"category": ["horror", "sci-fi"]})
+        self.assertContains(res, 'name="category" value="horror" checked')
+        self.assertContains(res, 'name="category" value="sci-fi" checked')
+        self.assertNotContains(res, 'name="category" value="comedy" checked')
+
+
+class MovieListPaginationTests(MediaTestCase):
+    def setUp(self):
+        for i in range(1, 14):  # 13 movies -> pages of 6, 6, 1
+            self.make_movie(f"Movie {i:02}", Movie.Category.DRAMA, Movie.AgeRating.PG)
+        self.url = reverse("movies:movie_list")
+
+    def test_six_movies_per_page(self):
+        res = self.client.get(self.url, {"sort": "title"})
+        self.assertEqual(len(res.context["movies"]), 6)
+        self.assertEqual(res.context["page_obj"].paginator.num_pages, 3)
+        self.assertContains(res, "Next")
+
+    def test_next_pages(self):
+        page2 = self.client.get(self.url, {"sort": "title", "page": 2})
+        self.assertEqual([m.title for m in page2.context["movies"]][0], "Movie 07")
+        page3 = self.client.get(self.url, {"sort": "title", "page": 3})
+        self.assertEqual([m.title for m in page3.context["movies"]], ["Movie 13"])
+
+    def test_bad_page_numbers_are_safe(self):
+        self.assertEqual(self.client.get(self.url, {"page": "abc"}).context["page_obj"].number, 1)
+        self.assertEqual(self.client.get(self.url, {"page": 99}).context["page_obj"].number, 3)
+
+    def test_page_links_keep_the_filters(self):
+        res = self.client.get(self.url, {"q": "movie", "category": ["drama", "horror"]})
+        self.assertContains(res, "category=drama&amp;category=horror&amp;page=2")
 
 
 class MovieCrudTests(MediaTestCase):
