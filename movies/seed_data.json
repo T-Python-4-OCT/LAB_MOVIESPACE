@@ -1,0 +1,665 @@
+{
+  "movies": [
+    {
+      "slug": "interstellar",
+      "title": "Interstellar",
+      "release_year": 2014,
+      "category": "Sci-Fi",
+      "age_rating": "PG15",
+      "cast": [
+        "Matthew McConaughey",
+        "Anne Hathaway",
+        "Michael Caine"
+      ],
+      "description": "A former pilot joins a mission through a wormhole to find a habitable world as Earth faces ecological collapse.",
+      "poster": "movies/interstellar.webp",
+      "gallery": [
+        "galleries/interstellar.webp",
+        "galleries/interstellar-scene.webp"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Interstellar_(film)",
+      "reviews": [
+        [
+          5,
+          "The quiet family moments make the vastness of space feel personal. A film I keep returning to.",
+          "ms.haya24820"
+        ],
+        [
+          5,
+          "Ambitious science fiction with an unforgettable sense of scale and a deeply emotional centre.",
+          "ms.rakan48206"
+        ],
+        [
+          4,
+          "That ticking clock on the water planet made a few minutes feel enormous.",
+          "ms.sara30824"
+        ],
+        [
+          1,
+          "The speeches about love kept pulling me out of the story.",
+          "ms.noura94073"
+        ],
+        [
+          5,
+          "Watching Cooper catch up on years of video messages hit me harder than any space sequence.",
+          "ms.fahad14861"
+        ]
+      ]
+    },
+    {
+      "slug": "inception",
+      "title": "Inception",
+      "release_year": 2010,
+      "category": "Thriller",
+      "age_rating": "PG12",
+      "cast": [
+        "Leonardo DiCaprio",
+        "Cillian Murphy",
+        "Michael Caine"
+      ],
+      "description": "A specialist who steals secrets through shared dreams takes on the challenge of planting an idea in a corporate heir’s mind.",
+      "poster": "movies/inception.webp",
+      "gallery": [
+        "galleries/inception.webp",
+        "galleries/inception-scene.webp"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Inception",
+      "reviews": [
+        [
+          5,
+          "The dream layers reward close attention. The final moments left our whole group debating.",
+          "ms.naif17701"
+        ],
+        [
+          4,
+          "A wonderfully constructed puzzle, with action that turns architecture into a playground.",
+          "ms.salman90319"
+        ],
+        [
+          5,
+          "The spinning hallway still amazes me. I could follow the fight even as the room turned.",
+          "ms.reem36651"
+        ],
+        [
+          4,
+          "I loved how the music helped me follow several dreams at once.",
+          "ms.alanoud38713"
+        ],
+        [
+          3,
+          "The hotel sequence was a highlight, even when I lost track of the timing.",
+          "ms.turki63941"
+        ]
+      ]
+    },
+    {
+      "slug": "dark-knight",
+      "title": "The Dark Knight",
+      "release_year": 2008,
+      "category": "Action",
+      "age_rating": "PG12",
+      "cast": [
+        "Christian Bale",
+        "Heath Ledger",
+        "Cillian Murphy",
+        "Michael Caine",
+        "Gary Oldman"
+      ],
+      "description": "Batman, Harvey Dent and Jim Gordon confront the Joker as his campaign of chaos tests Gotham’s hopes and moral boundaries.",
+      "poster": "movies/dark-knight.webp",
+      "gallery": [
+        "galleries/dark-knight.webp",
+        "galleries/dark-knight-scene.webp"
+      ],
+      "source": "https://en.wikipedia.org/wiki/The_Dark_Knight",
+      "reviews": [
+        [
+          5,
+          "A gripping crime story that asks difficult questions about the people behind its symbols.",
+          "ms.haya24820"
+        ],
+        [
+          5,
+          "The tension rarely lets up, and Gotham feels like a city with something real at stake.",
+          "ms.sara30824"
+        ],
+        [
+          4,
+          "The interrogation scene gets so much out of two faces and a bare room.",
+          "ms.rakan48206"
+        ],
+        [
+          1,
+          "The grim tone wore me down well before the final confrontation.",
+          "ms.fahad14861"
+        ],
+        [
+          5,
+          "The opening bank robbery tells you exactly who the Joker is before he even takes off his mask.",
+          "ms.noura94073"
+        ]
+      ]
+    },
+    {
+      "slug": "oppenheimer",
+      "title": "Oppenheimer",
+      "release_year": 2023,
+      "category": "Drama",
+      "age_rating": "R15",
+      "cast": [
+        "Cillian Murphy",
+        "Emily Blunt",
+        "Matt Damon"
+      ],
+      "description": "Physicist J. Robert Oppenheimer leads the Los Alamos laboratory during the Manhattan Project and later faces scrutiny of his political loyalties.",
+      "poster": "movies/oppenheimer.webp",
+      "gallery": [
+        "galleries/oppenheimer.webp",
+        "galleries/oppenheimer-scene.webp"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Oppenheimer_(film)",
+      "reviews": [
+        [
+          4,
+          "Murphy makes the personal cost of immense responsibility feel painfully immediate.",
+          "ms.reem36651"
+        ],
+        [
+          4,
+          "The shifts in time demand attention, but the performances give the historical scale a human weight.",
+          "ms.alanoud38713"
+        ],
+        [
+          1,
+          "The hearing scenes left me cold, and there were too many names for me to follow.",
+          "ms.turki63941"
+        ],
+        [
+          5,
+          "The silence at Trinity made waiting for the sound almost unbearable.",
+          "ms.naif17701"
+        ],
+        [
+          2,
+          "I wanted more time in the lab and less time jumping between hearings.",
+          "ms.salman90319"
+        ]
+      ]
+    },
+    {
+      "slug": "dune-part-two",
+      "title": "Dune: Part Two",
+      "release_year": 2024,
+      "category": "Sci-Fi",
+      "age_rating": "R15",
+      "cast": [
+        "Timothée Chalamet",
+        "Zendaya"
+      ],
+      "description": "Paul Atreides joins Chani and the Fremen on Arrakis while confronting the consequences of the future he foresees.",
+      "poster": "movies/dune-part-two.webp",
+      "gallery": [
+        "galleries/dune-part-two.webp",
+        "galleries/dune-part-two-scene.webp"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Dune:_Part_Two",
+      "reviews": [
+        [
+          5,
+          "The desert feels immense and alive. The final stretch turns spectacle into something unsettling.",
+          "ms.sara30824"
+        ],
+        [
+          4,
+          "Chani’s perspective gives the epic a powerful emotional anchor. A remarkable world to spend time in.",
+          "ms.rakan48206"
+        ],
+        [
+          4,
+          "The black-and-white arena gave Giedi Prime a look I instantly recognised.",
+          "ms.haya24820"
+        ],
+        [
+          3,
+          "The desert scenes were striking, though the political turns felt rushed.",
+          "ms.fahad14861"
+        ],
+        [
+          5,
+          "Paul's first sandworm ride felt enormous because the film let me see how small he was.",
+          "ms.noura94073"
+        ]
+      ]
+    },
+    {
+      "slug": "grand-budapest",
+      "title": "The Grand Budapest Hotel",
+      "release_year": 2014,
+      "category": "Comedy",
+      "age_rating": "R18",
+      "cast": [
+        "Ralph Fiennes",
+        "Saoirse Ronan"
+      ],
+      "description": "A hotel concierge and his young lobby boy become entangled in a disputed inheritance and the theft of a Renaissance painting.",
+      "poster": "movies/grand-budapest.webp",
+      "gallery": [
+        "galleries/grand-budapest.webp",
+        "galleries/grand-budapest-scene.webp"
+      ],
+      "source": "https://en.wikipedia.org/wiki/The_Grand_Budapest_Hotel",
+      "reviews": [
+        [
+          4,
+          "Every carefully composed frame contains a small delight. Beneath the wit is a surprisingly tender story.",
+          "ms.alanoud38713"
+        ],
+        [
+          3,
+          "Fiennes is terrific, and the film’s miniature world has a charm all its own.",
+          "ms.turki63941"
+        ],
+        [
+          3,
+          "The colour changes helped me track the eras, though the pace was hectic.",
+          "ms.naif17701"
+        ],
+        [
+          1,
+          "The precise framing kept me at a distance from the people in it.",
+          "ms.salman90319"
+        ],
+        [
+          2,
+          "I enjoyed the hotel lobby more than the detours in the middle.",
+          "ms.reem36651"
+        ]
+      ]
+    },
+    {
+      "slug": "harry-potter",
+      "title": "Harry Potter and the Philosopher's Stone",
+      "release_year": 2001,
+      "category": "Fantasy",
+      "age_rating": "PG12",
+      "cast": [
+        "Daniel Radcliffe",
+        "Emma Watson"
+      ],
+      "description": "An orphan discovers that he is a wizard and begins his first year at Hogwarts, where a hidden mystery brings new friends into danger.",
+      "poster": "movies/harry-potter.webp",
+      "gallery": [
+        "galleries/harry-potter.webp",
+        "galleries/harry-potter-scene.webp"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher%27s_Stone_(film)",
+      "reviews": [
+        [
+          4,
+          "Hogwarts still feels like an invitation to another world. The friendship is what makes the magic work.",
+          "ms.haya24820"
+        ],
+        [
+          4,
+          "A warm, imaginative beginning with a castle full of details to discover on another visit.",
+          "ms.fahad14861"
+        ],
+        [
+          3,
+          "The first trip to Hogwarts was delightful, even when the plot slowed down.",
+          "ms.rakan48206"
+        ],
+        [
+          5,
+          "The chess match turns a familiar board game into a moment where Ron gets to be brave.",
+          "ms.sara30824"
+        ],
+        [
+          2,
+          "I liked Diagon Alley, but the final obstacles felt hurried.",
+          "ms.noura94073"
+        ]
+      ]
+    },
+    {
+      "title": "Sattar",
+      "release_year": 2022,
+      "category": "Comedy",
+      "age_rating": "PG12",
+      "description": "An office worker in Riyadh chases his childhood dream of becoming a wrestler after a humiliating audition goes viral.",
+      "poster": "movies/star.webp",
+      "cast": [
+        "Ibrahim Alhajjaj",
+        "Abdulaziz Alshehri",
+        "Abdulaziz Al Mubadala",
+        "Shahd Algefari"
+      ],
+      "gallery": [
+        "galleries/star-1.webp",
+        "galleries/star-2.webp"
+      ],
+      "reviews": [
+        [
+          1,
+          "The wrestling jokes repeated themselves before I warmed to Saad.",
+          "ms.naif17701"
+        ],
+        [
+          4,
+          "Saad trying to look fearless while clearly terrified made the training scenes work.",
+          "ms.reem36651"
+        ],
+        [
+          3,
+          "The gym scenes were funny, though I wanted more time with the supporting cast.",
+          "ms.salman90319"
+        ]
+      ],
+      "slug": "star"
+    },
+    {
+      "title": "Mandoob (Night Courier)",
+      "release_year": 2023,
+      "category": "Thriller",
+      "age_rating": "R15",
+      "description": "With his father ill and his job on the line, Fahad takes delivery work after dark and discovers a hidden side of Riyadh.",
+      "poster": "movies/mndwb-allyl.webp",
+      "cast": [
+        "Mohamad Aldokhei",
+        "Abdullah Ahmad",
+        "Sarah Taibah",
+        "Hajar Alshammari"
+      ],
+      "gallery": [
+        "galleries/mndwb-allyl-1.webp",
+        "galleries/mndwb-allyl-2.webp"
+      ],
+      "reviews": [
+        [
+          3,
+          "I liked seeing Riyadh from a courier's seat, though some turns felt abrupt.",
+          "ms.sara30824"
+        ],
+        [
+          4,
+          "The quiet stretches between deliveries made Fahad's decisions feel more desperate.",
+          "ms.alanoud38713"
+        ],
+        [
+          1,
+          "I felt stuck in the car for too long before the story found its rhythm.",
+          "ms.turki63941"
+        ]
+      ],
+      "slug": "mndwb-allyl"
+    },
+    {
+      "title": "Hobal",
+      "release_year": 2024,
+      "category": "Drama",
+      "age_rating": "PG15",
+      "description": "In the Saudi desert in the early 1990s, a young girl falls ill, forcing her family to question their patriarch’s decision to live in isolation.",
+      "poster": "movies/hobal.webp",
+      "cast": [
+        "Ibrahim Alhasawi",
+        "Mila Al Zahrani",
+        "Mishal Almutairi",
+        "Hamdy Alfridi"
+      ],
+      "gallery": [
+        "galleries/hobal-1.webp",
+        "galleries/hobal-2.webp"
+      ],
+      "reviews": [
+        [
+          5,
+          "The open desert looks boundless, yet every family decision makes it feel more confining.",
+          "ms.rakan48206"
+        ],
+        [
+          2,
+          "The desert setting was memorable, but the family arguments started to feel repetitive.",
+          "ms.haya24820"
+        ],
+        [
+          3,
+          "The family's isolation came through clearly, even when the middle stretch dragged.",
+          "ms.noura94073"
+        ]
+      ],
+      "slug": "hobal"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Matthew McConaughey",
+      "bio": "American actor born in Texas. His work includes the Academy Award-winning performance in Dallas Buyers Club and the role of Cooper in Interstellar.",
+      "avatar": "actors/matthew-mcconaughey.webp",
+      "source": "https://en.wikipedia.org/wiki/Matthew_McConaughey"
+    },
+    {
+      "name": "Anne Hathaway",
+      "bio": "American actor whose films range from The Princess Diaries to Les Misérables, for which she won an Academy Award. She plays Amelia Brand in Interstellar.",
+      "avatar": "actors/anne-hathaway.webp",
+      "source": "https://en.wikipedia.org/wiki/Anne_Hathaway"
+    },
+    {
+      "name": "Michael Caine",
+      "bio": "English actor known for a career spanning more than six decades. His collaborations with Christopher Nolan include The Dark Knight, Inception and Interstellar.",
+      "avatar": "actors/michael-caine.webp",
+      "source": "https://en.wikipedia.org/wiki/Michael_Caine"
+    },
+    {
+      "name": "Leonardo DiCaprio",
+      "bio": "American actor and producer known for Titanic, The Departed and Inception. He won the Academy Award for his leading performance in The Revenant.",
+      "avatar": "actors/leonardo-dicaprio.webp",
+      "source": "https://en.wikipedia.org/wiki/Leonardo_DiCaprio"
+    },
+    {
+      "name": "Cillian Murphy",
+      "bio": "Irish actor known for Peaky Blinders and his collaborations with Christopher Nolan. His performance as J. Robert Oppenheimer won the Academy Award for Best Actor.",
+      "avatar": "actors/cillian-murphy.webp",
+      "source": "https://en.wikipedia.org/wiki/Cillian_Murphy"
+    },
+    {
+      "name": "Christian Bale",
+      "bio": "British actor known for American Psycho and Christopher Nolan’s Batman trilogy. He won an Academy Award for The Fighter.",
+      "avatar": "actors/christian-bale.webp",
+      "source": "https://en.wikipedia.org/wiki/Christian_Bale"
+    },
+    {
+      "name": "Heath Ledger",
+      "bio": "Australian actor known for Brokeback Mountain and The Dark Knight. His portrayal of the Joker earned a posthumous Academy Award.",
+      "avatar": "actors/heath-ledger.webp",
+      "source": "https://en.wikipedia.org/wiki/Heath_Ledger"
+    },
+    {
+      "name": "Gary Oldman",
+      "bio": "English actor and filmmaker whose roles include James Gordon in the Dark Knight trilogy and Sirius Black in the Harry Potter series. He won an Academy Award for Darkest Hour.",
+      "avatar": "actors/gary-oldman.webp",
+      "source": "https://en.wikipedia.org/wiki/Gary_Oldman"
+    },
+    {
+      "name": "Emily Blunt",
+      "bio": "British actor known for The Devil Wears Prada, Edge of Tomorrow and A Quiet Place. She portrays Katherine Oppenheimer in Oppenheimer.",
+      "avatar": "actors/emily-blunt.webp",
+      "source": "https://en.wikipedia.org/wiki/Emily_Blunt"
+    },
+    {
+      "name": "Matt Damon",
+      "bio": "American actor, screenwriter and producer. He co-wrote Good Will Hunting and appears in films including The Martian, Interstellar and Oppenheimer.",
+      "avatar": "actors/matt-damon.webp",
+      "source": "https://en.wikipedia.org/wiki/Matt_Damon"
+    },
+    {
+      "name": "Timothée Chalamet",
+      "bio": "American and French actor known for Call Me by Your Name, Little Women and Wonka. He portrays Paul Atreides in Denis Villeneuve’s Dune films.",
+      "avatar": "actors/timoth-e-chalamet.webp",
+      "source": "https://en.wikipedia.org/wiki/Timoth%C3%A9e_Chalamet"
+    },
+    {
+      "name": "Zendaya",
+      "bio": "American actor and singer known for Euphoria and the Spider-Man films. She portrays Chani in Dune and Dune: Part Two.",
+      "avatar": "actors/zendaya.webp",
+      "source": "https://en.wikipedia.org/wiki/Zendaya"
+    },
+    {
+      "name": "Ralph Fiennes",
+      "bio": "English actor and director known for Schindler’s List, The English Patient and The Grand Budapest Hotel. He also plays Lord Voldemort in the Harry Potter films.",
+      "avatar": "actors/ralph-fiennes.webp",
+      "source": "https://en.wikipedia.org/wiki/Ralph_Fiennes"
+    },
+    {
+      "name": "Saoirse Ronan",
+      "bio": "Irish actor known for Atonement, Brooklyn, Lady Bird and Little Women. She plays Agatha in The Grand Budapest Hotel.",
+      "avatar": "actors/saoirse-ronan.webp",
+      "source": "https://en.wikipedia.org/wiki/Saoirse_Ronan"
+    },
+    {
+      "name": "Daniel Radcliffe",
+      "bio": "English actor who played Harry Potter throughout the eight-film series. His later work includes theatre, Swiss Army Man and Weird: The Al Yankovic Story.",
+      "avatar": "actors/daniel-radcliffe.webp",
+      "source": "https://en.wikipedia.org/wiki/Daniel_Radcliffe"
+    },
+    {
+      "name": "Emma Watson",
+      "bio": "English actor known for portraying Hermione Granger in the Harry Potter films. Her later films include The Perks of Being a Wallflower and Beauty and the Beast.",
+      "avatar": "actors/emma-watson.webp",
+      "source": "https://en.wikipedia.org/wiki/Emma_Watson"
+    },
+    {
+      "name": "Ibrahim Alhajjaj",
+      "bio": "A Saudi stand-up comedian and actor, Alhajjaj built his comedy career in Dammam. He also writes for the screen and performs in film and television.",
+      "avatar": "actors/ibrahim-alhajjaj.webp",
+      "previous_bio": "Ibrahim Alhajjaj appears in Sattar (2022)."
+    },
+    {
+      "name": "Abdulaziz Alshehri",
+      "bio": "A Saudi comedian who found an audience through Telfaz11 sketches on YouTube. His screen work ranges from live-action comedy to the animated world of Masameer.",
+      "avatar": "actors/abdulaziz-alshehri.webp",
+      "previous_bio": "Abdulaziz Alshehri appears in Sattar (2022)."
+    },
+    {
+      "name": "Abdulaziz Al Mubadala",
+      "bio": "Born in Riyadh, Al Mubadala is a Saudi actor with a long career in television. Viewers know him from the sketch comedy Tash Ma Tash as well as family dramas.",
+      "avatar": "actors/abdulaziz-al-mubadala.webp",
+      "previous_bio": "Abdulaziz Al Mubadala appears in Sattar (2022)."
+    },
+    {
+      "name": "Shahd Algefari",
+      "bio": "A Saudi actor and digital creator who shares stories from her everyday life online. Her work also includes screen comedy.",
+      "avatar": "actors/shahd-algefari.webp",
+      "previous_bio": "Shahd Algefari appears in Sattar (2022)."
+    },
+    {
+      "name": "Mohamad Aldokhei",
+      "bio": "A Saudi actor and producer who became known for his comedy with Telfaz11. His work ranges from short sketches to dramatic lead roles.",
+      "avatar": "actors/mohamad-aldokhei.webp",
+      "previous_bio": "Mohamad Aldokhei appears in Mandoob (Night Courier) (2023)."
+    },
+    {
+      "name": "Abdullah Ahmad",
+      "bio": "A Saudi screen actor whose work spans crime drama and school comedy. His credits include Night Courier and the ensemble comedy Fakhr Al Suwaidi.",
+      "avatar": "actors/abdullah-ahmad.webp",
+      "previous_bio": "Abdullah Ahmad appears in Mandoob (Night Courier) (2023)."
+    },
+    {
+      "name": "Sarah Taibah",
+      "bio": "An actor, writer and visual artist from Jeddah. She draws as well as writes for the screen, and created the Saudi series Jameel Jeddan.",
+      "avatar": "actors/sarah-taibah.webp",
+      "previous_bio": "Sarah Taibah appears in Mandoob (Night Courier) (2023)."
+    },
+    {
+      "name": "Hajar Alshammari",
+      "bio": "A screen actor who works in Saudi film and television. Her credits span feature-length drama and episodic series.",
+      "avatar": "actors/hajar-alshammari.webp",
+      "previous_bio": "Hajar Alshammari appears in Mandoob (Night Courier) (2023)."
+    },
+    {
+      "name": "Ibrahim Alhasawi",
+      "bio": "A Saudi actor who began on stage with Al-Adalah Club in the early 1980s. He moved into television drama later that decade and has continued to work in cinema.",
+      "avatar": "actors/ibrahim-alhasawi.webp",
+      "previous_bio": "Ibrahim Alhasawi appears in Hobal (2024)."
+    },
+    {
+      "name": "Mila Al Zahrani",
+      "bio": "A Saudi actor working in television and film. In The Perfect Candidate, she played a doctor who decides to run for local office.",
+      "avatar": "actors/mila-al-zahrani.webp",
+      "previous_bio": "Mila Al Zahrani appears in Hobal (2024)."
+    },
+    {
+      "name": "Mishal Almutairi",
+      "bio": "A Saudi actor and producer who studied theatre arts at King Saud University. He works both in front of the camera and on the production side of Saudi filmmaking.",
+      "avatar": "actors/mishal-almutairi.webp",
+      "previous_bio": "Mishal Almutairi appears in Hobal (2024)."
+    },
+    {
+      "name": "Hamdy Alfridi",
+      "bio": "A Saudi actor working across television and cinema. His roles range from the family drama Al Mirath to stories set in the Saudi desert.",
+      "avatar": "actors/hamdy-alfridi.webp",
+      "previous_bio": "Hamdy Alfridi appears in Hobal (2024)."
+    }
+  ],
+  "reviewers": [
+    {
+      "username": "ms.noura94073",
+      "first_name": "Noura",
+      "last_name": "Alqahtani",
+      "email": "ms.noura94073@gmail.com"
+    },
+    {
+      "username": "ms.salman90319",
+      "first_name": "Salman",
+      "last_name": "Aldosari",
+      "email": "ms.salman90319@gmail.com"
+    },
+    {
+      "username": "ms.haya24820",
+      "first_name": "Haya",
+      "last_name": "Alotaibi",
+      "email": "ms.haya24820@gmail.com"
+    },
+    {
+      "username": "ms.fahad14861",
+      "first_name": "Fahad",
+      "last_name": "Alharbi",
+      "email": "ms.fahad14861@gmail.com"
+    },
+    {
+      "username": "ms.reem36651",
+      "first_name": "Reem",
+      "last_name": "Alzahrani",
+      "email": "ms.reem36651@gmail.com"
+    },
+    {
+      "username": "ms.naif17701",
+      "first_name": "Naif",
+      "last_name": "Alghamdi",
+      "email": "ms.naif17701@gmail.com"
+    },
+    {
+      "username": "ms.sara30824",
+      "first_name": "Sara",
+      "last_name": "Almutairi",
+      "email": "ms.sara30824@gmail.com"
+    },
+    {
+      "username": "ms.turki63941",
+      "first_name": "Turki",
+      "last_name": "Alshehri",
+      "email": "ms.turki63941@gmail.com"
+    },
+    {
+      "username": "ms.alanoud38713",
+      "first_name": "Alanoud",
+      "last_name": "Alsubaie",
+      "email": "ms.alanoud38713@gmail.com"
+    },
+    {
+      "username": "ms.rakan48206",
+      "first_name": "Rakan",
+      "last_name": "Almalki",
+      "email": "ms.rakan48206@gmail.com"
+    }
+  ]
+}

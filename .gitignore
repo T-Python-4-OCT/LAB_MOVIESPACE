@@ -220,3 +220,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# MovieSpace local runtime
+.venv/
+media/
+staticfiles/
+db.sqlite3
+*.log

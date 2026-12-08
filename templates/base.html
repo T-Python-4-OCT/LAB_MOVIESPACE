@@ -1,0 +1,27 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f4ee"><link rel="icon" type="image/svg+xml" href="{% static 'images/moviespace-mark.svg' %}?v=3"><title>{% block title %}MovieSpace — Beyond the screen{% endblock %}</title><link rel="stylesheet" href="{% static 'css/style.css' %}?v=gallery3"><script src="{% static 'js/site.js' %}?v=gallery1" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="{% url 'core:home' %}"><img class="brand-icon" src="{% static 'images/moviespace-mark.svg' %}?v=3" alt="" width="37" height="37">MovieSpace</a><nav aria-label="Main navigation"><a {% if request.resolver_match.view_name == 'core:home' %}aria-current="page"{% endif %} href="{% url 'core:home' %}">Home</a><a {% if request.resolver_match.namespace == 'movies' %}aria-current="page"{% endif %} href="{% url 'movies:list' %}">Movies</a><a {% if request.resolver_match.namespace == 'actors' %}aria-current="page"{% endif %} href="{% url 'actors:list' %}">Actors</a>
+{% if user.is_authenticated %}
+  <span class="nav-user">{{ user.get_username }}</span>
+  <form method="post" action="{% url 'core:logout' %}">{% csrf_token %}<button class="nav-signout" type="submit">Sign Out</button></form>
+{% else %}
+  <a href="{% url 'core:login' %}{% if request.resolver_match.namespace != 'core' %}?next={{ request.get_full_path|urlencode:'' }}{% endif %}">Sign In</a>
+  <a href="{% url 'core:register' %}{% if request.resolver_match.namespace != 'core' %}?next={{ request.get_full_path|urlencode:'' }}{% endif %}">Create Account</a>
+{% endif %}</nav></header>
+<main id="main">
+{% if messages %}<div class="feedback" role="status">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+{% block content %}{% endblock %}</main>
+<footer class="site-footer">
+  <a class="brand" href="{% url 'core:home' %}" aria-label="MovieSpace home"><img class="brand-icon" src="{% static 'images/moviespace-mark.svg' %}?v=3" alt="" width="37" height="37">MovieSpace</a>
+  <nav class="footer-nav" aria-label="Footer navigation">
+    <div><h2>Movies</h2>
+      <a href="{% url 'movies:list' %}">All movies</a>
+      {% if user.is_superuser or user.is_staff and perms.movies.add_movie %}<a href="{% url 'movies:add' %}">Add movie</a>{% endif %}
+    </div>
+    <div><h2>Actors</h2>
+      <a href="{% url 'actors:list' %}">All actors</a>
+      {% if perms.actors.add_actor %}<a href="{% url 'actors:add' %}">Add actor</a>{% endif %}
+    </div>
+  </nav>
+</footer>
+</body></html>

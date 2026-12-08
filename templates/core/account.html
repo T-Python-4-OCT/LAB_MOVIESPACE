@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}{% if registering %}Create Account{% else %}Sign In{% endif %} — MovieSpace{% endblock %}
+{% block content %}
+<section class="account-page">
+  <h1>{% if registering %}Create an <em>account.</em>{% else %}Sign <em>in.</em>{% endif %}</h1>
+  <form method="post" class="editor-form">
+    {% csrf_token %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    {% include 'shared/fields.html' with error_summary="Please check the details below." %}
+    <div class="actions">
+      {% if registering %}
+        <button class="button" type="submit">Create Account</button>
+        <a class="text-link" href="{% url 'core:login' %}{% if next %}?next={{ next|urlencode:'' }}{% endif %}">Sign In</a>
+      {% else %}
+        <button class="button" type="submit">Sign In</button>
+        <a class="text-link" href="{% url 'core:register' %}{% if next %}?next={{ next|urlencode:'' }}{% endif %}">Create Account</a>
+      {% endif %}
+    </div>
+  </form>
+</section>
+{% endblock %}

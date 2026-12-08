@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Faces of cinema — MovieSpace{% endblock %}
+{% block content %}
+<section class="page-heading archive-heading" aria-labelledby="cast-title">
+  <p class="eyebrow">EXPLORE / THE CAST ARCHIVE</p>
+  <div class="archive-title-row">
+    <div class="archive-intro">
+      <h1 id="cast-title">The <em>cast.</em></h1>
+      <p>Explore each actor’s filmography.</p>
+    </div>
+    <div class="archive-summary">
+      <p class="archive-results"><span class="archive-count">{{ page.paginator.count|stringformat:"02d" }}</span><span class="archive-count-label">ACTOR{{ page.paginator.count|pluralize:"S" }} IN VIEW</span></p>
+      {% if perms.actors.add_actor %}<a class="button secondary" href="{% url 'actors:add' %}">Add actor</a>{% endif %}
+    </div>
+  </div>
+</section>
+<section class="section listing archive-listing">
+  <form class="filters archive-filters cast-filters" method="get" autocomplete="off" role="search" aria-label="Search the cast archive">
+    <div class="search-field">
+      <label for="q">01 / SEARCH BY NAME</label>
+      <div class="archive-search-input">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+        <input id="q" type="search" name="q" autocomplete="off" value="{{ q }}" placeholder="Search actor names…">
+      </div>
+    </div>
+    <button class="button" type="submit">Find actors <span aria-hidden="true">↗</span></button>
+    <a class="archive-reset" href="{% url 'actors:list' %}">Reset search</a>
+  </form>
+<div class="actor-grid">{% for actor in actors %}{% include 'shared/actor_card.html' %}{% empty %}<div class="empty"><h2>No actors match your search.</h2><p>Try part of a name, or reset your search.</p><a class="button secondary" href="{% url 'actors:list' %}">Reset search</a></div>{% endfor %}</div>
+{% include 'shared/pagination.html' %}
+</section>{% endblock %}

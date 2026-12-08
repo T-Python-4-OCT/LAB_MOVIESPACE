@@ -1,0 +1,1 @@
+{% load static %}{% if movie.age_rating %}<img class="saudi-rating" src="{% static 'images/ratings/' %}{{ movie.age_rating }}.svg" alt="Saudi age rating: {{ movie.age_rating }}" width="44" height="44">{% else %}<span class="rating-pending">Saudi rating unconfirmed</span>{% endif %}
