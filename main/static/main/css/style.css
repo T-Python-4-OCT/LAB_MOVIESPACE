@@ -391,3 +391,84 @@ main { flex: 1; }
     .hero-caption { padding: 32px 24px 56px; }
     .hero-title { font-size: 2.8rem; }
 }
+
+/* Rating badge on movie cards */
+.rating-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--gold);
+    color: #000;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: .75rem;
+    font-weight: 700;
+}
+.rating-badge-empty {
+    background: rgba(0, 0, 0, .75);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    font-weight: 500;
+}
+
+/* Average rating on movie detail */
+.rating-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+}
+.rating-big { font-size: 2rem; font-weight: 700; color: var(--gold); line-height: 1; }
+.rating-out-of { color: var(--muted); font-size: 1rem; }
+.rating-stars { color: var(--gold); }
+.rating-count { color: var(--muted); font-size: .9rem; }
+
+/* Multi-category filter */
+.category-filter { flex: 1; min-width: 180px; }
+.category-filter > .form-select { width: 100%; }
+.category-menu {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    padding: 8px;
+    min-width: 220px;
+}
+.category-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.category-option:hover { background: var(--surface); }
+.category-option input { accent-color: var(--gold); width: 16px; height: 16px; }
+
+/* Pagination */
+.site-pagination { gap: 6px; }
+.site-pagination .page-link {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 8px !important;
+}
+.site-pagination .page-link:hover { border-color: var(--gold); color: var(--gold); background: var(--surface); }
+.site-pagination .page-item.active .page-link { background: var(--gold); border-color: var(--gold); color: #000; font-weight: 700; }
+.site-pagination .page-item.disabled .page-link { background: var(--surface); color: var(--muted); opacity: .5; }
+
+/* Flash messages */
+.site-messages { margin-bottom: 24px; }
+.site-alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 12px;
+    border-width: 1px;
+    font-weight: 500;
+}
+.site-alert i { font-size: 1.2rem; }
+.site-alert.alert-success { background: rgba(245, 197, 24, .12); border-color: var(--gold); color: var(--gold); }

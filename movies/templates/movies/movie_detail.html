@@ -16,8 +16,16 @@
             <span class="tag"><i class="bi bi-calendar3"></i> {{ movie.release_year }}</span>
             <span class="tag"><i class="bi bi-film"></i> {{ movie.get_category_display }}</span>
             <span class="tag tag-age">{{ movie.age_rating }}</span>
+        </div>
+
+        <div class="rating-summary">
             {% if average_score %}
-                <span class="tag tag-score"><i class="bi bi-star-fill"></i> {{ average_score|floatformat:1 }} / 5</span>
+                <span class="rating-big"><i class="bi bi-star-fill"></i> {{ average_score|floatformat:1 }}</span>
+                <span class="rating-out-of">/ 5</span>
+                <span class="rating-stars">{% for i in "12345" %}<i class="bi {% if forloop.counter <= average_score|floatformat:0|add:0 %}bi-star-fill{% else %}bi-star{% endif %}"></i>{% endfor %}</span>
+                <span class="rating-count">Average from {{ review_count }} review{{ review_count|pluralize }}</span>
+            {% else %}
+                <span class="rating-count"><i class="bi bi-star"></i> No ratings yet. Be the first to review this movie!</span>
             {% endif %}
         </div>
 

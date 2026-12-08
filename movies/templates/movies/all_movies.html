@@ -12,12 +12,20 @@
 <form method="get" action="{% url 'movies:all_movies_view' %}" class="filter-bar mb-3">
     <input type="text" name="search" value="{{ search }}" class="form-control" placeholder="Search movies by title...">
 
-    <select name="category" class="form-select" aria-label="Category">
-        <option value="">All categories</option>
-        {% for value, label in categories %}
-            <option value="{{ value }}" {% if value == selected_category %}selected{% endif %}>{{ label }}</option>
-        {% endfor %}
-    </select>
+    <div class="dropdown category-filter">
+        <button class="form-select text-start" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+            {% if selected_categories %}{{ selected_categories|length }} categor{{ selected_categories|length|pluralize:"y,ies" }} selected{% else %}All categories{% endif %}
+        </button>
+        <div class="dropdown-menu category-menu">
+            {% for value, label in categories %}
+                <label class="category-option">
+                    <input type="checkbox" name="category" value="{{ value }}" {% if value in selected_categories %}checked{% endif %}>
+                    {{ label }}
+                </label>
+            {% endfor %}
+            <div class="form-text px-2 pt-2">Leave all unchecked to show every category.</div>
+        </div>
+    </div>
 
     <select name="age_rating" class="form-select" aria-label="Age rating">
         <option value="">All age ratings</option>
@@ -30,7 +38,7 @@
     <a href="{% url 'movies:all_movies_view' %}" class="btn btn-outline-gold">Reset</a>
 </form>
 
-<p class="results-count">{{ movies|length }} movie{{ movies|length|pluralize }}</p>
+<p class="results-count">{{ total_movies }} movie{{ total_movies|pluralize }}</p>
 
 <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4">
     {% for movie in movies %}
@@ -46,5 +54,7 @@
         </div>
     {% endfor %}
 </div>
+
+{% include "main/partials/pagination.html" %}
 
 {% endblock %}

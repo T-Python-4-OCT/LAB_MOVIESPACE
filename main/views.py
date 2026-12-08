@@ -14,7 +14,7 @@ def home_view(request: HttpRequest):
         .order_by("-release_year", "title")[:5]
     )
 
-    recent_movies = Movie.objects.all().order_by("-release_year", "title")[:8]
+    recent_movies = Movie.objects.annotate(average_score=Avg("reviews__score")).order_by("-release_year", "title")[:8]
 
     top_rated_movies = (
         Movie.objects.annotate(average_score=Avg("reviews__score"), review_count=Count("reviews"))
