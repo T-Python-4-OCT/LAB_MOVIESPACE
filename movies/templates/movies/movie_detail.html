@@ -16,7 +16,9 @@
             <span>{{ movie.category }}</span>
             <span>Rated {{ movie.age_rating }}</span>
             {% if avg_score %}
-                <span class="badge-rating">★ {{ avg_score|floatformat:1 }} <small>from {{ reviews|length }} review{{ reviews|length|pluralize }}</small></span>
+                <span class="badge-rating">★ {{ avg_score|floatformat:1 }} / 5 <small>from {{ reviews|length }} review{{ reviews|length|pluralize }}</small></span>
+            {% else %}
+                <span class="badge-rating is-empty">No reviews yet</span>
             {% endif %}
         </p>
 

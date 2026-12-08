@@ -14,14 +14,15 @@ Visitors can discover movies, explore their casts, write reviews, and manage mov
 | Area | What it does |
 |---|---|
 | **Home** | Top rated movies (by average review score), top actors (by number of movies), and the latest reviews |
-| **All Movies** | Title search + **Category** and **Age rating** filters that work alone or together, a results count, and a **Reset** button |
-| **All Actors** | Name search (partial, case-insensitive) with a friendly "no results" message |
-| **Movie Details** | Featured image, info, average rating, cast with avatars, gallery, reviews, and a review form |
+| **All Movies** | Title search, a **Category** filter that accepts **several categories at once** (e.g. Horror or Action), an **Age rating** filter, a **Reset** button, and **pagination** that keeps the filters |
+| **All Actors** | Name search (partial, case-insensitive), a friendly "no results" message, and **pagination** |
+| **Movie Details** | Featured image, info, **average rating from the reviews**, cast with avatars, gallery, reviews, and a review form |
 | **Actor Details** | Avatar, bio, and links to the actor's movies |
 | **Manage** | Add, edit and delete movies and actors, with a confirmation page before deleting |
 | **Images** | Featured image per movie, a multi-image gallery (add/remove on Edit Movie), and an avatar per actor |
 | **Reviews** | Score from 1 to 5 (clickable stars) and text, newest first |
-| **Messages** | Success notifications after adding, editing or deleting (Django messages framework) |
+| **Ratings on cards** | Every movie card shows its average rating (or that it has no reviews yet) |
+| **Messages** | Django messages after adding, updating or deleting, and an error message when a form needs fixing |
 | **Clean storage** | Image files are removed from `media/` when an item is deleted or its image is replaced |
 
 ### Interface: "Picture Palace"
@@ -130,12 +131,15 @@ python seed_data.py
 Adds 12 actors, 10 movies and 6 reviews. Put your own images in `seed_images/actors/` and
 `seed_images/movies/` (file names like `tom_hardy.jpg`, `the_dark_knight.jpg`); missing images get a generated placeholder.
 
+### Items per page
+`MOVIES_PER_PAGE` in `movies/views.py` and `ACTORS_PER_PAGE` in `actors/views.py` (currently 3).
+
 ### Run the tests
 ```bash
 python manage.py test
 ```
-24 automated tests cover search and filters, movie and actor create / edit / delete, reviews, the gallery,
-cascade deletes, and the home page rankings.
+42 automated tests cover search and filters (including several categories), pagination, average ratings,
+messages, movie and actor create / edit / delete, reviews, the gallery, cascade deletes, and the home page rankings.
 
 ---
 

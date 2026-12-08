@@ -2,6 +2,7 @@ import io
 import shutil
 import tempfile
 
+from django.contrib.messages import get_messages
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
@@ -9,6 +10,7 @@ from PIL import Image
 
 from movies.models import Movie
 from .models import Actor
+from .views import ACTORS_PER_PAGE
 
 TEMP_MEDIA = tempfile.mkdtemp()
 
@@ -38,6 +40,29 @@ class ActorTests(TestCase):
     def test_search_is_partial_and_case_insensitive(self):
         response = self.client.get('/actors/?q=HARD')
         self.assertEqual([actor.name for actor in response.context['actors']], ['Tom Hardy'])
+
+    def test_pagination(self):
+        for number in range(5):
+            Actor.objects.create(name=f'Actor {number}', bio='b', avatar=make_image())
+        first = self.client.get('/actors/').context['page_obj']
+        self.assertEqual(len(first), ACTORS_PER_PAGE)
+        self.assertEqual(first.paginator.count, 6)
+        second = self.client.get('/actors/?page=2').context['page_obj']
+        self.assertEqual(len(second), 6 - ACTORS_PER_PAGE)
+
+    def test_search_is_kept_in_page_links(self):
+        for number in range(5):
+            Actor.objects.create(name=f'Tom Extra {number}', bio='b', avatar=make_image())
+        self.assertContains(self.client.get('/actors/?q=tom'), 'href="?q=tom&amp;page=2"')
+
+    def test_actor_page_cards_show_average_rating(self):
+        self.movie.reviews.create(score=4, text='good')
+        response = self.client.get(reverse('actors:actor_detail', args=[self.actor.id]))
+        self.assertContains(response, '★ 4.0')
+
+    def test_messages(self):
+        response = self.client.post(reverse('actors:actor_delete', args=[self.actor.id]))
+        self.assertIn('Tom Hardy was deleted.', [str(m) for m in get_messages(response.wsgi_request)])
 
     def test_no_results_message(self):
         self.assertContains(self.client.get('/actors/?q=zzz'), 'No actors found')

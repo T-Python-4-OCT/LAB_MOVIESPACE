@@ -17,10 +17,10 @@
             <button type="button" class="search-clear" aria-label="Clear search">✕</button>
         </div>
 
-        <select name="category">
-            <option value="">All Categories</option>
+        {# multiple: visitors can pick several categories (Horror or Action ...) #}
+        <select name="category" multiple aria-label="Categories" data-placeholder="All Categories">
             {% for value, label in categories %}
-                <option value="{{ value }}" {% if value == category %}selected{% endif %}>{{ label }}</option>
+                <option value="{{ value }}" {% if value in selected_categories %}selected{% endif %}>{{ label }}</option>
             {% endfor %}
         </select>
 
@@ -36,7 +36,9 @@
     </form>
 
     <p class="results-info">
-        <span><strong>{{ movies|length }}</strong> movie{{ movies|length|pluralize }} {% if query or category or age_rating %}found{% else %}in the collection{% endif %}</span>
+        {% with total=page_obj.paginator.count %}
+            <strong>{{ total }}</strong> movie{{ total|pluralize }} {% if is_filtered %}found{% else %}in the collection{% endif %}{% if total %}, showing {{ page_obj.start_index }}–{{ page_obj.end_index }}{% endif %}
+        {% endwith %}
     </p>
 
     <div class="ticket-grid">
@@ -44,7 +46,7 @@
             {% include 'movies/_ticket.html' %}
         {% empty %}
             <p class="empty">
-                {% if query or category or age_rating %}
+                {% if is_filtered %}
                     No movies match your search. Try different filters or press Reset.
                 {% else %}
                     No movies yet. Add the first one!
@@ -52,5 +54,7 @@
             </p>
         {% endfor %}
     </div>
+
+    {% include 'main/_pagination.html' %}
 </section>
 {% endblock %}

@@ -1,30 +1,40 @@
 from django.contrib import messages
+from django.core.paginator import Paginator
 from django.db.models import Avg
 from django.shortcuts import render, redirect, get_object_or_404
 
 from .forms import MovieForm, ReviewForm, MovieImageForm
 from .models import Movie, MovieImage
 
+MOVIES_PER_PAGE = 3
+
 
 def movie_list(request):
     query = request.GET.get('q', '').strip()
-    category = request.GET.get('category', '')
+    selected_categories = [c for c in request.GET.getlist('category') if c]
     age_rating = request.GET.get('age_rating', '')
 
-    movies = Movie.objects.all().order_by('-release_year')
+    # avg_score is used to show the rating on every movie card
+    movies = Movie.objects.annotate(avg_score=Avg('reviews__score')).order_by('-release_year', 'title')
 
     if query:
         movies = movies.filter(title__icontains=query)
-    if category:
-        movies = movies.filter(category=category)
+    if selected_categories:
+        movies = movies.filter(category__in=selected_categories)
     if age_rating:
         movies = movies.filter(age_rating=age_rating)
 
+    paginator = Paginator(movies, MOVIES_PER_PAGE)
+    page_obj = paginator.get_page(request.GET.get('page'))
+
     return render(request, 'movies/movie_list.html', {
-        'movies': movies,
+        'movies': page_obj,
+        'page_obj': page_obj,
+        'page_range': paginator.get_elided_page_range(page_obj.number, on_each_side=1, on_ends=1),
         'query': query,
-        'category': category,
+        'selected_categories': selected_categories,
         'age_rating': age_rating,
+        'is_filtered': bool(query or selected_categories or age_rating),
         'categories': Movie.CATEGORY_CHOICES,
         'age_ratings': Movie.AGE_RATING_CHOICES,
     })
@@ -41,6 +51,7 @@ def movie_detail(request, movie_id):
             review.save()
             messages.success(request, 'Thanks! Your review was posted.')
             return redirect('movies:movie_detail', movie_id=movie.id)
+        messages.error(request, 'Your review was not posted. Choose a score and write your review.')
     else:
         review_form = ReviewForm()
 
@@ -64,6 +75,7 @@ def movie_create(request):
             movie = form.save()
             messages.success(request, f'"{movie.title}" was added.')
             return redirect('movies:movie_detail', movie_id=movie.id)
+        messages.error(request, 'The movie was not saved. Please fix the fields marked below.')
     else:
         form = MovieForm()
 
@@ -86,6 +98,7 @@ def movie_update(request, movie_id):
                 movie.featured_image.storage.delete(old_image)
             messages.success(request, f'"{movie.title}" was updated.')
             return redirect('movies:movie_detail', movie_id=movie.id)
+        messages.error(request, 'Your changes were not saved. Please fix the fields marked below.')
     else:
         form = MovieForm(instance=movie)
 
@@ -129,6 +142,7 @@ def gallery_add(request, movie_id):
         return redirect('movies:movie_update', movie_id=movie.id)
 
     # Invalid upload: show the edit page again with the error
+    messages.error(request, 'The image was not added. Choose an image file to upload.')
     return render(request, 'movies/movie_form.html', {
         'form': MovieForm(instance=movie),
         'title': 'Edit Movie',

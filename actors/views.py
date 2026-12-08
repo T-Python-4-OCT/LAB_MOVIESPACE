@@ -1,29 +1,39 @@
 from django.contrib import messages
+from django.core.paginator import Paginator
+from django.db.models import Avg, Count
 from django.shortcuts import render, redirect, get_object_or_404
 
 from .forms import ActorForm
 from .models import Actor
 
+ACTORS_PER_PAGE = 3
+
 
 def actor_list(request):
     query = request.GET.get('q', '').strip()
-    actors = Actor.objects.all().order_by('name')
+    actors = Actor.objects.annotate(movie_count=Count('movies')).order_by('name')
 
     if query:
         actors = actors.filter(name__icontains=query)
 
+    paginator = Paginator(actors, ACTORS_PER_PAGE)
+    page_obj = paginator.get_page(request.GET.get('page'))
+
     return render(request, 'actors/actor_list.html', {
-        'actors': actors,
+        'actors': page_obj,
+        'page_obj': page_obj,
+        'page_range': paginator.get_elided_page_range(page_obj.number, on_each_side=1, on_ends=1),
         'query': query,
     })
 
 
 def actor_detail(request, actor_id):
     actor = get_object_or_404(Actor, id=actor_id)
+    movies = actor.movies.annotate(avg_score=Avg('reviews__score')).order_by('-release_year')
 
     return render(request, 'actors/actor_detail.html', {
         'actor': actor,
-        'movies': actor.movies.all().order_by('-release_year'),
+        'movies': movies,
     })
 
 
@@ -34,6 +44,7 @@ def actor_create(request):
             actor = form.save()
             messages.success(request, f'{actor.name} was added.')
             return redirect('actors:actor_detail', actor_id=actor.id)
+        messages.error(request, 'The actor was not saved. Please fix the fields marked below.')
     else:
         form = ActorForm()
 
@@ -56,6 +67,7 @@ def actor_update(request, actor_id):
                 actor.avatar.storage.delete(old_avatar)
             messages.success(request, f'{actor.name} was updated.')
             return redirect('actors:actor_detail', actor_id=actor.id)
+        messages.error(request, 'Your changes were not saved. Please fix the fields marked below.')
     else:
         form = ActorForm(instance=actor)
 

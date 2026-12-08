@@ -1,4 +1,4 @@
-{# A movie card shaped like a cinema ticket. Expects: movie #}
+{# A movie card shaped like a cinema ticket. Expects: movie (annotated with avg_score) #}
 <a href="{% url 'movies:movie_detail' movie.id %}" class="ticket">
     <span class="ticket-poster">
         <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }} poster" loading="lazy" decoding="async" style="view-transition-name: poster-{{ movie.id }}">
@@ -10,6 +10,10 @@
     <span class="ticket-stub">
         <span class="stub-admit">Admit one</span>
         <span class="stub-rating">{{ movie.age_rating }}</span>
-        {% if movie.avg_score %}<span class="stub-score">★ {{ movie.avg_score|floatformat:1 }}</span>{% endif %}
+        {% if movie.avg_score %}
+            <span class="stub-score" title="Average rating">★ {{ movie.avg_score|floatformat:1 }}</span>
+        {% else %}
+            <span class="stub-score is-empty" title="No reviews yet">★ –</span>
+        {% endif %}
     </span>
 </a>

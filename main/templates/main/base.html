@@ -54,7 +54,7 @@
         <div class="toasts">
             {% for message in messages %}
                 <div class="toast toast-{{ message.tags }}" role="status">
-                    <span class="toast-icon">✓</span>
+                    <span class="toast-icon" aria-hidden="true">{% if message.tags == 'error' %}!{% else %}✓{% endif %}</span>
                     <span>{{ message }}</span>
                     <button type="button" class="toast-close" aria-label="Close">✕</button>
                 </div>

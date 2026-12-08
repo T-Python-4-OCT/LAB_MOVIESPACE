@@ -2,6 +2,7 @@ import io
 import shutil
 import tempfile
 
+from django.contrib.messages import get_messages
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
@@ -9,6 +10,7 @@ from PIL import Image
 
 from actors.models import Actor
 from .models import Movie, MovieImage, Review
+from .views import MOVIES_PER_PAGE
 
 TEMP_MEDIA = tempfile.mkdtemp()
 
@@ -69,12 +71,73 @@ class MovieListTests(MovieTestCase):
         self.assertContains(response, 'No movies match your search')
 
 
+class MovieListLab2Tests(MovieTestCase):
+    """Pagination, several categories at once, and ratings on cards."""
+
+    def add_movies(self, count, category='Drama'):
+        for number in range(count):
+            Movie.objects.create(title=f'Extra {number}', description='d', release_year=2000 + number,
+                                 category=category, age_rating='PG', featured_image=make_image())
+
+    def test_pagination_shows_a_fixed_number_per_page(self):
+        self.add_movies(5)  # 3 + 5 = 8 movies
+        first = self.client.get('/movies/').context['page_obj']
+        self.assertEqual(len(first), MOVIES_PER_PAGE)
+        self.assertEqual(first.paginator.count, 8)
+
+        last = self.client.get(f'/movies/?page={first.paginator.num_pages}').context['page_obj']
+        self.assertEqual(len(last), 8 - MOVIES_PER_PAGE * (first.paginator.num_pages - 1))
+        self.assertFalse(last.has_next())
+
+    def test_page_links_keep_the_filters(self):
+        self.add_movies(5, category='Horror')
+        response = self.client.get('/movies/?category=Horror')
+        self.assertContains(response, 'href="?category=Horror&amp;page=2"')
+
+    def test_filter_by_several_categories(self):
+        Movie.objects.create(title='Fast Action', description='d', release_year=2019,
+                             category='Action', age_rating='PG-13', featured_image=make_image())
+        titles = self.titles('/movies/?category=Horror&category=Action')
+        self.assertEqual(titles, {'A Nightmare on Elm Street', 'The Night House', 'Fast Action'})
+
+    def test_several_categories_with_search_and_age(self):
+        url = '/movies/?q=night&category=Horror&category=Comedy&age_rating=PG'
+        self.assertEqual(self.titles(url), {'Night at the Museum'})
+
+    def test_selected_categories_stay_selected(self):
+        response = self.client.get('/movies/?category=Horror&category=Comedy')
+        self.assertContains(response, 'value="Horror" selected')
+        self.assertContains(response, 'value="Comedy" selected')
+        self.assertNotContains(response, 'value="Action" selected')
+
+    def test_cards_show_average_rating(self):
+        Review.objects.create(movie=self.night, score=5, text='a')
+        Review.objects.create(movie=self.night, score=4, text='b')
+        response = self.client.get('/movies/?q=nightmare')
+        self.assertContains(response, '★ 4.5')
+
+    def test_cards_without_reviews_say_so(self):
+        response = self.client.get('/movies/?q=museum')
+        self.assertContains(response, 'title="No reviews yet"')
+
+
 class MovieDetailTests(MovieTestCase):
 
     def test_detail_shows_info_and_cast_link(self):
         response = self.client.get(reverse('movies:movie_detail', args=[self.night.id]))
         self.assertContains(response, 'A Nightmare on Elm Street')
         self.assertContains(response, reverse('actors:actor_detail', args=[self.actor.id]))
+
+    def test_detail_shows_average_rating(self):
+        Review.objects.create(movie=self.night, score=5, text='a')
+        Review.objects.create(movie=self.night, score=2, text='b')
+        response = self.client.get(reverse('movies:movie_detail', args=[self.night.id]))
+        self.assertContains(response, '★ 3.5 / 5')
+        self.assertContains(response, 'from 2 reviews')
+
+    def test_detail_without_reviews(self):
+        response = self.client.get(reverse('movies:movie_detail', args=[self.house.id]))
+        self.assertContains(response, 'No reviews yet')
 
     def test_post_review(self):
         url = reverse('movies:movie_detail', args=[self.night.id])
@@ -87,6 +150,38 @@ class MovieDetailTests(MovieTestCase):
         response = self.client.post(url, {'score': 9, 'text': ''})
         self.assertEqual(self.night.reviews.count(), 0)
         self.assertContains(response, 'errorlist')
+
+
+class MovieMessageTests(MovieTestCase):
+    """Feedback messages after adding, updating, deleting and on errors."""
+
+    def messages_after(self, response):
+        return [(m.level_tag, str(m)) for m in get_messages(response.wsgi_request)]
+
+    def test_message_after_adding(self):
+        data = {'title': 'Brand New', 'description': 'd', 'release_year': 2020, 'category': 'Drama',
+                'age_rating': 'PG', 'featured_image': make_image()}
+        response = self.client.post(reverse('movies:movie_create'), data)
+        self.assertIn(('success', '"Brand New" was added.'), self.messages_after(response))
+
+    def test_message_after_updating(self):
+        data = {'title': 'Renamed', 'description': 'd', 'release_year': 1984,
+                'category': 'Horror', 'age_rating': '16+'}
+        response = self.client.post(reverse('movies:movie_update', args=[self.night.id]), data)
+        self.assertIn(('success', '"Renamed" was updated.'), self.messages_after(response))
+
+    def test_message_after_deleting(self):
+        response = self.client.post(reverse('movies:movie_delete', args=[self.house.id]))
+        self.assertIn(('success', '"The Night House" was deleted.'), self.messages_after(response))
+
+    def test_error_message_when_form_is_invalid(self):
+        response = self.client.post(reverse('movies:movie_create'), {'title': ''})
+        self.assertEqual(self.messages_after(response)[0][0], 'error')
+
+    def test_messages_are_shown_on_the_next_page(self):
+        response = self.client.post(reverse('movies:movie_delete', args=[self.house.id]), follow=True)
+        self.assertContains(response, 'class="toast toast-success"')
+        self.assertContains(response, '&quot;The Night House&quot; was deleted.')
 
 
 class MovieManageTests(MovieTestCase):

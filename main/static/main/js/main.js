@@ -92,7 +92,8 @@ function setupToasts() {
 
 /* ----- 3. Custom dropdowns -----
    The real <select> stays hidden inside the form,
-   so Django still receives exactly the same data. */
+   so Django still receives exactly the same data.
+   A <select multiple> (categories) lets visitors tick several options. */
 function setupDropdowns() {
     const chevronIcon = '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
     const checkIcon = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
@@ -101,42 +102,70 @@ function setupDropdowns() {
         return !option || option.text === '---------' ? 'Choose…' : option.text;
     }
 
-    document.querySelectorAll('select:not([multiple]):not([name="score"])').forEach(function (select) {
+    document.querySelectorAll('select:not([name="score"])').forEach(function (select) {
+        const multiple = select.multiple;
+        const placeholder = select.dataset.placeholder || 'Choose…';
+
         const wrapper = document.createElement('div');
-        wrapper.className = 'cselect';
+        wrapper.className = multiple ? 'cselect multi' : 'cselect';
 
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'cselect-btn';
         button.setAttribute('aria-haspopup', 'listbox');
-        button.innerHTML = '<span class="cselect-label"></span>' + chevronIcon;
+        button.innerHTML = '<span class="cselect-label"></span>' + (multiple ? '<span class="cselect-count" hidden></span>' : '') + chevronIcon;
 
         const menu = document.createElement('ul');
         menu.className = 'cselect-menu';
         menu.setAttribute('role', 'listbox');
+        if (multiple) menu.setAttribute('aria-multiselectable', 'true');
 
-        Array.from(select.options).forEach(function (option, index) {
+        function addItem(text, index, extraClass) {
             const item = document.createElement('li');
             item.setAttribute('role', 'option');
             item.dataset.index = index;
-            item.innerHTML = '<span>' + optionText(option) + '</span>' + checkIcon;
+            if (extraClass) item.className = extraClass;
+            item.innerHTML = '<span>' + text + '</span>' + checkIcon;
             item.addEventListener('click', function () { choose(index); });
             menu.appendChild(item);
-        });
-
-        let highlighted = -1;
-
-        function updateLabel() {
-            button.querySelector('.cselect-label').textContent = optionText(select.options[select.selectedIndex]);
-            button.classList.toggle('has-value', select.value !== '');
-            menu.querySelectorAll('li').forEach(function (li) {
-                li.classList.toggle('selected', Number(li.dataset.index) === select.selectedIndex);
-            });
         }
 
-        function highlight(index) {
-            const items = menu.querySelectorAll('li');
-            highlighted = (index + items.length) % items.length;
+        // A multiple select gets a first item that clears every choice ("All Categories")
+        if (multiple) addItem(placeholder, -1, 'all-option');
+        Array.from(select.options).forEach(function (option, index) {
+            addItem(optionText(option), index);
+        });
+
+        const items = menu.querySelectorAll('li');
+        let highlighted = 0;
+
+        function updateLabel() {
+            const label = button.querySelector('.cselect-label');
+            if (multiple) {
+                const chosen = Array.from(select.selectedOptions).map(function (o) { return o.text; });
+                label.textContent = chosen.length === 0 ? placeholder
+                    : chosen.length <= 2 ? chosen.join(', ')
+                    : chosen.length + ' categories';
+                const count = button.querySelector('.cselect-count');
+                count.hidden = chosen.length < 3;
+                count.textContent = chosen.length;
+                button.classList.toggle('has-value', chosen.length > 0);
+                items.forEach(function (li) {
+                    const i = Number(li.dataset.index);
+                    li.classList.toggle('selected', i === -1 ? chosen.length === 0 : select.options[i].selected);
+                    li.setAttribute('aria-selected', li.classList.contains('selected'));
+                });
+            } else {
+                label.textContent = optionText(select.options[select.selectedIndex]);
+                button.classList.toggle('has-value', select.value !== '');
+                items.forEach(function (li) {
+                    li.classList.toggle('selected', Number(li.dataset.index) === select.selectedIndex);
+                });
+            }
+        }
+
+        function highlight(position) {
+            highlighted = (position + items.length) % items.length;
             items.forEach(function (li, n) { li.classList.toggle('hover', n === highlighted); });
             items[highlighted].scrollIntoView({ block: 'nearest' });
         }
@@ -146,7 +175,7 @@ function setupDropdowns() {
                 if (other !== wrapper) other.classList.remove('open');
             });
             wrapper.classList.add('open');
-            highlight(select.selectedIndex);
+            highlight(multiple ? 0 : Math.max(select.selectedIndex, 0));
         }
 
         function close() {
@@ -154,6 +183,17 @@ function setupDropdowns() {
         }
 
         function choose(index) {
+            if (multiple) {
+                // Toggle one option, or clear all with the first item; the menu stays open
+                if (index === -1) {
+                    Array.from(select.options).forEach(function (o) { o.selected = false; });
+                } else {
+                    select.options[index].selected = !select.options[index].selected;
+                }
+                select.dispatchEvent(new Event('change'));
+                updateLabel();
+                return;
+            }
             select.selectedIndex = index;
             select.dispatchEvent(new Event('change'));
             updateLabel();
@@ -169,7 +209,10 @@ function setupDropdowns() {
             const isOpen = wrapper.classList.contains('open');
             if (e.key === 'ArrowDown') { e.preventDefault(); isOpen ? highlight(highlighted + 1) : open(); }
             else if (e.key === 'ArrowUp') { e.preventDefault(); isOpen ? highlight(highlighted - 1) : open(); }
-            else if (e.key === 'Enter' && isOpen) { e.preventDefault(); choose(highlighted); }
+            else if ((e.key === 'Enter' || (e.key === ' ' && multiple)) && isOpen) {
+                e.preventDefault();
+                choose(Number(items[highlighted].dataset.index));
+            }
             else if (e.key === 'Escape') { close(); }
         });
 
@@ -253,6 +296,18 @@ function setupSearchBox() {
         input.focus();
     });
     toggleClear();
+
+    // Leave empty fields out of the URL (?category=Horror instead of ?q=&category=Horror&age_rating=)
+    const form = field.closest('form');
+    form.addEventListener('submit', function () {
+        form.querySelectorAll('input[name], select[name]').forEach(function (input) {
+            if (!input.value) input.disabled = true;
+        });
+    });
+    // Coming back with the browser's Back button: turn the fields on again
+    window.addEventListener('pageshow', function () {
+        form.querySelectorAll('[disabled]').forEach(function (input) { input.disabled = false; });
+    });
 
     // Press "/" anywhere to jump to the search box
     document.addEventListener('keydown', function (e) {

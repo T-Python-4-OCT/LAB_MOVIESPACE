@@ -1,0 +1,31 @@
+{% comment %}
+    Page links for a paginated list. Expects: page_obj, page_range.
+    The querystring tag keeps the current search and filters in every link.
+{% endcomment %}
+{% if page_obj.paginator.num_pages > 1 %}
+    <nav class="pagination" aria-label="Pages">
+        {% if page_obj.has_previous %}
+            <a href="{% querystring page=page_obj.previous_page_number %}" class="page-step" rel="prev">Previous</a>
+        {% else %}
+            <span class="page-step disabled" aria-disabled="true">Previous</span>
+        {% endif %}
+
+        <ol class="page-numbers">
+            {% for number in page_range %}
+                {% if number == page_obj.paginator.ELLIPSIS %}
+                    <li><span class="page-gap">{{ number }}</span></li>
+                {% elif number == page_obj.number %}
+                    <li><span class="page-number current" aria-current="page">{{ number }}</span></li>
+                {% else %}
+                    <li><a href="{% querystring page=number %}" class="page-number">{{ number }}</a></li>
+                {% endif %}
+            {% endfor %}
+        </ol>
+
+        {% if page_obj.has_next %}
+            <a href="{% querystring page=page_obj.next_page_number %}" class="page-step" rel="next">Next</a>
+        {% else %}
+            <span class="page-step disabled" aria-disabled="true">Next</span>
+        {% endif %}
+    </nav>
+{% endif %}

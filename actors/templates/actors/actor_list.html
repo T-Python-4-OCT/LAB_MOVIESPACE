@@ -20,7 +20,9 @@
     </form>
 
     <p class="results-info">
-        <span><strong>{{ actors|length }}</strong> actor{{ actors|length|pluralize }} {% if query %}found{% else %}on MovieSpace{% endif %}</span>
+        {% with total=page_obj.paginator.count %}
+            <strong>{{ total }}</strong> actor{{ total|pluralize }} {% if query %}found{% else %}on MovieSpace{% endif %}{% if total %}, showing {{ page_obj.start_index }}–{{ page_obj.end_index }}{% endif %}
+        {% endwith %}
     </p>
 
     <div class="headshot-wall">
@@ -36,5 +38,7 @@
             </p>
         {% endfor %}
     </div>
+
+    {% include 'main/_pagination.html' %}
 </section>
 {% endblock %}
