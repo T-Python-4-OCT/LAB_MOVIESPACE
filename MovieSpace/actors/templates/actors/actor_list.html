@@ -24,7 +24,7 @@
   </div>
 </form>
 
-<p class="results-info">{% if query %}{% blocktranslate count counter=actors|length %}{{ counter }} actor found for “{{ query }}”.{% plural %}{{ counter }} actors found for “{{ query }}”.{% endblocktranslate %}{% else %}{% blocktranslate count counter=actors|length %}{{ counter }} actor found.{% plural %}{{ counter }} actors found.{% endblocktranslate %}{% endif %}</p>
+<p class="results-info">{% if query %}{% blocktranslate count counter=page_obj.paginator.count %}{{ counter }} actor found for “{{ query }}”.{% plural %}{{ counter }} actors found for “{{ query }}”.{% endblocktranslate %}{% else %}{% blocktranslate count counter=page_obj.paginator.count %}{{ counter }} actor found.{% plural %}{{ counter }} actors found.{% endblocktranslate %}{% endif %}</p>
 
 {% if actors %}
   <div class="grid grid-actors">
@@ -32,6 +32,7 @@
       {% include "main/partials/actor_card.html" %}
     {% endfor %}
   </div>
+  {% include "main/partials/pagination.html" %}
 {% else %}
   <div class="empty">
     {% if query %}

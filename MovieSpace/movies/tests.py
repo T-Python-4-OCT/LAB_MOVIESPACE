@@ -57,7 +57,7 @@ class MovieSpaceTests(TestCase):
     def test_filters_stay_selected_and_empty_message(self):
         response = self.client.get(reverse("movies:movie_list"), {"q": "zzz", "category": "horror"})
         self.assertContains(response, 'value="zzz"')
-        self.assertContains(response, '<option value="horror" selected>')
+        self.assertContains(response, 'value="horror" checked')
         self.assertContains(response, "No movies match your search")
 
     def test_actor_search(self):
@@ -360,3 +360,55 @@ class LanguageTests(TestCase):
         self.assertContains(page, 'id="ui-strings"')
         self.switch("ar")
         self.assertContains(self.client.get(reverse("main:home")), "العودة للأعلى")
+
+
+class ListPagesTests(TestCase):
+    def setUp(self):
+        categories = ["action", "horror", "comedy", "drama"]
+        for number in range(14):
+            Movie.objects.create(title=f"Movie {number:02}", description="d", release_year=2000 + number,
+                                 category=categories[number % 4], age_rating="PG")
+        for number in range(8):
+            Actor.objects.create(name=f"Actor {number}", bio="b")
+
+    def titles(self, **params):
+        return [movie.title for movie in self.client.get(reverse("movies:movie_list"), params).context["movies"]]
+
+    def test_movies_show_six_per_page(self):
+        response = self.client.get(reverse("movies:movie_list"))
+        self.assertEqual(len(response.context["movies"]), 6)
+        self.assertEqual(response.context["page_obj"].paginator.num_pages, 3)
+        self.assertContains(response, "14 movies found.")
+        self.assertEqual(len(self.titles(page=3)), 2)
+        self.assertEqual(self.titles(page=99), self.titles(page=3))
+        self.assertEqual(self.titles(page="abc"), self.titles())
+
+    def test_actors_show_six_per_page(self):
+        response = self.client.get(reverse("actors:actor_list"))
+        self.assertEqual(len(response.context["actors"]), 6)
+        self.assertEqual(len(self.client.get(reverse("actors:actor_list"), {"page": 2}).context["actors"]), 2)
+
+    def test_filter_by_more_than_one_category(self):
+        response = self.client.get(reverse("movies:movie_list"), {"category": ["horror", "action"]})
+        page = response.context["page_obj"]
+        self.assertEqual(page.paginator.count, 8)
+        self.assertEqual({m.category for m in page.paginator.object_list}, {"horror", "action"})
+        self.assertContains(response, 'value="horror" checked')
+        self.assertContains(response, 'value="action" checked')
+        self.assertNotContains(response, 'value="drama" checked')
+
+    def test_page_links_keep_the_filters(self):
+        response = self.client.get(reverse("movies:movie_list"), {"category": ["horror", "action"]})
+        self.assertContains(response, "?category=horror&amp;category=action&amp;page=2")
+
+    def test_cards_and_detail_show_the_review_average(self):
+        movie = Movie.objects.get(title="Movie 13")
+        Review.objects.create(movie=movie, score=5, text="a")
+        Review.objects.create(movie=movie, score=4, text="b")
+        listing = self.client.get(reverse("movies:movie_list"))
+        self.assertContains(listing, "<strong>4.5</strong>")
+        self.assertContains(listing, "(2 reviews)")
+        self.assertContains(listing, "No reviews yet")
+        detail = self.client.get(reverse("movies:movie_detail", args=[movie.id]))
+        self.assertContains(detail, "Average rating")
+        self.assertContains(detail, "Based on 2 reviews")

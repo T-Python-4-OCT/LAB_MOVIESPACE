@@ -1,5 +1,6 @@
 from django.contrib import messages
-from django.db.models import Count
+from django.core.paginator import Paginator
+from django.db.models import Avg, Count
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _
@@ -7,20 +8,23 @@ from django.utils.translation import gettext as _
 from .forms import ActorForm
 from .models import Actor
 
+ACTORS_PER_PAGE = 6
+
 
 def actor_list_view(request: HttpRequest) -> HttpResponse:
     query = request.GET.get("q", "").strip()
-    actors = Actor.objects.annotate(movie_count=Count("movies"))
+    actors = Actor.objects.annotate(movie_count=Count("movies")).order_by("name")
 
     if query:
         actors = actors.filter(name__icontains=query)
 
-    return render(request, "actors/actor_list.html", {"actors": actors, "query": query})
+    page_obj = Paginator(actors, ACTORS_PER_PAGE).get_page(request.GET.get("page"))
+    return render(request, "actors/actor_list.html", {"page_obj": page_obj, "actors": page_obj.object_list, "query": query})
 
 
 def actor_detail_view(request: HttpRequest, actor_id: int) -> HttpResponse:
     actor = get_object_or_404(Actor, pk=actor_id)
-    return render(request, "actors/actor_detail.html", {"actor": actor, "movies": actor.movies.all()})
+    return render(request, "actors/actor_detail.html", {"actor": actor, "movies": actor.movies.annotate(avg_score=Avg("reviews__score"), review_count=Count("reviews")).order_by("-release_year", "title")})
 
 
 def actor_create_view(request: HttpRequest) -> HttpResponse:

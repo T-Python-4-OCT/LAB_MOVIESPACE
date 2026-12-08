@@ -2,7 +2,8 @@ from io import StringIO
 
 from django.contrib import messages
 from django.core.management import CommandError, call_command
-from django.db.models import Avg, Count
+from django.core.paginator import Paginator
+from django.db.models import Avg, Count, Q
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
@@ -13,29 +14,37 @@ from . import favorites
 from .forms import MovieForm, MovieImageForm, ReviewForm
 from .models import Movie, MovieImage
 
+MOVIES_PER_PAGE = 6
+
 
 def movie_list_view(request: HttpRequest) -> HttpResponse:
     query = request.GET.get("q", "").strip()
-    category = request.GET.get("category", "")
+    categories = [value for value in request.GET.getlist("category") if value in Movie.Category.values]
     age_rating = request.GET.get("age_rating", "")
 
-    movies = Movie.objects.annotate(avg_score=Avg("reviews__score"), review_count=Count("reviews"))
+    movies = Movie.objects.annotate(avg_score=Avg("reviews__score"), review_count=Count("reviews")).order_by("-release_year", "title")
 
     if query:
         movies = movies.filter(title__icontains=query)
-    if category in Movie.Category.values:
-        movies = movies.filter(category=category)
+    if categories:
+        any_category = Q()
+        for category in categories:
+            any_category |= Q(category=category)
+        movies = movies.filter(any_category)
     if age_rating in Movie.AgeRating.values:
         movies = movies.filter(age_rating=age_rating)
 
+    page_obj = Paginator(movies, MOVIES_PER_PAGE).get_page(request.GET.get("page"))
+
     context = {
-        "movies": movies,
+        "page_obj": page_obj,
+        "movies": page_obj.object_list,
         "query": query,
-        "selected_category": category,
+        "selected_categories": categories,
         "selected_age_rating": age_rating,
         "categories": Movie.Category.choices,
         "age_ratings": Movie.AgeRating.choices,
-        "is_filtered": bool(query or category or age_rating),
+        "is_filtered": bool(query or categories or age_rating),
     }
     return render(request, "movies/movie_list.html", context)
 

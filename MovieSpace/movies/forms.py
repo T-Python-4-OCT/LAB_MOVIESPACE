@@ -7,6 +7,10 @@ from django.utils.translation import gettext_lazy as _
 from .models import Movie, MovieImage, Review, youtube_id
 
 
+def set_blank_choice(field, label):
+    field.choices = [("", label)] + [choice for choice in field.choices if choice[0] != ""]
+
+
 class MovieForm(forms.ModelForm):
     imdb_id = forms.CharField(label=_("IMDb ID"), max_length=300, required=False,
                               help_text=_("From the IMDb page address, e.g. tt0111161"),
@@ -43,6 +47,11 @@ class MovieForm(forms.ModelForm):
             "imdb_rating": _("The score out of 10 shown on IMDb, e.g. 9.3"),
         }
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        set_blank_choice(self.fields["category"], _("Choose a category"))
+        set_blank_choice(self.fields["age_rating"], _("Choose an age rating"))
+
     def clean_release_year(self):
         year = self.cleaned_data["release_year"]
         max_year = date.today().year + 5
@@ -75,6 +84,10 @@ class ReviewForm(forms.ModelForm):
             "text": _("Your review"),
             "score": _("Your score"),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        set_blank_choice(self.fields["score"], _("Choose a score"))
 
 
 class MovieImageForm(forms.ModelForm):

@@ -515,6 +515,7 @@ msgid "Latest reviews"
 msgstr "أحدث المراجعات"
 
 #: main/templates/main/home.html
+#: main/templates/main/partials/movie_card.html
 #: movies/templates/movies/movie_detail.html
 msgid "No reviews yet"
 msgstr "لا توجد مراجعات بعد"
@@ -556,6 +557,51 @@ msgstr "الإعلان متوفر"
 #: main/templates/main/partials/movie_card.html
 msgid "View details"
 msgstr "عرض التفاصيل"
+
+#: main/templates/main/partials/movie_card.html
+msgid "Average rating from reviews"
+msgstr "متوسط التقييم من المراجعات"
+
+#: main/templates/main/partials/movie_card.html
+#, python-format
+msgid "%(counter)s review"
+msgid_plural "%(counter)s reviews"
+msgstr[0] "لا مراجعات"
+msgstr[1] "مراجعة واحدة"
+msgstr[2] "مراجعتان"
+msgstr[3] "%(counter)s مراجعات"
+msgstr[4] "%(counter)s مراجعة"
+msgstr[5] "%(counter)s مراجعة"
+
+#: main/templates/main/partials/pagination.html
+msgid "Pages"
+msgstr "الصفحات"
+
+#: main/templates/main/partials/pagination.html
+msgid "First page"
+msgstr "الصفحة الأولى"
+
+#: main/templates/main/partials/pagination.html
+msgid "Previous"
+msgstr "السابق"
+
+#: main/templates/main/partials/pagination.html
+#, python-format
+msgid "Page %(number)s"
+msgstr "الصفحة %(number)s"
+
+#: main/templates/main/partials/pagination.html
+msgid "Next"
+msgstr "التالي"
+
+#: main/templates/main/partials/pagination.html
+msgid "Last page"
+msgstr "الصفحة الأخيرة"
+
+#: main/templates/main/partials/pagination.html
+#, python-format
+msgid "Page %(n)s of %(total)s"
+msgstr "الصفحة %(n)s من %(total)s"
 
 #: main/templates/main/partials/review.html
 msgid "on"
@@ -608,7 +654,6 @@ msgid "Release year"
 msgstr "سنة الإصدار"
 
 #: movies/forms.py
-#: movies/templates/movies/movie_list.html
 msgid "Category"
 msgstr "التصنيف"
 
@@ -643,6 +688,14 @@ msgid "The score out of 10 shown on IMDb, e.g. 9.3"
 msgstr "التقييم من 10 كما يظهر في IMDb، مثل 9.3"
 
 #: movies/forms.py
+msgid "Choose a category"
+msgstr "اختر التصنيف"
+
+#: movies/forms.py
+msgid "Choose an age rating"
+msgstr "اختر التصنيف العمري"
+
+#: movies/forms.py
 #, python-format
 msgid "Enter a year between 1888 and %(max_year)s."
 msgstr "أدخل سنة بين 1888 و %(max_year)s."
@@ -666,6 +719,10 @@ msgstr "مراجعتك"
 #: movies/forms.py
 msgid "Your score"
 msgstr "تقييمك"
+
+#: movies/forms.py
+msgid "Choose a score"
+msgstr "اختر تقييمك"
 
 #: movies/forms.py
 msgid "Add a gallery image"
@@ -879,6 +936,21 @@ msgid "Reviews"
 msgstr "المراجعات"
 
 #: movies/templates/movies/movie_detail.html
+msgid "Average rating"
+msgstr "متوسط التقييم"
+
+#: movies/templates/movies/movie_detail.html
+#, python-format
+msgid "Based on %(counter)s review"
+msgid_plural "Based on %(counter)s reviews"
+msgstr[0] "بدون مراجعات"
+msgstr[1] "بناءً على مراجعة واحدة"
+msgstr[2] "بناءً على مراجعتين"
+msgstr[3] "بناءً على %(counter)s مراجعات"
+msgstr[4] "بناءً على %(counter)s مراجعة"
+msgstr[5] "بناءً على %(counter)s مراجعة"
+
+#: movies/templates/movies/movie_detail.html
 msgid "Be the first to share what you think."
 msgstr "كن أول من يشارك رأيه."
 
@@ -949,12 +1021,16 @@ msgid "Search movies by title…"
 msgstr "ابحث عن فيلم بالعنوان…"
 
 #: movies/templates/movies/movie_list.html
-msgid "All categories"
-msgstr "كل التصنيفات"
-
-#: movies/templates/movies/movie_list.html
 msgid "All age ratings"
 msgstr "كل الفئات العمرية"
+
+#: movies/templates/movies/movie_list.html
+msgid "Categories"
+msgstr "التصنيفات"
+
+#: movies/templates/movies/movie_list.html
+msgid "choose one or more"
+msgstr "اختر واحدًا أو أكثر"
 
 #: movies/templates/movies/movie_list.html
 #, python-format

@@ -119,6 +119,16 @@
 <section class="section two-col reveal" id="reviews">
   <div>
     <div class="section-title"><div><span class="eyebrow">{% translate "Audience" %}</span><h2>{% translate "Reviews" %}</h2></div></div>
+    {% if avg_score %}
+      <div class="avg-box">
+        <div class="avg-number"><strong class="gold-text">{{ avg_score|floatformat:"1u" }}</strong><span>/ 5</span></div>
+        <div class="avg-detail">
+          <span class="avg-label">{% translate "Average rating" %}</span>
+          {% include "main/partials/star_bar.html" with score=avg_score %}
+          <small>{% blocktranslate count counter=reviews|length %}Based on {{ counter }} review{% plural %}Based on {{ counter }} reviews{% endblocktranslate %}</small>
+        </div>
+      </div>
+    {% endif %}
     {% if reviews %}
       <div class="reviews">
         {% for review in reviews %}{% include "main/partials/review.html" %}{% endfor %}

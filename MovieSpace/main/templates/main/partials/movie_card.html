@@ -8,7 +8,7 @@
     {% if movie.id in favorite_ids %}<span class="fav-badge" title="{% translate "In your favorites" %}">♥</span>{% endif %}
     <div class="poster-badges">
       {% if movie.imdb_rating %}<span class="imdb imdb-chip" title="{% translate "IMDb rating" %}"><b>IMDb</b><span><strong>{{ movie.imdb_rating|unlocalize }}</strong></span></span>
-      {% elif movie.avg_score %}<span class="rating-chip">★ {{ movie.avg_score|floatformat:"1u" }}</span>{% else %}<span></span>{% endif %}
+      {% else %}<span></span>{% endif %}
       {% if movie.trailer_url %}<span class="play-chip" title="{% translate "Trailer available" %}">▶</span>{% endif %}
     </div>
     <div class="poster-hover">
@@ -22,6 +22,16 @@
     <div class="card-meta">
       <span>{{ movie.release_year }}</span><span class="dot"></span>
       <span>{{ movie.get_category_display }}</span>
+    </div>
+    <div class="card-score{% if not movie.avg_score %} is-empty{% endif %}" title="{% translate "Average rating from reviews" %}">
+      {% if movie.avg_score %}
+        {% include "main/partials/star_bar.html" with score=movie.avg_score %}
+        <strong>{{ movie.avg_score|floatformat:"1u" }}</strong>
+        <small>({% blocktranslate count counter=movie.review_count %}{{ counter }} review{% plural %}{{ counter }} reviews{% endblocktranslate %})</small>
+      {% else %}
+        {% include "main/partials/star_bar.html" with score=0 %}
+        <small>{% translate "No reviews yet" %}</small>
+      {% endif %}
     </div>
   </div>
 </a>
