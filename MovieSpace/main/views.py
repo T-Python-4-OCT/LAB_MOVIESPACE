@@ -5,13 +5,6 @@ from movies.models import Movie, Review
 from actors.models import Actor
 
 
-
-from django.shortcuts import render
-from django.db.models import Count
-from movies.models import Movie, Review
-from actors.models import Actor
-
-
 def home(request):
 
     movies = Movie.objects.all().order_by('-release_year')[:3]
