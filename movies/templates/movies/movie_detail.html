@@ -13,14 +13,16 @@
     <div class="movie-hero-info">
       <div class="profile-head">
         <h1 class="page-title">{{ movie.title }}</h1>
-        <div class="profile-actions">
-          <a href="{% url 'movies:update_movie' movie.id %}" class="btn btn-secondary btn-sm">
-            <i class="ti ti-edit" aria-hidden="true"></i> Edit
-          </a>
-          <a href="{% url 'movies:delete_movie' movie.id %}" class="btn btn-danger-soft btn-sm">
-            <i class="ti ti-trash" aria-hidden="true"></i> Delete
-          </a>
-        </div>
+                {% if user.is_staff %}
+          <div class="profile-actions">
+            <a href="{% url 'movies:update_movie' movie.id %}" class="btn btn-secondary btn-sm">
+              <i class="ti ti-edit" aria-hidden="true"></i> Edit
+            </a>
+            <a href="{% url 'movies:delete_movie' movie.id %}" class="btn btn-danger-soft btn-sm">
+              <i class="ti ti-trash" aria-hidden="true"></i> Delete
+            </a>
+          </div>
+        {% endif %}
       </div>
 
       <p class="movie-meta">
@@ -115,12 +117,12 @@
       {% endfor %}
     {% else %}
       <div class="empty">
-        <p class="empty-title">No gallery images yet</p>
-        <p>Add images from the Edit Movie page.</p>
+            <p class="empty-title">No gallery images yet</p>
+        {% if user.is_staff %}<p>Add images from the Edit Movie page.</p>{% endif %}
       </div>
     {% endif %}
    </section>
-  <section class="section" id="reviews">
+    <section class="section" id="reviews">
     <div class="section-head">
       <h2 class="section-title">Reviews</h2>
     </div>
@@ -141,38 +143,53 @@
         {% endif %}
       </div>
 
-      <form method="post" action="{% url 'movies:movie_detail' movie.id %}#reviews" class="form-card review-form" novalidate>
-        {% csrf_token %}
-        <h3 class="form-card-title">Write a review</h3>
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'movies:movie_detail' movie.id %}#reviews" class="form-card review-form" novalidate>
+          {% csrf_token %}
+          <h3 class="form-card-title">Write a review</h3>
+          <p class="muted review-as">Posting as <strong>{{ user.username }}</strong></p>
 
-        <div class="field">
-          <span class="field-label" id="score-label">Your score</span>
-          <div class="rating-box">
-            <div class="star-rating" role="radiogroup" aria-labelledby="score-label">
-              {% for value, meaning in score_choices %}
-                <input type="radio" id="star-{{ value }}" name="score" value="{{ value }}"
-                       {% if review_form.score.value|stringformat:"s" == value|stringformat:"s" %}checked{% endif %}>
-                <label for="star-{{ value }}" title="{{ meaning }}" aria-label="{{ value }} star{{ value|pluralize }}, {{ meaning }}">★</label>
-              {% endfor %}
+          <div class="field">
+            <span class="field-label" id="score-label">Your score</span>
+            <div class="rating-box">
+              <div class="star-rating" role="radiogroup" aria-labelledby="score-label">
+                {% for value, meaning in score_choices %}
+                  <input type="radio" id="star-{{ value }}" name="score" value="{{ value }}"
+                         {% if review_form.score.value|stringformat:"s" == value|stringformat:"s" %}checked{% endif %}>
+                  <label for="star-{{ value }}" title="{{ meaning }}" aria-label="{{ value }} star{{ value|pluralize }}, {{ meaning }}">★</label>
+                {% endfor %}
+              </div>
+              <span class="star-meanings" aria-hidden="true">
+                <span class="star-meaning m-0">Pick a score</span>
+                {% for value, meaning in score_choices %}
+                  <span class="star-meaning m-{{ value }}">{{ meaning }}</span>
+                {% endfor %}
+              </span>
             </div>
-            <span class="star-meanings" aria-hidden="true">
-              <span class="star-meaning m-0">Pick a score</span>
-              {% for value, meaning in score_choices %}
-                <span class="star-meaning m-{{ value }}">{{ meaning }}</span>
-              {% endfor %}
-            </span>
+            {{ review_form.score.errors }}
           </div>
-          {{ review_form.score.errors }}
-        </div>
 
-        <div class="field">
-          {{ review_form.text.label_tag }}
-          {{ review_form.text }}
-          {{ review_form.text.errors }}
-        </div>
+          <div class="field">
+            {{ review_form.text.label_tag }}
+            {{ review_form.text }}
+            {{ review_form.text.errors }}
+          </div>
 
-        <button type="submit" class="btn">Post review</button>
-      </form>
+          <button type="submit" class="btn">Post review</button>
+        </form>
+      {% else %}
+        {% with next_url=request.path|add:"#reviews" %}
+          <div class="form-card review-form review-locked">
+            <i class="ti ti-message-star review-locked-icon" aria-hidden="true"></i>
+            <h3 class="form-card-title">Want to rate this movie?</h3>
+            <p class="muted">Create a free account or log in to write a review and give your score.</p>
+            <div class="review-locked-actions">
+              <a href="{% url 'accounts:signup' %}?next={{ next_url|urlencode }}" class="btn">Sign up to review</a>
+              <a href="{% url 'accounts:login' %}?next={{ next_url|urlencode }}" class="btn btn-secondary">Log in</a>
+            </div>
+          </div>
+        {% endwith %}
+      {% endif %}
     </div>
   </section>
 {% endblock %}

@@ -1,6 +1,12 @@
 <article class="review-card">
-  <div class="stars" aria-label="{{ review.score }} out of 5">
-    {% for i in "12345" %}{% if forloop.counter <= review.score %}★{% else %}<span class="off">★</span>{% endif %}{% endfor %}
+  <div class="review-head">
+    <span class="review-author">
+      <i class="ti ti-user-circle" aria-hidden="true"></i>
+      {{ review.user.username|default:"Anonymous" }}
+    </span>
+    <div class="stars" aria-label="{{ review.score }} out of 5">
+      {% for i in "12345" %}{% if forloop.counter <= review.score %}★{% else %}<span class="off">★</span>{% endif %}{% endfor %}
+    </div>
   </div>
   <p class="review-text">{{ review.text|linebreaksbr }}</p>
   <p class="review-meta">

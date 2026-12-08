@@ -1,11 +1,11 @@
 from datetime import timedelta
-
 from django.shortcuts import render
 from django.http import HttpRequest
 from django.db.models import Avg, Count, F
 from django.utils import timezone
 from movies.models import Movie, Review, FeaturedMovie
 from actors.models import Actor
+
 
 FEATURE_DAYS = 2
 
@@ -49,7 +49,7 @@ def home(request: HttpRequest):
         movie_count=Count("movies")
     ).order_by("-movie_count", "name")[:12]
 
-    latest_reviews = Review.objects.select_related("movie").order_by("-created_at")[:4]
+    latest_reviews = Review.objects.select_related("movie" , "user").order_by("-created_at")[:4]
 
     return render(request, "main/home.html", {
         "featured_movie": featured_movie,

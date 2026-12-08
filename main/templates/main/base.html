@@ -17,10 +17,28 @@
       <a href="{% url 'main:home' %}" class="logo">
         <i class="ti ti-movie" aria-hidden="true"></i> MovieSpace
       </a>
+
       <div class="nav-links">
         <a href="{% url 'main:home' %}" {% if request.resolver_match.app_name == 'main' %}class="active"{% endif %}>Home</a>
         <a href="{% url 'movies:all_movies' %}" {% if request.resolver_match.app_name == 'movies' %}class="active"{% endif %}>Movies</a>
         <a href="{% url 'actors:all_actors' %}" {% if request.resolver_match.app_name == 'actors' %}class="active"{% endif %}>Actors</a>
+      </div>
+
+      <div class="nav-account">
+        {% if user.is_authenticated %}
+          <span class="nav-user">
+            <i class="ti ti-user-circle" aria-hidden="true"></i>
+            <span class="nav-user-name">{{ user.username }}</span>
+            {% if user.is_staff %}<span class="nav-badge">Admin</span>{% endif %}
+          </span>
+          <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-secondary btn-sm">Log out</button>
+          </form>
+        {% else %}
+          <a href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}" class="nav-login">Log in</a>
+          <a href="{% url 'accounts:signup' %}?next={{ request.get_full_path|urlencode }}" class="btn btn-sm">Sign up</a>
+        {% endif %}
       </div>
     </nav>
   </header>

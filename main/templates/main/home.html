@@ -77,8 +77,8 @@
       </div>
     {% else %}
       <div class="empty">
-        <p class="empty-title">No actors yet</p>
-        <p><a href="{% url 'actors:add_actor' %}">Add the first actor</a>.</p>
+                <p class="empty-title">No actors yet</p>
+        {% if user.is_staff %}<p><a href="{% url 'actors:add_actor' %}">Add the first actor</a>.</p>{% endif %}
       </div>
     {% endif %}
   </section>
@@ -95,8 +95,13 @@
       </div>
     {% else %}
       <div class="empty">
-        <p class="empty-title">No reviews yet</p>
-        <p>Open a movie and be the first to review it.</p>
+          <p class="empty-title">Welcome to MovieSpace</p>
+      {% if user.is_staff %}
+        <p>Add your first movie to fill the home page.</p>
+        <a href="{% url 'movies:add_movie' %}" class="btn">Add a movie</a>
+      {% else %}
+        <p>Movies are on their way. Check back soon.</p>
+      {% endif %}
       </div>
     {% endif %}
   </section>

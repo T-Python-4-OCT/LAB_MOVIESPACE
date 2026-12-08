@@ -1,6 +1,7 @@
 from django.contrib import admin
 from .models import Movie, Review, FeaturedMovie
 
+
 class MovieAdmin(admin.ModelAdmin):
     list_display = ("title", "release_year", "category", "age_rating")
     list_filter = ("category", "age_rating")
@@ -9,7 +10,7 @@ class MovieAdmin(admin.ModelAdmin):
 
 
 class ReviewAdmin(admin.ModelAdmin):
-    list_display = ("movie", "score", "created_at")
+    list_display = ("movie", "user", "score", "created_at")
     list_filter = ("score",)
 
 

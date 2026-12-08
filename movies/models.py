@@ -1,4 +1,5 @@
 from django.db import models
+from django.contrib.auth.models import User
 from django.core.validators import MinValueValidator, MaxValueValidator
 from actors.models import Actor
 
@@ -46,12 +47,20 @@ class Review(models.Model):
     ]
 
     movie = models.ForeignKey(Movie, on_delete=models.CASCADE, related_name="reviews")
+    user = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="reviews",
+    )
     text = models.TextField()
     score = models.PositiveSmallIntegerField(choices=SCORE_CHOICES)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.score}/5 on {self.movie.title}"
+        author = self.user.username if self.user else "Anonymous"
+        return f"{author}: {self.score}/5 on {self.movie.title}"
 
 
 class MovieImage(models.Model):

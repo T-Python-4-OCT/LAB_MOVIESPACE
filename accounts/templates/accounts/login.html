@@ -1,0 +1,39 @@
+{% extends "main/base.html" %}
+
+{% block title %}MovieSpace | Log in{% endblock %}
+
+{% block content %}
+  <div class="auth-card">
+    <h1 class="page-title form-title">Log in</h1>
+    <p class="muted auth-intro">Welcome back. Log in to write reviews.</p>
+
+    <form method="post" class="form-card" novalidate>
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+
+      {% if has_error %}
+        <div class="form-alert" role="alert">
+          <i class="ti ti-alert-circle" aria-hidden="true"></i>
+          Wrong username or password. Try again.
+        </div>
+      {% endif %}
+
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" value="{{ username }}" class="input" autocomplete="username" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" class="input" autocomplete="current-password" required>
+      </div>
+
+      <button type="submit" class="btn auth-submit">Log in</button>
+    </form>
+
+    <p class="auth-switch">
+      New to MovieSpace?
+      <a href="{% url 'accounts:signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create an account</a>
+    </p>
+  </div>
+{% endblock %}

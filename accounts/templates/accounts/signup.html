@@ -1,0 +1,33 @@
+{% extends "main/base.html" %}
+
+{% block title %}MovieSpace | Sign up{% endblock %}
+
+{% block content %}
+  <div class="auth-card">
+    <h1 class="page-title form-title">Create your account</h1>
+    <p class="muted auth-intro">Sign up to rate movies and write reviews.</p>
+
+    <form method="post" class="form-card" novalidate>
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+
+      {{ form.non_field_errors }}
+
+      {% for field in form %}
+        <div class="field">
+          {{ field.label_tag }}
+          {{ field }}
+          {% if field.help_text %}<div class="field-hint">{{ field.help_text }}</div>{% endif %}
+          {{ field.errors }}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="btn auth-submit">Sign up</button>
+    </form>
+
+    <p class="auth-switch">
+      Already have an account?
+      <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Log in</a>
+    </p>
+  </div>
+{% endblock %}

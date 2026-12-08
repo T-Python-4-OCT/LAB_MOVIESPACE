@@ -1,12 +1,25 @@
 from django.shortcuts import render, redirect
 from django.http import HttpRequest
 from django.contrib import messages
+from django.contrib.auth.views import redirect_to_login
 from django.core.paginator import Paginator
 from django.db.models import Count, Avg
 from .models import Actor
 from .forms import ActorForm
 
 ACTORS_PER_PAGE = 6
+
+
+def deny_non_admin(request: HttpRequest):
+    if not request.user.is_authenticated:
+        messages.error(request, "Log in with an admin account to manage actors.")
+        return redirect_to_login(request.get_full_path())
+
+    if not request.user.is_staff:
+        messages.error(request, "Only admins can add, edit or delete actors.")
+        return redirect("actors:all_actors")
+
+    return None
 
 
 def all_actors(request: HttpRequest):
@@ -45,6 +58,10 @@ def actor_detail(request: HttpRequest, actor_id: int):
 
 
 def add_actor(request: HttpRequest):
+    denied = deny_non_admin(request)
+    if denied:
+        return denied
+
     if request.method == "POST":
         form = ActorForm(request.POST, request.FILES)
         if form.is_valid():
@@ -62,6 +79,10 @@ def add_actor(request: HttpRequest):
 
 
 def update_actor(request: HttpRequest, actor_id: int):
+    denied = deny_non_admin(request)
+    if denied:
+        return denied
+
     actor = Actor.objects.filter(id=actor_id).first()
     if actor is None:
         messages.error(request, "That actor doesn't exist.")
@@ -85,6 +106,10 @@ def update_actor(request: HttpRequest, actor_id: int):
 
 
 def delete_actor(request: HttpRequest, actor_id: int):
+    denied = deny_non_admin(request)
+    if denied:
+        return denied
+
     actor = Actor.objects.filter(id=actor_id).first()
     if actor is None:
         messages.error(request, "That actor doesn't exist.")

@@ -1,12 +1,25 @@
 from django.shortcuts import render, redirect
 from django.http import HttpRequest
 from django.contrib import messages
+from django.contrib.auth.views import redirect_to_login
 from django.core.paginator import Paginator
 from django.db.models import Avg, Count, Q
 from .models import Movie, MovieImage, Review
 from .forms import MovieForm, ReviewForm, GalleryUploadForm
 
 MOVIES_PER_PAGE = 4
+
+
+def deny_non_admin(request: HttpRequest):
+    if not request.user.is_authenticated:
+        messages.error(request, "Log in with an admin account to manage movies.")
+        return redirect_to_login(request.get_full_path())
+
+    if not request.user.is_staff:
+        messages.error(request, "Only admins can add, edit or delete movies.")
+        return redirect("movies:all_movies")
+
+    return None
 
 
 def all_movies(request: HttpRequest):
@@ -64,10 +77,15 @@ def movie_detail(request: HttpRequest, movie_id: int):
         return redirect("movies:all_movies")
 
     if request.method == "POST":
+        if not request.user.is_authenticated:
+            messages.error(request, "Log in to write a review.")
+            return redirect_to_login(request.get_full_path())
+
         review_form = ReviewForm(request.POST)
         if review_form.is_valid():
             review = review_form.save(commit=False)
             review.movie = movie
+            review.user = request.user
             review.save()
             messages.success(request, "Your review was posted.")
             return redirect("movies:movie_detail", movie_id=movie.id)
@@ -75,7 +93,7 @@ def movie_detail(request: HttpRequest, movie_id: int):
     else:
         review_form = ReviewForm()
 
-    reviews = movie.reviews.order_by("-created_at")
+    reviews = movie.reviews.select_related("user").order_by("-created_at")
 
     return render(request, "movies/movie_detail.html", {
         "movie": movie,
@@ -89,6 +107,10 @@ def movie_detail(request: HttpRequest, movie_id: int):
 
 
 def add_movie(request: HttpRequest):
+    denied = deny_non_admin(request)
+    if denied:
+        return denied
+
     if request.method == "POST":
         form = MovieForm(request.POST, request.FILES)
         if form.is_valid():
@@ -106,6 +128,10 @@ def add_movie(request: HttpRequest):
 
 
 def update_movie(request: HttpRequest, movie_id: int):
+    denied = deny_non_admin(request)
+    if denied:
+        return denied
+
     movie = Movie.objects.filter(id=movie_id).first()
     if movie is None:
         messages.error(request, "That movie doesn't exist.")
@@ -131,6 +157,10 @@ def update_movie(request: HttpRequest, movie_id: int):
 
 
 def add_gallery_image(request: HttpRequest, movie_id: int):
+    denied = deny_non_admin(request)
+    if denied:
+        return denied
+
     movie = Movie.objects.filter(id=movie_id).first()
     if movie is None:
         messages.error(request, "That movie doesn't exist.")
@@ -158,6 +188,10 @@ def add_gallery_image(request: HttpRequest, movie_id: int):
 
 
 def delete_gallery_image(request: HttpRequest, movie_id: int, image_id: int):
+    denied = deny_non_admin(request)
+    if denied:
+        return denied
+
     if request.method == "POST":
         gallery_image = MovieImage.objects.filter(id=image_id, movie_id=movie_id).first()
         if gallery_image is not None:
@@ -169,6 +203,10 @@ def delete_gallery_image(request: HttpRequest, movie_id: int, image_id: int):
 
 
 def delete_movie(request: HttpRequest, movie_id: int):
+    denied = deny_non_admin(request)
+    if denied:
+        return denied
+
     movie = Movie.objects.filter(id=movie_id).first()
     if movie is None:
         messages.error(request, "That movie doesn't exist.")

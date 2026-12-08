@@ -5,9 +5,11 @@
 {% block content %}
   <div class="page-head">
     <h1 class="page-title">All Movies</h1>
-    <a href="{% url 'movies:add_movie' %}" class="btn">
-      <i class="ti ti-plus" aria-hidden="true"></i> Add Movie
-    </a>
+        {% if user.is_staff %}
+      <a href="{% url 'movies:add_movie' %}" class="btn">
+        <i class="ti ti-plus" aria-hidden="true"></i> Add Movie
+      </a>
+    {% endif %}
   </div>
 
   <form method="get" action="{% url 'movies:all_movies' %}" class="filter-bar" role="search">

@@ -12,14 +12,16 @@
         <div class="actor-profile-info">
       <div class="profile-head">
         <h1 class="page-title">{{ actor.name }}</h1>
-        <div class="profile-actions">
-          <a href="{% url 'actors:update_actor' actor.id %}" class="btn btn-secondary btn-sm">
-            <i class="ti ti-edit" aria-hidden="true"></i> Edit
-          </a>
-          <a href="{% url 'actors:delete_actor' actor.id %}" class="btn btn-danger-soft btn-sm">
-            <i class="ti ti-trash" aria-hidden="true"></i> Delete
-          </a>
-        </div>
+               {% if user.is_staff %}
+          <div class="profile-actions">
+            <a href="{% url 'actors:update_actor' actor.id %}" class="btn btn-secondary btn-sm">
+              <i class="ti ti-edit" aria-hidden="true"></i> Edit
+            </a>
+            <a href="{% url 'actors:delete_actor' actor.id %}" class="btn btn-danger-soft btn-sm">
+              <i class="ti ti-trash" aria-hidden="true"></i> Delete
+            </a>
+          </div>
+        {% endif %}
       </div>
       <p class="muted">{{ movies|length }} movie{{ movies|length|pluralize }} on MovieSpace</p>
       <p class="actor-bio">{{ actor.bio|linebreaksbr }}</p>
