@@ -1,4 +1,4 @@
-from django.db.models import Count
+from django.db.models import Avg, Count
 from django.shortcuts import render
 
 from actors.models import Actor
@@ -8,7 +8,9 @@ from reviews.models import Review
 
 # Prepare the homepage sections from the database.
 def home(request):
-    movie_list = Movie.objects.order_by("-release_year", "title")
+    movie_list = Movie.objects.annotate(
+        average_score=Avg("reviews__score")
+    ).order_by("-release_year", "title")
     featured_movie = movie_list.first()
     recent_movies = movie_list.exclude(pk=featured_movie.pk)[:5] if featured_movie else movie_list[:6]
 

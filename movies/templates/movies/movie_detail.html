@@ -17,6 +17,11 @@
             <div class="movie-detail-meta">
                 <span>{{ movie.release_year }}</span>
                 <span>{{ movie.age_rating }}</span>
+                {% if average_score %}
+                    <span class="movie-average-rating" aria-label="Average rating {{ average_score|floatformat:1 }} out of 5">★ {{ average_score|floatformat:1 }} <small>avg</small></span>
+                {% else %}
+                    <span class="movie-average-rating">No ratings yet</span>
+                {% endif %}
             </div>
             <h2>Story</h2>
             <p>{{ movie.description }}</p>

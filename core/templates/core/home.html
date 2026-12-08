@@ -54,6 +54,13 @@
                 <div class="movie-card-content">
                     <h3><a href="{% url 'movie_detail' movie.id %}">{{ movie.title }}</a></h3>
                     <p class="card-meta">{{ movie.release_year }} <span>·</span> {{ movie.get_category_display }}</p>
+                    <p class="card-average-rating">
+                        {% if movie.average_score %}
+                            <span aria-label="Average rating {{ movie.average_score|floatformat:1 }} out of 5">★ {{ movie.average_score|floatformat:1 }} <small>avg</small></span>
+                        {% else %}
+                            <span class="unrated">No ratings yet</span>
+                        {% endif %}
+                    </p>
                     <span class="rating-pill">{{ movie.age_rating }}</span>
                 </div>
             </article>

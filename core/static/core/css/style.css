@@ -624,6 +624,38 @@ label {
     color: var(--gold-deep);
 }
 
+.card-average-rating {
+    margin: 8px 0 0;
+    color: var(--gold-deep);
+    font-size: 0.92rem;
+    font-weight: 800;
+}
+
+.card-average-rating > span:not(.unrated) {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--cream);
+}
+
+.card-average-rating small,
+.movie-average-rating small {
+    color: var(--muted);
+    font-size: 0.68em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.card-average-rating .unrated {
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
 .movie-card-bottom {
     margin-top: 16px;
     justify-content: space-between;
@@ -746,6 +778,76 @@ label {
     gap: 20px;
 }
 
+.category-dropdown {
+    position: relative;
+}
+
+.category-dropdown summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--paper);
+    color: var(--navy);
+    cursor: pointer;
+    list-style: none;
+}
+
+.category-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.category-dropdown summary::after {
+    content: "⌄";
+    color: var(--muted);
+}
+
+.category-dropdown[open] summary {
+    border-color: var(--gold-deep);
+    border-radius: 9px 9px 0 0;
+}
+
+.category-options {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + 2px);
+    right: 0;
+    left: 0;
+    max-height: 230px;
+    overflow-y: auto;
+    padding: 7px;
+    border: 1px solid var(--line);
+    border-radius: 0 0 10px 10px;
+    background: var(--paper);
+    box-shadow: 0 12px 24px rgb(19 37 68 / 12%);
+}
+
+.category-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    padding: 8px 9px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.category-option:hover {
+    background: var(--cream);
+}
+
+.category-option input {
+    width: 16px;
+    min-height: 16px;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--gold-deep);
+}
+
 .actor-search-panel {
     display: grid;
     grid-template-columns: minmax(250px, 1fr) auto auto;
@@ -821,6 +923,10 @@ label {
     background: var(--cream);
     color: var(--navy);
     font-weight: 700;
+}
+
+.movie-detail-meta .movie-average-rating {
+    color: var(--gold-deep);
 }
 
 .movie-detail-actions {
@@ -1419,4 +1525,89 @@ label {
 
 .site-logo > .site-logo-name > span {
     color: var(--logo-accent);
+}
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 32px 0;
+}
+
+.pagination a,
+.pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+.pagination a {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--navy-deep);
+    text-decoration: none;
+    transition: transform 160ms ease, background 160ms ease;
+}
+
+.pagination a:hover {
+    background: var(--gold-deep);
+    transform: translateY(-2px);
+}
+
+.pagination span {
+    background: var(--paper);
+    color: var(--navy);
+}
+
+.pagination a:focus-visible {
+    outline: 3px solid var(--logo-main);
+    outline-offset: 3px;
+}
+.site-messages {
+    position: fixed;
+    top: 95px;
+    left: 50%;
+    z-index: 1000;
+    width: min(calc(100% - 48px), 700px);
+    margin: 0;
+    transform: translateX(-50%);
+}
+
+.site-message {
+    margin: 0;
+    padding: 13px 18px;
+    border: 1px solid #8bc99a;
+    border-radius: 12px;
+    background: #eaf7ed;
+    color: #175b2b;
+    font-weight: 700;
+    transition: opacity 300ms ease, transform 300ms ease;
+}
+
+.site-message.is-hiding {
+    opacity: 0;
+    transform: translateY(-8px);
+}
+
+.site-message.deleted {
+    border-color: #e5a0a0;
+    background: #fff0f0;
+    color: #a32121;
+}
+
+[data-theme="dark"] .site-message {
+    border-color: #39764b;
+    background: #183525;
+    color: #b9edc4;
+}
+
+[data-theme="dark"] .site-message.deleted {
+    border-color: #8d4545;
+    background: #3b2024;
+    color: #ffc2c2;
 }

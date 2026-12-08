@@ -15,7 +15,7 @@
             document.documentElement.dataset.theme = "light";
         }
     </script>
-    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=3">
 </head>
 <body>
     <header class="site-header">
@@ -40,6 +40,13 @@
     </header>
 
     <main class="site-main">
+        {% if messages %}
+            <div class="site-messages" aria-live="polite">
+                {% for message in messages %}
+                    <p class="site-message {{ message.tags }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
         {% block content %}{% endblock %}
     </main>
 
@@ -72,6 +79,15 @@
         </div>
     </footer>
     <script>
+        document.querySelectorAll(".site-message").forEach(function (message) {
+            window.setTimeout(function () {
+                message.classList.add("is-hiding");
+                window.setTimeout(function () {
+                    message.remove();
+                }, 300);
+            }, 8000);
+        });
+
         const themeToggle = document.getElementById("theme-toggle");
 
         function updateThemeButton(theme) {
@@ -119,6 +135,33 @@
 
             searchInput.addEventListener("input", filterCards);
             filterCards();
+        });
+
+        document.querySelectorAll(".category-dropdown").forEach(function (dropdown) {
+            const label = dropdown.querySelector(".category-dropdown-label");
+            const checkboxes = dropdown.querySelectorAll('input[name="category"]');
+
+            function updateCategoryLabel() {
+                const selectedCount = dropdown.querySelectorAll('input[name="category"]:checked').length;
+                label.textContent = selectedCount ? selectedCount + " selected" : "All categories";
+            }
+
+            checkboxes.forEach(function (checkbox) {
+                checkbox.addEventListener("change", updateCategoryLabel);
+            });
+
+            document.addEventListener("click", function (event) {
+                if (!dropdown.contains(event.target)) dropdown.open = false;
+            });
+
+            dropdown.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    dropdown.open = false;
+                    dropdown.querySelector("summary").focus();
+                }
+            });
+
+            updateCategoryLabel();
         });
     </script>
 </body>
