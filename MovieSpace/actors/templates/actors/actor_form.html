@@ -20,7 +20,7 @@
 
         <div class="form-actions">
             <button type="submit" class="btn">Save</button>
-                    {% if actor %}
+            {% if actor %}
                 <a href="{% url 'actors:actor_detail_view' actor.id %}" class="btn btn-outline">Cancel</a>
             {% else %}
                 <a href="{% url 'actors:all_actors_view' %}" class="btn btn-outline">Cancel</a>

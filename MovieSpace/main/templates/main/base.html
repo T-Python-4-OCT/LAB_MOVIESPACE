@@ -21,6 +21,15 @@
                 <a href="{% url 'movies:all_movies_view' %}" class="nav-link {% if request.resolver_match.app_name == 'movies' %}active{% endif %}">Movies</a>
                 <a href="{% url 'actors:all_actors_view' %}" class="nav-link {% if request.resolver_match.app_name == 'actors' %}active{% endif %}">Actors</a>
             </nav>
+            <div class="nav-auth">
+                {% if request.user.is_authenticated %}
+                    <span class="nav-user">Hi, {{ request.user.username }}</span>
+                    <a href="{% url 'accounts:log_out_view' %}?next={{ request.path }}" class="nav-link">Log out</a>
+                {% else %}
+                    <a href="{% url 'accounts:sign_in_view' %}?next={{ request.path }}" class="nav-link">Sign in</a>
+                    <a href="{% url 'accounts:sign_up_view' %}" class="btn btn-small">Sign up</a>
+                {% endif %}
+            </div>
         </div>
     </header>
 

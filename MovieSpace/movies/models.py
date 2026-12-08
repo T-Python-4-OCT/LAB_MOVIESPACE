@@ -1,6 +1,7 @@
 from urllib.parse import urlparse, parse_qs
 from django.db import models
 from django.db.models import Avg
+from django.contrib.auth.models import User
 
 
 class Movie(models.Model):
@@ -69,6 +70,7 @@ class Review(models.Model):
         EXCELLENT = 5, "5 - Excellent"
 
     movie = models.ForeignKey(Movie, on_delete=models.CASCADE, related_name="reviews")
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="reviews")
     text = models.TextField()
     score = models.PositiveSmallIntegerField(choices=Score.choices)
     created_at = models.DateTimeField(auto_now_add=True)

@@ -6,7 +6,9 @@
 
 <div class="page-head">
     <h1 class="page-title">All Actors</h1>
-    <a href="{% url 'actors:add_actor_view' %}" class="btn">Add Actor</a>
+    {% if request.user.is_superuser %}
+        <a href="{% url 'actors:add_actor_view' %}" class="btn">Add Actor</a>
+    {% endif %}
 </div>
 
 <form method="get" class="filter-bar">

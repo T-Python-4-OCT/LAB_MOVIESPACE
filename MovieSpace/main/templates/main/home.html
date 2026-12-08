@@ -63,7 +63,7 @@
                     {% include 'movies/stars.html' with score=review.score %}
                 </div>
                 <p class="review-text">{{ review.text|truncatewords:30 }}</p>
-                <time class="muted review-date" datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:"M j, Y" }}</time>
+                <p class="muted review-date">By {{ review.user.username }} on <time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:"M j, Y" }}</time></p>
             </article>
         {% empty %}
             <p class="empty">No reviews yet.</p>
@@ -71,4 +71,4 @@
     </div>
 </section>
 
-{% endblock %}
+{% endblock %}

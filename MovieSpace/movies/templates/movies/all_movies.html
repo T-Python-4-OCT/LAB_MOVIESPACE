@@ -6,7 +6,9 @@
 
 <div class="page-head">
     <h1 class="page-title">All Movies</h1>
-    <a href="{% url 'movies:add_movie_view' %}" class="btn">Add Movie</a>
+    {% if request.user.is_superuser %}
+        <a href="{% url 'movies:add_movie_view' %}" class="btn">Add Movie</a>
+    {% endif %}
 </div>
 
 <form method="get" class="filter-bar">

@@ -24,11 +24,15 @@
             {% endwith %}
         </p>
         <p class="movie-description">{{ movie.description|linebreaksbr }}</p>
-        
-        <div class="detail-actions">
-            <a href="{% url 'movies:update_movie_view' movie.id %}" class="btn btn-outline">Edit</a>
-            <a href="{% url 'movies:delete_movie_view' movie.id %}" class="btn btn-danger">Delete</a>
-        </div>
+
+        {% if request.user.is_staff %}
+            <div class="detail-actions">
+                <a href="{% url 'movies:update_movie_view' movie.id %}" class="btn btn-outline">Edit</a>
+                {% if request.user.is_superuser %}
+                    <a href="{% url 'movies:delete_movie_view' movie.id %}" class="btn btn-danger">Delete</a>
+                {% endif %}
+            </div>
+        {% endif %}
 
         <section class="section">
             <h2 class="section-title">Cast</h2>
@@ -85,8 +89,19 @@
             {% for review in reviews %}
                 <article class="review">
                     <div class="review-head">
-                        {% include 'movies/stars.html' with score=review.score %}
-                        <time class="muted" datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:"M j, Y" }}</time>
+                        <span class="review-author">
+                            <strong>{{ review.user.username }}</strong>
+                            {% include 'movies/stars.html' with score=review.score %}
+                        </span>
+                        <span class="review-side">
+                            <time class="muted" datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:"M j, Y" }}</time>
+                            {% if request.user.is_staff or request.user == review.user %}
+                                <form action="{% url 'movies:delete_review_view' review.id %}" method="post" class="review-delete">
+                                    {% csrf_token %}
+                                    <button type="submit">Delete</button>
+                                </form>
+                            {% endif %}
+                        </span>
                     </div>
                     <p class="review-text">{{ review.text|linebreaksbr }}</p>
                 </article>
@@ -95,31 +110,42 @@
             {% endfor %}
         </div>
 
-        <form method="post" class="form panel">
-            {% csrf_token %}
-            <h3 class="section-title">Write a review</h3>
+        {% if request.user.is_authenticated %}
+            <form method="post" class="form panel">
+                {% csrf_token %}
+                <h3 class="section-title">Write a review</h3>
 
-            <fieldset class="field star-field">
-                <legend>Score:</legend>
-                <div class="star-input">
-                    {% for radio in form.score %}
-                        {% if radio.data.value %}
-                            {{ radio.tag }}
-                            <label for="{{ radio.id_for_label }}" title="{{ radio.choice_label }}">&#9733;<span class="visually-hidden">{{ radio.choice_label }}</span></label>
-                        {% endif %}
-                    {% endfor %}
+                <fieldset class="field star-field">
+                    <legend>Score:</legend>
+                    <div class="star-input">
+                        {% for radio in form.score %}
+                            {% if radio.data.value %}
+                                {{ radio.tag }}
+                                <label for="{{ radio.id_for_label }}" title="{{ radio.choice_label }}">&#9733;<span class="visually-hidden">{{ radio.choice_label }}</span></label>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    {{ form.score.errors }}
+                </fieldset>
+
+                <div class="field">
+                    {{ form.text.label_tag }}
+                    {{ form.text }}
+                    {{ form.text.errors }}
                 </div>
-                {{ form.score.errors }}
-            </fieldset>
 
-            <div class="field">
-                {{ form.text.label_tag }}
-                {{ form.text }}
-                {{ form.text.errors }}
+                <button type="submit" class="btn">Post review</button>
+            </form>
+        {% else %}
+            <div class="panel sign-in-prompt">
+                <h3 class="section-title">Want to rate this movie?</h3>
+                <p>Only registered users can add reviews. Sign in or create a free account to share your opinion.</p>
+                <div class="form-actions">
+                    <a href="{% url 'accounts:sign_in_view' %}?next={{ request.path }}" class="btn">Sign in</a>
+                    <a href="{% url 'accounts:sign_up_view' %}" class="btn btn-outline">Sign up</a>
+                </div>
             </div>
-
-            <button type="submit" class="btn">Post review</button>
-        </form>
+        {% endif %}
     </div>
 </section>
-{% endblock %}
+{% endblock %}

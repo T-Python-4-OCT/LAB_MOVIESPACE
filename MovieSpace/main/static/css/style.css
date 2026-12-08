@@ -820,6 +820,8 @@ button {
 }
 
 .field input[type="text"],
+.field input[type="email"],
+.field input[type="password"],
 .field input[type="url"],
 .field input[type="search"],
 .field input[type="number"],
@@ -1488,6 +1490,11 @@ button {
     background: #fdeeee;
 }
 
+.message.warning {
+    border-left-color: #b26a00;
+    background: #fff6e5;
+}
+
 .message-close {
     padding: 0 4px;
     border: 0;
@@ -1522,4 +1529,63 @@ button {
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+.auth-page {
+    max-width: 440px;
+    margin-inline: auto;
+}
+
+.auth-switch {
+    color: var(--ink-soft);
+    font-size: 14px;
+    text-align: center;
+}
+
+.auth-switch a {
+    color: var(--crimson);
+    font-weight: 600;
+}
+
+.nav-auth {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-user {
+    color: #c9ccd4;
+    font-size: 14px;
+}
+
+.review-author {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.review-side {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.review-delete button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--danger);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.review-delete button:hover {
+    text-decoration: underline;
+}
+
+.sign-in-prompt {
+    display: grid;
+    align-content: start;
+    gap: 12px;
 }

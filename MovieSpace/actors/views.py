@@ -30,6 +30,10 @@ def actor_detail_view(request: HttpRequest, actor_id: int):
 
 def add_actor_view(request: HttpRequest):
 
+    if not request.user.is_superuser:
+        messages.warning(request, "Only the super admin can add actors.")
+        return redirect("actors:all_actors_view")
+
     if request.method == "POST":
         form = ActorForm(request.POST, request.FILES)
         if form.is_valid():
@@ -44,6 +48,10 @@ def add_actor_view(request: HttpRequest):
 
 
 def update_actor_view(request: HttpRequest, actor_id: int):
+
+    if not request.user.is_staff:
+        messages.warning(request, "Only admins can edit actors.")
+        return redirect("actors:actor_detail_view", actor_id=actor_id)
 
     actor = get_object_or_404(Actor, pk=actor_id)
 
@@ -61,6 +69,10 @@ def update_actor_view(request: HttpRequest, actor_id: int):
 
 
 def delete_actor_view(request: HttpRequest, actor_id: int):
+
+    if not request.user.is_superuser:
+        messages.warning(request, "Only the super admin can delete actors.")
+        return redirect("actors:actor_detail_view", actor_id=actor_id)
 
     actor = get_object_or_404(Actor, pk=actor_id)
 

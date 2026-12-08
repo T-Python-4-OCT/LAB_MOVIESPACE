@@ -3,7 +3,7 @@ from django.http import HttpRequest
 from django.core.paginator import Paginator
 from django.contrib import messages
 from django.db.models import Avg, Count
-from .models import Movie, MovieImage
+from .models import Movie, MovieImage, Review
 from .forms import MovieForm, ReviewForm, GalleryForm
 
 
@@ -42,10 +42,15 @@ def movie_detail_view(request: HttpRequest, movie_id: int):
     movie = get_object_or_404(Movie, pk=movie_id)
 
     if request.method == "POST":
+        if not request.user.is_authenticated:
+            messages.error(request, "Only registered users can add reviews. Sign in first.")
+            return redirect("accounts:sign_in_view")
+
         form = ReviewForm(request.POST)
         if form.is_valid():
             review = form.save(commit=False)
             review.movie = movie
+            review.user = request.user
             review.save()
             messages.success(request, "Thanks! Your review was added.")
             return redirect("movies:movie_detail_view", movie_id=movie.id)
@@ -59,6 +64,10 @@ def movie_detail_view(request: HttpRequest, movie_id: int):
 
 
 def add_movie_view(request: HttpRequest):
+
+    if not request.user.is_superuser:
+        messages.warning(request, "Only the super admin can add movies.")
+        return redirect("movies:all_movies_view")
 
     if request.method == "POST":
         form = MovieForm(request.POST, request.FILES)
@@ -74,6 +83,10 @@ def add_movie_view(request: HttpRequest):
 
 
 def update_movie_view(request: HttpRequest, movie_id: int):
+
+    if not request.user.is_staff:
+        messages.warning(request, "Only admins can edit movies.")
+        return redirect("movies:movie_detail_view", movie_id=movie_id)
 
     movie = get_object_or_404(Movie, pk=movie_id)
 
@@ -97,6 +110,10 @@ def update_movie_view(request: HttpRequest, movie_id: int):
 
 def delete_movie_view(request: HttpRequest, movie_id: int):
 
+    if not request.user.is_superuser:
+        messages.warning(request, "Only the super admin can delete movies.")
+        return redirect("movies:movie_detail_view", movie_id=movie_id)
+
     movie = get_object_or_404(Movie, pk=movie_id)
 
     if request.method == "POST":
@@ -108,6 +125,10 @@ def delete_movie_view(request: HttpRequest, movie_id: int):
 
 
 def add_movie_image_view(request: HttpRequest, movie_id: int):
+
+    if not request.user.is_staff:
+        messages.warning(request, "Only admins can edit movies.")
+        return redirect("movies:movie_detail_view", movie_id=movie_id)
 
     movie = get_object_or_404(Movie, pk=movie_id)
 
@@ -136,8 +157,28 @@ def delete_movie_image_view(request: HttpRequest, image_id: int):
     movie_image = get_object_or_404(MovieImage, pk=image_id)
     movie_id = movie_image.movie.id
 
+    if not request.user.is_staff:
+        messages.warning(request, "Only admins can edit movies.")
+        return redirect("movies:movie_detail_view", movie_id=movie_id)
+
     if request.method == "POST":
         movie_image.delete()
         messages.success(request, "Image deleted from the gallery.")
 
     return redirect("movies:update_movie_view", movie_id=movie_id)
+
+
+def delete_review_view(request: HttpRequest, review_id: int):
+
+    review = get_object_or_404(Review, pk=review_id)
+    movie_id = review.movie.id
+
+    if not (request.user.is_staff or request.user == review.user):
+        messages.warning(request, "You can only delete your own reviews.")
+        return redirect("movies:movie_detail_view", movie_id=movie_id)
+
+    if request.method == "POST":
+        review.delete()
+        messages.success(request, "The review was deleted.")
+
+    return redirect("movies:movie_detail_view", movie_id=movie_id)
