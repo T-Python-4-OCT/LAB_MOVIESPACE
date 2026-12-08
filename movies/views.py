@@ -1,7 +1,7 @@
 from django.shortcuts import get_object_or_404, redirect, render
 from django.contrib import messages
 from django.core.paginator import Paginator
-from django.db.models import Avg, Count
+from django.db.models import Avg, Count, Q
 from actors.models import Actor
 from .forms import MovieForm, MovieImageForm
 from .models import Movie, MovieImage
@@ -32,7 +32,10 @@ def movie_list(request):
     if query:
         movies = movies.filter(title__icontains=query)
     if selected_categories:
-        movies = movies.filter(category__in=selected_categories)
+        category_filter = Q()
+        for category in selected_categories:
+            category_filter |= Q(category=category)
+        movies = movies.filter(category_filter)
     if age_rating in dict(Movie.AGE_RATING_CHOICES):
         movies = movies.filter(age_rating=age_rating)
 
