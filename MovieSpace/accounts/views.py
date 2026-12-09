@@ -1,6 +1,7 @@
 
 from django.shortcuts import render, redirect
 from django.contrib.auth.models import User
+from .models import Profile
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.contrib.auth.password_validation import validate_password
@@ -16,6 +17,9 @@ def register_view(request):
         username = request.POST.get('username')
         password = request.POST.get('password')
         confirm_password = request.POST.get('confirm_password')
+        bio = request.POST.get('bio')
+        profile_picture = request.FILES.get('profile_picture')
+        twitter_link = request.POST.get('twitter_link')
 
         if password != confirm_password:
             messages.error(request, 'Passwords do not match.')
@@ -32,6 +36,13 @@ def register_view(request):
                     last_name=last_name,
                     username=username,
                     password=password
+                )
+
+                Profile.objects.create(
+                    user=user,
+                    bio=bio,
+                    profile_picture=profile_picture,
+                    twitter_link=twitter_link
                 )
 
                 login(request, user)
@@ -81,3 +92,26 @@ def logout_view(request):
     messages.success(request, 'You have been logged out.')
 
     return redirect('home')
+
+
+def profile_view(request, username):
+
+    profile_user = User.objects.filter(username=username).first()
+
+    if not profile_user:
+        messages.error(request, 'User not found.')
+        return redirect('home')
+
+    profile = Profile.objects.filter(user=profile_user).first()
+
+    reviews = profile_user.reviews.select_related(
+        'movie'
+    ).order_by('-created_at')
+
+    context = {
+        'profile_user': profile_user,
+        'profile': profile,
+        'reviews': reviews,
+    }
+
+    return render(request, 'accounts/profile.html', context)

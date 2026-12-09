@@ -220,7 +220,10 @@
 
                 <h3>
                     {% if review.user %}
-                        {{ review.user.username }}
+                        <a href="{% url 'profile' review.user.username %}"
+                        class="review-user-link">
+                            {{ review.user.username }}
+                        </a>
                     {% else %}
                         Anonymous
                     {% endif %}

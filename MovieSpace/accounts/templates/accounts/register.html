@@ -12,7 +12,7 @@
         <h1>Create Account</h1>
         <p>Join MovieSpace and explore movies</p>
 
-        <form method="POST">
+        <form method="POST" enctype="multipart/form-data">
             {% csrf_token %}
 
             <div>
@@ -28,6 +28,27 @@
             <div>
                 <label>Username</label>
                 <input type="text" name="username" required>
+            </div>
+
+            <div>
+                <label>Bio</label>
+                <textarea name="bio"
+                          placeholder="Tell us about yourself..."
+                          rows="4"></textarea>
+            </div>
+
+            <div>
+                <label>Profile Picture</label>
+                <input type="file"
+                       name="profile_picture"
+                       accept="image/*">
+            </div>
+
+            <div>
+                <label>Twitter Link</label>
+                <input type="url"
+                       name="twitter_link"
+                       placeholder="https://twitter.com/username">
             </div>
 
             <div>

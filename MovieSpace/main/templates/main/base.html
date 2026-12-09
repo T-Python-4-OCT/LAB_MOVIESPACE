@@ -13,7 +13,6 @@
 
 <body>
 
-    
 <nav class="navbar">
     <div class="nav-container">
 
@@ -29,9 +28,9 @@
 
             {% if user.is_authenticated %}
 
-                <span class="nav-username">
+                <a href="{% url 'profile' user.username %}" class="nav-username">
                     Hello, {{ user.username }}
-                </span>
+                </a>
 
                 {% if user.is_superuser %}
                     <a href="{% url 'admin:index' %}">Admin</a>
@@ -56,31 +55,29 @@
     </div>
 </nav>
 
-    <main class="main-container">
+<main class="main-container">
 
-        <!-- Django Messages -->
-        {% if messages %}
-            <div class="messages-container">
+    {% if messages %}
+        <div class="messages-container">
 
-                {% for message in messages %}
-                    <div class="message {{ message.tags }}">
-                        <span>{{ message }}</span>
-                    </div>
-                {% endfor %}
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    <span>{{ message }}</span>
+                </div>
+            {% endfor %}
 
-            </div>
-        {% endif %}
+        </div>
+    {% endif %}
 
-        <!-- Page Content -->
-        {% block content %}
-        {% endblock %}
+    {% block content %}
+    {% endblock %}
 
-    </main>
+</main>
 
-    <footer class="footer">
-        <p>MovieSpace - Discover Your Favorite Movies</p>
-        <p>© 2026 MovieSpace. All Rights Reserved.</p>
-    </footer>
+<footer class="footer">
+    <p>MovieSpace - Discover Your Favorite Movies</p>
+    <p>© 2026 MovieSpace. All Rights Reserved.</p>
+</footer>
 
 </body>
 </html>

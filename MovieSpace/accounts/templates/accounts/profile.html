@@ -1,0 +1,167 @@
+
+{% extends 'main/base.html' %}
+
+{% block title %}{{ profile_user.username }} | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="profile-page">
+
+    <!-- Profile Header -->
+    <div class="profile-header">
+
+        <div class="profile-avatar-wrapper">
+
+            {% if profile and profile.profile_picture %}
+                <img src="{{ profile.profile_picture.url }}"
+                     alt="{{ profile_user.username }}"
+                     class="profile-avatar">
+            {% else %}
+                <div class="profile-avatar-placeholder">
+                    {{ profile_user.username|first|upper }}
+                </div>
+            {% endif %}
+
+        </div>
+
+        <div class="profile-header-info">
+
+            <p class="section-label">MOVIESPACE MEMBER</p>
+
+            <h1>
+                {% if profile_user.first_name or profile_user.last_name %}
+                    {{ profile_user.first_name }} {{ profile_user.last_name }}
+                {% else %}
+                    {{ profile_user.username }}
+                {% endif %}
+            </h1>
+
+            <p class="profile-handle">@{{ profile_user.username }}</p>
+
+            <p class="profile-joined">
+                Member since {{ profile_user.date_joined|date:"F Y" }}
+            </p>
+
+        </div>
+
+        <div class="profile-stat">
+            <span>{{ reviews|length }}</span>
+            <p>Reviews</p>
+        </div>
+
+    </div>
+
+
+    <!-- Profile Information -->
+    <div class="profile-content">
+
+        <div class="profile-about">
+
+            <div class="profile-card">
+                <h2>About Me</h2>
+
+                {% if profile and profile.bio %}
+                    <p>{{ profile.bio|linebreaksbr }}</p>
+                {% else %}
+                    <p class="profile-empty">
+                        This user hasn't added a biography yet.
+                    </p>
+                {% endif %}
+            </div>
+
+            <div class="profile-card">
+                <h2>Social Media</h2>
+
+                {% if profile and profile.twitter_link %}
+                    <a href="{{ profile.twitter_link }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="profile-social-link">
+                        Twitter Profile ↗
+                    </a>
+                {% else %}
+                    <p class="profile-empty">
+                        No social media links available.
+                    </p>
+                {% endif %}
+            </div>
+
+        </div>
+
+
+        <!-- User Reviews -->
+        <div class="profile-reviews">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">USER ACTIVITY</p>
+                    <h2>Reviews by {{ profile_user.username }}</h2>
+                    <p class="section-description">
+                        Movies reviewed by this user.
+                    </p>
+                </div>
+            </div>
+
+            {% if reviews %}
+
+                <div class="profile-review-list">
+
+                    {% for review in reviews %}
+
+                        <article class="profile-review-card">
+
+                            <div class="profile-review-poster">
+                                <a href="{% url 'movie_detail' review.movie.id %}">
+                                    <img src="{{ review.movie.featured_image.url }}"
+                                         alt="{{ review.movie.title }}">
+                                </a>
+                            </div>
+
+                            <div class="profile-review-info">
+
+                                <a href="{% url 'movie_detail' review.movie.id %}"
+                                   class="profile-review-title">
+                                    {{ review.movie.title }}
+                                </a>
+
+                                <div class="profile-review-rating">
+                                    <span>★</span>
+                                    {{ review.score }}/5
+                                </div>
+
+                                <p class="profile-review-text">
+                                    {{ review.text }}
+                                </p>
+
+                                <span class="profile-review-date">
+                                    {{ review.created_at|date:"F d, Y" }}
+                                </span>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="profile-no-reviews">
+                    <h3>No Reviews Yet</h3>
+                    <p>This user hasn't reviewed any movies yet.</p>
+
+                    <a href="{% url 'all_movies' %}" class="btn-primary">
+                        Explore Movies
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
