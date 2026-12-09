@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load hhmdb %}
+{% block title %}{{ profile.display_name }} (@{{ person.username }}){% endblock %}
+{% block description %}{{ profile.bio|default:"Movie ratings and reviews on H&HMDb."|truncatechars:155 }}{% endblock %}
+
+{% block content %}
+<section class="title-hero dark profile-hero">
+  {% if profile.avatar %}<div class="bg" style="background-image:url('{{ profile.avatar.url }}')" aria-hidden="true"></div>{% endif %}
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{% url 'core:home' %}">Home</a><span class="sep">/</span><span>Users</span><span class="sep">/</span><span aria-current="page">{{ person.username }}</span>
+    </nav>
+    <div class="profile-head">
+      <div class="profile-photo">
+        {% if profile.avatar %}<img src="{{ profile.avatar.url }}" alt="{{ profile.display_name }}" width="160" height="160">{% else %}<span class="initials" aria-hidden="true">{{ profile.display_name|initials }}</span>{% endif %}
+      </div>
+      <div class="profile-id">
+        <h1>{{ profile.display_name }}</h1>
+        <div class="role-line">
+          <span>@{{ person.username }}</span>
+          {% if person.is_staff %}<span class="profile-badge">Admin</span>{% endif %}
+          <span>·</span><span>Member since {{ person.date_joined|date:"F Y" }}</span>
+          {% if profile.location %}<span>·</span><span>{{ profile.location }}</span>{% endif %}
+        </div>
+        {% if profile.bio %}<p class="bio">{{ profile.bio|linebreaksbr }}</p>
+        {% elif is_owner %}<p class="bio muted-light">You haven't written anything about yourself yet. <a href="{% url 'accounts:profile_edit' %}">Add a bio</a></p>{% endif %}
+        {% if is_owner %}
+          <div class="profile-actions">
+            <a class="btn btn-primary btn-sm" href="{% url 'accounts:profile_edit' %}"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Edit profile</a>
+            <a class="btn btn-ghost dark btn-sm" href="{% url 'accounts:password_change' %}">Change password</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+    <dl class="profile-stats">
+      <div><dt>Reviews</dt><dd>{{ stats.total }}</dd></div>
+      <div><dt>Average rating given</dt><dd>{% if stats.average %}<svg class="icon star" aria-hidden="true"><use href="#i-star"/></svg>{{ stats.average|floatformat:1 }}<small>/5</small>{% else %}—{% endif %}</dd></div>
+      <div><dt>Movies rated</dt><dd>{{ stats.movies }}</dd></div>
+      <div><dt>Most reviewed genre</dt><dd>{{ top_genre|default:"—" }}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<div class="page-body">
+  <div class="container page-layout">
+    <div>
+      {% if top_rated %}
+      <section class="section">
+        <h2 class="ipc-title">Top rated by {{ person.username }}<span class="count">{{ top_rated|length }}</span></h2>
+        <div class="known-for">
+          {% for review in top_rated %}
+            <a href="{{ review.movie.get_absolute_url }}">
+              <img src="{{ review.movie.featured_image.url }}" alt="" loading="lazy" width="180" height="270">
+              <span>{{ review.movie.title }}</span>
+              <small>{{ review.movie.release_year }} · ★ {{ review.score }}/5</small>
+            </a>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      <section class="section" id="ratings">
+        <h2 class="ipc-title">Ratings &amp; reviews<span class="count">{{ stats.total }}</span></h2>
+        {% for review in reviews %}
+          <article class="profile-review">
+            <a class="poster" href="{{ review.movie.get_absolute_url }}" tabindex="-1" aria-hidden="true"><img src="{{ review.movie.featured_image.url }}" alt="" loading="lazy" width="72" height="108"></a>
+            <div>
+              <h3><a href="{{ review.movie.get_absolute_url }}#reviews">{{ review.movie.title }}</a> <span class="muted">({{ review.movie.release_year }})</span></h3>
+              <div class="head">
+                <span class="score-pill"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>{{ review.score }}<small>/5</small></span>
+                {% include "partials/_stars.html" with score=review.score %}
+                <time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|ago }}</time>
+              </div>
+              <p>{{ review.text|linebreaksbr }}</p>
+            </div>
+          </article>
+        {% empty %}
+          <div class="empty">
+            <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+            <h3>No reviews yet</h3>
+            <p>{% if is_owner %}Open any movie and rate it — your reviews will appear here.{% else %}{{ person.username }} hasn't reviewed any movie yet.{% endif %}</p>
+            {% if is_owner %}<a class="btn btn-primary" href="{% url 'movies:movie_list' %}"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg>Browse movies</a>{% endif %}
+          </div>
+        {% endfor %}
+        {% include "partials/_pagination.html" with anchor="#ratings" %}
+      </section>
+    </div>
+
+    <aside>
+      <div class="side-box">
+        <h3>Rating breakdown</h3>
+        {% for row in distribution %}
+          <div class="rating-bar" title="{{ row.count }} review{{ row.count|pluralize }}">
+            <span>{{ row.score }} ★</span><span class="track"><span style="width:{{ row.percent }}%"></span></span><span>{{ row.count }}</span>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="side-box">
+        <h3>Details</h3>
+        <dl class="details-list">
+          <div><dt>Username</dt><dd>@{{ person.username }}</dd></div>
+          <div><dt>Joined</dt><dd>{{ person.date_joined|date:"F j, Y" }}</dd></div>
+          {% if profile.location %}<div><dt>Location</dt><dd>{{ profile.location }}</dd></div>{% endif %}
+          <div><dt>Favourite genre</dt><dd>{{ profile.get_favorite_category_display|default:"—" }}</dd></div>
+          <div><dt>Last review</dt><dd>{% if last_review %}{{ last_review.created_at|ago }}{% else %}—{% endif %}</dd></div>
+          {% if is_owner %}
+            <div><dt>Email</dt><dd>{{ person.email|default:"Not set" }} <small class="muted">(only you)</small></dd></div>
+            <div><dt>Role</dt><dd>{% if is_admin %}Admin — can add, edit and delete{% else %}Member — can rate and review{% endif %}</dd></div>
+          {% endif %}
+        </dl>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

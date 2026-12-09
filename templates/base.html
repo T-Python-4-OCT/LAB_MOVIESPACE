@@ -48,7 +48,7 @@
       {% if is_admin %}<a class="hdr-btn" href="{% url 'movies:movie_create' %}" title="Add a movie"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span class="label">Add</span></a>{% endif %}
       <span class="hdr-divider"></span>
       {% if user.is_authenticated %}
-        <span class="hdr-user" title="Signed in as {{ user.username }}"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span class="name">{{ user.username }}{% if is_admin %} · Admin{% endif %}</span></span>
+        <a class="hdr-user" href="{% url 'accounts:my_profile' %}" title="Your profile"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span class="name">{{ user.username }}{% if is_admin %} · Admin{% endif %}</span></a>
         <form class="hdr-logout" method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="hdr-btn" type="submit">Sign out</button></form>
       {% else %}
         <a class="hdr-btn" href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span class="label">Sign in</span></a>
@@ -100,6 +100,9 @@
         <h3><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Account</h3>
         {% if user.is_authenticated %}
         <span class="muted">Signed in as <b>{{ user.username }}</b></span>
+        <a href="{% url 'accounts:my_profile' %}">Your profile</a>
+        <a href="{% url 'accounts:profile_edit' %}">Edit profile</a>
+        <a href="{% url 'accounts:password_change' %}">Change password</a>
         <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">Sign out</button></form>
         {% else %}
         <a href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}">Sign in</a>

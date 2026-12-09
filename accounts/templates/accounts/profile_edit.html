@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load hhmdb %}
+{% block title %}Edit profile{% endblock %}
+{% block content %}
+<section class="container">
+  <div class="page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><a href="{{ profile.get_absolute_url }}">{{ user.username }}</a><span>/</span><span aria-current="page">Edit profile</span></nav>
+    <h1>Edit your profile</h1>
+    <p>Your name, photo and bio appear on your public profile. Your email stays private.</p>
+  </div>
+  <form method="post" enctype="multipart/form-data" novalidate action="{% url 'accounts:profile_edit' %}">
+    {% csrf_token %}
+    <div class="form-layout">
+      <div class="form-card form-grid">
+        {% include "partials/_field.html" with field=account_form.first_name %}
+        {% include "partials/_field.html" with field=account_form.last_name %}
+        {% include "partials/_field.html" with field=account_form.email %}
+        {% include "partials/_field.html" with field=profile_form.location %}
+        {% include "partials/_field.html" with field=profile_form.favorite_category %}
+        {% include "partials/_field.html" with field=profile_form.bio %}
+      </div>
+      <div class="form-card form-grid">
+        <div class="field upload{% if profile_form.avatar.errors %} has-error{% endif %}">
+          <label for="{{ profile_form.avatar.id_for_label }}">Profile photo</label>
+          <div class="upload-preview avatar" data-preview-target="avatar">
+            {% if profile.avatar %}<img src="{{ profile.avatar.url }}" alt="Current photo">{% else %}<span>{{ profile.display_name|initials }}</span>{% endif %}
+          </div>
+          <input type="file" name="{{ profile_form.avatar.html_name }}" id="{{ profile_form.avatar.id_for_label }}" accept="image/*" data-preview="avatar">
+          <p class="help">Optional. A square photo works best (max 3 MB).</p>
+          {% for error in profile_form.avatar.errors %}<p class="error"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>{{ error }}</p>{% endfor %}
+          {% if profile.avatar %}<label class="check-line">{{ profile_form.remove_avatar }} Remove my photo</label>{% endif %}
+        </div>
+        <div class="form-actions" style="flex-direction:column">
+          <button class="btn btn-primary btn-block" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Save profile</button>
+          <a class="btn btn-ghost btn-block" href="{{ profile.get_absolute_url }}">Cancel</a>
+          <a class="btn btn-ghost btn-block" href="{% url 'accounts:password_change' %}">Change password</a>
+        </div>
+      </div>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -57,7 +57,7 @@ HHMDb_Project/
 ├── movies/                  Movie + MovieImage models, list/detail/add/edit/delete, gallery
 ├── actors/                  Actor + Director models, list/detail/add/edit/delete
 ├── reviews/                 Review model (linked to its user), ReviewForm, add_review view
-├── accounts/                sign up, sign in, sign out (Authentication lab)
+├── accounts/                sign up, sign in, sign out, user profiles (Authentication + Profiles labs)
 ├── templates/               base.html, 404.html, partials/ (cards, list rows, ribbon, rating, icons…)
 ├── static/                  css/hhmdb.css, js/hhmdb.js, fonts/ (Roboto), images/, vendor/ (Swiper, GLightbox)
 ├── media/                   uploaded images (posters, stills, photos)
@@ -165,13 +165,29 @@ and are here for a private class demo only — don't push `db.sqlite3` and `medi
   the gallery and actors. The Add / Edit / Delete buttons are hidden for everyone else (`is_admin` in templates).
 * To make an existing user an admin: Django admin → Users → tick **Staff status**.
 
+## User profiles (Profiles lab)
+
+Every user has a public profile at `/accounts/users/<username>/` (click your name in the header, or any review author):
+
+* **Who they are:** photo (or initials), full name, @username, *Admin* badge, member since, location, bio, favourite genre.
+* **Their ratings:** number of reviews, average rating given, movies rated, most reviewed genre, a 5→1 rating
+  breakdown, “Top rated by …” (their 4–5 star movies) and every review with the movie poster — newest first, 6 per page.
+* **Only the owner** sees their email and role, and the *Edit profile* and *Change password* buttons.
+* **Edit profile** (`/accounts/profile/edit/`): first / last name, email (must be unique), location, favourite genre,
+  bio (max 500 characters) and a photo (max 3 MB, can be removed). It edits the signed-in user only.
+* **Change password** (`/accounts/password/`): you stay signed in afterwards.
+* `Profile` (accounts/models.py) is created automatically for every new user by a `post_save` signal; a data
+  migration created one for every user that already existed. In the Django admin the profile appears inside each user.
+
 ### Tests
 
 ```powershell
 python manage.py test
 ```
 
-62 automated tests (15 of them for the Authentication lab in `accounts/tests.py`) cover the checklist: sign up,
+73 automated tests (15 for the Authentication lab in `accounts/tests.py`, 11 for the Profiles lab in
+`accounts/test_profiles.py`) cover the checklist: user profiles (stats, breakdown, privacy, editing, photo,
+password change), sign up,
 sign in / out, reviews saved with their author, admin-only create / edit / delete (visitor → sign-in page,
 regular user → 403), the sign-up invitation for visitors, home page sections, search, category and age-rating filters
 (alone and together), sorting, reset, actor search, create / edit / delete for movies and actors (delete needs a

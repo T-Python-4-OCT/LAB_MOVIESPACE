@@ -151,6 +151,7 @@
             <a href="{{ review.movie.get_absolute_url }}" tabindex="-1" aria-hidden="true"><img src="{{ review.movie.featured_image.url }}" alt="" loading="lazy" width="64" height="96"></a>
             <div>
               <h3><a href="{{ review.movie.get_absolute_url }}#reviews">{{ review.movie.title }}</a></h3>
+              <p class="review-by">by {% if review.user %}<a href="{% url 'accounts:profile' review.user.username %}">{{ review.author_name }}</a>{% else %}{{ review.author_name }}{% endif %}</p>
               {% include "partials/_stars.html" with score=review.score %}
               <p>{{ review.text|truncatechars:140 }}</p>
               <time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|ago }}</time>

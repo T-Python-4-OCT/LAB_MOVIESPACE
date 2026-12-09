@@ -136,7 +136,7 @@
           <article class="user-review">
             <div class="head">
               <span class="who" aria-hidden="true">{{ review.author_name|first|upper }}</span>
-              <strong class="review-author">{{ review.author_name }}{% if review.user and review.user == user %} <span class="muted">(you)</span>{% endif %}</strong>
+              <strong class="review-author">{% if review.user %}<a href="{% url 'accounts:profile' review.user.username %}">{{ review.author_name }}</a>{% else %}{{ review.author_name }}{% endif %}{% if review.user and review.user == user %} <span class="muted">(you)</span>{% endif %}</strong>
               <span class="score-pill"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>{{ review.score }}<small>/5</small></span>
               {% include "partials/_stars.html" with score=review.score %}
               <time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|ago }}</time>

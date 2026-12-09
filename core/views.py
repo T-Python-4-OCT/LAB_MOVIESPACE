@@ -47,7 +47,7 @@ def home(request):
                                    .order_by("-movie_count", "name")[:TOP_ACTORS],
         "top_directors": Director.objects.annotate(movie_count=Count("movies")).filter(movie_count__gt=0)
                                          .order_by("-movie_count", "name")[:TOP_DIRECTORS],
-        "latest_reviews": Review.objects.select_related("movie").order_by("-created_at")[:LATEST_REVIEWS],
+        "latest_reviews": Review.objects.select_related("movie", "user").order_by("-created_at")[:LATEST_REVIEWS],
     })
 
 
