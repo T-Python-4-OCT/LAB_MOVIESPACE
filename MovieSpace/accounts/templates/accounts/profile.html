@@ -42,6 +42,12 @@
                 Member since {{ profile_user.date_joined|date:"F Y" }}
             </p>
 
+            {% if request.user == profile_user %}
+                <a href="{% url 'edit_profile' %}" class="btn-primary">
+                    Edit Profile
+                </a>
+            {% endif %}
+
         </div>
 
         <div class="profile-stat">
@@ -89,9 +95,49 @@
         </div>
 
 
-        <!-- User Reviews -->
+        <!-- User Activity -->
         <div class="profile-reviews">
 
+            <!-- Favorite Movies -->
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">YOUR COLLECTION</p>
+                    <h2>Favorite Movies</h2>
+                    <p class="section-description">
+                        Movies saved to this user's favorites.
+                    </p>
+                </div>
+            </div>
+
+            {% if favorite_movies %}
+
+                <div class="movie-grid">
+
+                    {% for movie in favorite_movies %}
+
+                        {% include 'main/partials/movie_card.html' %}
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="profile-no-reviews">
+                    <h3>No Favorite Movies Yet</h3>
+                    <p>This user hasn't added any movies to favorites.</p>
+
+                    {% if request.user == profile_user %}
+                        <a href="{% url 'all_movies' %}" class="btn-primary">
+                            Explore Movies
+                        </a>
+                    {% endif %}
+                </div>
+
+            {% endif %}
+
+
+            <!-- User Reviews -->
             <div class="section-heading">
                 <div>
                     <p class="section-label">USER ACTIVITY</p>

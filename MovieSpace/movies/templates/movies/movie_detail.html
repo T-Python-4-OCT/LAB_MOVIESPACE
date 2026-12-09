@@ -70,6 +70,45 @@
 
             </div>
 
+            <!-- Favorite Movie -->
+            <div class="favorite-movie-section">
+
+                {% if user.is_authenticated %}
+
+                    <form method="POST"
+                          action="{% url 'toggle_favorite' movie.id %}">
+
+                        {% csrf_token %}
+
+                        {% if is_favorite %}
+
+                            <button type="submit"
+                                    class="favorite-btn active">
+                                ♥ Remove from Favorites
+                            </button>
+
+                        {% else %}
+
+                            <button type="submit"
+                                    class="favorite-btn">
+                                ♡ Add to Favorites
+                            </button>
+
+                        {% endif %}
+
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}"
+                       class="favorite-btn">
+                        ♡ Login to Add Favorites
+                    </a>
+
+                {% endif %}
+
+            </div>
+
         </div>
 
     </div>
@@ -221,7 +260,7 @@
                 <h3>
                     {% if review.user %}
                         <a href="{% url 'profile' review.user.username %}"
-                        class="review-user-link">
+                           class="review-user-link">
                             {{ review.user.username }}
                         </a>
                     {% else %}

@@ -9,6 +9,7 @@ from django.http import HttpResponseForbidden
 
 from .form import MovieForm, ReviewForm, MovieImageForm
 from .models import Movie, Review, MovieImage
+from accounts.models import Profile
 
 
 # Superuser Permission
@@ -130,10 +131,22 @@ def movie_detail(request, movie_id):
 
     reviews = movie.reviews.all().order_by('-created_at')
 
+    # Check Favorite Status
+    is_favorite = False
+
+    if request.user.is_authenticated:
+        profile = Profile.objects.filter(user=request.user).first()
+
+        if profile:
+            is_favorite = profile.favorite_movies.filter(
+                id=movie.id
+            ).exists()
+
     context = {
         'movie': movie,
         'form': form,
         'reviews': reviews,
+        'is_favorite': is_favorite,
     }
 
     return render(request, 'movies/movie_detail.html', context)

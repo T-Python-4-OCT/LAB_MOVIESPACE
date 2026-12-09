@@ -1,0 +1,72 @@
+
+{% extends 'main/base.html' %}
+
+{% block title %}Edit Profile | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-container">
+
+        <h1>Edit Profile</h1>
+        <p>Update your personal information</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div>
+                <label>First Name</label>
+                <input
+                    type="text"
+                    name="first_name"
+                    value="{{ request.user.first_name }}"
+                >
+            </div>
+
+            <div>
+                <label>Last Name</label>
+                <input
+                    type="text"
+                    name="last_name"
+                    value="{{ request.user.last_name }}"
+                >
+            </div>
+
+            <div>
+                <label>Bio</label>
+                {{ form.bio }}
+            </div>
+
+            <div>
+                <label>Profile Picture</label>
+
+                {% if profile.profile_picture %}
+                    <img
+                        src="{{ profile.profile_picture.url }}"
+                        alt="Current profile picture"
+                        width="100"
+                    >
+                {% endif %}
+
+                {{ form.profile_picture }}
+            </div>
+
+            <div>
+                <label>Twitter Link</label>
+                {{ form.twitter_link }}
+            </div>
+
+            <button type="submit">Save Changes</button>
+
+        </form>
+
+        <a href="{% url 'profile' request.user.username %}">
+            Cancel
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
