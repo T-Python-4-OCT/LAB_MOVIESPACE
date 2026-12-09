@@ -11,7 +11,7 @@
       <h1 class="page-title">All Actors</h1>
       <p>Search for actors by name — directors are listed below.</p>
     </div>
-    <a class="btn btn-primary" href="{% url 'actors:actor_create' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add Actor</a>
+    {% if is_admin %}<a class="btn btn-primary" href="{% url 'actors:actor_create' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add Actor</a>{% endif %}
   </div>
 
   <form class="filter-panel" method="get" action="{% url 'actors:actor_list' %}" role="search" style="position:static;grid-template-columns:minmax(0,1fr) auto auto;align-items:end;margin-bottom:18px">
@@ -54,8 +54,8 @@
         <a class="btn btn-gold" href="{% url 'actors:actor_list' %}">Show all actors</a>
       {% else %}
         <h3>No actors yet</h3>
-        <p>Add the first actor, then choose them in a movie's cast.</p>
-        <a class="btn btn-primary" href="{% url 'actors:actor_create' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add Actor</a>
+        {% if is_admin %}<p>Add the first actor, then choose them in a movie's cast.</p>
+        <a class="btn btn-primary" href="{% url 'actors:actor_create' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add Actor</a>{% endif %}
       {% endif %}
     </div>
   {% endif %}

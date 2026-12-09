@@ -1,0 +1,7 @@
+{# A form field for the sign-in / sign-up pages (help text may be an HTML list, so it is a div). #}
+<div class="field{% if field.errors %} has-error{% endif %}">
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {{ field }}
+  {% if field.help_text %}<div class="help auth-help">{{ field.help_text|safe }}</div>{% endif %}
+  {% for error in field.errors %}<p class="error"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>{{ error }}</p>{% endfor %}
+</div>

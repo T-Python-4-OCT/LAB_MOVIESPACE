@@ -5,6 +5,7 @@ from django.db.models import Avg, Count, F, Prefetch
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
+from core.permissions import admin_required
 from reviews.forms import ReviewForm
 
 from .forms import GalleryUploadForm, MovieForm
@@ -74,7 +75,7 @@ def movie_list(request):
     })
 
 
-def movie_detail_context(movie):
+def movie_detail_context(movie, user=None):
     """Everything the movie page shows (also used by reviews.add_review when a review is invalid)."""
     rating = movie.reviews.aggregate(average=Avg("score"), count=Count("id"))
     more_by_director = []
@@ -84,9 +85,9 @@ def movie_detail_context(movie):
         "movie": movie,
         "cast": movie.cast.annotate(movie_count=Count("movies")).order_by("pk"),
         "gallery": movie.images.all(),
-        "reviews": movie.reviews.all(),
+        "reviews": movie.reviews.select_related("user"),
         "rating": rating,
-        "review_form": ReviewForm(),
+        "review_form": ReviewForm() if user is not None and user.is_authenticated else None,
         "more_movies": movies_with_ratings().filter(category=movie.category).exclude(pk=movie.pk)[:12],
         "more_by_director": more_by_director,
     }
@@ -94,9 +95,10 @@ def movie_detail_context(movie):
 
 def movie_detail(request, movie_id):
     movie = get_object_or_404(Movie.objects.select_related("director"), pk=movie_id)
-    return render(request, "movies/movie_detail.html", movie_detail_context(movie))
+    return render(request, "movies/movie_detail.html", movie_detail_context(movie, request.user))
 
 
+@admin_required
 def movie_create(request):
     if request.method == "POST":
         form = MovieForm(request.POST, request.FILES)  # request.FILES carries the poster
@@ -110,6 +112,7 @@ def movie_create(request):
     return render(request, "movies/movie_form.html", {"form": form, "is_edit": False})
 
 
+@admin_required
 def movie_edit(request, movie_id):
     """Edit all movie information. The gallery (upload / remove) lives on the same page."""
     movie = get_object_or_404(Movie, pk=movie_id)
@@ -128,6 +131,7 @@ def movie_edit(request, movie_id):
     })
 
 
+@admin_required
 @require_POST
 def gallery_upload(request, movie_id):
     """Upload one or more gallery images for an existing movie."""
@@ -146,6 +150,7 @@ def gallery_upload(request, movie_id):
     }, status=400)
 
 
+@admin_required
 @require_POST
 def gallery_image_delete(request, image_id):
     """Remove one gallery image (POST only)."""
@@ -156,6 +161,7 @@ def gallery_image_delete(request, image_id):
     return redirect("movies:movie_edit", movie_id=movie.pk)
 
 
+@admin_required
 def movie_delete(request, movie_id):
     """GET shows the confirmation page; only POST deletes."""
     movie = get_object_or_404(Movie, pk=movie_id)

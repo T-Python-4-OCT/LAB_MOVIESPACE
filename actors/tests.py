@@ -29,6 +29,7 @@ class ActorTests(MediaTestCase):
         self.assertContains(self.client.get(reverse("actors:actor_list")), "No actors yet")
 
     def test_create_actor(self):                                              # check 11
+        self.login_admin()
         res = self.client.post(reverse("actors:actor_create"),
                                {"name": "Eva  Grant", "bio": "An actor.", "avatar": image_file("eva.png", (50, 50))})
         actor = Actor.objects.get()
@@ -37,12 +38,14 @@ class ActorTests(MediaTestCase):
         self.assertTrue(actor.avatar.name.startswith("actors/"))
 
     def test_create_actor_validation(self):
+        self.login_admin()
         res = self.client.post(reverse("actors:actor_create"), {"name": "", "bio": ""})
         self.assertContains(res, "Enter the actor&#x27;s name.")
         self.assertContains(res, "Write a short biography.")
         self.assertEqual(Actor.objects.count(), 0)
 
     def test_edit_actor_and_avatar(self):                                     # check 12
+        self.login_admin()
         actor = self.make_actor()
         res = self.client.post(reverse("actors:actor_edit", args=[actor.pk]),
                                {"name": "Ryan J. Cole", "bio": "New bio.", "avatar": image_file("new.png", (50, 50))})
@@ -52,6 +55,7 @@ class ActorTests(MediaTestCase):
         self.assertIn("new", actor.avatar.name)
 
     def test_delete_needs_confirmation_and_post(self):                        # check 13
+        self.login_admin()
         actor = self.make_actor()
         movie = self.make_movie(cast=[actor])
         url = reverse("actors:actor_delete", args=[actor.pk])

@@ -3,6 +3,7 @@ import io
 import shutil
 import tempfile
 
+from django.contrib.auth.models import User
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from PIL import Image
@@ -32,6 +33,25 @@ class MediaTestCase(TestCase):
         super().tearDownClass()
         cls._override.disable()
         shutil.rmtree(cls._media, ignore_errors=True)
+
+    # --- users -------------------------------------------------------------------------------------------
+    def make_admin(self, username="admin"):
+        """The site admin (is_staff): the only one allowed to add / edit / delete movies and actors."""
+        return User.objects.create_user(username, password="Admin-pass-123", is_staff=True)
+
+    def make_member(self, username="sara"):
+        """A regular signed-up user: can rate and review, cannot change the catalogue."""
+        return User.objects.create_user(username, password="Member-pass-123")
+
+    def login_admin(self):
+        self.admin = self.make_admin()
+        self.client.force_login(self.admin)
+        return self.admin
+
+    def login_member(self, username="sara"):
+        self.member = self.make_member(username)
+        self.client.force_login(self.member)
+        return self.member
 
     def make_actor(self, name="Ryan Cole", bio="An actor."):
         return Actor.objects.create(name=name, bio=bio, avatar=image_file("a.png", (40, 40)))

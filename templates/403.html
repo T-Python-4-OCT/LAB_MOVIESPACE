@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Admins only{% endblock %}
+{% block content %}
+<section class="container not-found">
+  <b>403</b>
+  <h1>Admins only.</h1>
+  <p class="muted">Only the site admin can add, edit or delete movies and actors. You can still rate movies and write reviews.</p>
+  <a class="btn btn-primary" href="{% url 'movies:movie_list' %}"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg>Browse movies</a>
+</section>
+{% endblock %}

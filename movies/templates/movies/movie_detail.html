@@ -35,7 +35,7 @@
         </div>
         <div class="rating-block">
           <span class="label">Your rating</span>
-          <a class="value" href="#rate" data-open-rate><svg class="icon" aria-hidden="true" style="color:var(--blue-dark)"><use href="#i-star"/></svg><span class="rate-value">Rate</span></a>
+          <a class="value" href="{% if user.is_authenticated %}#rate{% else %}{% url 'accounts:login' %}?next={{ request.path|urlencode }}%23reviews{% endif %}" {% if user.is_authenticated %}data-open-rate{% endif %}><svg class="icon" aria-hidden="true" style="color:var(--blue-dark)"><use href="#i-star"/></svg><span class="rate-value">Rate</span></a>
         </div>
       </div>
     </div>
@@ -78,7 +78,7 @@
           <span class="lbl add"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to Watchlist</span>
           <span class="lbl saved"><svg class="icon" aria-hidden="true"><use href="#i-check-mark"/></svg>In Watchlist</span>
         </button>
-        <a class="btn btn-ghost btn-square" href="#rate" data-open-rate style="color:#fff;border-color:rgba(255,255,255,.3)"><svg class="icon" aria-hidden="true" style="color:var(--blue-dark)"><use href="#i-star"/></svg>Rate this movie</a>
+        <a class="btn btn-ghost btn-square" href="{% if user.is_authenticated %}#rate{% else %}{% url 'accounts:login' %}?next={{ request.path|urlencode }}%23reviews{% endif %}" {% if user.is_authenticated %}data-open-rate{% endif %} style="color:#fff;border-color:rgba(255,255,255,.3)"><svg class="icon" aria-hidden="true" style="color:var(--blue-dark)"><use href="#i-star"/></svg>Rate this movie</a>
         <div class="stat-links"><a href="#reviews"><b>{{ rating.count }}</b> User review{{ rating.count|pluralize }}</a><a href="#photos"><b>{{ gallery|length }}</b> Photo{{ gallery|length|pluralize }}</a></div>
       </div>
     </div>
@@ -90,7 +90,7 @@
   <div class="container page-layout">
     <div>
       <section class="section" id="photos">
-        <h2 class="ipc-title">Photos{% if gallery %}<span class="count">{{ gallery|length }}</span>{% endif %}<span class="spacer"></span><a class="view-all" href="{% url 'movies:movie_edit' movie.pk %}#gallery-manager">Manage gallery<svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></a></h2>
+        <h2 class="ipc-title">Photos{% if gallery %}<span class="count">{{ gallery|length }}</span>{% endif %}<span class="spacer"></span>{% if is_admin %}<a class="view-all" href="{% url 'movies:movie_edit' movie.pk %}#gallery-manager">Manage gallery<svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></a>{% endif %}</h2>
         {% if gallery %}
           <div class="photo-grid">
             {% for item in gallery %}
@@ -101,12 +101,12 @@
             {% endfor %}
           </div>
         {% else %}
-          <p class="empty-inline">No gallery images yet. Upload some from the Edit Movie page.</p>
+          <p class="empty-inline">No gallery images yet.{% if is_admin %} Upload some from the Edit Movie page.{% endif %}</p>
         {% endif %}
       </section>
 
       <section class="section" id="cast">
-        <h2 class="ipc-title">Top cast{% if cast %}<span class="count">{{ cast|length }}</span>{% endif %}<span class="spacer"></span><a class="view-all" href="{% url 'movies:movie_edit' movie.pk %}">Edit<svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></a></h2>
+        <h2 class="ipc-title">Top cast{% if cast %}<span class="count">{{ cast|length }}</span>{% endif %}<span class="spacer"></span>{% if is_admin %}<a class="view-all" href="{% url 'movies:movie_edit' movie.pk %}">Edit<svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></a>{% endif %}</h2>
         {% if cast %}
           <div class="cast-grid">
             {% for actor in cast %}
@@ -117,18 +117,26 @@
             {% endfor %}
           </div>
         {% else %}
-          <p class="empty-inline">No cast added yet. <a href="{% url 'movies:movie_edit' movie.pk %}">Add actors</a></p>
+          <p class="empty-inline">No cast added yet.{% if is_admin %} <a href="{% url 'movies:movie_edit' movie.pk %}">Add actors</a>{% endif %}</p>
         {% endif %}
       </section>
 
       <section class="section" id="reviews">
-        <h2 class="ipc-title">User reviews<span class="count">{{ rating.count }}</span><span class="spacer"></span><a class="btn btn-secondary btn-sm" href="#rate" data-open-rate><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Review</a></h2>
+        <h2 class="ipc-title">User reviews<span class="count">{{ rating.count }}</span><span class="spacer"></span>{% if user.is_authenticated %}<a class="btn btn-secondary btn-sm" href="#rate" data-open-rate><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Review</a>{% endif %}</h2>
         {% if rating.count %}<p class="ipc-sub"><span class="rating"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><b>{{ rating.average|floatformat:1 }}</b>/5 average</span></p>{% endif %}
+        {% if not user.is_authenticated %}
+          <div class="signin-prompt" id="signin-to-review">
+            <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+            <p><b>Want to rate this movie or share your review?</b><br><span class="muted">Sign in or create a free account to add your review.</span></p>
+            <a class="btn btn-primary btn-sm" href="{% url 'accounts:signup' %}?next={{ request.path|urlencode }}%23reviews">Create an account</a>
+            <a class="btn btn-secondary btn-sm" href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}%23reviews">Sign in</a>
+          </div>
+        {% endif %}
         {% for review in reviews %}
           <article class="user-review">
             <div class="head">
-              <span class="who" aria-hidden="true">V</span>
-              <strong>Visitor</strong>
+              <span class="who" aria-hidden="true">{{ review.author_name|first|upper }}</span>
+              <strong class="review-author">{{ review.author_name }}{% if review.user and review.user == user %} <span class="muted">(you)</span>{% endif %}</strong>
               <span class="score-pill"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>{{ review.score }}<small>/5</small></span>
               {% include "partials/_stars.html" with score=review.score %}
               <time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|ago }}</time>
@@ -136,7 +144,7 @@
             <p>{{ review.text|linebreaksbr }}</p>
           </article>
         {% empty %}
-          <p class="empty-inline">No reviews yet. Be the first to share what you think.</p>
+          <p class="empty-inline">No reviews yet.{% if user.is_authenticated %} Be the first to share what you think.{% endif %}</p>
         {% endfor %}
       </section>
 
@@ -166,12 +174,14 @@
     </div>
 
     <aside>
+      {% if is_admin %}
       <div class="side-box">
         <h3>Contribute to this page</h3>
         <a class="btn btn-primary btn-block" href="{% url 'movies:movie_edit' movie.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Edit Movie</a>
         <a class="btn btn-secondary btn-block" href="{% url 'movies:movie_edit' movie.pk %}#gallery-manager"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>Manage gallery</a>
         <a class="btn btn-danger-outline btn-block" href="{% url 'movies:movie_delete' movie.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Delete Movie</a>
       </div>
+      {% endif %}
       {% if more_by_director %}
         <div class="side-box">
           <h3>More from {{ movie.director.name }}</h3>
@@ -195,7 +205,8 @@
   </div>
 </div>
 
-{# ---------- rate / review dialog (also opened from the "Rate" buttons) ---------- #}
+{# ---------- rate / review dialog (also opened from the "Rate" buttons) — signed-in users only ---------- #}
+{% if review_form %}
 <dialog class="rate-dialog" id="rate" data-rate-dialog {% if review_form.errors %}open data-open-on-load{% endif %} aria-labelledby="rate-title">
   <form id="review-form" method="post" action="{% url 'reviews:add_review' movie.pk %}" novalidate>
     {% csrf_token %}
@@ -217,4 +228,5 @@
     <button class="btn btn-primary btn-block" type="submit" style="margin-top:18px">Post Review</button>
   </form>
 </dialog>
+{% endif %}
 {% endblock %}

@@ -10,7 +10,7 @@
       <h1 class="page-title">All Movies</h1>
       <p>Browse, search, and filter movies.</p>
     </div>
-    <a class="btn btn-primary" href="{% url 'movies:movie_create' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add Movie</a>
+    {% if is_admin %}<a class="btn btn-primary" href="{% url 'movies:movie_create' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add Movie</a>{% endif %}
   </div>
 
   <div class="list-layout">
@@ -84,7 +84,7 @@
           <svg class="icon" aria-hidden="true"><use href="#i-film"/></svg>
           <h3>No movies yet</h3>
           <p>Be the first to add a movie to H&amp;HMDb.</p>
-          <a class="btn btn-primary" href="{% url 'movies:movie_create' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add Movie</a>
+          {% if is_admin %}<a class="btn btn-primary" href="{% url 'movies:movie_create' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add Movie</a>{% endif %}
         </div>
       {% endif %}
     </div>

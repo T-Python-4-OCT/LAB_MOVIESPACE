@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="container auth-page">
+  <div class="page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span aria-current="page">Sign in</span></nav>
+    <h1>Sign in</h1>
+    <p>Sign in to rate movies and write reviews.</p>
+  </div>
+  <form class="form-card form-grid auth-card" method="post" action="{% url 'accounts:login' %}" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+    {% include "accounts/_auth_field.html" with field=form.username %}
+    {% include "accounts/_auth_field.html" with field=form.password %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-primary btn-block" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Sign in</button>
+    <p class="auth-switch">New to H&amp;HMDb? <a href="{% url 'accounts:signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create an account</a></p>
+  </form>
+</section>
+{% endblock %}

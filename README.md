@@ -2,12 +2,11 @@
 
 H&HMDb is a movie database website in the style of IMDb, built with **Django (MVT) and function-based views**
 for the LAB_MOVIEWSPACE assignment. Visitors browse, search and sort movies, explore their cast and director,
-keep a watchlist, rate and review movies (1–5), and add, edit or delete movies and actors — **no accounts, no login**.
+keep a watchlist and browse freely. **Signed-in users** rate and review movies (1–5), and only the **Admin** adds,
+edits or deletes movies and actors (see *Accounts and permissions* below).
 
-> **Academic project note:** adding, editing and deleting are open to every visitor on purpose,
-> because the lab requires a website without accounts. A real production website would need
-> authentication and permissions (e.g. only staff can edit or delete), plus a proper secret key,
-> `DEBUG=False`, and a real web server for static and media files.
+> **Academic project note:** accounts and permissions were added in the Authentication lab. A real production
+> website would also need a proper secret key, `DEBUG=False`, and a real web server for static and media files.
 > H&HMDb is a class project inspired by movie databases and is not affiliated with IMDb.
 
 ---
@@ -57,7 +56,8 @@ HHMDb_Project/
 │   └── templates/core/      home.html, search.html, watchlist.html
 ├── movies/                  Movie + MovieImage models, list/detail/add/edit/delete, gallery
 ├── actors/                  Actor + Director models, list/detail/add/edit/delete
-├── reviews/                 Review model, ReviewForm, add_review view
+├── reviews/                 Review model (linked to its user), ReviewForm, add_review view
+├── accounts/                sign up, sign in, sign out (Authentication lab)
 ├── templates/               base.html, 404.html, partials/ (cards, list rows, ribbon, rating, icons…)
 ├── static/                  css/hhmdb.css, js/hhmdb.js, fonts/ (Roboto), images/, vendor/ (Swiper, GLightbox)
 ├── media/                   uploaded images (posters, stills, photos)
@@ -111,10 +111,11 @@ When an image row is deleted or replaced, its file is removed from `media/` (`co
    ```powershell
    python manage.py runserver
    ```
-8. (Optional) admin panel at http://127.0.0.1:8000/admin/ — create a user first:
+8. **Create the Admin account** (needed to add, edit or delete movies and actors) — choose your own username and password:
    ```powershell
    python manage.py createsuperuser
    ```
+   The same account opens the Django admin panel at http://127.0.0.1:8000/admin/.
 
 macOS / Linux: same steps, but activate with `source venv/bin/activate` and use `python3`.
 
@@ -148,13 +149,31 @@ You can also put `Actors/<Name>.jpg` and `Directors/<Name>.jpg` next to the movi
 67 actors and 12 directors, and film stills for 10 movies (see CREDITS.md). Posters and stills are © their studios
 and are here for a private class demo only — don't push `db.sqlite3` and `media/` with them to a public repo.
 
+## Accounts and permissions (Authentication lab)
+
+| Who | Browse movies & actors | Rate / write a review | Add · edit · delete movies, gallery and actors |
+|---|---|---|---|
+| Visitor (not signed in) | ✔ | ✘ — sees “Sign in or create a free account to add your review” | ✘ — sent to the sign-in page |
+| Signed-in user | ✔ | ✔ — the review is saved with their username | ✘ — “Admins only” page (403) |
+| Admin (`is_staff`, e.g. from `createsuperuser`) | ✔ | ✔ | ✔ |
+
+* **Sign up:** `/accounts/signup/` — creates a regular user and signs them in; they return to the page they came from.
+* **Sign in / Sign out:** `/accounts/login/` and the *Sign out* button in the header (log out is POST only).
+* **Reviews belong to users:** `Review.user` (ForeignKey to `User`). The author is taken from the signed-in
+  user, never from the form. Reviews written before accounts existed have no user and show as “Visitor”.
+* **Admin only:** the `@admin_required` decorator in `core/permissions.py` protects create / edit / delete for movies,
+  the gallery and actors. The Add / Edit / Delete buttons are hidden for everyone else (`is_admin` in templates).
+* To make an existing user an admin: Django admin → Users → tick **Staff status**.
+
 ### Tests
 
 ```powershell
 python manage.py test
 ```
 
-41 automated tests cover the checklist: home page sections, search, category and age-rating filters
+62 automated tests (15 of them for the Authentication lab in `accounts/tests.py`) cover the checklist: sign up,
+sign in / out, reviews saved with their author, admin-only create / edit / delete (visitor → sign-in page,
+regular user → 403), the sign-up invitation for visitors, home page sections, search, category and age-rating filters
 (alone and together), sorting, reset, actor search, create / edit / delete for movies and actors (delete needs a
 confirmation page and a POST), review scores limited to 1–5, reviews on the right movie and on the home
 page, movie ↔ actor navigation, multiple gallery uploads, removing single images, navigation and footer

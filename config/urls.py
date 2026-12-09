@@ -3,7 +3,8 @@
 /            -> core     (home page)
 /movies/     -> movies   (list, detail, add, edit, delete, gallery)
 /actors/     -> actors   (list, detail, add, edit, delete, directors)
-/reviews/    -> reviews  (add a review to a movie)
+/reviews/    -> reviews  (add a review to a movie — signed-in users only)
+/accounts/   -> accounts (sign up, log in, log out)
 /admin/      -> Django admin
 """
 from django.conf import settings
@@ -16,6 +17,7 @@ urlpatterns = [
     path('movies/', include('movies.urls')),
     path('actors/', include('actors.urls')),
     path('reviews/', include('reviews.urls')),
+    path('accounts/', include('accounts.urls')),
     path('admin/', admin.site.urls),
 ]
 

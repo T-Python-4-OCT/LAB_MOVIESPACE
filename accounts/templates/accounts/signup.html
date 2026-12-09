@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Create an account{% endblock %}
+{% block content %}
+<section class="container auth-page">
+  <div class="page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span aria-current="page">Create an account</span></nav>
+    <h1>Create an account</h1>
+    <p>Free, and all you need to rate movies and write reviews.</p>
+  </div>
+  <form class="form-card form-grid auth-card" method="post" action="{% url 'accounts:signup' %}" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+    {% include "accounts/_auth_field.html" with field=form.username %}
+    {% include "accounts/_auth_field.html" with field=form.email %}
+    {% include "accounts/_auth_field.html" with field=form.password1 %}
+    {% include "accounts/_auth_field.html" with field=form.password2 %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-primary btn-block" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Create account</button>
+    <p class="auth-switch">Already have an account? <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Sign in</a></p>
+  </form>
+</section>
+{% endblock %}

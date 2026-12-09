@@ -62,7 +62,7 @@
           <div><dt>Movies</dt><dd>{{ movies|length }} movie{{ movies|length|pluralize }}</dd></div>
         </dl>
       </div>
-      {% if role == "Actor" %}
+      {% if role == "Actor" and is_admin %}
         <div class="side-box">
           <h3>Contribute to this page</h3>
           <a class="btn btn-primary btn-block" href="{% url 'actors:actor_edit' person.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Edit Actor</a>

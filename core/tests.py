@@ -31,6 +31,7 @@ class HomePageTests(MediaTestCase):
         self.assertContains(res, reverse("actors:actor_detail", args=[ryan.pk]))
 
     def test_latest_reviews_newest_first_and_updated(self):                   # check 16
+        self.login_member()
         movie = self.make_movie()
         Review.objects.create(movie=movie, score=4, text="First review")
         self.client.post(reverse("reviews:add_review", args=[movie.pk]), {"score": 5, "text": "Newest review"})
@@ -38,6 +39,7 @@ class HomePageTests(MediaTestCase):
         self.assertEqual([r.text for r in latest], ["Newest review", "First review"])
 
     def test_navigation_and_footer_on_every_page(self):                       # check 21
+        self.login_admin()
         actor = self.make_actor()
         movie = self.make_movie(cast=[actor])
         urls = [reverse("core:home"), reverse("movies:movie_list"), movie.get_absolute_url(),

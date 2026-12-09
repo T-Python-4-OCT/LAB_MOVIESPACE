@@ -86,6 +86,7 @@ class MovieListPaginationTests(MediaTestCase):
 
 class MovieCrudTests(MediaTestCase):
     def test_create_movie(self):                                              # check 8
+        self.login_admin()
         ryan, lily = self.make_actor("Ryan Cole"), self.make_actor("Lily Monroe")
         director = self.make_director()
         res = self.client.post(reverse("movies:movie_create"), {
@@ -101,6 +102,7 @@ class MovieCrudTests(MediaTestCase):
         self.assertTrue(movie.featured_image.name.startswith("movies/posters/"))
 
     def test_create_movie_validation(self):
+        self.login_admin()
         res = self.client.post(reverse("movies:movie_create"), {"title": "", "release_year": "abc"})
         self.assertEqual(res.status_code, 200)
         for msg in ("Enter the movie title.", "The release year must be a number.", "Choose a category.",
@@ -113,6 +115,7 @@ class MovieCrudTests(MediaTestCase):
         self.assertEqual(Movie.objects.count(), 0)
 
     def test_edit_movie_and_cast(self):                                       # check 9
+        self.login_admin()
         ryan, lily = self.make_actor("Ryan Cole"), self.make_actor("Lily Monroe")
         movie = self.make_movie(cast=[ryan])
         res = self.client.post(reverse("movies:movie_edit", args=[movie.pk]), {
@@ -126,6 +129,7 @@ class MovieCrudTests(MediaTestCase):
         self.assertIn("new", movie.featured_image.name)
 
     def test_delete_needs_confirmation_and_post(self):                        # check 10
+        self.login_admin()
         movie = self.make_movie()
         url = reverse("movies:movie_delete", args=[movie.pk])
         res = self.client.get(url)
@@ -136,6 +140,7 @@ class MovieCrudTests(MediaTestCase):
         self.assertFalse(Movie.objects.filter(pk=movie.pk).exists())
 
     def test_gallery_upload_multiple_and_remove_one(self):                    # checks 19, 20
+        self.login_admin()
         movie = self.make_movie()
         res = self.client.post(reverse("movies:gallery_upload", args=[movie.pk]),
                                {"images": [image_file("a.png"), image_file("b.png"), image_file("c.png")]})
@@ -149,6 +154,7 @@ class MovieCrudTests(MediaTestCase):
         self.assertFalse(MovieImage.objects.filter(pk=first.pk).exists())
 
     def test_gallery_upload_rejects_non_images(self):
+        self.login_admin()
         from django.core.files.uploadedfile import SimpleUploadedFile
         movie = self.make_movie()
         res = self.client.post(reverse("movies:gallery_upload", args=[movie.pk]),
@@ -162,6 +168,7 @@ class MovieCrudTests(MediaTestCase):
         self.assertContains(self.client.get(movie.get_absolute_url()), ryan.get_absolute_url())
 
     def test_detail_shows_everything(self):
+        self.login_admin()
         movie = self.make_movie()
         MovieImage.objects.create(movie=movie, image=image_file("g.png"))
         res = self.client.get(movie.get_absolute_url())
