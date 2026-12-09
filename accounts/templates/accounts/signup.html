@@ -1,0 +1,19 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Sign up | MovieSpace{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <form method="post" class="form-box auth-box">
+        {% csrf_token %}
+        <h1 class="auth-title">Create your account</h1>
+        <p class="auth-lead">Sign up to write reviews and rate movies.</p>
+
+        {{ form.as_p }}
+        <input type="hidden" name="next" value="{{ next }}">
+
+        <button type="submit" class="btn btn-primary auth-submit">Sign up</button>
+        <p class="auth-switch">Already have an account? <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Log in</a></p>
+    </form>
+</div>
+{% endblock %}

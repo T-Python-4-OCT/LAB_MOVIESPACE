@@ -72,7 +72,7 @@ function setupNavbar() {
 
     // Mobile menu
     toggle.addEventListener('click', function () {
-        navLinks.classList.toggle('open');
+        document.querySelector('.nav-menu').classList.toggle('open');
     });
 }
 

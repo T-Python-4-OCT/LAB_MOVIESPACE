@@ -38,10 +38,12 @@
             {% endfor %}
         </ul>
 
-        <div class="actions">
-            <a href="{% url 'movies:movie_update' movie.id %}" class="btn btn-secondary">Edit movie</a>
-            <a href="{% url 'movies:movie_delete' movie.id %}" class="btn btn-danger">Delete movie</a>
-        </div>
+        {% if user.is_staff %}
+            <div class="actions">
+                <a href="{% url 'movies:movie_update' movie.id %}" class="btn btn-secondary">Edit movie</a>
+                <a href="{% url 'movies:movie_delete' movie.id %}" class="btn btn-danger">Delete movie</a>
+            </div>
+        {% endif %}
     </div>
 </section>
 
@@ -53,7 +55,7 @@
                 <img src="{{ img.image.url }}" alt="Scene from {{ movie.title }}" loading="lazy" decoding="async">
             </div>
         {% empty %}
-            <p class="muted">No gallery images yet. Add some from Edit movie.</p>
+            <p class="muted">No gallery images yet.{% if user.is_staff %} Add some from Edit movie.{% endif %}</p>
         {% endfor %}
     </div>
 </section>
@@ -62,18 +64,32 @@
     <h2 class="section-title">Reviews ({{ reviews|length }})</h2>
 
     <div class="reviews-layout">
-        <form method="post" class="form-box review-form">
-            {% csrf_token %}
-            <h3>Write a review</h3>
-            {{ review_form.as_p }}
-            <button type="submit" class="btn btn-primary">Post review</button>
-        </form>
+        {% if user.is_authenticated %}
+            <form method="post" class="form-box review-form">
+                {% csrf_token %}
+                <h3>Write a review</h3>
+                <p class="review-as">Posting as <strong>{{ user.username }}</strong></p>
+                {{ review_form.as_p }}
+                <button type="submit" class="btn btn-primary">Post review</button>
+            </form>
+        {% else %}
+            {# Visitors who are not logged in are invited to sign up #}
+            <div class="form-box review-form members-only">
+                <h3>Have you seen it?</h3>
+                <p>Sign up for a free account to rate {{ movie.title }} and write a review. It takes a few seconds.</p>
+                <div class="actions">
+                    <a href="{% url 'accounts:signup' %}?next={{ request.path|urlencode }}" class="btn btn-primary">Sign up to review</a>
+                    <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}" class="btn btn-secondary">Log in</a>
+                </div>
+            </div>
+        {% endif %}
 
         <div class="reviews">
             {% for review in reviews %}
                 <article class="review">
                     <div class="review-header">
                         <div class="review-score">
+                            <span class="review-author">{{ review.user.username|default:"Guest" }}</span>
                             <span class="stars" aria-label="{{ review.score }} out of 5">{% for i in "12345" %}<span class="star{% if forloop.counter <= review.score %} on{% endif %}">★</span>{% endfor %}</span>
                             <span class="score-pill">{{ review.score }}.0</span>
                         </div>

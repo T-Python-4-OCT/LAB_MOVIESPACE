@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 from actors.models import Actor
 
@@ -43,6 +44,9 @@ class Review(models.Model):
     ]
 
     movie = models.ForeignKey(Movie, on_delete=models.CASCADE, related_name='reviews')
+    # null=True: reviews written before accounts existed have no user
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+                             related_name='reviews', null=True, blank=True)
     text = models.TextField()
     score = models.PositiveSmallIntegerField(choices=SCORE_CHOICES)
     created_at = models.DateTimeField(auto_now_add=True)

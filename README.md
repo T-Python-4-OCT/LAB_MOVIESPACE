@@ -1,7 +1,7 @@
 # 🎬 MovieSpace
 
 An IMDb-inspired movie website built with **Django** (MVT pattern, function-based views).
-Visitors can discover movies, explore their casts, write reviews, and manage movies and actors — no login required.
+Visitors can discover movies and explore their casts. Members sign up to write reviews, and admins manage the movies.
 
 > Tuwaiq Academy Bootcamp — Lab: `LAB_MOVIESPACE`
 
@@ -22,6 +22,8 @@ Visitors can discover movies, explore their casts, write reviews, and manage mov
 | **Images** | Featured image per movie, a multi-image gallery (add/remove on Edit Movie), and an avatar per actor |
 | **Reviews** | Score from 1 to 5 (clickable stars) and text, newest first |
 | **Ratings on cards** | Every movie card shows its average rating (or that it has no reviews yet) |
+| **Accounts** | Sign up, log in and log out (Django `auth`). Reviews are linked to the user who wrote them |
+| **Permissions** | Only admins (staff) can add, edit or delete movies and their gallery. Only logged-in users can review; visitors see an invitation to sign up |
 | **Messages** | Django messages after adding, updating or deleting, and an error message when a form needs fixing |
 | **Clean storage** | Image files are removed from `media/` when an item is deleted or its image is replaced |
 
@@ -42,6 +44,7 @@ erDiagram
     MOVIE }o--o{ ACTOR : "cast (ManyToMany)"
     MOVIE ||--o{ REVIEW : "reviews (ForeignKey, CASCADE)"
     MOVIE ||--o{ MOVIEIMAGE : "images (ForeignKey, CASCADE)"
+    USER ||--o{ REVIEW : "reviews (ForeignKey)"
 
     MOVIE {
         CharField title
@@ -71,6 +74,7 @@ erDiagram
 | Movie ↔ Actor | `ManyToManyField` (`related_name='movies'`) | `movie.cast.all()` and `actor.movies.all()` |
 | Review → Movie | `ForeignKey`, `on_delete=CASCADE` (`related_name='reviews'`) | `movie.reviews.all()` |
 | MovieImage → Movie | `ForeignKey`, `on_delete=CASCADE` (`related_name='images'`) | `movie.images.all()` |
+| Review → User | `ForeignKey` to Django's `User` (`related_name='reviews'`, `null=True` for reviews written before accounts) | `user.reviews.all()`, `review.user.username` |
 
 ---
 
@@ -83,6 +87,7 @@ erDiagram
 | Movie Details | `/movies/<id>/` |
 | Add / Edit / Delete Movie | `/movies/add/` · `/movies/<id>/edit/` · `/movies/<id>/delete/` |
 | Gallery add / remove | `/movies/<id>/gallery/add/` · `/movies/gallery/<image_id>/delete/` |
+| Sign up / Log in / Log out | `/accounts/signup/` · `/accounts/login/` · `/accounts/logout/` (POST) |
 | All Actors | `/actors/` |
 | Actor Details | `/actors/<id>/` |
 | Add / Edit / Delete Actor | `/actors/add/` · `/actors/<id>/edit/` · `/actors/<id>/delete/` |
@@ -99,6 +104,7 @@ LAB_MOVIEWSPACE/
 │   └── static/main/     # css/style.css, js/main.js
 ├── movies/              # Movie, Review, MovieImage — list, detail, forms, gallery
 │   └── templates/movies/
+├── accounts/            # Sign up, log in, log out
 ├── actors/              # Actor — list, detail, forms
 │   └── templates/actors/
 ├── docs/screenshots/    # Images used in this README
@@ -119,6 +125,7 @@ source venv/Scripts/activate
 pip install -r requirements.txt
 
 python manage.py migrate
+python manage.py createsuperuser   # this account is the admin who manages movies
 python manage.py runserver
 ```
 
@@ -138,8 +145,9 @@ Adds 12 actors, 10 movies and 6 reviews. Put your own images in `seed_images/act
 ```bash
 python manage.py test
 ```
-42 automated tests cover search and filters (including several categories), pagination, average ratings,
-messages, movie and actor create / edit / delete, reviews, the gallery, cascade deletes, and the home page rankings.
+62 automated tests cover sign up / log in / log out, admin-only movie management, reviews linked to users,
+search and filters (including several categories), pagination, average ratings, messages,
+movie and actor create / edit / delete, the gallery, cascade deletes, and the home page rankings.
 
 ---
 

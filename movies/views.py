@@ -1,4 +1,7 @@
+from functools import wraps
+
 from django.contrib import messages
+from django.contrib.auth.views import redirect_to_login
 from django.core.paginator import Paginator
 from django.db.models import Avg
 from django.shortcuts import render, redirect, get_object_or_404
@@ -7,6 +10,20 @@ from .forms import MovieForm, ReviewForm, MovieImageForm
 from .models import Movie, MovieImage
 
 MOVIES_PER_PAGE = 3
+
+
+def admin_required(view_func):
+    """Only admins (staff users) may add, edit or delete movies and their gallery."""
+    @wraps(view_func)
+    def wrapper(request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            messages.error(request, 'Please log in as an admin to manage movies.')
+            return redirect_to_login(request.get_full_path())
+        if not request.user.is_staff:
+            messages.error(request, 'Only admins can add, edit or delete movies.')
+            return redirect('movies:movie_list')
+        return view_func(request, *args, **kwargs)
+    return wrapper
 
 
 def movie_list(request):
@@ -44,10 +61,16 @@ def movie_detail(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
 
     if request.method == 'POST':
+        # Only logged-in users can review and rate
+        if not request.user.is_authenticated:
+            messages.error(request, 'Please log in to write a review.')
+            return redirect_to_login(request.get_full_path())
+
         review_form = ReviewForm(request.POST)
         if review_form.is_valid():
             review = review_form.save(commit=False)
             review.movie = movie
+            review.user = request.user
             review.save()
             messages.success(request, 'Thanks! Your review was posted.')
             return redirect('movies:movie_detail', movie_id=movie.id)
@@ -55,7 +78,7 @@ def movie_detail(request, movie_id):
     else:
         review_form = ReviewForm()
 
-    reviews = movie.reviews.all().order_by('-created_at')
+    reviews = movie.reviews.select_related('user').order_by('-created_at')
     avg_score = reviews.aggregate(Avg('score'))['score__avg']
 
     return render(request, 'movies/movie_detail.html', {
@@ -68,6 +91,7 @@ def movie_detail(request, movie_id):
     })
 
 
+@admin_required
 def movie_create(request):
     if request.method == 'POST':
         form = MovieForm(request.POST, request.FILES)
@@ -85,6 +109,7 @@ def movie_create(request):
     })
 
 
+@admin_required
 def movie_update(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
     old_image = movie.featured_image.name
@@ -111,6 +136,7 @@ def movie_update(request, movie_id):
     })
 
 
+@admin_required
 def movie_delete(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
 
@@ -127,6 +153,7 @@ def movie_delete(request, movie_id):
     return render(request, 'movies/movie_confirm_delete.html', {'movie': movie})
 
 
+@admin_required
 def gallery_add(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
 
@@ -152,6 +179,7 @@ def gallery_add(request, movie_id):
     })
 
 
+@admin_required
 def gallery_delete(request, image_id):
     movie_image = get_object_or_404(MovieImage, id=image_id)
     movie_id = movie_image.movie.id

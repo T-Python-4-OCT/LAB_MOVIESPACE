@@ -6,7 +6,9 @@
 <section class="section">
     <div class="section-header">
         <h1 class="section-title">All Movies</h1>
-        <a href="{% url 'movies:movie_create' %}" class="btn btn-primary">+ Add Movie</a>
+        {% if user.is_staff %}
+            <a href="{% url 'movies:movie_create' %}" class="btn btn-primary">+ Add Movie</a>
+        {% endif %}
     </div>
 
     <form method="get" class="search-form">
@@ -49,7 +51,7 @@
                 {% if is_filtered %}
                     No movies match your search. Try different filters or press Reset.
                 {% else %}
-                    No movies yet. Add the first one!
+                    No movies yet.
                 {% endif %}
             </p>
         {% endfor %}

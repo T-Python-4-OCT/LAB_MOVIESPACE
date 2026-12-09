@@ -2,6 +2,7 @@ import io
 import shutil
 import tempfile
 
+from django.contrib.auth.models import User
 from django.contrib.messages import get_messages
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
@@ -45,6 +46,16 @@ class MovieTestCase(TestCase):
 
     def titles(self, url):
         return {movie.title for movie in self.client.get(url).context['movies']}
+
+    def login_admin(self):
+        admin = User.objects.create_user('boss', password='Secret!234', is_staff=True)
+        self.client.force_login(admin)
+        return admin
+
+    def login_user(self, username='sara'):
+        user = User.objects.create_user(username, password='Secret!234')
+        self.client.force_login(user)
+        return user
 
 
 class MovieListTests(MovieTestCase):
@@ -140,12 +151,14 @@ class MovieDetailTests(MovieTestCase):
         self.assertContains(response, 'No reviews yet')
 
     def test_post_review(self):
+        self.login_user()
         url = reverse('movies:movie_detail', args=[self.night.id])
         response = self.client.post(url, {'score': 4, 'text': 'Scary!'}, follow=True)
         self.assertEqual(self.night.reviews.count(), 1)
         self.assertContains(response, 'Scary!')
 
     def test_invalid_review_shows_errors(self):
+        self.login_user()
         url = reverse('movies:movie_detail', args=[self.night.id])
         response = self.client.post(url, {'score': 9, 'text': ''})
         self.assertEqual(self.night.reviews.count(), 0)
@@ -154,6 +167,10 @@ class MovieDetailTests(MovieTestCase):
 
 class MovieMessageTests(MovieTestCase):
     """Feedback messages after adding, updating, deleting and on errors."""
+
+    def setUp(self):
+        super().setUp()
+        self.login_admin()
 
     def messages_after(self, response):
         return [(m.level_tag, str(m)) for m in get_messages(response.wsgi_request)]
@@ -185,6 +202,10 @@ class MovieMessageTests(MovieTestCase):
 
 
 class MovieManageTests(MovieTestCase):
+
+    def setUp(self):
+        super().setUp()
+        self.login_admin()
 
     def test_create_movie_with_cast(self):
         data = {'title': 'New Movie', 'description': 'd', 'release_year': 2020, 'category': 'Drama',
@@ -231,3 +252,87 @@ class MovieManageTests(MovieTestCase):
         image = self.night.images.first()
         self.client.post(reverse('movies:gallery_delete', args=[image.id]))
         self.assertEqual(self.night.images.count(), 1)
+
+
+class AdminOnlyTests(MovieTestCase):
+    """Adding, editing and deleting movies is for admins (staff) only."""
+
+    def manage_urls(self):
+        return [
+            reverse('movies:movie_create'),
+            reverse('movies:movie_update', args=[self.night.id]),
+            reverse('movies:movie_delete', args=[self.night.id]),
+            reverse('movies:gallery_add', args=[self.night.id]),
+        ]
+
+    def test_visitor_is_sent_to_login(self):
+        for url in self.manage_urls():
+            response = self.client.get(url)
+            self.assertRedirects(response, f"{reverse('accounts:login')}?next={url}", fetch_redirect_response=False)
+
+    def test_regular_user_is_refused(self):
+        self.login_user()
+        for url in self.manage_urls():
+            response = self.client.get(url)
+            self.assertRedirects(response, reverse('movies:movie_list'), fetch_redirect_response=False)
+
+    def test_regular_user_cannot_delete_with_post(self):
+        self.login_user()
+        self.client.post(reverse('movies:movie_delete', args=[self.night.id]))
+        self.assertTrue(Movie.objects.filter(id=self.night.id).exists())
+
+    def test_regular_user_cannot_create_with_post(self):
+        self.login_user()
+        data = {'title': 'Sneaky', 'description': 'd', 'release_year': 2020, 'category': 'Drama',
+                'age_rating': 'PG', 'featured_image': make_image()}
+        self.client.post(reverse('movies:movie_create'), data)
+        self.assertFalse(Movie.objects.filter(title='Sneaky').exists())
+
+    def test_admin_can_open_manage_pages(self):
+        self.login_admin()
+        for url in self.manage_urls()[:3]:
+            self.assertEqual(self.client.get(url).status_code, 200)
+
+    def test_buttons_only_for_admin(self):
+        detail = reverse('movies:movie_detail', args=[self.night.id])
+        self.assertNotContains(self.client.get('/movies/'), '+ Add Movie')
+        self.assertNotContains(self.client.get(detail), 'Edit movie')
+
+        self.login_admin()
+        self.assertContains(self.client.get('/movies/'), '+ Add Movie')
+        self.assertContains(self.client.get(detail), 'Edit movie')
+        self.assertContains(self.client.get(detail), 'Delete movie')
+
+
+class ReviewLoginTests(MovieTestCase):
+    """Only logged-in users can review; reviews belong to their author."""
+
+    def test_visitor_sees_sign_up_prompt_not_the_form(self):
+        response = self.client.get(reverse('movies:movie_detail', args=[self.night.id]))
+        self.assertContains(response, 'Sign up to review')
+        self.assertNotContains(response, 'name="text"')
+
+    def test_visitor_cannot_post_a_review(self):
+        url = reverse('movies:movie_detail', args=[self.night.id])
+        response = self.client.post(url, {'score': 5, 'text': 'No account'})
+        self.assertRedirects(response, f"{reverse('accounts:login')}?next={url}", fetch_redirect_response=False)
+        self.assertEqual(Review.objects.count(), 0)
+
+    def test_review_is_linked_to_the_user(self):
+        user = self.login_user()
+        self.client.post(reverse('movies:movie_detail', args=[self.night.id]), {'score': 4, 'text': 'Mine'})
+        review = Review.objects.get(text='Mine')
+        self.assertEqual(review.user, user)
+        self.assertEqual(list(user.reviews.all()), [review])
+
+    def test_author_name_is_shown(self):
+        self.login_user('omar')
+        url = reverse('movies:movie_detail', args=[self.night.id])
+        response = self.client.post(url, {'score': 5, 'text': 'Great'}, follow=True)
+        self.assertContains(response, '<span class="review-author">omar</span>', html=True)
+        self.assertContains(self.client.get('/'), '<span class="review-author">omar</span>', html=True)
+
+    def test_old_reviews_without_user_show_guest(self):
+        Review.objects.create(movie=self.night, score=3, text='Old one')
+        response = self.client.get(reverse('movies:movie_detail', args=[self.night.id]))
+        self.assertContains(response, '<span class="review-author">Guest</span>', html=True)

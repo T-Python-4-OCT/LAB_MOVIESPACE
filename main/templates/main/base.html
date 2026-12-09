@@ -32,6 +32,7 @@
                 <span class="logo-text">Movie<span>Space</span></span>
             </a>
             <button class="nav-toggle" type="button" aria-label="Open menu">☰</button>
+            <div class="nav-menu">
             <nav class="nav-links">
                 <span class="nav-indicator"></span>
                 <a href="{% url 'main:home' %}">
@@ -47,6 +48,25 @@
                     Actors
                 </a>
             </nav>
+
+            <div class="nav-account">
+                {% if user.is_authenticated %}
+                    <span class="nav-user">
+                        {{ user.username }}
+                        {% if user.is_staff %}<span class="nav-role">Admin</span>{% endif %}
+                    </span>
+                    <form method="post" action="{% url 'accounts:logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-secondary btn-small">Log out</button>
+                    </form>
+                {% else %}
+                    {% with here=request.get_full_path|urlencode %}
+                        <a href="{% url 'accounts:login' %}{% if request.resolver_match.app_name != 'accounts' %}?next={{ here }}{% endif %}" class="nav-login">Log in</a>
+                        <a href="{% url 'accounts:signup' %}{% if request.resolver_match.app_name != 'accounts' %}?next={{ here }}{% endif %}" class="btn btn-primary btn-small">Sign up</a>
+                    {% endwith %}
+                {% endif %}
+            </div>
+            </div>
         </div>
     </header>
 

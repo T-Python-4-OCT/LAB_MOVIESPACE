@@ -14,7 +14,7 @@ def home(request):
         movie_count=Count('movies')
     ).order_by('-movie_count', 'name')[:6]
 
-    latest_reviews = Review.objects.order_by('-created_at')[:5]
+    latest_reviews = Review.objects.select_related('movie', 'user').order_by('-created_at')[:5]
 
     return render(request, 'main/home.html', {
         'top_movies': top_movies,

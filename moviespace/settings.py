@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'main',
     'movies',
     'actors',
+    'accounts',
 ]
 
 MIDDLEWARE = [
@@ -132,3 +133,6 @@ MAILERS = {
 # Media files (user uploads)
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+# Authentication
+LOGIN_URL = 'accounts:login'

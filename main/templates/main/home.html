@@ -53,8 +53,8 @@
 </section>
 {% else %}
 <section class="empty-marquee">
-    <p>The marquee is dark. Add a movie to light it up.</p>
-    <a href="{% url 'movies:movie_create' %}" class="btn btn-primary">Add a movie</a>
+    <p>The marquee is dark. {% if user.is_staff %}Add a movie to light it up.{% else %}Movies are coming soon.{% endif %}</p>
+    {% if user.is_staff %}<a href="{% url 'movies:movie_create' %}" class="btn btn-primary">Add a movie</a>{% endif %}
 </section>
 {% endif %}
 
@@ -96,6 +96,7 @@
             <article class="review">
                 <div class="review-header">
                     <div class="review-score">
+                        <span class="review-author">{{ review.user.username|default:"Guest" }}</span>
                         <span class="stars" aria-label="{{ review.score }} out of 5">{% for i in "12345" %}<span class="star{% if forloop.counter <= review.score %} on{% endif %}">★</span>{% endfor %}</span>
                         <span class="score-pill">{{ review.score }}.0</span>
                     </div>
