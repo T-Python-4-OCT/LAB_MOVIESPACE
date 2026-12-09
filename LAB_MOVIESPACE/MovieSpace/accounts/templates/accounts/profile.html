@@ -1,0 +1,381 @@
+{% extends 'main/base.html' %}
+
+{% block title %}MovieSpace | My Profile{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Profile Heading -->
+
+    <div class="mb-5">
+
+        <span class="section-label">
+            MY ACCOUNT
+        </span>
+
+        <h1 class="section-title">
+            My Profile
+        </h1>
+
+        <p class="section-description">
+            Manage your profile and explore your movie reviews.
+        </p>
+
+    </div>
+
+
+    <!-- Profile Card -->
+
+    <div class="profile-card">
+
+        <!-- Profile Picture -->
+
+        <div class="profile-avatar">
+
+            {% if profile.avatar %}
+
+                <img src="{{ profile.avatar.url }}"
+                     alt="{{ user.username }}">
+
+            {% else %}
+
+                <i class="bi bi-person-circle"></i>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Profile Information -->
+
+        <div class="profile-info">
+
+            <h2>
+                {{ user.get_full_name|default:user.username }}
+            </h2>
+
+            <p class="text-warning">
+                @{{ user.username }}
+            </p>
+
+
+            <!-- Account Role -->
+
+            {% if user.is_superuser %}
+
+                <span class="badge bg-danger">
+                    Administrator
+                </span>
+
+            {% elif user.is_staff %}
+
+                <span class="badge bg-warning text-dark">
+                    Staff
+                </span>
+
+            {% else %}
+
+                <span class="badge bg-secondary">
+                    Member
+                </span>
+
+            {% endif %}
+
+
+            <!-- Biography -->
+
+            <div class="mt-4">
+
+                <h5>About Me</h5>
+
+                {% if profile.bio %}
+
+                    <p>{{ profile.bio|linebreaksbr }}</p>
+
+                {% else %}
+
+                    <p class="text-secondary">
+                        No biography added yet.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Edit Profile Button -->
+
+            <a href="{% url 'edit_profile' %}"
+               class="btn btn-yellow mt-3">
+
+                <i class="bi bi-pencil-square"></i>
+                Edit Profile
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Account Information -->
+
+    <section class="profile-section mt-5">
+
+        <h2 class="section-title">
+            Account Information
+        </h2>
+
+        <div class="row g-4 mt-2">
+
+            <!-- Username -->
+
+            <div class="col-md-6">
+
+                <div class="profile-detail-item">
+
+                    <i class="bi bi-person"></i>
+
+                    <small>Username</small>
+
+                    <h5>{{ user.username }}</h5>
+
+                </div>
+
+            </div>
+
+
+            <!-- First Name -->
+
+            <div class="col-md-6">
+
+                <div class="profile-detail-item">
+
+                    <i class="bi bi-person-badge"></i>
+
+                    <small>First Name</small>
+
+                    <h5>{{ user.first_name|default:"Not provided" }}</h5>
+
+                </div>
+
+            </div>
+
+
+            <!-- Last Name -->
+
+            <div class="col-md-6">
+
+                <div class="profile-detail-item">
+
+                    <i class="bi bi-person-badge"></i>
+
+                    <small>Last Name</small>
+
+                    <h5>{{ user.last_name|default:"Not provided" }}</h5>
+
+                </div>
+
+            </div>
+
+
+            <!-- Email -->
+
+            <div class="col-md-6">
+
+                <div class="profile-detail-item">
+
+                    <i class="bi bi-envelope"></i>
+
+                    <small>Email Address</small>
+
+                    <h5>{{ user.email|default:"Not provided" }}</h5>
+
+                </div>
+
+            </div>
+
+
+            <!-- Birth Date -->
+
+            <div class="col-md-6">
+
+                <div class="profile-detail-item">
+
+                    <i class="bi bi-calendar-heart"></i>
+
+                    <small>Birth Date</small>
+
+                    <h5>
+
+                        {% if profile.birth_date %}
+
+                            {{ profile.birth_date|date:"d M Y" }}
+
+                        {% else %}
+
+                            Not provided
+
+                        {% endif %}
+
+                    </h5>
+
+                </div>
+
+            </div>
+
+
+            <!-- City -->
+
+            <div class="col-md-6">
+
+                <div class="profile-detail-item">
+
+                    <i class="bi bi-geo-alt"></i>
+
+                    <small>City</small>
+
+                    <h5>{{ profile.city|default:"Not provided" }}</h5>
+
+                </div>
+
+            </div>
+
+
+            <!-- Member Since -->
+
+            <div class="col-md-6">
+
+                <div class="profile-detail-item">
+
+                    <i class="bi bi-calendar-event"></i>
+
+                    <small>Member Since</small>
+
+                    <h5>{{ user.date_joined|date:"d M Y" }}</h5>
+
+                </div>
+
+            </div>
+
+
+            <!-- Total Reviews -->
+
+            <div class="col-md-6">
+
+                <div class="profile-detail-item">
+
+                    <i class="bi bi-star-fill"></i>
+
+                    <small>Total Reviews</small>
+
+                    <h5>{{ reviews|length }}</h5>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- My Reviews -->
+
+    <section class="profile-section mt-5">
+
+        <div class="reviews-heading">
+
+            <h2 class="section-title">
+                My Reviews
+            </h2>
+
+            <span class="review-count">
+                {{ reviews|length }} Reviews
+            </span>
+
+        </div>
+
+
+        <div class="reviews-list">
+
+            {% for review in reviews %}
+
+                <div class="review-card">
+
+                    <div class="review-header">
+
+                        <a href="{% url 'movie_detail' review.movie.id %}"
+                           class="text-warning text-decoration-none fw-bold">
+
+                            {{ review.movie.title }}
+
+                        </a>
+
+                        <span class="review-score">
+
+                            <i class="bi bi-star-fill"></i>
+
+                            {{ review.score }}/5
+
+                        </span>
+
+                    </div>
+
+
+                    {% if review.text %}
+
+                        <p>
+                            {{ review.text|linebreaksbr }}
+                        </p>
+
+                    {% else %}
+
+                        <p class="text-secondary">
+                            Rating only
+                        </p>
+
+                    {% endif %}
+
+
+                    <small class="text-secondary">
+
+                        {{ review.created_at|date:"d M Y" }}
+
+                    </small>
+
+                </div>
+
+            {% empty %}
+
+                <div class="text-center py-5">
+
+                    <i class="bi bi-chat-square-text fs-1 text-warning"></i>
+
+                    <h4 class="mt-3">
+                        No Reviews Yet
+                    </h4>
+
+                    <p class="text-secondary">
+                        Start exploring movies and share your thoughts.
+                    </p>
+
+                    <a href="{% url 'all_movies' %}"
+                       class="btn btn-yellow">
+
+                        Explore Movies
+
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

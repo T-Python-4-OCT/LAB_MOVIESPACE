@@ -208,25 +208,42 @@
                 <div class="review-card">
 
 
-                    <!-- Review Username -->
+                    <!-- Review User Information -->
 
-                    <div class="mb-3">
+                    <div class="review-user mb-3">
 
-                        <span class="fw-bold text-warning">
+                        {% if review.user %}
 
-                            <i class="bi bi-person-circle me-2"></i>
+                            <a href="{% url 'user_profile' review.user.id %}"
+                               class="review-user-link d-inline-flex align-items-center gap-3 text-decoration-none">
 
-                            {% if review.user %}
+                                {% if review.user.profile.avatar %}
 
-                                {{ review.user.username }}
+                                    <img src="{{ review.user.profile.avatar.url }}"
+                                         alt="{{ review.user.username }}"
+                                         class="review-avatar">
 
-                            {% else %}
+                                {% else %}
 
+                                    <i class="bi bi-person-circle review-avatar-icon"></i>
+
+                                {% endif %}
+
+                                <span class="fw-bold text-warning">
+                                    {{ review.user.username }}
+                                </span>
+
+                            </a>
+
+                        {% else %}
+
+                            <i class="bi bi-person-circle review-avatar-icon"></i>
+
+                            <span class="fw-bold text-warning">
                                 Anonymous User
+                            </span>
 
-                            {% endif %}
-
-                        </span>
+                        {% endif %}
 
                     </div>
 

@@ -2967,3 +2967,255 @@ footer {
     }
 
 }
+
+/* ===================================== */
+/* PROFILE                               */
+/* ===================================== */
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 35px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+
+/* Profile Avatar */
+
+.profile-avatar {
+    width: 160px;
+    height: 160px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    background: var(--bg-soft);
+    overflow: hidden;
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-avatar > i {
+    font-size: 100px;
+    color: var(--gold);
+}
+
+
+/* Profile Information */
+
+.profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-info h2 {
+    color: var(--text);
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.profile-info h5 {
+    color: var(--text);
+    font-weight: 700;
+}
+
+.profile-info p {
+    color: var(--muted);
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.profile-info .badge {
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+
+/* Profile Sections */
+
+.profile-section {
+    padding: 30px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+
+/* Account Information */
+
+.profile-detail-item {
+    height: 100%;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.3s ease;
+}
+
+.profile-detail-item:hover {
+    border-color: var(--gold);
+}
+
+.profile-detail-item > i {
+    display: block;
+    font-size: 25px;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.profile-detail-item small {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.profile-detail-item h5 {
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* ===================================== */
+/* EDIT PROFILE                          */
+/* ===================================== */
+
+.profile-edit-card {
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.profile-edit-card h3 {
+    color: var(--text);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.profile-edit-card .form-label {
+    color: var(--text);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.profile-edit-card .form-control {
+    min-height: 48px;
+}
+
+.profile-edit-card textarea {
+    resize: vertical;
+}
+
+.profile-edit-card input[type="date"] {
+    color-scheme: dark;
+}
+
+.profile-edit-card a {
+    color: var(--gold);
+    overflow-wrap: anywhere;
+}
+
+.profile-edit-card .text-danger {
+    display: block;
+    margin-top: 8px;
+}
+
+
+/* ===================================== */
+/* PROFILE RESPONSIVE                    */
+/* ===================================== */
+
+@media (max-width: 768px) {
+
+    .profile-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+        gap: 25px;
+    }
+
+    .profile-avatar {
+        width: 130px;
+        height: 130px;
+    }
+
+    .profile-avatar > i {
+        font-size: 80px;
+    }
+
+    .profile-info {
+        width: 100%;
+    }
+
+    .profile-info h2 {
+        font-size: 26px;
+    }
+
+    .profile-section,
+    .profile-edit-card {
+        padding: 20px;
+    }
+
+    .profile-detail-item {
+        padding: 18px;
+    }
+
+}
+/* ===== Navbar Profile ===== */
+
+.navbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-avatar {
+    width: 35px;
+    height: 35px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+}
+
+.navbar-profile:hover {
+    color: var(--gold);
+}
+/* ===== Review User Profile ===== */
+
+.review-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.review-avatar {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+}
+
+.review-avatar-icon {
+    font-size: 45px;
+    color: var(--gold);
+    line-height: 1;
+}

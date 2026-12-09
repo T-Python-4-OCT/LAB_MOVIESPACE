@@ -1,0 +1,136 @@
+{% extends 'main/base.html' %}
+
+{% block title %}MovieSpace | {{ profile_user.username }}{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="actor-detail-card">
+
+        <!-- Profile Image -->
+
+        <div class="actor-detail-image">
+
+            {% if profile.avatar %}
+
+                <img src="{{ profile.avatar.url }}"
+                     alt="{{ profile_user.username }}">
+
+            {% else %}
+
+                <i class="bi bi-person-circle"
+                   style="font-size: 150px;"></i>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- User Information -->
+
+        <div class="actor-detail-info">
+
+            <span class="section-label">
+                USER PROFILE
+            </span>
+
+            <h1>{{ profile_user.username }}</h1>
+
+            <p>
+                {{ profile_user.first_name }}
+                {{ profile_user.last_name }}
+            </p>
+
+            <p>
+                {{ profile_user.email }}
+            </p>
+
+            <p>
+                {{ profile.city }}
+            </p>
+
+            <div class="actor-biography">
+
+                <h4>About Me</h4>
+
+                <p>
+                    {{ profile.bio|default:"No biography yet." }}
+                </p>
+
+            </div>
+
+            {% if profile.birth_date %}
+
+                <p>
+                    Birth Date:
+                    {{ profile.birth_date }}
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- User Reviews -->
+
+    <section class="mt-5">
+
+        <h2 class="section-title">
+            My Reviews
+        </h2>
+
+        <div class="row g-4 mt-2">
+
+            {% for review in reviews %}
+
+                <div class="col-12 col-md-6">
+
+                    <div class="p-4 rounded border">
+
+                        <h5>
+                            <a href="{% url 'movie_detail' review.movie.id %}"
+                               class="text-warning text-decoration-none">
+
+                                {{ review.movie.title }}
+
+                            </a>
+                        </h5>
+
+                        <p class="text-warning">
+
+                            <i class="bi bi-star-fill"></i>
+
+                            {{ review.score }} / 5
+
+                        </p>
+
+                        <p>
+                            {{ review.text|default:"No written review." }}
+                        </p>
+
+                        <small class="text-secondary">
+                            {{ review.created_at|date:"M d, Y" }}
+                        </small>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p class="text-secondary">
+                    This user has not written any reviews yet.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

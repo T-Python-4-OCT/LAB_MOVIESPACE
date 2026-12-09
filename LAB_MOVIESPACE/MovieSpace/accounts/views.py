@@ -2,7 +2,11 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.views.decorators.http import require_POST
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.models import User
 from .forms import RegisterForm
+from .models import Profile
+
 
 # Login
 def login_view(request):
@@ -55,6 +59,7 @@ def logout_view(request):
 
     return redirect('home')
 
+
 # Register
 def register_view(request):
 
@@ -68,6 +73,8 @@ def register_view(request):
         if form.is_valid():
 
             user = form.save()
+
+            Profile.objects.get_or_create(user=user)
 
             messages.success(
                 request,
@@ -89,4 +96,113 @@ def register_view(request):
 
     return render(request, 'accounts/register.html', {
         'form': form
+    })
+
+
+# Profile
+@login_required(login_url='login')
+def profile_view(request):
+
+    profile, created = Profile.objects.get_or_create(
+        user=request.user
+    )
+
+    reviews = request.user.reviews.all().order_by('-created_at')
+
+    context = {
+        'profile': profile,
+        'reviews': reviews
+    }
+
+    return render(request, 'accounts/profile.html', context)
+
+
+# Edit Profile
+def edit_profile_view(request):
+
+    if not request.user.is_authenticated:
+
+        messages.warning(
+            request,
+            'Only registered users can update their profile.'
+        )
+
+        return redirect('login')
+
+
+    if request.method == 'POST':
+
+        # Get Current User
+        user = request.user
+
+        # Update User Information
+        user.first_name = request.POST.get('first_name')
+        user.last_name = request.POST.get('last_name')
+        user.email = request.POST.get('email')
+
+        user.save()
+
+
+        # Get User Profile
+        profile, created = Profile.objects.get_or_create(
+            user=user
+        )
+
+        # Update Profile Information
+        profile.bio = request.POST.get('bio')
+        profile.city = request.POST.get('city')
+
+        profile.birth_date = request.POST.get('birth_date') or None
+
+        # Update Profile Picture
+        profile.avatar = request.FILES.get(
+            'avatar',
+            profile.avatar
+        )
+
+        profile.save()
+
+
+        messages.success(
+            request,
+            'Your profile was updated successfully!'
+        )
+
+        return redirect('profile')
+
+
+    # Get Profile Information
+    profile, created = Profile.objects.get_or_create(
+        user=request.user
+    )
+
+    return render(
+        request,
+        'accounts/edit_profile.html',
+        {
+            'profile': profile
+        }
+    )
+
+# View Another User Profile
+def user_profile_view(request, user_id):
+
+    profile_user = User.objects.filter(id=user_id).first()
+
+    if profile_user is None:
+
+        messages.error(request, 'User not found.')
+
+        return redirect('all_movies')
+
+    profile, created = Profile.objects.get_or_create(
+        user=profile_user
+    )
+
+    reviews = profile_user.reviews.all().order_by('-created_at')
+
+    return render(request, 'accounts/user_profile.html', {
+        'profile_user': profile_user,
+        'profile': profile,
+        'reviews': reviews
     })

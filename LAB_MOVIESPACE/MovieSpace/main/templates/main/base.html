@@ -58,15 +58,26 @@
 
                 {% if user.is_authenticated %}
 
-                    <!-- Username -->
+                    <!-- Profile Link -->
 
-                    <span class="nav-link">
+                    <a href="{% url 'profile' %}"
+                       class="nav-link navbar-profile">
 
-                        <i class="bi bi-person-circle"></i>
+                        {% if user.profile.avatar %}
+
+                            <img src="{{ user.profile.avatar.url }}"
+                                 alt="{{ user.username }}"
+                                 class="navbar-avatar">
+
+                        {% else %}
+
+                            <i class="bi bi-person-circle"></i>
+
+                        {% endif %}
 
                         {{ user.username }}
 
-                    </span>
+                    </a>
 
 
                     <!-- Logout -->

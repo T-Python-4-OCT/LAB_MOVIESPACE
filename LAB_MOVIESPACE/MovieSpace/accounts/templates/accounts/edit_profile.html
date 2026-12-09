@@ -1,0 +1,214 @@
+{% extends 'main/base.html' %}
+
+{% block title %}MovieSpace | Edit Profile{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Heading -->
+
+    <div class="mb-5">
+
+        <span class="section-label">MY ACCOUNT</span>
+
+        <h1 class="section-title">Edit Profile</h1>
+
+        <p class="section-description">
+            Update your personal information.
+        </p>
+
+    </div>
+
+
+    <form method="POST"
+          action="{% url 'edit_profile' %}"
+          enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+
+        <!-- Profile Picture -->
+
+        <div class="profile-edit-card mb-4">
+
+            <h3>Profile Picture</h3>
+
+            <div class="my-4">
+
+                {% if profile.avatar %}
+
+                    <img src="{{ profile.avatar.url }}"
+                         alt="Profile Picture"
+                         width="120"
+                         height="120"
+                         style="object-fit: cover; border-radius: 50%;">
+
+                {% else %}
+
+                    <i class="bi bi-person-circle"
+                       style="font-size: 100px;"></i>
+
+                {% endif %}
+
+            </div>
+
+            <label class="form-label">
+                Change Profile Picture
+            </label>
+
+            <input type="file"
+                   name="avatar"
+                   class="form-control"
+                   accept="image/*">
+
+        </div>
+
+
+        <!-- Account Information -->
+
+        <div class="profile-edit-card mb-4">
+
+            <h3 class="mb-4">
+                <i class="bi bi-person-badge text-warning"></i>
+                Account Information
+            </h3>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        First Name
+                    </label>
+
+                    <input type="text"
+                           name="first_name"
+                           class="form-control"
+                           value="{{ user.first_name }}"
+                           required>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Last Name
+                    </label>
+
+                    <input type="text"
+                           name="last_name"
+                           class="form-control"
+                           value="{{ user.last_name }}"
+                           required>
+
+                </div>
+
+
+                <div class="col-12">
+
+                    <label class="form-label">
+                        Email Address
+                    </label>
+
+                    <input type="email"
+                           name="email"
+                           class="form-control"
+                           value="{{ user.email }}"
+                           required>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Personal Information -->
+
+        <div class="profile-edit-card mb-4">
+
+            <h3 class="mb-4">
+
+                <i class="bi bi-card-text text-warning"></i>
+
+                Personal Information
+
+            </h3>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Birth Date
+                    </label>
+
+                    <input type="date"
+                           name="birth_date"
+                           class="form-control"
+                           value="{{ profile.birth_date|date:'Y-m-d' }}">
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        City
+                    </label>
+
+                    <input type="text"
+                           name="city"
+                           class="form-control"
+                           value="{{ profile.city }}">
+
+                </div>
+
+
+                <div class="col-12">
+
+                    <label class="form-label">
+                        Biography
+                    </label>
+
+                    <textarea name="bio"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Tell us about yourself...">{{ profile.bio }}</textarea>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Buttons -->
+
+        <div class="d-flex gap-3 mt-4">
+
+            <button type="submit"
+                    class="btn btn-yellow">
+
+                <i class="bi bi-check-circle"></i>
+
+                Save Changes
+
+            </button>
+
+            <a href="{% url 'profile' %}"
+               class="btn btn-outline-light">
+
+                Cancel
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
