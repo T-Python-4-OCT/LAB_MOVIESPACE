@@ -6,7 +6,9 @@
 <section class="section">
     <div class="section-header">
         <h1 class="section-title">All Actors</h1>
-        <a href="{% url 'actors:actor_create' %}" class="btn btn-primary">+ Add Actor</a>
+        {% if user.is_staff %}
+            <a href="{% url 'actors:actor_create' %}" class="btn btn-primary">+ Add Actor</a>
+        {% endif %}
     </div>
 
     <form method="get" class="search-form">
@@ -33,7 +35,7 @@
                 {% if query %}
                     No actors found matching "{{ query }}".
                 {% else %}
-                    No actors yet. Add the first one!
+                    No actors yet.
                 {% endif %}
             </p>
         {% endfor %}

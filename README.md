@@ -23,7 +23,7 @@ Visitors can discover movies and explore their casts. Members sign up to write r
 | **Reviews** | Score from 1 to 5 (clickable stars) and text, newest first |
 | **Ratings on cards** | Every movie card shows its average rating (or that it has no reviews yet) |
 | **Accounts** | Sign up, log in and log out (Django `auth`). Reviews are linked to the user who wrote them |
-| **Permissions** | Only admins (staff) can add, edit or delete movies and their gallery. Only logged-in users can review; visitors see an invitation to sign up |
+| **Permissions** | Only admins (staff) can add, edit or delete movies, their gallery, and actors (`accounts/decorators.py`). Only logged-in users can review; visitors see an invitation to sign up. Users can delete their own reviews, and admins can delete any review |
 | **Messages** | Django messages after adding, updating or deleting, and an error message when a form needs fixing |
 | **Clean storage** | Image files are removed from `media/` when an item is deleted or its image is replaced |
 
@@ -87,6 +87,7 @@ erDiagram
 | Movie Details | `/movies/<id>/` |
 | Add / Edit / Delete Movie | `/movies/add/` · `/movies/<id>/edit/` · `/movies/<id>/delete/` |
 | Gallery add / remove | `/movies/<id>/gallery/add/` · `/movies/gallery/<image_id>/delete/` |
+| Delete a review (author or admin, POST) | `/movies/reviews/<review_id>/delete/` |
 | Sign up / Log in / Log out | `/accounts/signup/` · `/accounts/login/` · `/accounts/logout/` (POST) |
 | All Actors | `/actors/` |
 | Actor Details | `/actors/<id>/` |
@@ -145,7 +146,7 @@ Adds 12 actors, 10 movies and 6 reviews. Put your own images in `seed_images/act
 ```bash
 python manage.py test
 ```
-62 automated tests cover sign up / log in / log out, admin-only movie management, reviews linked to users,
+72 automated tests cover sign up / log in / log out, admin-only movie and actor management, reviews linked to users and deleted by their author,
 search and filters (including several categories), pagination, average ratings, messages,
 movie and actor create / edit / delete, the gallery, cascade deletes, and the home page rankings.
 

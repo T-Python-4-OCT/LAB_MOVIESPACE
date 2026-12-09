@@ -96,6 +96,14 @@
                         <span class="muted">{{ review.created_at|date:"M d, Y H:i" }}</span>
                     </div>
                     <p>{{ review.text|linebreaksbr }}</p>
+                    {# The author can delete their own review; admins can delete any review #}
+                    {% if review.user == user or user.is_staff %}
+                        <form method="post" action="{% url 'movies:review_delete' review.id %}" class="review-delete"
+                              onsubmit="return confirm('Delete this review?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-small">Delete{% if review.user == user %} my review{% endif %}</button>
+                        </form>
+                    {% endif %}
                 </article>
             {% empty %}
                 <p class="empty">No reviews yet. Be the first to review this movie.</p>

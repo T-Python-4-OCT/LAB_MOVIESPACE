@@ -2,6 +2,7 @@ import io
 import shutil
 import tempfile
 
+from django.contrib.auth.models import User
 from django.contrib.messages import get_messages
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
@@ -60,7 +61,11 @@ class ActorTests(TestCase):
         response = self.client.get(reverse('actors:actor_detail', args=[self.actor.id]))
         self.assertContains(response, '★ 4.0')
 
+    def login_admin(self):
+        self.client.force_login(User.objects.create_user('boss', password='Secret!234', is_staff=True))
+
     def test_messages(self):
+        self.login_admin()
         response = self.client.post(reverse('actors:actor_delete', args=[self.actor.id]))
         self.assertIn('Tom Hardy was deleted.', [str(m) for m in get_messages(response.wsgi_request)])
 
@@ -73,11 +78,13 @@ class ActorTests(TestCase):
         self.assertContains(response, reverse('movies:movie_detail', args=[self.movie.id]))
 
     def test_create_actor(self):
+        self.login_admin()
         data = {'name': 'Emma Stone', 'bio': 'Actress', 'avatar': make_image()}
         self.client.post(reverse('actors:actor_create'), data)
         self.assertTrue(Actor.objects.filter(name='Emma Stone').exists())
 
     def test_edit_actor_and_replace_avatar(self):
+        self.login_admin()
         data = {'name': 'Tom Hardy', 'bio': 'Updated bio', 'avatar': make_image('new.jpg')}
         self.client.post(reverse('actors:actor_update', args=[self.actor.id]), data)
         self.actor.refresh_from_db()
@@ -85,6 +92,7 @@ class ActorTests(TestCase):
         self.assertIn('new', self.actor.avatar.name)
 
     def test_delete_actor_keeps_movie(self):
+        self.login_admin()
         response = self.client.get(reverse('actors:actor_delete', args=[self.actor.id]))
         self.assertContains(response, 'Tom Hardy')
 
@@ -92,3 +100,39 @@ class ActorTests(TestCase):
         self.assertFalse(Actor.objects.filter(id=self.actor.id).exists())
         self.assertTrue(Movie.objects.filter(id=self.movie.id).exists())
         self.assertEqual(self.movie.cast.count(), 0)
+
+
+@override_settings(MEDIA_ROOT=TEMP_MEDIA)
+class ActorAdminOnlyTests(TestCase):
+    """Adding, editing and deleting actors is for admins only (same rule as movies)."""
+
+    def setUp(self):
+        self.actor = Actor.objects.create(name='Tom Hardy', bio='b', avatar=make_image())
+        self.urls = [
+            reverse('actors:actor_create'),
+            reverse('actors:actor_update', args=[self.actor.id]),
+            reverse('actors:actor_delete', args=[self.actor.id]),
+        ]
+
+    def test_visitor_is_sent_to_login(self):
+        for url in self.urls:
+            response = self.client.get(url)
+            self.assertRedirects(response, f"{reverse('accounts:login')}?next={url}", fetch_redirect_response=False)
+
+    def test_regular_user_is_refused(self):
+        self.client.force_login(User.objects.create_user('sara', password='Secret!234'))
+        for url in self.urls:
+            self.assertRedirects(self.client.get(url), reverse('actors:actor_list'), fetch_redirect_response=False)
+
+    def test_visitor_cannot_delete_with_post(self):
+        self.client.post(reverse('actors:actor_delete', args=[self.actor.id]))
+        self.assertTrue(Actor.objects.filter(id=self.actor.id).exists())
+
+    def test_buttons_only_for_admin(self):
+        detail = reverse('actors:actor_detail', args=[self.actor.id])
+        self.assertNotContains(self.client.get('/actors/'), '+ Add Actor')
+        self.assertNotContains(self.client.get(detail), 'Delete actor')
+
+        self.client.force_login(User.objects.create_user('boss', password='Secret!234', is_staff=True))
+        self.assertContains(self.client.get('/actors/'), '+ Add Actor')
+        self.assertContains(self.client.get(detail), 'Delete actor')

@@ -15,10 +15,12 @@
 
         <div class="description">{{ actor.bio|linebreaks }}</div>
 
-        <div class="actions">
-            <a href="{% url 'actors:actor_update' actor.id %}" class="btn btn-secondary">Edit actor</a>
-            <a href="{% url 'actors:actor_delete' actor.id %}" class="btn btn-danger">Delete actor</a>
-        </div>
+        {% if user.is_staff %}
+            <div class="actions">
+                <a href="{% url 'actors:actor_update' actor.id %}" class="btn btn-secondary">Edit actor</a>
+                <a href="{% url 'actors:actor_delete' actor.id %}" class="btn btn-danger">Delete actor</a>
+            </div>
+        {% endif %}
     </div>
 </section>
 
@@ -29,7 +31,7 @@
         {% for movie in movies %}
             {% include 'movies/_ticket.html' %}
         {% empty %}
-            <p class="empty">This actor has no movies yet. Add them to a movie's cast from Edit movie.</p>
+            <p class="empty">This actor has no movies yet.</p>
         {% endfor %}
     </div>
 </section>

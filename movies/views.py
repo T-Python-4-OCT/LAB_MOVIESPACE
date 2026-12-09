@@ -1,29 +1,15 @@
-from functools import wraps
-
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import redirect_to_login
 from django.core.paginator import Paginator
 from django.db.models import Avg
 from django.shortcuts import render, redirect, get_object_or_404
 
+from accounts.decorators import admin_required
 from .forms import MovieForm, ReviewForm, MovieImageForm
-from .models import Movie, MovieImage
+from .models import Movie, MovieImage, Review
 
 MOVIES_PER_PAGE = 3
-
-
-def admin_required(view_func):
-    """Only admins (staff users) may add, edit or delete movies and their gallery."""
-    @wraps(view_func)
-    def wrapper(request, *args, **kwargs):
-        if not request.user.is_authenticated:
-            messages.error(request, 'Please log in as an admin to manage movies.')
-            return redirect_to_login(request.get_full_path())
-        if not request.user.is_staff:
-            messages.error(request, 'Only admins can add, edit or delete movies.')
-            return redirect('movies:movie_list')
-        return view_func(request, *args, **kwargs)
-    return wrapper
 
 
 def movie_list(request):
@@ -91,7 +77,7 @@ def movie_detail(request, movie_id):
     })
 
 
-@admin_required
+@admin_required('movies:movie_list')
 def movie_create(request):
     if request.method == 'POST':
         form = MovieForm(request.POST, request.FILES)
@@ -109,7 +95,7 @@ def movie_create(request):
     })
 
 
-@admin_required
+@admin_required('movies:movie_list')
 def movie_update(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
     old_image = movie.featured_image.name
@@ -136,7 +122,7 @@ def movie_update(request, movie_id):
     })
 
 
-@admin_required
+@admin_required('movies:movie_list')
 def movie_delete(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
 
@@ -153,7 +139,7 @@ def movie_delete(request, movie_id):
     return render(request, 'movies/movie_confirm_delete.html', {'movie': movie})
 
 
-@admin_required
+@admin_required('movies:movie_list')
 def gallery_add(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
 
@@ -179,7 +165,7 @@ def gallery_add(request, movie_id):
     })
 
 
-@admin_required
+@admin_required('movies:movie_list')
 def gallery_delete(request, image_id):
     movie_image = get_object_or_404(MovieImage, id=image_id)
     movie_id = movie_image.movie.id
@@ -190,3 +176,20 @@ def gallery_delete(request, image_id):
         messages.success(request, 'Image removed from the gallery.')
 
     return redirect('movies:movie_update', movie_id=movie_id)
+
+
+@login_required
+def review_delete(request, review_id):
+    """A user can delete their own review; an admin can delete any review."""
+    review = get_object_or_404(Review, id=review_id)
+    movie_id = review.movie.id
+
+    if request.method == 'POST':
+        is_author = review.user == request.user
+        if is_author or request.user.is_staff:
+            review.delete()
+            messages.success(request, 'Your review was deleted.' if is_author else 'The review was deleted.')
+        else:
+            messages.error(request, 'You can only delete your own reviews.')
+
+    return redirect('movies:movie_detail', movie_id=movie_id)

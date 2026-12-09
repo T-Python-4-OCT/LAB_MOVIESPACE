@@ -880,6 +880,7 @@ input[type="file"]::file-selector-button {
 .members-only .actions { margin-top: 18px; }
 .review-as { margin: -8px 0 14px; color: #6b4a44; font-size: 0.9rem; }
 .review-author { color: var(--text); font-weight: 700; }
+.review-delete { margin-top: 10px; }
 
 
 /* ===== 19. Animations & page transitions ===== */

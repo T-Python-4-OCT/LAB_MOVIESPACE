@@ -336,3 +336,46 @@ class ReviewLoginTests(MovieTestCase):
         Review.objects.create(movie=self.night, score=3, text='Old one')
         response = self.client.get(reverse('movies:movie_detail', args=[self.night.id]))
         self.assertContains(response, '<span class="review-author">Guest</span>', html=True)
+
+
+class ReviewDeleteTests(MovieTestCase):
+    """Users can delete their own reviews; admins can delete any review."""
+
+    def setUp(self):
+        super().setUp()
+        self.author = User.objects.create_user('sara', password='Secret!234')
+        self.review = Review.objects.create(movie=self.night, user=self.author, score=4, text='Mine')
+        self.url = reverse('movies:review_delete', args=[self.review.id])
+
+    def test_author_can_delete_own_review(self):
+        self.client.force_login(self.author)
+        response = self.client.post(self.url, follow=True)
+        self.assertFalse(Review.objects.filter(id=self.review.id).exists())
+        self.assertContains(response, 'Your review was deleted.')
+
+    def test_other_user_cannot_delete(self):
+        self.login_user('omar')
+        response = self.client.post(self.url, follow=True)
+        self.assertTrue(Review.objects.filter(id=self.review.id).exists())
+        self.assertContains(response, 'You can only delete your own reviews.')
+
+    def test_admin_can_delete_any_review(self):
+        self.login_admin()
+        self.client.post(self.url)
+        self.assertFalse(Review.objects.filter(id=self.review.id).exists())
+
+    def test_visitor_is_sent_to_login(self):
+        response = self.client.post(self.url)
+        self.assertRedirects(response, f"{reverse('accounts:login')}?next={self.url}", fetch_redirect_response=False)
+        self.assertTrue(Review.objects.filter(id=self.review.id).exists())
+
+    def test_get_does_not_delete(self):
+        self.client.force_login(self.author)
+        self.client.get(self.url)
+        self.assertTrue(Review.objects.filter(id=self.review.id).exists())
+
+    def test_delete_button_only_on_own_reviews(self):
+        Review.objects.create(movie=self.night, user=User.objects.create_user('omar'), score=2, text='Not mine')
+        self.client.force_login(self.author)
+        response = self.client.get(reverse('movies:movie_detail', args=[self.night.id]))
+        self.assertContains(response, 'Delete my review', count=1)
