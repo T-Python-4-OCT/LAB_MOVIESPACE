@@ -18,10 +18,12 @@
             <p class="section-label">PEOPLE DATABASE</p>
             <h2>Actors Collection</h2>
         </div>
+        {% if user.is_superuser %}
 
         <a href="{% url 'add_actor' %}" class="btn-primary">
             + Add New Actor
         </a>
+        {% endif %}
     </div>
 
     <form method="GET" class="filter-form">

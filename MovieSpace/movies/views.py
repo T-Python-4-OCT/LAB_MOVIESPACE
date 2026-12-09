@@ -1,13 +1,36 @@
 
+from functools import wraps
+
 from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator
 from django.db.models import Avg, Count
 from django.contrib import messages
+from django.http import HttpResponseForbidden
 
 from .form import MovieForm, ReviewForm, MovieImageForm
 from .models import Movie, Review, MovieImage
 
 
+# Superuser Permission
+def superuser_required(view_func):
+
+    @wraps(view_func)
+    def wrapper(request, *args, **kwargs):
+
+        if not request.user.is_authenticated:
+            return redirect('login')
+
+        if not request.user.is_superuser:
+            return HttpResponseForbidden(
+                'You do not have permission to access this page.'
+            )
+
+        return view_func(request, *args, **kwargs)
+
+    return wrapper
+
+
+# All Movies
 def all_movies(request):
 
     movies = Movie.objects.annotate(
@@ -15,25 +38,21 @@ def all_movies(request):
         review_count=Count('reviews', distinct=True)
     )
 
-    # Search
     search = request.GET.get('search')
 
     if search:
         movies = movies.filter(title__icontains=search)
 
-    # Multiple Category Filters
     categories = request.GET.getlist('category')
 
     if categories:
         movies = movies.filter(category__in=categories)
 
-    # Age Rating Filter
     age_rating = request.GET.get('age_rating')
 
     if age_rating:
         movies = movies.filter(age_rating=age_rating)
 
-    # Pagination
     paginator = Paginator(movies, 6)
 
     page_number = request.GET.get('page')
@@ -53,6 +72,8 @@ def all_movies(request):
     return render(request, 'movies/all_movies.html', context)
 
 
+# Add Movie
+@superuser_required
 def add_movie(request):
 
     if request.method == 'POST':
@@ -71,6 +92,7 @@ def add_movie(request):
     })
 
 
+# Movie Details and Reviews
 def movie_detail(request, movie_id):
 
     movie = get_object_or_404(
@@ -82,14 +104,24 @@ def movie_detail(request, movie_id):
     )
 
     if request.method == 'POST':
+
+        # Only authenticated users can write reviews
+        if not request.user.is_authenticated:
+            messages.error(request, 'Please login to write a review.')
+            return redirect('login')
+
         form = ReviewForm(request.POST)
 
         if form.is_valid():
             review = form.save(commit=False)
             review.movie = movie
+            review.user = request.user
             review.save()
 
-            messages.success(request, 'Your review was submitted successfully!')
+            messages.success(
+                request,
+                'Your review was submitted successfully!'
+            )
 
             return redirect('movie_detail', movie_id=movie.id)
 
@@ -107,6 +139,8 @@ def movie_detail(request, movie_id):
     return render(request, 'movies/movie_detail.html', context)
 
 
+# Add Movie Image
+@superuser_required
 def add_movie_image(request, movie_id):
 
     movie = get_object_or_404(Movie, id=movie_id)
@@ -132,6 +166,8 @@ def add_movie_image(request, movie_id):
     })
 
 
+# Delete Movie Image
+@superuser_required
 def delete_movie_image(request, movie_id, image_id):
 
     movie = get_object_or_404(Movie, id=movie_id)
@@ -155,6 +191,8 @@ def delete_movie_image(request, movie_id, image_id):
     })
 
 
+# Edit Movie
+@superuser_required
 def edit_movie(request, movie_id):
 
     movie = get_object_or_404(Movie, id=movie_id)
@@ -178,6 +216,8 @@ def edit_movie(request, movie_id):
     })
 
 
+# Delete Movie
+@superuser_required
 def delete_movie(request, movie_id):
 
     movie = get_object_or_404(Movie, id=movie_id)

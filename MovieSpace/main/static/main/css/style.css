@@ -854,3 +854,29 @@ button:hover {
     color: #9edbff;
     border-color: #31658a;
 }
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.logout-form {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+.nav-logout {
+    margin: 0;
+    white-space: nowrap;
+    cursor: pointer;
+}

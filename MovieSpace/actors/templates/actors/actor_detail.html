@@ -13,15 +13,17 @@
             <h1>{{ actor.name }}</h1>
         </div>
 
-        <div>
-            <a href="{% url 'edit_actor' actor.id %}" class="btn-primary">
-                Edit Actor
-            </a>
+        {% if user.is_superuser %}
+            <div>
+                <a href="{% url 'edit_actor' actor.id %}" class="btn-primary">
+                    Edit Actor
+                </a>
 
-            <a href="{% url 'delete_actor' actor.id %}" class="btn-secondary">
-                Delete Actor
-            </a>
-        </div>
+                <a href="{% url 'delete_actor' actor.id %}" class="btn-secondary">
+                    Delete Actor
+                </a>
+            </div>
+        {% endif %}
     </div>
 
     <div class="actor-profile">

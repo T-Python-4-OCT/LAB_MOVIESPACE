@@ -15,7 +15,9 @@
             <h1>{{ movie.title }}</h1>
         </div>
 
+        {% if user.is_superuser %}
         <div class="movie-actions">
+
             <a href="{% url 'edit_movie' movie.id %}" class="btn-primary">
                 Edit Movie
             </a>
@@ -23,7 +25,9 @@
             <a href="{% url 'delete_movie' movie.id %}" class="btn-secondary">
                 Delete Movie
             </a>
+
         </div>
+        {% endif %}
     </div>
 
     <div class="movie-details-layout">
@@ -55,6 +59,7 @@
                     <p class="average-rating-number">
                         ★ {{ movie.average_rating|floatformat:1 }} / 5
                     </p>
+
                     <p>
                         Based on {{ movie.review_count }}
                         review{{ movie.review_count|pluralize }}
@@ -114,9 +119,11 @@
             </p>
         </div>
 
-        <a href="{% url 'add_movie_image' movie.id %}" class="btn-primary">
-            + Add Image
-        </a>
+        {% if user.is_superuser %}
+            <a href="{% url 'add_movie_image' movie.id %}" class="btn-primary">
+                + Add Image
+            </a>
+        {% endif %}
     </div>
 
     <div class="gallery-slider">
@@ -132,12 +139,14 @@
                         alt="{{ movie.title }}"
                     >
 
-                    <a
-                        href="{% url 'delete_movie_image' movie.id image.id %}"
-                        class="gallery-delete"
-                    >
-                        Delete Image
-                    </a>
+                    {% if user.is_superuser %}
+                        <a
+                            href="{% url 'delete_movie_image' movie.id image.id %}"
+                            class="gallery-delete"
+                        >
+                            Delete Image
+                        </a>
+                    {% endif %}
 
                 </div>
 
@@ -166,15 +175,27 @@
 
     <div class="review-form-container">
 
-        <form method="POST">
-            {% csrf_token %}
+        {% if user.is_authenticated %}
 
-            {{ form.as_p }}
+            <form method="POST">
+                {% csrf_token %}
 
-            <button type="submit" class="btn-primary">
-                Submit Review
-            </button>
-        </form>
+                {{ form.as_p }}
+
+                <button type="submit" class="btn-primary">
+                    Submit Review
+                </button>
+            </form>
+
+        {% else %}
+
+            <p>
+                You need to
+                <a href="{% url 'login' %}">Login</a>
+                to write a review.
+            </p>
+
+        {% endif %}
 
     </div>
 
@@ -196,6 +217,14 @@
         {% for review in reviews %}
 
             <div class="review-card">
+
+                <h3>
+                    {% if review.user %}
+                        {{ review.user.username }}
+                    {% else %}
+                        Anonymous
+                    {% endif %}
+                </h3>
 
                 <p>{{ review.text }}</p>
 

@@ -1,6 +1,7 @@
 from django.db import models
 from actors.models import Actor
-
+from django.conf import settings
+from django.contrib.auth.models import User
 
 class Movie(models.Model):
 
@@ -64,6 +65,20 @@ class Review(models.Model):
     score = models.PositiveSmallIntegerField(
         choices=SCORE_CHOICES
     )
+    
+    user = models.ForeignKey(
+    User,
+    on_delete=models.CASCADE,
+    related_name='reviews'
+  )
+    
+    user = models.ForeignKey(
+    settings.AUTH_USER_MODEL,
+    on_delete=models.CASCADE,
+    related_name='reviews',
+    null=True,
+    blank=True
+)
 
     created_at = models.DateTimeField(auto_now_add=True)
 

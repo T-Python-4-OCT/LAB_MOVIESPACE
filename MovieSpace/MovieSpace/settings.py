@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'main',
     'movies',
     'actors',
+    'accounts',
 ]
 
 MIDDLEWARE = [

@@ -1,14 +1,37 @@
 
+from functools import wraps
+
 from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator
 from django.contrib import messages
 from django.db.models import Count, Avg
+from django.http import HttpResponseForbidden
 
 from .form import ActorForm
 from actors.models import Actor
 from movies.models import Movie, Review
 
 
+# Superuser Permission
+def superuser_required(view_func):
+
+    @wraps(view_func)
+    def wrapper(request, *args, **kwargs):
+
+        if not request.user.is_authenticated:
+            return redirect('login')
+
+        if not request.user.is_superuser:
+            return HttpResponseForbidden(
+                'You do not have permission to access this page.'
+            )
+
+        return view_func(request, *args, **kwargs)
+
+    return wrapper
+
+
+# Home
 def home(request):
 
     movies = Movie.objects.annotate(
@@ -30,6 +53,8 @@ def home(request):
     return render(request, 'main/home.html', context)
 
 
+# Add Actor
+@superuser_required
 def add_actor(request):
 
     if request.method == 'POST':
@@ -50,6 +75,7 @@ def add_actor(request):
     })
 
 
+# All Actors
 def all_actors(request):
 
     actors = Actor.objects.annotate(
@@ -76,6 +102,7 @@ def all_actors(request):
     return render(request, 'actors/all_actors.html', context)
 
 
+# Actor Details
 def actor_detail(request, actor_id):
 
     actor = get_object_or_404(Actor, id=actor_id)
@@ -92,6 +119,8 @@ def actor_detail(request, actor_id):
     return render(request, 'actors/actor_detail.html', context)
 
 
+# Edit Actor
+@superuser_required
 def edit_actor(request, actor_id):
 
     actor = get_object_or_404(Actor, id=actor_id)
@@ -115,6 +144,8 @@ def edit_actor(request, actor_id):
     })
 
 
+# Delete Actor
+@superuser_required
 def delete_actor(request, actor_id):
 
     actor = get_object_or_404(Actor, id=actor_id)
