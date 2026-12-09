@@ -1,0 +1,59 @@
+{% extends "movies/base.html" %}
+
+{% block title %}{{ user.username }} · MovieSpace{% endblock %}
+
+{% block content %}
+
+<div class="profile-card">
+  {% if profile.avatar %}
+    <img src="{{ profile.avatar.url }}" alt="{{ user.username }}" class="profile-avatar">
+  {% else %}
+    <div class="profile-avatar profile-placeholder">{{ user.username|first|upper }}</div>
+  {% endif %}
+
+  <div>
+    <h1 class="page-title">{{ user.username }}</h1>
+    <div class="pills">
+      {% if user.email %}<span class="pill">{{ user.email }}</span>{% endif %}
+      {% if profile.city %}<span class="pill">{{ profile.city }}</span>{% endif %}
+      {% if profile.birth_date %}<span class="pill">{{ profile.birth_date }}</span>{% endif %}
+    </div>
+    <a href="{% url 'accounts:profile_edit' %}" class="btn">Edit Profile</a>
+  </div>
+</div>
+
+<h2 class="section-title">My Reviews</h2>
+
+{% for review in page_obj %}
+  <div class="review">
+    <strong class="review-author">
+      <a href="{% url 'movies:movie_detail' review.movie.id %}">{{ review.movie.title }}</a>
+    </strong>
+    <div class="stars">
+      <span class="{% if review.score >= 1 %}on{% endif %}">★</span>
+      <span class="{% if review.score >= 2 %}on{% endif %}">★</span>
+      <span class="{% if review.score >= 3 %}on{% endif %}">★</span>
+      <span class="{% if review.score >= 4 %}on{% endif %}">★</span>
+      <span class="{% if review.score >= 5 %}on{% endif %}">★</span>
+    </div>
+    <p>{{ review.text }}</p>
+  </div>
+{% empty %}
+  <p class="empty">You haven't written any reviews yet.</p>
+{% endfor %}
+
+{% if page_obj.has_previous or page_obj.has_next %}
+  <div class="pagination">
+    {% if page_obj.has_previous %}
+      <a class="btn btn-outline" href="?page={{ page_obj.previous_page_number }}">← Previous</a>
+    {% endif %}
+
+    <span class="current">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+      <a class="btn btn-outline" href="?page={{ page_obj.next_page_number }}">Next →</a>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% endblock %}

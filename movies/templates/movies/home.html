@@ -1,0 +1,59 @@
+{% extends "movies/base.html" %}
+
+{% block title %}Home · MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <h1>MOVIESPACE</h1>
+  <p>Your cinema, your stars, your reviews.</p>
+  <a href="{% url 'movies:movie_list' %}" class="btn">Browse Movies</a>
+</section>
+
+<h2 class="section-title">Top Rated This Week</h2>
+<div class="movies-grid">
+  {% for movie in top_movies %}
+    {% include "movies/_movie_card.html" with movie=movie %}
+  {% empty %}
+    <p class="empty">No reviews this week yet.</p>
+  {% endfor %}
+</div>
+
+<h2 class="section-title">Recent Movies</h2>
+<div class="movies-grid">
+  {% for movie in recent_movies %}
+  <a href="{% url 'movies:movie_detail' movie.id %}" class="movie-card">
+    <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
+    <div class="movie-info">
+      <h3>{{ movie.title }}</h3>
+      <p>{{ movie.release_year }}</p>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+
+<h2 class="section-title">Top Actors</h2>
+<div class="actors-grid">
+  {% for actor in top_actors %}
+  <a href="{% url 'actors:actor_detail' actor.id %}" class="actor-card">
+    <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+    <h3>{{ actor.name }}</h3>
+    <p>{{ actor.movies.count }} movie(s)</p>
+  </a>
+  {% endfor %}
+</div>
+
+<h2 class="section-title">Latest Reviews</h2>
+{% if latest_reviews %}
+  {% for review in latest_reviews %}
+  <div class="review">
+    <strong>{{ review.score }}/5 ★</strong>
+    <a href="{% url 'movies:movie_detail' review.movie.id %}" class="review-movie">{{ review.movie.title }}</a>
+    <p>{{ review.text }}</p>
+  </div>
+  {% endfor %}
+{% else %}
+  <p class="empty">No reviews yet.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "movies/base.html" %}
+
+{% block title %}Delete {{ movie.title }} · MovieSpace{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Delete Movie</h1>
+
+<form class="form-box" method="post">
+  {% csrf_token %}
+  <p>Are you sure you want to delete <strong>{{ movie.title }}</strong>?</p>
+  <p class="empty">Its reviews and gallery images will be deleted too.</p>
+
+  <div class="form-actions">
+    <button type="submit" class="btn-danger">Yes, delete</button>
+    <a href="{% url 'movies:movie_detail' movie.id %}" class="btn btn-outline">Cancel</a>
+  </div>
+</form>
+
+{% endblock %}

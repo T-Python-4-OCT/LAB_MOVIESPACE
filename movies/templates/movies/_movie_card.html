@@ -1,0 +1,16 @@
+<a href="{% url 'movies:movie_detail' movie.id %}" class="movie-card">
+  <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
+  <div class="movie-info">
+    <h3>{{ movie.title }}</h3>
+    <p>{{ movie.release_year }}</p>
+    <div class="pills">
+      <span class="pill">{{ movie.get_category_display }}</span>
+      <span class="pill pill-pink">{{ movie.age_rating }}</span>
+      {% if movie.avg_rating %}
+        <span class="pill">★ {{ movie.avg_rating|floatformat:1 }}</span>
+      {% else %}
+        <span class="pill">No ratings</span>
+      {% endif %}
+    </div>
+  </div>
+</a>

@@ -1,0 +1,25 @@
+{% extends "movies/base.html" %}
+
+{% block title %}Login · MovieSpace{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <form method="post" novalidate class="auth-form">
+    {% csrf_token %}
+    <h1 class="auth-title">Welcome Back</h1>
+    <p class="auth-sub">Login to add reviews</p>
+
+    <label for="username">Username</label>
+    <input type="text" name="username" id="username" required>
+
+    <label for="password">Password</label>
+    <input type="password" name="password" id="password" required>
+
+    <button type="submit">Login</button>
+
+    <p class="auth-switch">
+      No account? <a href="{% url 'accounts:register' %}">Register</a>
+    </p>
+  </form>
+</div>
+{% endblock %}

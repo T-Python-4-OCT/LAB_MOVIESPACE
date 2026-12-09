@@ -1,0 +1,39 @@
+{% extends "movies/base.html" %}
+
+{% block title %}{{ actor.name }} · MovieSpace{% endblock %}
+
+{% block content %}
+
+<div class="actor-profile">
+  <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+  <div>
+    <h1 class="page-title">{{ actor.name }}</h1>
+    <p class="bio">{{ actor.bio }}</p>
+    {% if user.is_staff %}
+      <a href="{% url 'actors:actor_edit' actor.id %}" class="btn">Edit</a>
+      <a href="{% url 'actors:actor_delete' actor.id %}" class="btn btn-danger">Delete</a>
+    {% endif %}
+  </div>
+</div>
+
+<h2 class="section-title">Movies</h2>
+
+{% if movies %}
+<div class="movies-grid">
+  {% for movie in movies %}
+  <a href="{% url 'movies:movie_detail' movie.id %}" class="movie-card">
+    <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
+    <div class="movie-info">
+      <h3>{{ movie.title }}</h3>
+      <p>{{ movie.release_year }}</p>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<p class="empty">This actor has no movies yet.</p>
+{% endif %}
+
+<a href="{% url 'actors:actor_list' %}" class="btn btn-outline">← Back to Actors</a>
+
+{% endblock %}
