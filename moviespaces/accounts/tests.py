@@ -169,3 +169,78 @@ class ProfileLabTests(TestCase):
         self.assertFalse(self.client.get(url).context["is_favorite"])
         self.alice.profile.favorite_movies.add(self.movie)
         self.assertTrue(self.client.get(url).context["is_favorite"])
+
+
+class TransactionAndBookmarksLabTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        User = get_user_model()
+        cls.owner = User.objects.create_user(
+            "bookmark_owner", password="SafePassword123!", first_name="Before", last_name="Name"
+        )
+        cls.other_user = User.objects.create_user("bookmark_other", password="SafePassword123!")
+        cls.film = Movie.objects.create(
+            title="Transactions Test Film", description="A sample movie",
+            release_year=2020, category="drama", age_rating="PG",
+            featured_image="movies/featured/sample.jpg",
+        )
+
+    def test_bookmark_is_separate_from_favorites_and_owner_scoped(self):
+        from accounts.models import Profile
+        self.client.force_login(self.owner)
+        url = reverse("accounts:toggle_bookmark", args=[self.film.pk])
+        self.assertRedirects(self.client.post(url), reverse("movies:detail", args=[self.film.pk]))
+        profile = Profile.objects.get(user=self.owner)
+        self.assertTrue(profile.bookmarked_movies.filter(pk=self.film.pk).exists())
+        self.assertFalse(profile.favorite_movies.filter(pk=self.film.pk).exists())
+        self.client.force_login(self.other_user)
+        self.assertFalse(self.other_user.profile.bookmarked_movies.exists())
+        self.client.force_login(self.owner)
+        self.assertContains(self.client.get(reverse("accounts:profile")), "Transactions Test Film")
+        self.client.post(url)
+        self.assertFalse(profile.bookmarked_movies.exists())
+
+    def test_bookmark_post_only_and_login_required(self):
+        url = reverse("accounts:toggle_bookmark", args=[self.film.pk])
+        self.assertEqual(self.client.post(url).status_code, 302)
+        self.assertFalse(self.owner.profile.bookmarked_movies.exists())
+        self.client.force_login(self.owner)
+        self.assertEqual(self.client.get(url).status_code, 405)
+        self.assertEqual(self.client.post(reverse("accounts:toggle_bookmark", args=[999999])).status_code, 404)
+
+    def test_detail_displays_bookmark_state_and_profile_list(self):
+        self.client.force_login(self.owner)
+        url = reverse("movies:detail", args=[self.film.pk])
+        self.assertFalse(self.client.get(url).context["is_bookmarked"])
+        self.owner.profile.bookmarked_movies.add(self.film)
+        response = self.client.get(url)
+        self.assertTrue(response.context["is_bookmarked"])
+        self.assertContains(response, "Remove from Watch Later")
+        self.assertEqual(list(self.client.get(reverse("accounts:profile")).context["bookmarks"]), [self.film])
+
+    def test_profile_user_and_profile_save_roll_back_together(self):
+        from unittest.mock import patch
+        from accounts.models import Profile
+        self.client.force_login(self.owner)
+        edit_url = reverse("accounts:profile_edit")
+        with patch.object(Profile, "save", side_effect=RuntimeError("Simulated profile DB failure")):
+            with self.assertRaises(RuntimeError):
+                self.client.post(edit_url, {
+                    "first_name": "After", "last_name": "Change", "bio": "New biography"
+                })
+        self.owner.refresh_from_db()
+        self.assertEqual(self.owner.first_name, "Before")
+        self.assertEqual(self.owner.last_name, "Name")
+        self.owner.profile.refresh_from_db()
+        self.assertEqual(self.owner.profile.bio, "")
+
+    def test_update_profile_successfully_changes_both_models(self):
+        self.client.force_login(self.owner)
+        response = self.client.post(reverse("accounts:profile_edit"), {
+            "first_name": "Updated", "last_name": "Viewer", "bio": "My new bio"
+        })
+        self.assertRedirects(response, reverse("accounts:profile"))
+        self.owner.refresh_from_db()
+        self.assertEqual((self.owner.first_name, self.owner.last_name), ("Updated", "Viewer"))
+        self.owner.profile.refresh_from_db()
+        self.assertEqual(self.owner.profile.bio, "My new bio")

@@ -1,5 +1,5 @@
 from django.urls import path
-from accounts.views import MovieLoginView, MovieLogoutView, register, profile, edit_profile, toggle_favorite
+from accounts.views import MovieLoginView, MovieLogoutView, register, profile, edit_profile, toggle_favorite, toggle_bookmark
 
 app_name = "accounts"
 urlpatterns = [
@@ -9,4 +9,5 @@ urlpatterns = [
     path("profile/", profile, name="profile"),
     path("profile/edit/", edit_profile, name="profile_edit"),
     path("favorites/<int:movie_id>/toggle/", toggle_favorite, name="toggle_favorite"),
+    path("bookmarks/<int:movie_id>/toggle/", toggle_bookmark, name="toggle_bookmark"),
 ]

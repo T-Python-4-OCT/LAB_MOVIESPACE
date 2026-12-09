@@ -9,3 +9,6 @@
 .profile-film-card img { width:100%; aspect-ratio:2/3; object-fit:cover; border-radius:.6rem; }
 .profile-film-card .btn { width:100%; }
 @media(max-width:560px) { .profile-page .profile-header { flex-direction:column; align-items:flex-start; } }
+
+/* Watch Later button aligns with the Favorites action without JavaScript. */
+.profile-favorite-action .bookmark-action { margin-top: .65rem; }

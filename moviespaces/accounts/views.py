@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.db import transaction
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
@@ -51,8 +52,10 @@ def profile(request):
     reviews = (Review.objects.filter(user=request.user)
                .select_related("movie").order_by("-created_at"))
     favorites = profile_obj.favorite_movies.all().order_by("title")
+    bookmarks = profile_obj.bookmarked_movies.all().order_by("title")
     return render(request, "accounts/profile.html", {
-        "profile_obj": profile_obj, "reviews": reviews, "favorites": favorites
+        "profile_obj": profile_obj, "reviews": reviews, "favorites": favorites,
+        "bookmarks": bookmarks
     })
 
 
@@ -76,11 +79,37 @@ def edit_profile(request):
 def toggle_favorite(request, movie_id):
     movie = get_object_or_404(Movie, pk=movie_id)
     profile_obj, _ = Profile.objects.get_or_create(user=request.user)
-    if profile_obj.favorite_movies.filter(pk=movie.pk).exists():
-        profile_obj.favorite_movies.remove(movie)
-        messages.success(request, f"Removed {movie.title} from your favorites.")
-    else:
-        profile_obj.favorite_movies.add(movie)
-        messages.success(request, f"Added {movie.title} to your favorites.")
+    with transaction.atomic():
+        # Lock the owning profile row on DBs that support SELECT FOR UPDATE.
+        profile_obj = Profile.objects.select_for_update().get(pk=profile_obj.pk)
+        if profile_obj.favorite_movies.filter(pk=movie.pk).exists():
+            profile_obj.favorite_movies.remove(movie)
+            action = "Removed from"
+        else:
+            profile_obj.favorite_movies.add(movie)
+            action = "Added to"
+    messages.success(request, f"{action} favorites: {movie.title}.")
     # Only redirect to known safe internal route; never trust a client-provided next URL.
+    return redirect("movies:detail", movie_id=movie.pk)
+
+
+@login_required
+@require_POST
+def toggle_bookmark(request, movie_id):
+    """Save/remove a movie for later without modifying Favorites.
+
+    Uses an atomic transaction for read + M2M write, and locks the profile
+    row on databases supporting select_for_update().
+    """
+    movie = get_object_or_404(Movie, pk=movie_id)
+    profile_obj, _ = Profile.objects.get_or_create(user=request.user)
+    with transaction.atomic():
+        profile_obj = Profile.objects.select_for_update().get(pk=profile_obj.pk)
+        if profile_obj.bookmarked_movies.filter(pk=movie.pk).exists():
+            profile_obj.bookmarked_movies.remove(movie)
+            action = "Removed from Watch Later"
+        else:
+            profile_obj.bookmarked_movies.add(movie)
+            action = "Added to Watch Later"
+    messages.success(request, f"{action}: {movie.title}.")
     return redirect("movies:detail", movie_id=movie.pk)

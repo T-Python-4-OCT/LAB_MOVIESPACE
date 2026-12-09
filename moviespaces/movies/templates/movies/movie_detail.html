@@ -26,8 +26,15 @@
             {% if is_favorite %}Remove from My Favorites{% else %}Add to My Favorites{% endif %}
           </button>
         </form>
+        <form method="post" action="{% url 'accounts:toggle_bookmark' movie.id %}" class="bookmark-action">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-dark">
+            <i class="bi {% if is_bookmarked %}bi-bookmark-check-fill{% else %}bi-bookmark-plus{% endif %}"></i>
+            {% if is_bookmarked %}Remove from Watch Later{% else %}Bookmark / Watch Later{% endif %}
+          </button>
+        </form>
       {% else %}
-        <p class="muted"><a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">Log in</a> to save this movie to your favorites.</p>
+        <p class="muted"><a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">Log in</a> to save this movie to your favorites or bookmarks.</p>
       {% endif %}
     </section>
     {# The gallery: below the movie information #}

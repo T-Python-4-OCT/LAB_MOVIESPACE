@@ -38,6 +38,29 @@
     {% endif %}
   </section>
 
+
+  <section class="section" id="bookmarks">
+    <div class="section-head"><h2>My Watch Later / Bookmarks <small>{{ bookmarks|length }}</small></h2></div>
+    {% if bookmarks %}
+      <div class="profile-favorite-grid">
+        {% for movie in bookmarks %}
+          <article class="card profile-film-card">
+            <a href="{% url 'movies:detail' movie.id %}">
+              {% if movie.featured_image %}<img src="{{ movie.featured_image.url }}" alt="{{ movie.title }} poster" loading="lazy">{% endif %}
+              <strong>{{ movie.title }}</strong>
+            </a>
+            <form method="post" action="{% url 'accounts:toggle_bookmark' movie.id %}">
+              {% csrf_token %}
+              <button class="btn btn-dark" type="submit"><i class="bi bi-bookmark-x"></i> Remove bookmark</button>
+            </form>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty">No bookmarked movies yet. <a href="{% url 'movies:all' %}">Find a movie to watch later</a>.</p>
+    {% endif %}
+  </section>
+
   <section class="section" id="my-reviews">
     <div class="section-head"><h2>My Reviews <small>{{ reviews|length }}</small></h2></div>
     <div class="review-list">

@@ -13,5 +13,10 @@ class Profile(models.Model):
         "movies.Movie", blank=True, related_name="favorited_by_profiles"
     )
 
+    bookmarked_movies = models.ManyToManyField(
+        "movies.Movie", blank=True, related_name="bookmarked_by_profiles",
+        help_text="Movies saved to watch later (independent of Favorites).",
+    )
+
     def __str__(self):
         return f"{self.user.username}'s profile"

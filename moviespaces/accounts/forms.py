@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import get_user_model
+from django.db import transaction
 
 
 class RegisterForm(UserCreationForm):
@@ -36,11 +37,17 @@ class ProfileEditForm(forms.ModelForm):
             self.fields["last_name"].initial = self.instance.user.last_name
 
     def save(self, commit=True):
+        """Update User and Profile as one database transaction.
+
+        If Profile.save() fails, the User name update is rolled back too.
+        Image file writes live on storage (outside the DB transaction).
+        """
         profile = super().save(commit=False)
         user = profile.user
         user.first_name = self.cleaned_data["first_name"].strip()
         user.last_name = self.cleaned_data["last_name"].strip()
         if commit:
-            user.save(update_fields=["first_name", "last_name"])
-            profile.save()
+            with transaction.atomic():
+                user.save(update_fields=["first_name", "last_name"])
+                profile.save()
         return profile
