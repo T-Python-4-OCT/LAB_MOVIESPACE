@@ -1,5 +1,6 @@
 from django.db import models
 from django.db.models import Avg
+from django.contrib.auth.models import User
 
 
 class Movie(models.Model):
@@ -67,6 +68,13 @@ class Review(models.Model):
         Movie,
         on_delete=models.CASCADE,
         related_name='reviews'
+    )
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='reviews',
+        null=True
     )
 
     text = models.TextField(blank=True)

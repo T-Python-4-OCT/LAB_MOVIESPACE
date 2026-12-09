@@ -6,9 +6,7 @@
 
 <div class="container py-5">
 
-    <!-- ===================================== -->
-    <!-- Back Button                           -->
-    <!-- ===================================== -->
+    <!-- Back Button -->
 
     <a href="{% url 'all_actors' %}"
        class="btn btn-outline-light mb-4">
@@ -19,9 +17,7 @@
     </a>
 
 
-    <!-- ===================================== -->
-    <!-- Actor Information                     -->
-    <!-- ===================================== -->
+    <!-- Actor Information -->
 
     <div class="actor-detail-card">
 
@@ -67,9 +63,7 @@
             </div>
 
 
-            <!-- ===================================== -->
-            <!-- Biography                            -->
-            <!-- ===================================== -->
+            <!-- Biography -->
 
             <div class="actor-biography">
 
@@ -84,30 +78,32 @@
             </div>
 
 
-            <!-- ===================================== -->
-            <!-- Actor Actions                        -->
-            <!-- ===================================== -->
+            <!-- Actor Actions - Admin Only -->
 
-            <div class="form-actions actor-detail-actions">
+            {% if user.is_superuser %}
 
-                <a href="{% url 'update_actor' actor.id %}"
-                   class="btn btn-yellow">
+                <div class="form-actions actor-detail-actions">
 
-                    <i class="bi bi-pencil"></i>
-                    Edit
+                    <a href="{% url 'update_actor' actor.id %}"
+                       class="btn btn-yellow">
 
-                </a>
+                        <i class="bi bi-pencil"></i>
+                        Edit
+
+                    </a>
 
 
-                <a href="{% url 'delete_actor' actor.id %}"
-                   class="btn btn-danger">
+                    <a href="{% url 'delete_actor' actor.id %}"
+                       class="btn btn-danger">
 
-                    <i class="bi bi-trash"></i>
-                    Delete
+                        <i class="bi bi-trash"></i>
+                        Delete
 
-                </a>
+                    </a>
 
-            </div>
+                </div>
+
+            {% endif %}
 
         </div>
 
@@ -115,9 +111,7 @@
 
 
 
-    <!-- ===================================== -->
-    <!-- Actor Movies                          -->
-    <!-- ===================================== -->
+    <!-- Actor Movies -->
 
     <section class="actor-movies-section mt-5">
 

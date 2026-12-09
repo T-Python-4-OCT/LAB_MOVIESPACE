@@ -20,9 +20,17 @@
             </p>
         </div>
 
-        <a href="{% url 'add_actor' %}" class="btn btn-yellow">
-            + Add Actor
-        </a>
+
+        <!-- Add Actor - Admin Only -->
+
+        {% if user.is_superuser %}
+
+            <a href="{% url 'add_actor' %}" class="btn btn-yellow">
+                <i class="bi bi-plus-lg"></i>
+                Add Actor
+            </a>
+
+        {% endif %}
 
     </div>
 

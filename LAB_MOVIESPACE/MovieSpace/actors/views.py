@@ -1,6 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator
 from django.contrib import messages
+from django.contrib.auth.decorators import user_passes_test
+
 from .models import Actor
 from .forms import ActorForm
 
@@ -34,7 +36,8 @@ def all_actors(request):
     })
 
 
-# Add Actor
+# Add Actor - Admin Only
+@user_passes_test(lambda user: user.is_superuser, login_url='login')
 def add_actor(request):
 
     error = None
@@ -86,7 +89,8 @@ def actor_detail(request, actor_id):
     })
 
 
-# Update Actor
+# Update Actor - Admin Only
+@user_passes_test(lambda user: user.is_superuser, login_url='login')
 def update_actor(request, actor_id):
 
     actor = get_object_or_404(Actor, id=actor_id)
@@ -132,7 +136,8 @@ def update_actor(request, actor_id):
     })
 
 
-# Delete Actor
+# Delete Actor - Admin Only
+@user_passes_test(lambda user: user.is_superuser, login_url='login')
 def delete_actor(request, actor_id):
 
     actor = get_object_or_404(Actor, id=actor_id)

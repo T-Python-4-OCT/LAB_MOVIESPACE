@@ -1,0 +1,248 @@
+{% extends 'main/base.html' %}
+
+{% block title %}MovieSpace | Register{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="auth-container">
+
+        <!-- Register Heading -->
+
+        <div class="auth-heading">
+
+            <i class="bi bi-person-plus-fill"></i>
+
+            <span class="section-label">
+                JOIN MOVIESPACE
+            </span>
+
+            <h1>Create an Account</h1>
+
+            <p>
+                Join our community and share your movie reviews.
+            </p>
+
+        </div>
+
+
+        <!-- Register Form -->
+
+        <form method="POST" action="{% url 'register' %}">
+
+            {% csrf_token %}
+
+
+            <!-- Username -->
+
+            <div class="mb-4">
+
+                <label for="username">
+                    Username
+                </label>
+
+                <input type="text"
+                       id="username"
+                       name="username"
+                       class="form-control"
+                       placeholder="Choose a username"
+                       value="{{ form.username.value|default_if_none:'' }}"
+                       autocomplete="username"
+                       required>
+
+                {% for error in form.username.errors %}
+
+                    <small class="text-danger">
+                        {{ error }}
+                    </small>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- First Name -->
+
+            <div class="mb-4">
+
+                <label for="first_name">
+                    First Name
+                </label>
+
+                <input type="text"
+                       id="first_name"
+                       name="first_name"
+                       class="form-control"
+                       placeholder="Enter your first name"
+                       value="{{ form.first_name.value|default_if_none:'' }}"
+                       required>
+
+                {% for error in form.first_name.errors %}
+
+                    <small class="text-danger">
+                        {{ error }}
+                    </small>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Last Name -->
+
+            <div class="mb-4">
+
+                <label for="last_name">
+                    Last Name
+                </label>
+
+                <input type="text"
+                       id="last_name"
+                       name="last_name"
+                       class="form-control"
+                       placeholder="Enter your last name"
+                       value="{{ form.last_name.value|default_if_none:'' }}"
+                       required>
+
+                {% for error in form.last_name.errors %}
+
+                    <small class="text-danger">
+                        {{ error }}
+                    </small>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Email -->
+
+            <div class="mb-4">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input type="email"
+                       id="email"
+                       name="email"
+                       class="form-control"
+                       placeholder="Enter your email address"
+                       value="{{ form.email.value|default_if_none:'' }}"
+                       autocomplete="email"
+                       required>
+
+                {% for error in form.email.errors %}
+
+                    <small class="text-danger">
+                        {{ error }}
+                    </small>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Password -->
+
+            <div class="mb-4">
+
+                <label for="password1">
+                    Password
+                </label>
+
+                <input type="password"
+                       id="password1"
+                       name="password1"
+                       class="form-control"
+                       placeholder="Create a password"
+                       autocomplete="new-password"
+                       required>
+
+                {% for error in form.password1.errors %}
+
+                    <small class="text-danger">
+                        {{ error }}
+                    </small>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Confirm Password -->
+
+            <div class="mb-4">
+
+                <label for="password2">
+                    Confirm Password
+                </label>
+
+                <input type="password"
+                       id="password2"
+                       name="password2"
+                       class="form-control"
+                       placeholder="Confirm your password"
+                       autocomplete="new-password"
+                       required>
+
+                {% for error in form.password2.errors %}
+
+                    <small class="text-danger">
+                        {{ error }}
+                    </small>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- General Form Errors -->
+
+            {% for error in form.non_field_errors %}
+
+                <p class="text-danger">
+                    {{ error }}
+                </p>
+
+            {% endfor %}
+
+
+            <!-- Register Button -->
+
+            <button type="submit"
+                    class="btn btn-yellow w-100">
+
+                <i class="bi bi-person-plus"></i>
+                Register
+
+            </button>
+
+        </form>
+
+
+        <!-- Login Link -->
+
+        <div class="text-center mt-4">
+
+            <p class="text-secondary">
+
+                Already have an account?
+
+                <a href="{% url 'login' %}"
+                   class="text-warning text-decoration-none">
+
+                    Login
+
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

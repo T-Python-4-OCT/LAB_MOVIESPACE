@@ -1,0 +1,111 @@
+{% extends 'main/base.html' %}
+
+{% block title %}MovieSpace | Login{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="auth-container">
+
+        <!-- Login Heading -->
+
+        <div class="auth-heading">
+
+            <i class="bi bi-person-circle"></i>
+
+            <span class="section-label">
+                WELCOME BACK
+            </span>
+
+            <h1>Login to MovieSpace</h1>
+
+            <p>
+                Discover movies and share your reviews.
+            </p>
+
+        </div>
+
+
+        <!-- Login Form -->
+
+        <form method="POST" action="{% url 'login' %}">
+
+            {% csrf_token %}
+
+
+            <!-- Username -->
+
+            <div class="mb-4">
+
+                <label for="username">
+                    Username
+                </label>
+
+                <input type="text"
+                       id="username"
+                       name="username"
+                       class="form-control"
+                       placeholder="Enter your username"
+                       autocomplete="username"
+                       required>
+
+            </div>
+
+
+            <!-- Password -->
+
+            <div class="mb-4">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input type="password"
+                       id="password"
+                       name="password"
+                       class="form-control"
+                       placeholder="Enter your password"
+                       autocomplete="current-password"
+                       required>
+
+            </div>
+
+
+            <!-- Login Button -->
+
+            <button type="submit"
+                    class="btn btn-yellow w-100">
+
+                <i class="bi bi-box-arrow-in-right"></i>
+                Login
+
+            </button>
+
+        </form>
+
+
+        <!-- Register Link -->
+
+        <div class="text-center mt-4">
+
+            <p class="text-secondary">
+
+                Don't have an account?
+
+                <a href="{% url 'register' %}"
+                   class="text-warning text-decoration-none">
+
+                    Register
+
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

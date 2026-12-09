@@ -16,6 +16,8 @@ urlpatterns = [
     path('movies/', include('MovieSpace.movies.urls')),
 
     path('actors/', include('MovieSpace.actors.urls')),
+    
+    path('accounts/', include('MovieSpace.accounts.urls')),
 
 ]
 

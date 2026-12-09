@@ -1,16 +1,11 @@
 from django.shortcuts import render, redirect, get_object_or_404
-
 from .models import Movie, Review, MovieImage
-
 from MovieSpace.actors.models import Actor
-
 from .forms import MovieForm, ReviewForm
-
 from django.db.models import Q
-
 from django.core.paginator import Paginator
-
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required, user_passes_test
 
 
 # All Movies
@@ -59,7 +54,8 @@ def all_movies(request):
     return render(request, 'movies/all_movies.html', context)
 
 
-# Add Movie
+# Add Movie - Admin Only
+@user_passes_test(lambda user: user.is_superuser, login_url='login')
 def add_movie(request):
 
     actors = Actor.objects.all().order_by('name')
@@ -123,7 +119,8 @@ def movie_detail(request, movie_id):
     })
 
 
-# Add Review
+# Add Review - Logged-in Users Only
+@login_required(login_url='login')
 def add_review(request, movie_id):
 
     movie = get_object_or_404(Movie, id=movie_id)
@@ -137,6 +134,9 @@ def add_review(request, movie_id):
             review = form.save(commit=False)
 
             review.movie = movie
+
+            # Link Review to Current User
+            review.user = request.user
 
             review.save()
 
@@ -169,7 +169,8 @@ def add_review(request, movie_id):
     )
 
 
-# Update Movie
+# Update Movie - Admin Only
+@user_passes_test(lambda user: user.is_superuser, login_url='login')
 def update_movie(request, movie_id):
 
     movie = get_object_or_404(Movie, id=movie_id)
@@ -264,7 +265,8 @@ def update_movie(request, movie_id):
     })
 
 
-# Delete Movie
+# Delete Movie - Admin Only
+@user_passes_test(lambda user: user.is_superuser, login_url='login')
 def delete_movie(request, movie_id):
 
     movie = get_object_or_404(Movie, id=movie_id)
@@ -298,7 +300,8 @@ def delete_movie(request, movie_id):
     })
 
 
-# Add Gallery Images
+# Add Gallery Images - Admin Only
+@user_passes_test(lambda user: user.is_superuser, login_url='login')
 def add_gallery_image(request, movie_id):
 
     movie = get_object_or_404(Movie, id=movie_id)
@@ -334,7 +337,8 @@ def add_gallery_image(request, movie_id):
     )
 
 
-# Delete Gallery Image
+# Delete Gallery Image - Admin Only
+@user_passes_test(lambda user: user.is_superuser, login_url='login')
 def delete_gallery_image(request, image_id):
 
     gallery_image = get_object_or_404(

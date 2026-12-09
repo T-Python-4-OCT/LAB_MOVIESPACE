@@ -20,10 +20,19 @@
             </p>
         </div>
 
-        <a href="{% url 'add_movie' %}" class="btn btn-yellow add-movie-btn">
-            <i class="bi bi-plus-lg"></i>
-            Add Movie
-        </a>
+
+        <!-- Add Movie - Admin Only -->
+
+        {% if user.is_superuser %}
+
+            <a href="{% url 'add_movie' %}" class="btn btn-yellow add-movie-btn">
+
+                <i class="bi bi-plus-lg"></i>
+                Add Movie
+
+            </a>
+
+        {% endif %}
 
     </div>
 
