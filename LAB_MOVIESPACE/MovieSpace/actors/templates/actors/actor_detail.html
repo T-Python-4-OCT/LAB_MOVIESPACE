@@ -78,9 +78,9 @@
             </div>
 
 
-            <!-- Actor Actions - Admin Only -->
+            <!-- Actor Actions - Staff and Admin Only -->
 
-            {% if user.is_superuser %}
+            {% if user.is_staff or user.is_superuser %}
 
                 <div class="form-actions actor-detail-actions">
 

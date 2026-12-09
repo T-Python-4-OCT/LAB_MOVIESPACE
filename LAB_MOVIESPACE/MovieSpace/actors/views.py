@@ -36,8 +36,8 @@ def all_actors(request):
     })
 
 
-# Add Actor - Admin Only
-@user_passes_test(lambda user: user.is_superuser, login_url='login')
+# Add Actor - Staff and Admin Only
+@user_passes_test(lambda user: user.is_staff or user.is_superuser, login_url='login')
 def add_actor(request):
 
     error = None
@@ -89,8 +89,8 @@ def actor_detail(request, actor_id):
     })
 
 
-# Update Actor - Admin Only
-@user_passes_test(lambda user: user.is_superuser, login_url='login')
+# Update Actor - Staff and Admin Only
+@user_passes_test(lambda user: user.is_staff or user.is_superuser, login_url='login')
 def update_actor(request, actor_id):
 
     actor = get_object_or_404(Actor, id=actor_id)
@@ -136,8 +136,8 @@ def update_actor(request, actor_id):
     })
 
 
-# Delete Actor - Admin Only
-@user_passes_test(lambda user: user.is_superuser, login_url='login')
+# Delete Actor - Staff and Admin Only
+@user_passes_test(lambda user: user.is_staff or user.is_superuser, login_url='login')
 def delete_actor(request, actor_id):
 
     actor = get_object_or_404(Actor, id=actor_id)

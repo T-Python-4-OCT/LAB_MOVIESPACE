@@ -144,9 +144,9 @@
             </div>
 
 
-            <!-- Movie Actions - Admin Only -->
+            <!-- Movie Actions - Staff and Admin Only -->
 
-            {% if user.is_superuser %}
+            {% if user.is_staff or user.is_superuser %}
 
                 <div class="movie-actions">
 

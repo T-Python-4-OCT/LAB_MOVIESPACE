@@ -21,9 +21,9 @@
         </div>
 
 
-        <!-- Add Actor - Admin Only -->
+        <!-- Add Actor - Staff and Admin Only -->
 
-        {% if user.is_superuser %}
+        {% if user.is_staff or user.is_superuser %}
 
             <a href="{% url 'add_actor' %}" class="btn btn-yellow">
                 <i class="bi bi-plus-lg"></i>

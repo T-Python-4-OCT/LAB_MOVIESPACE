@@ -54,8 +54,8 @@ def all_movies(request):
     return render(request, 'movies/all_movies.html', context)
 
 
-# Add Movie - Admin Only
-@user_passes_test(lambda user: user.is_superuser, login_url='login')
+# Add Movie - Staff and Admin Only
+@user_passes_test(lambda user: user.is_staff or user.is_superuser, login_url='login')
 def add_movie(request):
 
     actors = Actor.objects.all().order_by('name')
@@ -169,8 +169,8 @@ def add_review(request, movie_id):
     )
 
 
-# Update Movie - Admin Only
-@user_passes_test(lambda user: user.is_superuser, login_url='login')
+# Update Movie - Staff and Admin Only
+@user_passes_test(lambda user: user.is_staff or user.is_superuser, login_url='login')
 def update_movie(request, movie_id):
 
     movie = get_object_or_404(Movie, id=movie_id)
@@ -265,8 +265,8 @@ def update_movie(request, movie_id):
     })
 
 
-# Delete Movie - Admin Only
-@user_passes_test(lambda user: user.is_superuser, login_url='login')
+# Delete Movie - Staff and Admin Only
+@user_passes_test(lambda user: user.is_staff or user.is_superuser, login_url='login')
 def delete_movie(request, movie_id):
 
     movie = get_object_or_404(Movie, id=movie_id)
@@ -300,8 +300,8 @@ def delete_movie(request, movie_id):
     })
 
 
-# Add Gallery Images - Admin Only
-@user_passes_test(lambda user: user.is_superuser, login_url='login')
+# Add Gallery Images - Staff and Admin Only
+@user_passes_test(lambda user: user.is_staff or user.is_superuser, login_url='login')
 def add_gallery_image(request, movie_id):
 
     movie = get_object_or_404(Movie, id=movie_id)
@@ -337,8 +337,8 @@ def add_gallery_image(request, movie_id):
     )
 
 
-# Delete Gallery Image - Admin Only
-@user_passes_test(lambda user: user.is_superuser, login_url='login')
+# Delete Gallery Image - Staff and Admin Only
+@user_passes_test(lambda user: user.is_staff or user.is_superuser, login_url='login')
 def delete_gallery_image(request, image_id):
 
     gallery_image = get_object_or_404(
