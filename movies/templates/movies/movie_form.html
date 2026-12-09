@@ -1,0 +1,109 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+
+<section class="form-page form-page-wide">
+    <h1 class="page-title">{{ title }}</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label for="{{ form.title.id_for_label }}" class="form-label">Title</label>
+            {{ form.title }}
+            {% for error in form.title.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+        </div>
+
+        <div class="mb-3">
+            <label for="{{ form.description.id_for_label }}" class="form-label">Description</label>
+            {{ form.description }}
+            {% for error in form.description.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-sm-4">
+                <label for="{{ form.release_year.id_for_label }}" class="form-label">Release Year</label>
+                {{ form.release_year }}
+                {% for error in form.release_year.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-sm-4">
+                <label for="{{ form.category.id_for_label }}" class="form-label">Category</label>
+                {{ form.category }}
+                {% for error in form.category.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-sm-4">
+                <label for="{{ form.age_rating.id_for_label }}" class="form-label">Age Rating</label>
+                {{ form.age_rating }}
+                {% for error in form.age_rating.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Cast</label>
+            <div class="cast-check">
+                {% for checkbox in form.cast %}
+                    <label class="cast-option">
+                        {{ checkbox.tag }} {{ checkbox.choice_label }}
+                    </label>
+                {% empty %}
+                    <p class="text-secondary mb-0">No actors yet. Add actors first.</p>
+                {% endfor %}
+            </div>
+            {% for error in form.cast.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+        </div>
+
+        <div class="mb-4">
+            <label for="{{ form.featured_image.id_for_label }}" class="form-label">Featured Image</label>
+            {% if movie %}
+                <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}" class="current-poster">
+                <div class="form-text mb-2">Choose a new image only if you want to replace the current one.</div>
+            {% endif %}
+            {{ form.featured_image }}
+            {% for error in form.featured_image.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-gold px-4">{{ button }}</button>
+            {% if movie %}
+                <a href="{% url 'movies:movie_detail_view' movie.id %}" class="btn btn-outline-gold px-4">Cancel</a>
+            {% else %}
+                <a href="{% url 'movies:all_movies_view' %}" class="btn btn-outline-gold px-4">Cancel</a>
+            {% endif %}
+        </div>
+    </form>
+</section>
+
+{% if movie %}
+<section class="form-page form-page-wide mt-4" id="gallery">
+    <h2 class="section-title">Gallery</h2>
+
+    {% if gallery %}
+        <div class="row row-cols-2 row-cols-sm-3 g-3 mb-4">
+            {% for item in gallery %}
+                <div class="col">
+                    <div class="gallery-edit-item">
+                        <img src="{{ item.image.url }}" alt="{{ movie.title }} image" class="gallery-img">
+                        <form method="post" action="{% url 'movies:delete_gallery_image_view' item.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-danger gallery-remove" title="Remove image"><i class="bi bi-x-lg"></i></button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-secondary">No gallery images yet.</p>
+    {% endif %}
+
+    <form method="post" action="{% url 'movies:add_gallery_images_view' movie.id %}" enctype="multipart/form-data" class="d-flex flex-wrap gap-2">
+        {% csrf_token %}
+        <input type="file" name="images" accept="image/*" multiple required class="form-control flex-grow-1 w-auto">
+        <button type="submit" class="btn btn-gold px-4"><i class="bi bi-upload"></i> Upload Images</button>
+    </form>
+    <div class="form-text">You can select several images at once.</div>
+</section>
+{% endif %}
+
+{% endblock %}

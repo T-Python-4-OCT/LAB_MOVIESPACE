@@ -1,0 +1,45 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+
+<section class="form-page">
+    <h1 class="page-title">{{ title }}</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label for="{{ form.name.id_for_label }}" class="form-label">Name</label>
+            {{ form.name }}
+            {% for error in form.name.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+        </div>
+
+        <div class="mb-3">
+            <label for="{{ form.bio.id_for_label }}" class="form-label">Bio</label>
+            {{ form.bio }}
+            {% for error in form.bio.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+        </div>
+
+        <div class="mb-4">
+            <label for="{{ form.avatar.id_for_label }}" class="form-label">Avatar</label>
+            {% if actor %}
+                <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}" class="current-avatar">
+            {% endif %}
+            {{ form.avatar }}
+            {% for error in form.avatar.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-gold px-4">{{ button }}</button>
+            {% if actor %}
+                <a href="{% url 'actors:actor_detail_view' actor.id %}" class="btn btn-outline-gold px-4">Cancel</a>
+            {% else %}
+                <a href="{% url 'actors:all_actors_view' %}" class="btn btn-outline-gold px-4">Cancel</a>
+            {% endif %}
+        </div>
+    </form>
+</section>
+
+{% endblock %}

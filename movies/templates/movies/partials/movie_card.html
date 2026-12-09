@@ -1,0 +1,17 @@
+<div class="movie-card">
+    <div class="movie-poster-wrap">
+        <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}" class="movie-poster">
+        <span class="age-badge">{{ movie.age_rating }}</span>
+        {% if movie.average_score %}
+            <span class="rating-badge"><i class="bi bi-star-fill"></i> {{ movie.average_score|floatformat:1 }}</span>
+        {% else %}
+            <span class="rating-badge rating-badge-empty"><i class="bi bi-star"></i> No ratings</span>
+        {% endif %}
+    </div>
+    <div class="movie-card-body">
+        <h3 class="movie-card-title">
+            <a href="{% url 'movies:movie_detail_view' movie.id %}" class="stretched-link">{{ movie.title }}</a>
+        </h3>
+        <p class="movie-card-meta">{{ movie.release_year }} &middot; {{ movie.get_category_display }}</p>
+    </div>
+</div>

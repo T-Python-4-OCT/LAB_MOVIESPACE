@@ -1,0 +1,41 @@
+{% extends "main/base.html" %}
+
+{% block title %}Actors{% endblock %}
+
+{% block content %}
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <h1 class="page-title mb-0">Actors</h1>
+    <a href="{% url 'actors:new_actor_view' %}" class="btn btn-gold"><i class="bi bi-plus-lg"></i> Add Actor</a>
+</div>
+
+<form method="get" action="{% url 'actors:all_actors_view' %}" class="search-bar mb-4">
+    <input type="text" name="search" value="{{ search }}" class="form-control" placeholder="Search actors by name...">
+    <button type="submit" class="btn btn-gold"><i class="bi bi-search"></i> Search</button>
+    {% if search %}
+        <a href="{% url 'actors:all_actors_view' %}" class="btn btn-outline-gold">Reset</a>
+    {% endif %}
+</form>
+
+<div class="row row-cols-2 row-cols-sm-3 row-cols-lg-5 g-4">
+    {% for actor in actors %}
+        <div class="col">
+            {% include "actors/partials/actor_card.html" %}
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="empty-state">
+                <i class="bi bi-person-x"></i>
+                {% if search %}
+                    <p>No actors match "<strong>{{ search }}</strong>". Try another name.</p>
+                {% else %}
+                    <p>No actors yet. Add the first one!</p>
+                {% endif %}
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+{% include "main/partials/pagination.html" %}
+
+{% endblock %}

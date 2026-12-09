@@ -1,0 +1,134 @@
+{% extends "main/base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+{% if featured_movies %}
+<section id="heroCarousel" class="carousel slide carousel-fade hero-slider mb-5" data-bs-ride="carousel" data-bs-interval="5000" data-bs-pause="false">
+    <div class="carousel-indicators">
+        {% for movie in featured_movies %}
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="{{ forloop.counter0 }}" {% if forloop.first %}class="active" aria-current="true"{% endif %} aria-label="{{ movie.title }}"></button>
+        {% endfor %}
+    </div>
+
+    <div class="carousel-inner">
+        {% for movie in featured_movies %}
+            {% with backdrop=movie.gallery.all.0 %}
+            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                <div class="hero-slide" style="background-image: url('{{ backdrop.image.url }}');">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-caption">
+                        {% if forloop.first %}
+                            <p class="hero-welcome">Welcome to Movie<span>Space</span></p>
+                        {% else %}
+                            <p class="hero-welcome">Featured on Movie<span>Space</span></p>
+                        {% endif %}
+                        <h2 class="hero-title">{{ movie.title }}</h2>
+                        <div class="movie-tags mb-3">
+                            <span class="tag"><i class="bi bi-calendar3"></i> {{ movie.release_year }}</span>
+                            <span class="tag"><i class="bi bi-film"></i> {{ movie.get_category_display }}</span>
+                            <span class="tag tag-age">{{ movie.age_rating }}</span>
+                            {% if movie.average_score %}
+                                <span class="tag tag-score"><i class="bi bi-star-fill"></i> {{ movie.average_score|floatformat:1 }} / 5</span>
+                            {% endif %}
+                        </div>
+                        <p class="hero-description">{{ movie.description|truncatewords:28 }}</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="{% url 'movies:movie_detail_view' movie.id %}" class="btn btn-gold px-4"><i class="bi bi-play-fill"></i> View Movie</a>
+                            <a href="{% url 'movies:all_movies_view' %}" class="btn btn-outline-light px-4">Browse Movies</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endwith %}
+        {% endfor %}
+    </div>
+
+    {% if featured_movies|length > 1 %}
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" aria-label="Previous">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next" aria-label="Next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    {% endif %}
+</section>
+{% else %}
+<section class="hero mb-5">
+    <h1 class="page-title mb-2">Welcome to Movie<span class="text-gold">Space</span></h1>
+    <p class="hero-text">Discover movies, explore their casts, and share your reviews.</p>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'movies:all_movies_view' %}" class="btn btn-gold px-4"><i class="bi bi-film"></i> Browse Movies</a>
+        <a href="{% url 'actors:all_actors_view' %}" class="btn btn-outline-gold px-4"><i class="bi bi-people"></i> Browse Actors</a>
+    </div>
+</section>
+{% endif %}
+
+{% if top_rated_movies %}
+<section class="mb-5">
+    <h2 class="section-title">Top Rated</h2>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4">
+        {% for movie in top_rated_movies %}
+            <div class="col">
+                {% include "movies/partials/movie_card.html" %}
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="mb-5">
+    <div class="d-flex align-items-center justify-content-between mb-2">
+        <h2 class="section-title">Recent Releases</h2>
+        <a href="{% url 'movies:all_movies_view' %}" class="link-gold">See all</a>
+    </div>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4">
+        {% for movie in recent_movies %}
+            <div class="col">
+                {% include "movies/partials/movie_card.html" %}
+            </div>
+        {% empty %}
+            <p class="col-12 text-secondary">No movies yet. <a href="{% url 'movies:new_movie_view' %}" class="link-gold">Add the first one</a>.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="mb-5">
+    <div class="d-flex align-items-center justify-content-between mb-2">
+        <h2 class="section-title">Top Actors</h2>
+        <a href="{% url 'actors:all_actors_view' %}" class="link-gold">See all</a>
+    </div>
+    <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-5 g-4">
+        {% for actor in top_actors %}
+            <div class="col">
+                {% include "actors/partials/actor_card.html" %}
+                <p class="actor-movie-count">{{ actor.movie_count }} movie{{ actor.movie_count|pluralize }}</p>
+            </div>
+        {% empty %}
+            <p class="col-12 text-secondary">No actors yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Latest Reviews</h2>
+    <div class="row row-cols-1 row-cols-md-2 g-3">
+        {% for review in latest_reviews %}
+            <div class="col">
+                <div class="review h-100 mb-0">
+                    <div class="review-head">
+                        <a href="{% url 'movies:movie_detail_view' review.movie.id %}#reviews" class="review-movie">{{ review.movie.title }}</a>
+                        <span class="review-score">{% for i in "12345" %}<i class="bi {% if forloop.counter <= review.score %}bi-star-fill{% else %}bi-star{% endif %}"></i>{% endfor %}</span>
+                    </div>
+                    <p class="mb-2">{{ review.text|truncatewords:40 }}</p>
+                    <span class="review-date"><i class="bi bi-person-circle"></i> {% if review.user %}{{ review.user.username }}{% else %}Anonymous{% endif %} &middot; {{ review.score }}/5 &middot; {{ review.created_at|date:"M j, Y" }}</span>
+                </div>
+            </div>
+        {% empty %}
+            <p class="col-12 text-secondary">No reviews yet. Open a movie and be the first to write one!</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}
