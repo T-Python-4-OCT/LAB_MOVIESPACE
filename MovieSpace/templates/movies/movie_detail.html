@@ -61,6 +61,46 @@
 
             </div>
 
+            <!-- Bookmark Button -->
+            <div class="movie-bookmark-wrapper">
+
+                {% if request.user.is_authenticated %}
+
+                    <form method="POST"
+                          action="{% url 'toggle_bookmark' movie.id %}"
+                          class="bookmark-form">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="bookmark-btn {% if is_bookmarked %}bookmarked{% endif %}">
+
+                            {% if is_bookmarked %}
+                                <span>★</span>
+                                Remove Bookmark
+                            {% else %}
+                                <span>☆</span>
+                                Add to Bookmarks
+                            {% endif %}
+
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'accounts:sign_in' %}"
+                       class="bookmark-btn bookmark-login-btn">
+
+                        <span>☆</span>
+                        Sign in to Bookmark
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
             <div class="movie-detail-divider"></div>
 
             <div class="movie-overview">
@@ -271,6 +311,14 @@
         {% for review in movie.reviews.all %}
 
             <article class="review-card">
+
+                <div class="review-author">
+                    {% if review.user %}
+                        {{ review.user.username }}
+                    {% else %}
+                        Deleted User
+                    {% endif %}
+                </div>
 
                 <div class="review-card-header">
 

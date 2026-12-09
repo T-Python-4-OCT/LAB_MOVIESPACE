@@ -1,0 +1,81 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Edit Profile | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="auth-section profile-update-section">
+
+    <div class="auth-container profile-update-container">
+
+        <div class="auth-header">
+            <span class="section-label">PERSONALIZE YOUR EXPERIENCE</span>
+            <h1>Edit Your <span>Profile.</span></h1>
+            <p>Update your personal information and profile picture.</p>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data" class="auth-form">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="{{ user_form.username.id_for_label }}">
+                    Username
+                </label>
+
+                {{ user_form.username }}
+
+                {% for error in user_form.username.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ profile_form.bio.id_for_label }}">
+                    About Me
+                </label>
+
+                {{ profile_form.bio }}
+
+                {% for error in profile_form.bio.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ profile_form.profile_image.id_for_label }}">
+                    Profile Picture
+                </label>
+
+                {% if profile.profile_image %}
+                    <div class="current-profile-image">
+                        <img src="{{ profile.profile_image.url }}"
+                             alt="Current Profile Picture">
+                        <span>Current Profile Picture</span>
+                    </div>
+                {% endif %}
+
+                {{ profile_form.profile_image }}
+
+                {% for error in profile_form.profile_image.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="auth-submit-btn">
+                Save Changes <span>→</span>
+            </button>
+
+            <a href="{% url 'accounts:my_profile' %}"
+               class="profile-cancel-btn">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

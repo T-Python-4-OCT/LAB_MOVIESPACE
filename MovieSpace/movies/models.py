@@ -1,4 +1,5 @@
 from django.db import models
+from django.conf import settings
 
 # Create your models here.
 
@@ -35,7 +36,35 @@ class Movie(models.Model):
 
     def __str__(self):
         return self.title
-    
+
+class Bookmark(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='bookmarks'
+    )
+
+    movie = models.ForeignKey(
+        Movie,
+        on_delete=models.CASCADE,
+        related_name='bookmarked_by'
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'movie'],
+                name='unique_user_movie_bookmark'
+            )
+        ]
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"{self.user.username} - {self.movie.title}"
+
+
 class Review(models.Model):
     Score_Choices = [
         (1, '1 Star'),
@@ -45,6 +74,13 @@ class Review(models.Model):
         (5, '5 Star'),
     ]
 
+    user = models.ForeignKey(
+    settings.AUTH_USER_MODEL,
+    on_delete=models.SET_NULL,
+    null=True,
+    blank=True,
+    related_name='movie_reviews'
+)
     # Relate Movie with Review
     movie = models.ForeignKey(Movie, on_delete=models.CASCADE, related_name='reviews')
     

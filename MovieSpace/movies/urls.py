@@ -1,9 +1,10 @@
+
 from django.urls import path
 from . import views
 
 urlpatterns = [
     path('', views.home, name='home'),
-    
+
     path('manage/movies/', views.manage_movies, name='manage_movies'),
 
     path('manage/movies/add/', views.add_movie, name='add_movie'),
@@ -17,8 +18,20 @@ urlpatterns = [
     path('movies/', views.all_movies, name='all_movies'),
 
     path(
-    'manage/movies/<int:movie_id>/images/<int:image_id>/delete/',
-    views.delete_movie_image,
-    name='delete_movie_image'
-),
+        'manage/movies/<int:movie_id>/images/<int:image_id>/delete/',
+        views.delete_movie_image,
+        name='delete_movie_image'
+    ),
+
+    path(
+        'movies/<int:movie_id>/bookmark/',
+        views.toggle_bookmark,
+        name='toggle_bookmark'
+    ),
+
+    path(
+    'movies/bookmarks/',
+    views.my_bookmarks,
+    name='my_bookmarks'
+    ),
 ]

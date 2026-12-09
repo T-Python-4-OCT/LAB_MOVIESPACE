@@ -1,0 +1,129 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Bookmarks | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="management-section bookmarks-section">
+
+    <!-- Page Header -->
+    <div class="management-header">
+        <div>
+            <span class="section-label">YOUR PERSONAL COLLECTION</span>
+            <h1>My <span>Bookmarks.</span></h1>
+            <p>
+                Your favorite movies, all in one place.
+                Keep track of the films you love.
+            </p>
+        </div>
+
+        <a href="{% url 'all_movies' %}" class="btn-primary">
+            Explore Movies
+        </a>
+    </div>
+
+    <!-- Bookmarks -->
+    {% if bookmarks %}
+
+        <div class="bookmark-movies-grid">
+
+            {% for bookmark in bookmarks %}
+
+                <article class="bookmark-movie-card">
+
+                    <a href="{% url 'movie_detail' bookmark.movie.id %}"
+                       class="bookmark-movie-poster">
+
+                        {% if bookmark.movie.feature_image %}
+                            <img
+                                src="{{ bookmark.movie.feature_image.url }}"
+                                alt="{{ bookmark.movie.title }}"
+                            >
+                        {% else %}
+                            <div class="bookmark-poster-placeholder">
+                                <span>No Poster Available</span>
+                            </div>
+                        {% endif %}
+
+                    </a>
+
+                    <div class="bookmark-movie-content">
+
+                        <div class="bookmark-movie-meta">
+                            <span>{{ bookmark.movie.release_year }}</span>
+                            <span>{{ bookmark.movie.age_rating }}</span>
+                        </div>
+
+                        <h3>
+                            <a href="{% url 'movie_detail' bookmark.movie.id %}">
+                                {{ bookmark.movie.title }}
+                            </a>
+                        </h3>
+
+                        <p class="bookmark-movie-category">
+                            {{ bookmark.movie.category }}
+                        </p>
+
+                        <div class="bookmark-movie-actions">
+
+                            <a href="{% url 'movie_detail' bookmark.movie.id %}"
+                               class="bookmark-view-btn">
+                                View Movie
+                            </a>
+
+                            <form
+                                method="POST"
+                                action="{% url 'toggle_bookmark' bookmark.movie.id %}"
+                            >
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="bookmark-remove-btn"
+                                        title="Remove from bookmarks"
+                                        aria-label="Remove {{ bookmark.movie.title }} from bookmarks">
+                                    ★
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <!-- Empty State -->
+        <div class="bookmarks-empty-state">
+
+            <div class="bookmarks-empty-icon">
+                ☆
+            </div>
+
+            <span class="section-label">YOUR COLLECTION IS WAITING</span>
+
+            <h2>No Bookmarks <span>Yet.</span></h2>
+
+            <p>
+                You haven't saved any movies yet.
+                Explore our collection and bookmark the movies
+                you don't want to miss.
+            </p>
+
+            <a href="{% url 'all_movies' %}" class="btn-primary">
+                Discover Movies
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

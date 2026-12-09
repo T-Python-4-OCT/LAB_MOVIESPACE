@@ -4,11 +4,12 @@ from django.core.paginator import Paginator
 from django.db.models import Count, Avg
 from django.views.decorators.http import require_POST
 from django.contrib import messages
-
 from .models import Movie, Review, MovieImage
 from .forms import MovieForm, ReviewForm
 from actors.models import Actor
-
+from django.contrib.auth.decorators import login_required
+from django.db import transaction, IntegrityError
+from .models import Bookmark
 
 def manage_movies(request):
     search_query = request.GET.get('search', '').strip()
@@ -132,17 +133,27 @@ def home(request):
 
 
 
+
 def movie_detail(request, movie_id):
     movie = get_object_or_404(
         Movie.objects.prefetch_related(
             'cast',
             'reviews',
+            'reviews__user',
             'gallery_images'
         ).annotate(
             average_rating=Avg('reviews__score')
         ),
         id=movie_id
     )
+
+    is_bookmarked = False
+
+    if request.user.is_authenticated:
+        is_bookmarked = Bookmark.objects.filter(
+            user=request.user,
+            movie=movie
+        ).exists()
 
     if request.method == 'POST':
 
@@ -158,6 +169,7 @@ def movie_detail(request, movie_id):
         if review_form.is_valid():
             review = review_form.save(commit=False)
             review.movie = movie
+            review.user = request.user
             review.save()
 
             messages.success(
@@ -178,8 +190,8 @@ def movie_detail(request, movie_id):
     return render(request, 'movies/movie_detail.html', {
         'movie': movie,
         'review_form': review_form,
+        'is_bookmarked': is_bookmarked,
     })
-
 
 
 def all_movies(request):
@@ -231,3 +243,50 @@ def delete_movie_image(request, movie_id, image_id):
     )
 
     return redirect('edit_movie', movie_id=movie_id)
+
+
+
+@login_required
+def toggle_bookmark(request, movie_id):
+    if request.method != 'POST':
+        return redirect('movie_detail', movie_id=movie_id)
+
+    movie = get_object_or_404(Movie, id=movie_id)
+
+    with transaction.atomic():
+        bookmark = Bookmark.objects.filter(
+            user=request.user,
+            movie=movie
+        ).first()
+
+        if bookmark:
+            bookmark.delete()
+            messages.success(
+                request,
+                f'"{movie.title}" removed from your bookmarks.'
+            )
+        else:
+            Bookmark.objects.get_or_create(
+                user=request.user,
+                movie=movie
+            )
+            messages.success(
+                request,
+                f'"{movie.title}" added to your bookmarks.'
+            )
+
+    return redirect('movie_detail', movie_id=movie.id)
+
+
+@login_required
+def my_bookmarks(request):
+
+    bookmarks = Bookmark.objects.filter(
+        user=request.user
+    ).select_related(
+        'movie'
+    ).order_by('-created_at')
+
+    return render(request, 'movies/my_bookmarks.html', {
+        'bookmarks': bookmarks
+    })
