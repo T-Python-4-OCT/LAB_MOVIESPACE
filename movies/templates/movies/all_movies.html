@@ -6,7 +6,9 @@
 
 <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
     <h1 class="page-title mb-0">Movies</h1>
-    <a href="{% url 'movies:new_movie_view' %}" class="btn btn-gold"><i class="bi bi-plus-lg"></i> Add Movie</a>
+    {% if user.is_staff %}
+        <a href="{% url 'movies:new_movie_view' %}" class="btn btn-gold"><i class="bi bi-plus-lg"></i> Add Movie</a>
+    {% endif %}
 </div>
 
 <form method="get" action="{% url 'movies:all_movies_view' %}" class="filter-bar mb-3">

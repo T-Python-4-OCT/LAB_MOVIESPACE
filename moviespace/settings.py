@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'main',
     'movies',
     'actors',
+    'accounts',
 ]
 
 MIDDLEWARE = [
@@ -120,6 +121,11 @@ USE_TZ = True
 STATIC_URL = 'static/'
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+# Authentication
+LOGIN_URL = 'accounts:login_view'
+LOGIN_REDIRECT_URL = 'main:home_view'
+LOGOUT_REDIRECT_URL = 'main:home_view'
 
 # Messages: use Bootstrap's "danger" class for error messages
 from django.contrib.messages import constants as message_constants

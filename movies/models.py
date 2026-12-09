@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 
 from actors.models import Actor
@@ -44,12 +45,14 @@ class Review(models.Model):
         FIVE = 5, "5 - Excellent"
 
     movie = models.ForeignKey(Movie, on_delete=models.CASCADE, related_name="reviews")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="reviews", null=True, blank=True)
     text = models.TextField()
     score = models.PositiveSmallIntegerField(choices=Score.choices)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.movie.title} - {self.score}/5"
+        author = self.user.username if self.user else "Anonymous"
+        return f"{author} on {self.movie.title} - {self.score}/5"
 
 
 class MovieImage(models.Model):

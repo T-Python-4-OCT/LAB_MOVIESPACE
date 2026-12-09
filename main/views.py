@@ -27,7 +27,7 @@ def home_view(request: HttpRequest):
         .order_by("-movie_count", "name")[:5]
     )
 
-    latest_reviews = Review.objects.select_related("movie").order_by("-created_at")[:6]
+    latest_reviews = Review.objects.select_related("movie", "user").order_by("-created_at")[:6]
 
     context = {
         "featured_movies": featured_movies,

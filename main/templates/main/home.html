@@ -122,7 +122,7 @@
                         <span class="review-score">{% for i in "12345" %}<i class="bi {% if forloop.counter <= review.score %}bi-star-fill{% else %}bi-star{% endif %}"></i>{% endfor %}</span>
                     </div>
                     <p class="mb-2">{{ review.text|truncatewords:40 }}</p>
-                    <span class="review-date">{{ review.score }}/5 &middot; {{ review.created_at|date:"M j, Y" }}</span>
+                    <span class="review-date"><i class="bi bi-person-circle"></i> {% if review.user %}{{ review.user.username }}{% else %}Anonymous{% endif %} &middot; {{ review.score }}/5 &middot; {{ review.created_at|date:"M j, Y" }}</span>
                 </div>
             </div>
         {% empty %}
