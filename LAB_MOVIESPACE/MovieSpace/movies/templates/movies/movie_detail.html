@@ -1,0 +1,508 @@
+{% extends 'main/base.html' %}
+
+{% block title %}MovieSpace | {{ movie.title }}{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Back Button -->
+
+    <a href="{% url 'all_movies' %}"
+       class="btn btn-outline-light mb-4">
+
+        <i class="bi bi-arrow-left"></i>
+        Back to Movies
+
+    </a>
+
+
+    <!-- MAIN MOVIE CARD -->
+
+    <section class="movie-detail-card">
+
+        <!-- Movie Poster -->
+
+        <div class="movie-detail-image">
+
+            {% if movie.featured_image %}
+
+                <img src="{{ movie.featured_image.url }}"
+                     alt="{{ movie.title }}">
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Movie Information -->
+
+        <div class="movie-detail-info">
+
+            <span class="section-label">
+                MOVIESPACE COLLECTION
+            </span>
+
+            <h1>{{ movie.title }}</h1>
+
+
+            <!-- Movie Metadata -->
+
+            <div class="movie-meta">
+
+                <span>
+                    {{ movie.release_year }}
+                </span>
+
+                <span>
+                    {{ movie.get_category_display }}
+                </span>
+
+                <span>
+                    {{ movie.get_age_rating_display }}
+                </span>
+
+            </div>
+
+
+            <!-- Average Rating -->
+
+            <div class="mt-3 mb-3">
+
+                {% with rating=movie.rating_average %}
+
+                    {% if rating %}
+
+                        <span class="text-warning fw-bold">
+
+                            <i class="bi bi-star-fill"></i>
+
+                            {{ rating|floatformat:1 }} / 5
+
+                        </span>
+
+                        <span class="text-secondary ms-2">
+                            Average Rating
+                        </span>
+
+                    {% else %}
+
+                        <span class="text-secondary">
+
+                            <i class="bi bi-star"></i>
+
+                            Not rated yet
+
+                        </span>
+
+                    {% endif %}
+
+                {% endwith %}
+
+            </div>
+
+
+            <!-- Description -->
+
+            <h3>About the Movie</h3>
+
+            <p>
+                {{ movie.description|linebreaksbr }}
+            </p>
+
+
+            <!-- Cast -->
+
+            <h3 class="mt-4">Cast</h3>
+
+            <div class="cast-list">
+
+                {% for actor in cast %}
+
+                    <a href="{% url 'actor_detail' actor.id %}"
+                       class="cast-item">
+
+                        {% if actor.avatar %}
+
+                            <img src="{{ actor.avatar.url }}"
+                                 alt="{{ actor.name }}">
+
+                        {% endif %}
+
+                        <span>
+                            {{ actor.name }}
+                        </span>
+
+                    </a>
+
+                {% empty %}
+
+                    <p>No actors available.</p>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Movie Actions - Staff and Admin Only -->
+
+            {% if user.is_staff or user.is_superuser %}
+
+                <div class="movie-actions">
+
+                    <a href="{% url 'update_movie' movie.id %}"
+                       class="btn btn-yellow">
+
+                        <i class="bi bi-pencil"></i>
+                        Update Movie
+
+                    </a>
+
+                    <a href="{% url 'delete_movie' movie.id %}"
+                       class="btn btn-danger">
+
+                        <i class="bi bi-trash"></i>
+                        Delete Movie
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Movie Gallery Using Include -->
+
+        {% include 'movies/partials/movie_gallery.html' %}
+
+    </section>
+
+
+    <!-- REVIEWS -->
+
+    <section class="reviews-section">
+
+        <!-- Reviews Heading -->
+
+        <div class="reviews-heading">
+
+            <h2 class="section-title">
+                Reviews
+            </h2>
+
+            <span class="review-count">
+                {{ reviews|length }} Reviews
+            </span>
+
+        </div>
+
+
+        <!-- Display Reviews -->
+
+        <div class="reviews-list">
+
+            {% for review in reviews %}
+
+                <div class="review-card">
+
+
+                    <!-- Review Username -->
+
+                    <div class="mb-3">
+
+                        <span class="fw-bold text-warning">
+
+                            <i class="bi bi-person-circle me-2"></i>
+
+                            {% if review.user %}
+
+                                {{ review.user.username }}
+
+                            {% else %}
+
+                                Anonymous User
+
+                            {% endif %}
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- Review Score and Date -->
+
+                    <div class="review-header">
+
+                        <span class="review-score">
+
+                            <i class="bi bi-star-fill"></i>
+
+                            {{ review.score }}/5
+
+                        </span>
+
+                        <small>
+                            {{ review.created_at|date:"d M Y" }}
+                        </small>
+
+                    </div>
+
+
+                    <!-- Review Text or Rating Only -->
+
+                    {% if review.text %}
+
+                        <p>
+                            {{ review.text|linebreaksbr }}
+                        </p>
+
+                    {% else %}
+
+                        <p class="text-secondary">
+
+                            <i class="bi bi-star-fill"></i>
+
+                            Rating only
+
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <p class="text-secondary">
+                    No reviews yet. Be the first to review!
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Add Review - Logged-in Users Only -->
+
+        {% if user.is_authenticated %}
+
+            <div class="add-review-form">
+
+                <h3>Rate This Movie</h3>
+
+                <p class="text-secondary">
+                    Choose your rating and optionally share your thoughts.
+                </p>
+
+
+                <!-- Django Review Form -->
+
+                <form method="POST"
+                      action="{% url 'add_review' movie.id %}"
+                      novalidate>
+
+                    {% csrf_token %}
+
+
+                    <!-- Form Validation Errors -->
+
+                    {% if review_form.errors %}
+
+                        <div class="alert alert-danger" role="alert">
+
+                            <strong>
+                                Please correct the following errors:
+                            </strong>
+
+                            {% for field in review_form %}
+
+                                {% for error in field.errors %}
+
+                                    <p class="mb-1">
+                                        {{ field.label }}: {{ error }}
+                                    </p>
+
+                                {% endfor %}
+
+                            {% endfor %}
+
+
+                            {% for error in review_form.non_field_errors %}
+
+                                <p class="mb-1">
+                                    {{ error }}
+                                </p>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- Star Rating -->
+
+                    <fieldset class="review-rating-field">
+
+                        <legend>Your Rating</legend>
+
+                        <div class="star-inputs">
+
+
+                            <!-- 5 Stars -->
+
+                            <input type="radio"
+                                   id="star5"
+                                   name="score"
+                                   value="5"
+                                   {% if review_form.score.value == '5' %}checked{% endif %}>
+
+                            <label for="star5" title="5 Stars">
+                                ★
+                            </label>
+
+
+                            <!-- 4 Stars -->
+
+                            <input type="radio"
+                                   id="star4"
+                                   name="score"
+                                   value="4"
+                                   {% if review_form.score.value == '4' %}checked{% endif %}>
+
+                            <label for="star4" title="4 Stars">
+                                ★
+                            </label>
+
+
+                            <!-- 3 Stars -->
+
+                            <input type="radio"
+                                   id="star3"
+                                   name="score"
+                                   value="3"
+                                   {% if review_form.score.value == '3' %}checked{% endif %}>
+
+                            <label for="star3" title="3 Stars">
+                                ★
+                            </label>
+
+
+                            <!-- 2 Stars -->
+
+                            <input type="radio"
+                                   id="star2"
+                                   name="score"
+                                   value="2"
+                                   {% if review_form.score.value == '2' %}checked{% endif %}>
+
+                            <label for="star2" title="2 Stars">
+                                ★
+                            </label>
+
+
+                            <!-- 1 Star -->
+
+                            <input type="radio"
+                                   id="star1"
+                                   name="score"
+                                   value="1"
+                                   {% if review_form.score.value == '1' %}checked{% endif %}>
+
+                            <label for="star1" title="1 Star">
+                                ★
+                            </label>
+
+                        </div>
+
+                    </fieldset>
+
+
+                    <!-- Optional Review -->
+
+                    <div class="mt-3">
+
+                        <label for="text">
+
+                            Your Review
+
+                            <span class="text-secondary">
+                                (Optional)
+                            </span>
+
+                        </label>
+
+                        <textarea id="text"
+                                  name="text"
+                                  class="form-control"
+                                  rows="3"
+                                  placeholder="Share your thoughts about the movie...">{{ review_form.text.value|default_if_none:'' }}</textarea>
+
+                    </div>
+
+
+                    <!-- Submit Rating -->
+
+                    <button type="submit"
+                            class="btn btn-yellow mt-4">
+
+                        <i class="bi bi-star-fill"></i>
+                        Submit Rating
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+        {% else %}
+
+
+            <!-- Registration Message for Guests -->
+
+            <div class="add-review-form text-center">
+
+                <i class="bi bi-person-lock text-warning fs-1"></i>
+
+                <h3 class="mt-3">
+                    Join the Conversation
+                </h3>
+
+                <p class="text-secondary">
+
+                    Please log in or create an account to rate
+                    this movie and share your review.
+
+                </p>
+
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+
+                    <a href="{% url 'login' %}"
+                       class="btn btn-outline-light">
+
+                        <i class="bi bi-box-arrow-in-right"></i>
+                        Login
+
+                    </a>
+
+                    <a href="{% url 'register' %}"
+                       class="btn btn-yellow">
+
+                        <i class="bi bi-person-plus"></i>
+                        Register
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

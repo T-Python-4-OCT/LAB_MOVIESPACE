@@ -1,0 +1,181 @@
+{% extends 'main/base.html' %}
+
+{% block title %}MovieSpace | {{ actor.name }}{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Back Button -->
+
+    <a href="{% url 'all_actors' %}"
+       class="btn btn-outline-light mb-4">
+
+        <i class="bi bi-arrow-left"></i>
+        Back to Actors
+
+    </a>
+
+
+    <!-- Actor Information -->
+
+    <div class="actor-detail-card">
+
+        <!-- Actor Image -->
+
+        <div class="actor-detail-image">
+
+            {% if actor.avatar %}
+
+                <img src="{{ actor.avatar.url }}"
+                     alt="{{ actor.name }}">
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Actor Details -->
+
+        <div class="actor-detail-info">
+
+            <span class="section-label">
+                MEET THE STAR
+            </span>
+
+
+            <!-- Actor Name -->
+
+            <h1>{{ actor.name }}</h1>
+
+
+            <!-- Movies Count -->
+
+            <div class="actor-film-count">
+
+                <i class="bi bi-film"></i>
+
+                <span>
+                    {{ movies|length }}
+                    Movie{{ movies|length|pluralize }}
+                </span>
+
+            </div>
+
+
+            <!-- Biography -->
+
+            <div class="actor-biography">
+
+                <h4>
+                    Biography
+                </h4>
+
+                <p>
+                    {{ actor.bio|linebreaksbr }}
+                </p>
+
+            </div>
+
+
+            <!-- Actor Actions - Staff and Admin Only -->
+
+            {% if user.is_staff or user.is_superuser %}
+
+                <div class="form-actions actor-detail-actions">
+
+                    <a href="{% url 'update_actor' actor.id %}"
+                       class="btn btn-yellow">
+
+                        <i class="bi bi-pencil"></i>
+                        Edit
+
+                    </a>
+
+
+                    <a href="{% url 'delete_actor' actor.id %}"
+                       class="btn btn-danger">
+
+                        <i class="bi bi-trash"></i>
+                        Delete
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Actor Movies -->
+
+    <section class="actor-movies-section mt-5">
+
+        <h2 class="section-title">
+            Movies
+        </h2>
+
+
+        <div class="row g-4 mt-2">
+
+            {% for movie in movies %}
+
+                <div class="col-12 col-sm-6 col-lg-3">
+
+                    <a href="{% url 'movie_detail' movie.id %}"
+                       class="movie-card movie-card-link">
+
+                        {% if movie.featured_image %}
+
+                            <img src="{{ movie.featured_image.url }}"
+                                 alt="{{ movie.title }}">
+
+                        {% endif %}
+
+
+                        <div class="movie-info">
+
+                            <h5>
+                                {{ movie.title }}
+                            </h5>
+
+                            <p>
+                                {{ movie.release_year }}
+                            </p>
+
+                            <span class="badge bg-warning text-dark">
+
+                                {{ movie.get_category_display }}
+
+                            </span>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+
+            {% empty %}
+
+                <div class="col-12">
+
+                    <p class="text-secondary">
+                        This actor has not appeared in any movies yet.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
