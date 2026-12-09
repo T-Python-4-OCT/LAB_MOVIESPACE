@@ -7326,3 +7326,41 @@ button {
         font-size: 12px;
     }
 }
+
+/* =========================================
+   NAVBAR PROFILE IMAGE
+========================================= */
+
+.account-profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar-profile-image {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 2px solid rgba(212, 175, 55, 0.65);
+    transition: all 0.3s ease;
+}
+
+.account-profile-link:hover .navbar-profile-image {
+    border-color: #d4af37;
+    transform: scale(1.06);
+}
+
+.account-user-icon {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 50%;
+    color: #d4af37;
+    font-size: 20px;
+}

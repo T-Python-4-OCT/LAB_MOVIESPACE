@@ -38,13 +38,22 @@
 
                 {% if request.user.is_authenticated %}
 
-                    <a href="{% url 'accounts:my_profile' %}"
-                       class="account-user account-profile-link">
-
-                        <span class="account-user-icon">♙</span>
-                        <span>{{ request.user.username }}</span>
-
-                    </a>
+                <a href="{% url 'accounts:my_profile' %}"
+                class="account-user account-profile-link">
+             
+                 {% if request.user.profile.profile_image %}
+                     <img
+                         src="{{ request.user.profile.profile_image.url }}"
+                         alt="{{ request.user.username }}"
+                         class="navbar-profile-image"
+                     >
+                 {% else %}
+                     <span class="account-user-icon">♙</span>
+                 {% endif %}
+             
+                 <span>{{ request.user.username }}</span>
+             
+             </a>
 
                     <a href="{% url 'my_bookmarks' %}"
                        class="account-bookmarks-link">
