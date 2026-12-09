@@ -5,7 +5,7 @@
 {% block content %}
 <div class="form-card">
     <h1>Create an Account</h1>
-    <form method="post">
+    <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
         <p>
             <label for="username">Username</label>
@@ -26,6 +26,18 @@
         <p>
             <label for="password">Password</label>
             <input type="password" id="password" name="password" required>
+        </p>
+        <p>
+            <label for="about">About you (optional)</label>
+            <textarea id="about" name="about" placeholder="Tell us about yourself"></textarea>
+        </p>
+        <p>
+            <label for="imdb_link">IMDb profile link (optional)</label>
+            <input type="url" id="imdb_link" name="imdb_link" placeholder="https://www.imdb.com/user/...">
+        </p>
+        <p>
+            <label for="avatar">Avatar (optional)</label>
+            <input type="file" id="avatar" name="avatar" accept="image/*">
         </p>
         <div class="actions">
             <button type="submit" class="btn">Sign Up</button>

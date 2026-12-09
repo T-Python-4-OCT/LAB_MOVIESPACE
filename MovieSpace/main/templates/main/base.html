@@ -18,7 +18,7 @@
                 <a href="{% url 'movies:list' %}">Movies</a>
                 <a href="{% url 'actors:list' %}">Actors</a>
                 {% if user.is_authenticated %}
-                <span class="nav-user">Hi, {{ user.username }}</span>
+                <a href="{% url 'accounts:user_profile_view' user.username %}" class="nav-user">Hi, {{ user.username }}</a>
                 <a href="{% url 'accounts:log_out' %}?next={{ request.path }}">Logout</a>
                 {% else %}
                 <a href="{% url 'accounts:sign_in' %}?next={{ request.path }}">Sign In</a>

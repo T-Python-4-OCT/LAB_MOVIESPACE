@@ -1,0 +1,44 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Update {{ request.user.username }}{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>Update Profile</h1>
+    <form method="post" action="{% url 'accounts:update_user_profile' %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        <p>
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" required value="{{ request.user.email }}">
+        </p>
+        <p>
+            <label for="first_name">First name</label>
+            <input type="text" id="first_name" name="first_name" required value="{{ request.user.first_name }}">
+        </p>
+        <p>
+            <label for="last_name">Last name</label>
+            <input type="text" id="last_name" name="last_name" required value="{{ request.user.last_name }}">
+        </p>
+        <p>
+            <label for="about">About</label>
+            <textarea id="about" name="about" placeholder="Tell us about yourself">{{ request.user.profile.about }}</textarea>
+        </p>
+        <p>
+            <label for="imdb_link">IMDb profile link</label>
+            <input type="url" id="imdb_link" name="imdb_link" placeholder="https://www.imdb.com/user/..." value="{{ request.user.profile.imdb_link }}">
+        </p>
+        <p>
+            <label>Current avatar</label>
+            <img src="{{ request.user.profile.avatar.url }}" class="avatar-lg" alt="Current avatar">
+        </p>
+        <p>
+            <label for="avatar">Choose a new avatar</label>
+            <input type="file" id="avatar" name="avatar" accept="image/*">
+        </p>
+        <div class="actions">
+            <button type="submit" class="btn">Update</button>
+            <a href="{% url 'accounts:user_profile_view' request.user.username %}" class="btn btn-secondary">Back to profile</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

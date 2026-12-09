@@ -61,6 +61,11 @@ def movie_detail(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
     average_rating = movie.reviews.aggregate(avg=Avg('score'))['avg']
 
+    is_bookmarked = (
+        request.user.is_authenticated
+        and request.user.bookmark_set.filter(movie=movie).exists()
+    )
+
     return render(request, 'movies/movie_detail.html', {
         'movie': movie,
         'cast': movie.cast.all(),
@@ -68,6 +73,7 @@ def movie_detail(request, movie_id):
         'reviews': movie.reviews.select_related('user').order_by('-created_at'),
         'average_rating': average_rating,
         'form': ReviewForm(),
+        'is_bookmarked': is_bookmarked,
     })
 
 

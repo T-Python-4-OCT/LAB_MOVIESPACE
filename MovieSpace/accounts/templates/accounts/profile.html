@@ -1,0 +1,58 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Profile: {{ profile_user.username }}{% endblock %}
+
+{% block content %}
+<div class="profile-layout">
+
+    <aside class="profile-side">
+        <img class="avatar-xl" src="{{ profile_user.profile.avatar.url }}" alt="{{ profile_user.username }}">
+        <h2>@{{ profile_user.username }}</h2>
+        <p class="card-meta">{{ profile_user.first_name }} {{ profile_user.last_name }}</p>
+
+        <div class="actions">
+            {% if profile_user.profile.imdb_link %}
+            <a href="{{ profile_user.profile.imdb_link }}" target="_blank" rel="noopener" class="btn btn-outline">IMDb</a>
+            {% endif %}
+            {% if request.user == profile_user %}
+            <a href="{% url 'accounts:update_user_profile' %}" class="btn">Edit Profile</a>
+            {% endif %}
+        </div>
+    </aside>
+
+    <section class="profile-main">
+        {% if profile_user.profile.about %}
+        <p>{{ profile_user.profile.about }}</p>
+        {% else %}
+        <p class="card-meta">No bio yet.</p>
+        {% endif %}
+
+        <h2 class="section-title">{{ profile_user.username }}'s Reviews</h2>
+        {% for review in reviews %}
+        <div class="review-card">
+            <div class="review-head">
+                <span><span class="star">&#9733;</span> {{ review.score }} / 5</span>
+                <span class="review-date">{{ review.created_at|date:"M d, Y" }}</span>
+            </div>
+            <p>{{ review.text }}</p>
+            <p class="card-meta">On movie: <a href="{% url 'movies:detail' review.movie.id %}">{{ review.movie.title }}</a></p>
+        </div>
+        {% empty %}
+        <p class="card-meta">No reviews yet.</p>
+        {% endfor %}
+                {% if request.user == profile_user %}
+        <h2 class="section-title">Bookmarks</h2>
+        {% if bookmarked_movies %}
+        <div class="grid">
+            {% for movie in bookmarked_movies %}
+                {% include 'movies/movie_card.html' %}
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="card-meta">No bookmarks yet. Open a movie and press Bookmark to save it here.</p>
+        {% endif %}
+        {% endif %}
+    </section>
+
+</div>
+{% endblock %}

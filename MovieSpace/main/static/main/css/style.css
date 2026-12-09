@@ -632,3 +632,52 @@ input[type="password"]:focus, input[type="email"]:focus {
 }
 .login-prompt p { margin: 0; }
 .login-prompt .actions { margin-top: 14px; }
+
+
+/* ===== Profile ===== */
+input[type="url"] {
+    padding: 11px 14px;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+input[type="url"]:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.20);
+}
+.form-card input[type="url"] { width: 100%; }
+
+.profile-layout { display: flex; gap: 36px; align-items: flex-start; }
+
+.profile-side {
+    flex: 0 0 240px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    text-align: center;
+}
+.profile-side h2 { margin: 0 0 4px; font-size: 20px; }
+.profile-side .actions { justify-content: center; }
+
+.avatar-xl {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 16px;
+    border: 4px solid var(--border);
+}
+
+.profile-main { flex: 1; min-width: 0; }
+
+
+.profile-side .actions { flex-wrap: wrap; }
+
+
+.bookmark-form { margin: 16px 0 0; }

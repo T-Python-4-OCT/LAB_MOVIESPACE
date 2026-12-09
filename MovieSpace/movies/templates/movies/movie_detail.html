@@ -22,6 +22,18 @@
         {% endif %}
 
         <p>{{ movie.description }}</p>
+        {% if user.is_authenticated %}
+            <form method="post" action="{% url 'accounts:toggle_bookmark' movie.id %}" class="bookmark-form">
+                {% csrf_token %}
+                {% if is_bookmarked %}
+                <button type="submit" class="btn btn-outline">Remove Bookmark</button>
+                {% else %}
+                <button type="submit" class="btn">Bookmark</button>
+                {% endif %}
+            </form>
+        {% else %}
+            <p class="card-meta"><a href="{% url 'accounts:sign_in' %}?next={{ request.path }}">Sign in</a> to bookmark this movie.</p>
+        {% endif %}
 
         {% if user.is_staff %}
         <div class="actions">
@@ -63,7 +75,7 @@
     <div class="review-head">
         <span>
             <span class="star">&#9733;</span> {{ review.score }} / 5
-            <span class="review-author">&middot; {% if review.user %}{{ review.user.username }}{% else %}Anonymous{% endif %}</span>
+            <span class="review-author">&middot; {% if review.user %}<a href="{% url 'accounts:user_profile_view' review.user.username %}">{{ review.user.username }}</a>{% else %}Anonymous{% endif %}</span>
         </span>
         <span class="review-date">{{ review.created_at|date:"M d, Y" }}</span>
     </div>
