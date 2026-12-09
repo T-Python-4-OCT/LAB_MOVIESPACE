@@ -1,5 +1,6 @@
 """Exercise language persistence, catalog localization and both search alphabets."""
 
+from django.contrib.auth import get_user_model
 import ast
 import re
 from pathlib import Path
@@ -16,6 +17,8 @@ from movies.models import Movie
 
 class LanguageTests(TestCase):
     def setUp(self):
+        self.admin = get_user_model().objects.create_user(username="test_admin", is_staff=True)
+        self.client.force_login(self.admin)
         self.movie = Movie.objects.create(
             title="Interstellar", description="Original English description.",
             release_year=2014, runtime_minutes=169, category="Science Fiction",

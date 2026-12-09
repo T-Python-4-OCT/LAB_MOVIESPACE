@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load language static %}
+{% block title %}{% if registering %}{% tr "Create account" %}{% else %}{% tr "Sign in" %}{% endif %} · MovieSpace{% endblock %}
+{% block content %}
+  <section class="auth-layout" aria-labelledby="auth-title">
+    <div class="auth-introduction">
+      <p class="eyebrow">{% tr "A WORLD OF STORIES AWAITS" %}</p>
+      <h1 id="auth-title">{% if registering %}{% tr "Your seat is waiting." %}{% else %}{% tr "Welcome back." %}{% endif %}</h1>
+      <p>{% tr "Join the conversation. Rate films and share your perspective." %}</p>
+      <a href="{% url 'movie_list' %}">{% tr "Explore movies" %} <span aria-hidden="true">&#8599;</span></a>
+    </div>
+    <div class="panel auth-panel">
+      <h2>{% if registering %}{% tr "Create account" %}{% else %}{% tr "Sign in" %}{% endif %}</h2>
+      <form method="post" action="{% if registering %}{% url 'register' %}{% else %}{% url 'login' %}{% endif %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {{ form.as_p }}
+        <button class="button auth-submit" type="submit">{% if registering %}{% tr "Create account" %}{% else %}{% tr "Sign in" %}{% endif %}</button>
+      </form>
+      <p class="auth-switch">{% if registering %}{% tr "Already have an account?" %} <a href="{% url 'login' %}?next={{ next|urlencode }}">{% tr "Sign in" %}</a>{% else %}{% tr "New to MovieSpace?" %} <a href="{% url 'register' %}?next={{ next|urlencode }}">{% tr "Create account" %}</a>{% endif %}</p>
+    </div>
+  </section>
+{% endblock %}

@@ -7,6 +7,8 @@ from django.urls import reverse
 from django.views.decorators.http import require_GET, require_POST
 
 from actors.models import Actor
+from accounts.permissions import movie_admin_required
+from django.contrib.auth.views import redirect_to_login
 
 from .forms import GalleryForm, MovieForm, ReviewForm
 from .models import Movie, MovieImage, Review
@@ -26,7 +28,7 @@ def home(request):
     actors = Actor.objects.annotate(movie_count=Count("movies")).order_by(
         "-movie_count", "name"
     )[:8]
-    latest_reviews = Review.objects.select_related("movie")[:3]
+    latest_reviews = Review.objects.select_related("movie", "user")[:3]
     context = {
         "movies": movies[:12],
         "slides": build_spotlight_slides(movies),
@@ -159,12 +161,15 @@ def search_suggestions(request):
 
 def movie_detail(request, pk):
     movie = get_object_or_404(
-        Movie.objects.annotate(average_score=Avg("reviews__score")), pk=pk
+        Movie.objects.annotate(average_score=Avg("reviews__score")).prefetch_related("reviews__user", "cast", "gallery"), pk=pk
     )
+    if request.method == "POST" and not request.user.is_authenticated:
+        return redirect_to_login(reverse("movie_detail", args=[pk]) + "#write-review")
     form = ReviewForm(request.POST if request.method == "POST" else None)
     if request.method == "POST" and form.is_valid():
         review = form.save(commit=False)
         review.movie = movie
+        review.user = request.user
         review.save()
         messages.success(request, text("Your review is now part of the conversation."))
         return redirect("movie_detail", pk=pk)
@@ -187,6 +192,7 @@ def movie_detail(request, pk):
     )
 
 
+@movie_admin_required
 def movie_form(request, pk=None):
     """Use the same validated form to add a movie or update an existing one."""
     movie = get_object_or_404(Movie, pk=pk) if pk else None
@@ -215,6 +221,7 @@ def movie_form(request, pk=None):
     )
 
 
+@movie_admin_required
 def movie_delete(request, pk):
     movie = get_object_or_404(Movie, pk=pk)
     if request.method == "POST":
@@ -229,6 +236,7 @@ def movie_delete(request, pk):
 
 
 @require_POST
+@movie_admin_required
 def gallery_add(request, pk):
     """Add one gallery image to the selected movie after upload validation."""
     movie = get_object_or_404(Movie, pk=pk)
@@ -253,6 +261,7 @@ def gallery_add(request, pk):
 
 
 @require_POST
+@movie_admin_required
 def gallery_delete(request, pk, image_pk):
     picture = get_object_or_404(MovieImage, pk=image_pk, movie_id=pk)
     picture.image.delete(save=False)

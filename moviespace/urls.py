@@ -2,11 +2,17 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.conf.urls.i18n import set_language
 from django.urls import path
+from django.contrib import admin
+from accounts import views as account_views
 
 from actors import views as actor_views
 from movies import views as movie_views
 
 urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("accounts/register/", account_views.register, name="register"),
+    path("accounts/login/", account_views.sign_in, name="login"),
+    path("accounts/logout/", account_views.sign_out, name="logout"),
     path("language/", set_language, name="set_language"),
     path("", movie_views.home, name="home"),
     path("search/", movie_views.search, name="search"),

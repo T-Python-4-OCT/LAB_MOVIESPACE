@@ -55,11 +55,11 @@
     <input id="share-url" type="url" readonly data-share-url>
   </div>
 </div>
-        <div class="film-management">
+        {% if can_manage_movies %}<div class="film-management">
           <a href="{% url 'movie_edit' movie.pk %}">{% tr "Edit Movie" %}</a>
           <span aria-hidden="true">&middot;</span>
           <a class="danger-link" href="{% url 'movie_delete' movie.pk %}">{% tr "Delete Movie" %}</a>
-        </div>
+        </div>{% endif %}
       </div>
     </section>
     <nav class="film-jump" aria-label="{% tr 'KEEP EXPLORING' %}">
@@ -102,6 +102,7 @@
       </h2>
       {% for review in movie.reviews.all %}
         <article class="review-card">
+          {% include "includes/review_author.html" %}
           <span class="stars">★ {{ review.score }} / 5</span>
           <p>{{ review.text|linebreaksbr }}</p>
           <small>{{ review.created_at|date:'M j, Y' }}</small>
@@ -113,11 +114,19 @@
     <div class="panel" id="write-review">
       <h2>{% tr "Your take matters." %}</h2>
       <p>{% tr "Seen it? Share a few words with the community." %}</p>
+      {% if user.is_authenticated %}
       <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
         <button class="button">{% tr "Post review" %}</button>
       </form>
+      {% else %}
+        <p class="review-signin-prompt">{% tr "Sign in or create an account to add a review and rate this film." %}</p>
+        <div class="actions">
+          <a class="button" href="{% url 'register' %}?next={{ request.path|urlencode }}%23write-review">{% tr "Create account" %}</a>
+          <a class="button ghost" href="{% url 'login' %}?next={{ request.path|urlencode }}%23write-review">{% tr "Sign in" %}</a>
+        </div>
+      {% endif %}
     </div>
   </section>
   <section aria-labelledby="similar-heading">

@@ -61,9 +61,11 @@ def name_query(query, kind):
 
 
 def context(request):
+    from accounts.permissions import is_movie_admin
     arabic = is_arabic()
     return {"is_arabic": arabic, "site_language": "ar" if arabic else "en",
-            "ui_messages": UI if arabic else {}}
+            "ui_messages": UI if arabic else {},
+            "can_manage_movies": is_movie_admin(request.user)}
 
 
 def localize_form(form):

@@ -1,3 +1,4 @@
+from django.contrib.auth import get_user_model
 import gzip
 from decimal import Decimal
 from io import BytesIO, StringIO
@@ -247,6 +248,8 @@ class MovieSpaceTests(TestCase):
         )
 
     def setUp(self):
+        self.admin = get_user_model().objects.create_user(username="test_admin", is_staff=True)
+        self.client.force_login(self.admin)
         self.directory = TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
         setting = override_settings(MEDIA_ROOT=self.directory.name)
@@ -581,6 +584,7 @@ class MovieSpaceTests(TestCase):
         from django.test import Client
 
         client = Client(enforce_csrf_checks=True)
+        client.force_login(self.admin)
         url = reverse("movie_detail", args=[self.movie.pk])
         client.get(url)
         response = client.post(

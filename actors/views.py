@@ -6,6 +6,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from .forms import ActorForm
 from .models import Actor
 from movies.localization import name_query, text
+from accounts.permissions import movie_admin_required
 
 
 def actor_list(request):
@@ -38,6 +39,7 @@ def actor_detail(request, pk):
     )
 
 
+@movie_admin_required
 def actor_form(request, pk=None):
     """Create or edit an actor, including an optional replacement avatar."""
     actor = get_object_or_404(Actor, pk=pk) if pk else None
@@ -57,6 +59,7 @@ def actor_form(request, pk=None):
     return render(request, "form.html", {"form": form, "item": actor, "kind": "Actor"})
 
 
+@movie_admin_required
 def actor_delete(request, pk):
     actor = get_object_or_404(Actor, pk=pk)
     if request.method == "POST":

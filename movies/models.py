@@ -1,5 +1,6 @@
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.conf import settings
 
 from .localization import is_arabic, movie_text
 
@@ -75,6 +76,11 @@ class Movie(models.Model):
 
 
 class Review(models.Model):
+    # Old anonymous examples retain their text and score; new site reviews set the signed-in user.
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL,
+        related_name="movie_reviews", null=True, blank=True,
+    )
     movie = models.ForeignKey(Movie, on_delete=models.CASCADE, related_name="reviews")
     text = models.TextField(max_length=5000)
     score = models.PositiveSmallIntegerField(

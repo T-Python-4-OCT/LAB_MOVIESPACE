@@ -1,5 +1,6 @@
 """Regression checks for pagination, OR-category filtering and visitor ratings."""
 
+from django.contrib.auth import get_user_model
 from decimal import Decimal
 from tempfile import TemporaryDirectory
 
@@ -14,6 +15,8 @@ from movies.tests import upload
 
 class LabUpdatesTests(TestCase):
     def setUp(self):
+        self.admin = get_user_model().objects.create_user(username="test_admin", is_staff=True)
+        self.client.force_login(self.admin)
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         storage = override_settings(MEDIA_ROOT=directory.name)
