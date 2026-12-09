@@ -12,6 +12,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "accounts.apps.AccountsConfig",
     "movies.apps.MoviesConfig",
     "actors.apps.ActorsConfig",
     "reviews.apps.ReviewsConfig",
@@ -50,4 +51,7 @@ STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
+LOGIN_URL = "accounts:login"
+LOGIN_REDIRECT_URL = "movies:home"
+LOGOUT_REDIRECT_URL = "movies:home"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

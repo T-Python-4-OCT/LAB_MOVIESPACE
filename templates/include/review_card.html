@@ -1,6 +1,7 @@
 <article class="review-card">
     <h3><a href="{% url 'movies:detail' review.movie.pk %}">{{ review.movie.title }}</a></h3>
     <p class="review-score">★ {{ review.score }}/5</p>
+    {% if review.user %}<p class="review-author">By {{ review.user.username }}</p>{% endif %}
     <p>{{ review.text }}</p>
     <small>{{ review.created_at|date:"M j, Y" }}</small>
 </article>

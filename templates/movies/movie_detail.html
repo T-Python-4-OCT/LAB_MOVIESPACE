@@ -5,10 +5,12 @@
 <div class="detail-page">
     <div class="detail-toolbar">
         <a class="back-link" href="{% url 'movies:home' %}">← Back to movies</a>
+        {% if user.is_staff %}
         <div class="crud-actions">
             <a class="action-link" href="{% url 'movies:edit' movie.pk %}">Edit movie</a>
             <a class="danger-link" href="{% url 'movies:delete' movie.pk %}">Delete movie</a>
         </div>
+        {% endif %}
     </div>
 
     <section class="movie-hero">
@@ -108,12 +110,14 @@
                 {% for review in movie.reviews.all %}
                     <article class="review-item">
                         <div class="review-item-heading"><strong>★ {{ review.score }}/5</strong><small>{{ review.created_at|date:"M j, Y" }}</small></div>
+                        {% if review.user %}<p class="review-author">By {{ review.user.username }}</p>{% endif %}
                         <p>{{ review.text }}</p>
                     </article>
                 {% empty %}
                     <p class="empty-review">No reviews yet. Share your thoughts about this film.</p>
                 {% endfor %}
             </div>
+            {% if user.is_authenticated %}
             <form class="review-form" method="post" action="{% url 'reviews:add' movie.pk %}">
                 <p class="eyebrow">YOUR TURN</p>
                 <h4>Write a review</h4>
@@ -121,6 +125,13 @@
                 {{ review_form.as_p }}
                 <button type="submit">Submit review</button>
             </form>
+            {% else %}
+            <div class="review-login-prompt">
+                <p>Please log in to write a review and rate this film.</p>
+                <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">Log in to rate</a>
+                <a href="{% url 'accounts:register' %}">Create an account</a>
+            </div>
+            {% endif %}
         </div>
     </section>
 </div>
