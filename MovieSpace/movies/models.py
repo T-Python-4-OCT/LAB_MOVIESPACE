@@ -1,3 +1,4 @@
+from django.contrib.auth.models import User
 from django.db import models
 from actors.models import Actor
 
@@ -38,6 +39,7 @@ class Review(models.Model):
     SCORE_CHOICES = [(i, str(i)) for i in range(1, 6)]
 
     movie = models.ForeignKey(Movie, on_delete=models.CASCADE, related_name='reviews')
+    user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True, related_name='reviews')
     text = models.TextField()
     score = models.PositiveSmallIntegerField(choices=SCORE_CHOICES)
     created_at = models.DateTimeField(auto_now_add=True)

@@ -1,8 +1,20 @@
 from django.contrib import messages
 from django.core.paginator import Paginator
 from django.shortcuts import render, redirect, get_object_or_404
+from django.urls import reverse
 from .models import Actor
 from .forms import ActorForm
+
+
+def admin_only(request, action):
+
+    if not request.user.is_authenticated:
+        messages.error(request, "Please sign in with an admin account to continue.")
+        return redirect(f"{reverse('accounts:sign_in')}?next={request.path}")
+    if not request.user.is_staff:
+        messages.error(request, f"Only admins can {action}.")
+        return redirect("actors:list")
+    return None
 
 
 def actor_list(request):
@@ -31,6 +43,10 @@ def actor_detail(request, actor_id):
 
 
 def actor_add(request):
+    denied = admin_only(request, "add actors")
+    if denied:
+        return denied
+
     if request.method == 'POST':
         form = ActorForm(request.POST, request.FILES)
         if form.is_valid():
@@ -48,6 +64,10 @@ def actor_add(request):
 
 
 def actor_edit(request, actor_id):
+    denied = admin_only(request, "edit actors")
+    if denied:
+        return denied
+
     actor = get_object_or_404(Actor, id=actor_id)
     if request.method == 'POST':
         form = ActorForm(request.POST, request.FILES, instance=actor)
@@ -67,6 +87,10 @@ def actor_edit(request, actor_id):
 
 
 def actor_delete(request, actor_id):
+    denied = admin_only(request, "delete actors")
+    if denied:
+        return denied
+
     actor = get_object_or_404(Actor, id=actor_id)
     if request.method == 'POST':
         name = actor.name

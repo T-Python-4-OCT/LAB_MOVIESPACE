@@ -51,8 +51,10 @@
 {% for review in latest_reviews %}
 <div class="review-card">
     <div class="review-head">
-        <span><span class="star">&#9733;</span> {{ review.score }} / 5</span>
-        <span class="review-date">{{ review.created_at|date:"M d, Y" }}</span>
+        <span>
+            <span class="star">&#9733;</span> {{ review.score }} / 5
+            <span class="review-author">&middot; {% if review.user %}{{ review.user.username }}{% else %}Anonymous{% endif %}</span>
+        </span>        <span class="review-date">{{ review.created_at|date:"M d, Y" }}</span>
     </div>
     <p>{{ review.text }}</p>
     <p class="card-meta">on <a href="{% url 'movies:detail' review.movie.id %}">{{ review.movie.title }}</a></p>

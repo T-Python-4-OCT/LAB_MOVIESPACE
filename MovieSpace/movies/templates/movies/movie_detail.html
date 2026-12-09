@@ -22,10 +22,13 @@
         {% endif %}
 
         <p>{{ movie.description }}</p>
+
+        {% if user.is_staff %}
         <div class="actions">
             <a href="{% url 'movies:edit' movie.id %}" class="btn btn-outline">Edit</a>
             <a href="{% url 'movies:delete' movie.id %}" class="btn btn-danger">Delete</a>
         </div>
+        {% endif %}
     </div>
 </div>
 
@@ -58,7 +61,10 @@
 {% for review in reviews %}
 <div class="review-card">
     <div class="review-head">
-        <span><span class="star">&#9733;</span> {{ review.score }} / 5</span>
+        <span>
+            <span class="star">&#9733;</span> {{ review.score }} / 5
+            <span class="review-author">&middot; {% if review.user %}{{ review.user.username }}{% else %}Anonymous{% endif %}</span>
+        </span>
         <span class="review-date">{{ review.created_at|date:"M d, Y" }}</span>
     </div>
     <p>{{ review.text }}</p>
@@ -68,11 +74,21 @@
 {% endfor %}
 
 <h2 class="section-title" id="review-form">Write a Review</h2>
+{% if user.is_authenticated %}
 <div class="form-card review-form">
-    <form method="post" action="{% url 'movies:detail' movie.id %}#review-form">
+    <form method="post" action="{% url 'movies:add_review' movie.id %}">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit" class="btn">Submit Review</button>
     </form>
 </div>
+{% else %}
+<div class="login-prompt">
+    <p>Only registered users can write reviews. Sign in or create an account to share what you think.</p>
+    <div class="actions">
+        <a href="{% url 'accounts:sign_in' %}?next={{ request.path }}" class="btn">Sign In</a>
+        <a href="{% url 'accounts:sign_up' %}" class="btn btn-outline">Create an account</a>
+    </div>
+</div>
+{% endif %}
 {% endblock %}

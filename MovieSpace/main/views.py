@@ -16,8 +16,8 @@ def home(request):
 
     top_actors = Actor.objects.annotate(
         num_movies=Count('movies')
-    ).order_by('-num_movies', 'name')[:6]
-    latest_reviews = Review.objects.select_related('movie').order_by('-created_at')[:5]
+    ).order_by('-num_movies', 'name')[:5]
+    latest_reviews = Review.objects.select_related('movie', 'user').order_by('-created_at')[:5]
 
     return render(request, 'main/home.html', {
         'marquee_movies': marquee_movies,

@@ -591,3 +591,44 @@ input[type="file"]::file-selector-button:hover { background: rgba(20, 184, 166, 
 .step-links a:hover { border-color: var(--accent); background: var(--accent-soft); }
 
 .step-links .current { padding: 8px 14px; color: var(--muted); font-weight: 600; }
+
+
+/* ===== Auth: password/email inputs, form note, navbar user ===== */
+input[type="password"], input[type="email"] {
+    padding: 11px 14px;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+input[type="password"]:focus, input[type="email"]:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.20);
+}
+.form-card input[type="password"], .form-card input[type="email"] { width: 100%; }
+
+.form-card .form-note { color: var(--muted); font-size: 14px; margin: 20px 0 0; text-align: center; }
+
+.nav-user { color: var(--muted); font-weight: 500; padding: 8px 14px; margin-left: 4px; }
+
+.nav-links a.nav-signup { color: var(--accent); border: 1px solid var(--accent-line); }
+.nav-links a.nav-signup:hover { background: var(--accent-soft); color: var(--accent-hover); }
+
+
+
+/* ===== Review author and login prompt ===== */
+.review-author { color: var(--muted); font-weight: 400; }
+
+.login-prompt {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+}
+.login-prompt p { margin: 0; }
+.login-prompt .actions { margin-top: 14px; }

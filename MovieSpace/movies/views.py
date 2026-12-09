@@ -2,8 +2,20 @@ from django.contrib import messages
 from django.core.paginator import Paginator
 from django.db.models import Avg, Q
 from django.shortcuts import render, redirect, get_object_or_404
+from django.urls import reverse
 from .models import Movie, MovieImage
 from .forms import MovieForm, ReviewForm, GalleryImageForm
+
+
+def admin_only(request, action):
+
+    if not request.user.is_authenticated:
+        messages.error(request, "Please sign in with an admin account to continue.")
+        return redirect(f"{reverse('accounts:sign_in')}?next={request.path}")
+    if not request.user.is_staff:
+        messages.error(request, f"Only admins can {action}.")
+        return redirect("movies:list")
+    return None
 
 
 def movie_list(request):
@@ -47,32 +59,45 @@ def movie_list(request):
 
 def movie_detail(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
-
-    if request.method == 'POST':
-        form = ReviewForm(request.POST)
-        if form.is_valid():
-            review = form.save(commit=False)
-            review.movie = movie
-            review.save()
-            messages.success(request, 'Your review was posted.')
-            return redirect('movies:detail', movie_id=movie.id)
-        messages.error(request, 'Please fix the errors in the review form.')
-    else:
-        form = ReviewForm()
-
     average_rating = movie.reviews.aggregate(avg=Avg('score'))['avg']
 
     return render(request, 'movies/movie_detail.html', {
         'movie': movie,
         'cast': movie.cast.all(),
         'gallery': movie.gallery_images.all(),
-        'reviews': movie.reviews.order_by('-created_at'),
+        'reviews': movie.reviews.select_related('user').order_by('-created_at'),
         'average_rating': average_rating,
-        'form': form,
+        'form': ReviewForm(),
     })
 
 
+def add_review(request, movie_id):
+    if not request.user.is_authenticated:
+        messages.error(request, "Only registered users can add reviews.")
+        next_url = reverse('movies:detail', args=[movie_id])
+        return redirect(f"{reverse('accounts:sign_in')}?next={next_url}")
+
+    movie = get_object_or_404(Movie, id=movie_id)
+
+    if request.method == 'POST':
+        form = ReviewForm(request.POST)
+        if form.is_valid():
+            review = form.save(commit=False)
+            review.movie = movie
+            review.user = request.user
+            review.save()
+            messages.success(request, 'Your review was posted.')
+        else:
+            messages.error(request, 'Could not post your review. Please write a review and choose a score from 1 to 5.')
+
+    return redirect('movies:detail', movie_id=movie.id)
+
+
 def movie_add(request):
+    denied = admin_only(request, "add movies")
+    if denied:
+        return denied
+
     if request.method == 'POST':
         form = MovieForm(request.POST, request.FILES)
         if form.is_valid():
@@ -101,6 +126,10 @@ def edit_context(movie, form, gallery_form):
 
 
 def movie_edit(request, movie_id):
+    denied = admin_only(request, "edit movies")
+    if denied:
+        return denied
+
     movie = get_object_or_404(Movie, id=movie_id)
     if request.method == 'POST':
         form = MovieForm(request.POST, request.FILES, instance=movie)
@@ -116,6 +145,10 @@ def movie_edit(request, movie_id):
 
 
 def movie_delete(request, movie_id):
+    denied = admin_only(request, "delete movies")
+    if denied:
+        return denied
+
     movie = get_object_or_404(Movie, id=movie_id)
     if request.method == 'POST':
         title = movie.title
@@ -126,6 +159,10 @@ def movie_delete(request, movie_id):
 
 
 def gallery_add(request, movie_id):
+    denied = admin_only(request, "manage the gallery")
+    if denied:
+        return denied
+
     movie = get_object_or_404(Movie, id=movie_id)
     if request.method == 'POST':
         gallery_form = GalleryImageForm(request.POST, request.FILES)
@@ -142,6 +179,10 @@ def gallery_add(request, movie_id):
 
 
 def gallery_delete(request, image_id):
+    denied = admin_only(request, "manage the gallery")
+    if denied:
+        return denied
+
     image = get_object_or_404(MovieImage, id=image_id)
     movie_id = image.movie.id
     if request.method == 'POST':

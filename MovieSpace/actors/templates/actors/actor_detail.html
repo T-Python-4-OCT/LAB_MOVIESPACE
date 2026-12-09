@@ -8,10 +8,12 @@
     <div class="details-info">
         <h1>{{ actor.name }}</h1>
         <p>{{ actor.bio }}</p>
-        <div class="actions">
-            <a href="{% url 'actors:edit' actor.id %}" class="btn btn-outline">Edit</a>
-            <a href="{% url 'actors:delete' actor.id %}" class="btn btn-danger">Delete</a>
-        </div>
+        {% if user.is_staff %}
+            <div class="actions">
+                <a href="{% url 'actors:edit' actor.id %}" class="btn btn-outline">Edit</a>
+                <a href="{% url 'actors:delete' actor.id %}" class="btn btn-danger">Delete</a>
+            </div>
+        {% endif %}
     </div>
 </div>
 

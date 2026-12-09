@@ -1,0 +1,36 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>Create an Account</h1>
+    <form method="post">
+        {% csrf_token %}
+        <p>
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required>
+        </p>
+        <p>
+            <label for="first_name">First name</label>
+            <input type="text" id="first_name" name="first_name" required>
+        </p>
+        <p>
+            <label for="last_name">Last name</label>
+            <input type="text" id="last_name" name="last_name" required>
+        </p>
+        <p>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+        </p>
+        <p>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+        </p>
+        <div class="actions">
+            <button type="submit" class="btn">Sign Up</button>
+        </div>
+    </form>
+    <p class="form-note">Already have an account? <a href="{% url 'accounts:sign_in' %}">Sign in</a></p>
+</div>
+{% endblock %}
