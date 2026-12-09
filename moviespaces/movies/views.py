@@ -87,6 +87,7 @@ def movie_detail(request: HttpRequest, movie_id: int) -> HttpResponse:
         "gallery": movie.gallery.all(),
         "reviews": reviews_with_movie_scores().filter(movie=movie).select_related("user"),
         "review_form": review_form,
+        "is_favorite": (request.user.is_authenticated and movie.favorited_by_profiles.filter(user=request.user).exists()),
         "more_movies": same + list(others),
     })
 

@@ -1,0 +1,52 @@
+{% extends "main/base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<div class="container page profile-page">
+  <div class="card profile-header">
+    {% if profile_obj.avatar %}
+      <img class="profile-avatar" src="{{ profile_obj.avatar.url }}" alt="{{ user.username }} profile photo">
+    {% else %}
+      <div class="profile-avatar profile-avatar-placeholder"><i class="bi bi-person-fill"></i></div>
+    {% endif %}
+    <div>
+      <p class="eyebrow">Member profile</p>
+      <h1>{% if user.first_name or user.last_name %}{{ user.first_name }} {{ user.last_name }}{% else %}{{ user.username }}{% endif %}</h1>
+      <p class="muted">@{{ user.username }}</p>
+      {% if profile_obj.bio %}<p>{{ profile_obj.bio|linebreaksbr }}</p>{% else %}<p class="muted">No bio added yet.</p>{% endif %}
+      <a class="btn btn-yellow" href="{% url 'accounts:profile_edit' %}"><i class="bi bi-pencil-square"></i> Edit Profile</a>
+    </div>
+  </div>
+
+  <section class="section" id="favorites">
+    <div class="section-head"><h2>My Favorite Movies <small>{{ favorites|length }}</small></h2></div>
+    {% if favorites %}
+      <div class="profile-favorite-grid">
+        {% for movie in favorites %}
+        <article class="card profile-film-card">
+          <a href="{% url 'movies:detail' movie.id %}">
+            {% if movie.featured_image %}<img src="{{ movie.featured_image.url }}" alt="{{ movie.title }} poster" loading="lazy">{% endif %}
+            <strong>{{ movie.title }}</strong>
+          </a>
+          <form method="post" action="{% url 'accounts:toggle_favorite' movie.id %}">
+            {% csrf_token %}<button class="btn btn-dark" type="submit">Remove favorite</button>
+          </form>
+        </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty">No favorite movies yet. <a href="{% url 'movies:all' %}">Explore movies</a>.</p>
+    {% endif %}
+  </section>
+
+  <section class="section" id="my-reviews">
+    <div class="section-head"><h2>My Reviews <small>{{ reviews|length }}</small></h2></div>
+    <div class="review-list">
+      {% for review in reviews %}
+        {% include "movies/partials/review_card.html" with show_movie=True %}
+      {% empty %}
+        <p class="empty">You haven't reviewed a movie yet. <a href="{% url 'movies:all' %}">Find a movie to review</a>.</p>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

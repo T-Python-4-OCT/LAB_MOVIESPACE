@@ -17,6 +17,19 @@
   </div>
 
   <div class="container">
+    <section class="profile-favorite-action">
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'accounts:toggle_favorite' movie.id %}">
+          {% csrf_token %}
+          <button type="submit" class="btn {% if is_favorite %}btn-dark{% else %}btn-yellow{% endif %}">
+            <i class="bi {% if is_favorite %}bi-heart-fill{% else %}bi-heart{% endif %}"></i>
+            {% if is_favorite %}Remove from My Favorites{% else %}Add to My Favorites{% endif %}
+          </button>
+        </form>
+      {% else %}
+        <p class="muted"><a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">Log in</a> to save this movie to your favorites.</p>
+      {% endif %}
+    </section>
     {# The gallery: below the movie information #}
     <section class="section" id="gallery">
       <div class="section-head">

@@ -15,3 +15,32 @@ class RegisterForm(UserCreationForm):
         if get_user_model().objects.filter(email__iexact=email).exists():
             raise forms.ValidationError("An account with this email already exists.")
         return email
+
+
+from accounts.models import Profile
+
+
+class ProfileEditForm(forms.ModelForm):
+    first_name = forms.CharField(max_length=150, required=True, label="First name")
+    last_name = forms.CharField(max_length=150, required=True, label="Last name")
+
+    class Meta:
+        model = Profile
+        fields = ("first_name", "last_name", "bio", "avatar")
+        widgets = {"bio": forms.Textarea(attrs={"rows": 4, "placeholder": "Tell us about yourself (optional)"})}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance and self.instance.pk:
+            self.fields["first_name"].initial = self.instance.user.first_name
+            self.fields["last_name"].initial = self.instance.user.last_name
+
+    def save(self, commit=True):
+        profile = super().save(commit=False)
+        user = profile.user
+        user.first_name = self.cleaned_data["first_name"].strip()
+        user.last_name = self.cleaned_data["last_name"].strip()
+        if commit:
+            user.save(update_fields=["first_name", "last_name"])
+            profile.save()
+        return profile

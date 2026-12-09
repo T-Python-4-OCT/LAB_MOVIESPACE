@@ -91,3 +91,81 @@ class AuthenticationLabTests(TestCase):
         review = Review.objects.create(movie=self.movie, text="Old imported review", score=3)
         self.assertIsNone(review.user_id)
         self.assertContains(self.client.get(reverse("movies:detail", args=[self.movie.pk])), "Legacy review")
+
+
+class ProfileLabTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        User = get_user_model()
+        cls.alice = User.objects.create_user("alice_profiles", password="StrongPass123!", first_name="Alice", last_name="Smith")
+        cls.bob = User.objects.create_user("bob_profiles", password="StrongPass123!")
+        cls.movie = Movie.objects.create(
+            title="Profile Test Film", description="A fascinating film",
+            release_year=2019, category="drama", age_rating="PG",
+            featured_image="movies/featured/test.jpg",
+        )
+        cls.other = Movie.objects.create(
+            title="Another Profile Film", description="Another good film",
+            release_year=2018, category="action", age_rating="PG",
+            featured_image="movies/featured/test2.jpg",
+        )
+
+    def test_one_to_one_profile_auto_created_for_each_new_user(self):
+        from accounts.models import Profile
+        self.assertEqual(self.alice.profile.user, self.alice)
+        self.assertEqual(Profile.objects.filter(user=self.alice).count(), 1)
+
+    def test_profile_redirects_guest_to_login(self):
+        response = self.client.get(reverse("accounts:profile"))
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("/accounts/login/", response.url)
+
+    def test_profile_form_updates_only_own_first_last_bio(self):
+        self.client.force_login(self.alice)
+        response = self.client.post(reverse("accounts:profile_edit"), {
+            "first_name": "Alicia", "last_name": "Jones", "bio": "Movie enthusiast!",
+        })
+        self.assertRedirects(response, reverse("accounts:profile"))
+        self.alice.refresh_from_db()
+        self.assertEqual(self.alice.first_name, "Alicia")
+        self.assertEqual(self.alice.last_name, "Jones")
+        self.assertEqual(self.alice.profile.bio, "Movie enthusiast!")
+        self.bob.refresh_from_db()
+        self.assertEqual(self.bob.first_name, "")
+
+    def test_favorite_requires_login_and_post(self):
+        url = reverse("accounts:toggle_favorite", args=[self.movie.id])
+        self.assertEqual(self.client.post(url).status_code, 302)
+        self.client.force_login(self.alice)
+        self.assertEqual(self.client.get(url).status_code, 405)
+        self.assertFalse(self.alice.profile.favorite_movies.exists())
+
+    def test_favorite_toggle_keeps_users_separate(self):
+        url = reverse("accounts:toggle_favorite", args=[self.movie.id])
+        self.client.force_login(self.alice)
+        self.assertRedirects(self.client.post(url), reverse("movies:detail", args=[self.movie.id]))
+        self.assertTrue(self.alice.profile.favorite_movies.filter(pk=self.movie.pk).exists())
+        self.client.force_login(self.bob)
+        self.assertNotContains(self.client.get(reverse("accounts:profile")), self.movie.title)
+        self.client.force_login(self.alice)
+        self.client.post(url)
+        self.assertFalse(self.alice.profile.favorite_movies.exists())
+
+    def test_profile_lists_only_owners_reviews_and_favorites(self):
+        Review.objects.create(movie=self.movie, user=self.alice, text="Loved the story!", score=5)
+        Review.objects.create(movie=self.other, user=self.bob, text="Different review", score=3)
+        self.alice.profile.favorite_movies.add(self.movie)
+        self.client.force_login(self.alice)
+        response = self.client.get(reverse("accounts:profile"))
+        self.assertEqual(len(response.context["reviews"]), 1)
+        self.assertEqual(response.context["reviews"][0].user, self.alice)
+        self.assertEqual(list(response.context["favorites"]), [self.movie])
+        self.assertContains(response, "Loved the story!")
+        self.assertNotContains(response, "Different review")
+
+    def test_movie_details_show_correct_favorite_status(self):
+        self.client.force_login(self.alice)
+        url = reverse("movies:detail", args=[self.movie.pk])
+        self.assertFalse(self.client.get(url).context["is_favorite"])
+        self.alice.profile.favorite_movies.add(self.movie)
+        self.assertTrue(self.client.get(url).context["is_favorite"])
