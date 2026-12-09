@@ -80,6 +80,9 @@
             {% for review in movie.reviews.all %}
                 <article class="review-card">
                     <div class="review-card-heading">
+                        {% if review.user %}
+                        <p class="review-author">Review by {{ review.user.username }}</p>
+                        {% endif %}
                         <span class="review-score">★ {{ review.score }} / 5</span>
                         <time>{{ review.created_at|date:"M d, Y" }}</time>
                     </div>
@@ -89,14 +92,23 @@
                 <p class="empty-state">No reviews have been posted yet.</p>
             {% endfor %}
         </div>
-        <div class="review-form-panel">
-            <h3>Write a Review</h3>
-            <form method="post">
-                {% csrf_token %}
-                {{ review_form.as_p }}
-                <button type="submit">Submit Review</button>
-            </form>
-        </div>
+        {% if request.user.is_authenticated %}
+    <div class="review-form-panel">
+        <h3>Write a Review</h3>
+        <form method="post">
+            {% csrf_token %}
+            {{ review_form.as_p }}
+            <button type="submit">Submit Review</button>
+        </form>
+    </div>
+{% else %}
+    <div class="review-form-panel">
+        <h3>Share your opinion</h3>
+        <p>Please create an account or sign in to add a review.</p>
+        <a class="button button-gold" href="{% url 'accounts:signup' %}">Sign Up</a>
+        <a class="button button-outline-dark" href="{% url 'accounts:signin' %}">Sign In</a>
+    </div>
+{% endif %}
     </section>
 
     <a class="text-link back-link" href="{% url 'all_movies' %}">← Back to All Movies</a>

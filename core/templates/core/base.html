@@ -32,6 +32,16 @@
                 <a href="{% url 'home' %}">Home</a>
                 <a href="{% url 'all_movies' %}">Movies</a>
                 <a href="{% url 'all_actors' %}">Actors</a>
+                {% if request.user.is_authenticated %}
+    <span>{{ request.user.username }}</span>
+    <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="site-nav-logout">Log out</button>
+    </form>
+{% else %}
+    <a href="{% url 'accounts:signin' %}">Sign in</a>
+    <a href="{% url 'accounts:signup' %}">Sign up</a>
+{% endif %}
                 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
                     <span aria-hidden="true">☾</span>
                 </button>

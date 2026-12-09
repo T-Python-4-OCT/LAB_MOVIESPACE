@@ -6,6 +6,9 @@ from .forms import MovieForm, MovieImageForm
 from django.core.paginator import Paginator
 from reviews.forms import ReviewForm
 from .models import Movie, MovieImage
+from django.contrib.admin.views.decorators import staff_member_required
+
+
 
 def all_movies(request):
     search_query = request.GET.get("q", "").strip()
@@ -69,7 +72,7 @@ def all_movies(request):
 
     return render(request, "movies/all_movies.html", context)
 
-
+@staff_member_required(login_url="home")
 def movie_create(request):
     if request.method == "POST":
         form = MovieForm(request.POST, request.FILES)
@@ -82,6 +85,8 @@ def movie_create(request):
 
     return render(request, "movies/movie_form.html", {"form": form})
 
+
+@staff_member_required(login_url="home")
 def movie_edit(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
 
@@ -157,15 +162,22 @@ def movie_detail(request, movie_id):
         Movie.objects.prefetch_related("cast", "gallery", "reviews"),
         pk=movie_id,
     )
-    average_score = movie.reviews.aggregate(average_score=Avg("score"))["average_score"]
+
+    average_score = movie.reviews.aggregate(
+        average_score=Avg("score")
+    )["average_score"]
 
     if request.method == "POST":
+        if not request.user.is_authenticated:
+            return redirect("accounts:signin")
+
         form = ReviewForm(request.POST)
         if form.is_valid():
             review = form.save(commit=False)
             review.movie = movie
+            review.user = request.user
             review.save()
-            messages.success(request, "Review added successfully")
+            messages.success(request, "Review added successfully.")
             return redirect("movie_detail", movie_id=movie.id)
     else:
         form = ReviewForm()
@@ -179,7 +191,7 @@ def movie_detail(request, movie_id):
             "average_score": average_score,
         },
     )
-
+@staff_member_required(login_url="home")
 def movie_delete(request, movie_id):
     movie = get_object_or_404(Movie, pk=movie_id)
 

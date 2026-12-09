@@ -1,10 +1,17 @@
 from django.db import models
 
 # Create your models here.
-
+from django.conf import settings
 
 
 class Review(models.Model):
+    user = models.ForeignKey(
+    settings.AUTH_USER_MODEL,
+    on_delete=models.SET_NULL,
+    null=True,
+    blank=True,
+    related_name="reviews",
+    )
     class Score(models.IntegerChoices):
         ONE = 1, "1"
         TWO = 2, "2"

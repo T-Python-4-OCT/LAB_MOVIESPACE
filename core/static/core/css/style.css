@@ -1611,3 +1611,69 @@ label {
     background: #3b2024;
     color: #ffc2c2;
 }
+.form-page {
+    width: min(calc(100% - 40px), 520px);
+    margin: 64px auto;
+    padding: clamp(24px, 5vw, 42px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--paper);
+    box-shadow: var(--shadow);
+}
+
+.form-page h1 {
+    margin-bottom: 28px;
+    color: var(--navy);
+}
+
+.form-page form p {
+    margin-bottom: 18px;
+}
+
+.form-page label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.form-page input {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--paper);
+    color: var(--navy);
+}
+
+.form-page input:focus {
+    outline: 3px solid rgb(230 169 24 / 25%);
+    border-color: var(--gold);
+}
+
+.form-page button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px;
+    border: 0;
+    border-radius: 11px;
+    background: var(--gold);
+    color: var(--navy-deep);
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.form-page button:hover {
+    background: var(--gold-deep);
+}
+
+.form-page a {
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.form-page .errorlist,
+.form-page .form-error {
+    color: #c62828;
+}
