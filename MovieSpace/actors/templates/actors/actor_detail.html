@@ -18,10 +18,12 @@
         <span class="big-score"><span class="gold-text">{{ movies|length }}</span><small>{% blocktranslate count counter=movies|length %}movie on MovieSpace{% plural %}movies on MovieSpace{% endblocktranslate %}</small></span>
       </div>
       <p class="description">{{ actor.bio|linebreaksbr }}</p>
+      {% if perms.actors.change_actor or perms.actors.delete_actor %}
       <div class="actions">
-        <a class="btn" href="{% url 'actors:actor_update' actor.id %}">{% translate "Edit" %}</a>
-        <a class="btn btn-danger" href="{% url 'actors:actor_delete' actor.id %}">{% translate "Delete" %}</a>
+        {% if perms.actors.change_actor %}<a class="btn" href="{% url 'actors:actor_update' actor.id %}">{% translate "Edit" %}</a>{% endif %}
+        {% if perms.actors.delete_actor %}<a class="btn btn-danger" href="{% url 'actors:actor_delete' actor.id %}">{% translate "Delete" %}</a>{% endif %}
       </div>
+      {% endif %}
     </div>
   </div>
 </section>

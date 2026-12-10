@@ -9,7 +9,7 @@
   <div class="profile-main">
     <span class="eyebrow">{% translate "Member profile" %}</span>
     <h1>{{ member.get_full_name|default:member.username }}</h1>
-    <p class="profile-handle" dir="ltr">@{{ member.username }}{% if member.is_staff %}<small class="admin-badge">{% translate "Admin" %}</small>{% endif %}</p>
+    <p class="profile-handle" dir="ltr">@{{ member.username }}{% if profile.role %}<small class="admin-badge">{{ profile.role }}</small>{% endif %}</p>
     {% if profile.bio %}<p class="profile-bio">{{ profile.bio }}</p>{% elif is_owner %}<p class="profile-bio muted">{% translate "You haven’t written anything about yourself yet." %}</p>{% endif %}
     <ul class="profile-facts">
       {% if profile.city %}<li><span aria-hidden="true">📍</span>{{ profile.city }}</li>{% endif %}

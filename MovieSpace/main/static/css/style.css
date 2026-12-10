@@ -1472,3 +1472,12 @@ input[type="date"] {
 }
 @media (max-width: 860px) { .profile-edit { grid-template-columns: 1fr; } }
 html[dir="rtl"] .profile-bio { unicode-bidi: plaintext; }
+
+.review-mod { margin: 0.8rem 0 0; display: flex; justify-content: flex-end; }
+.review-delete {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.8rem; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: 0.78rem; font-weight: 600; color: #ff9aa9;
+  background: rgba(240, 80, 110, 0.08); border: 1px solid rgba(240, 80, 110, 0.3);
+  transition: background 0.2s, color 0.2s;
+}
+.review-delete:hover { background: rgba(240, 80, 110, 0.2); color: #fff; }

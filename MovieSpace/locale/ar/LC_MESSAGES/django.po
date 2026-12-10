@@ -8,12 +8,12 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 #: accounts/decorators.py
-msgid "Please log in with an admin account to continue."
-msgstr "سجّل الدخول بحساب مشرف للمتابعة."
+msgid "Please log in to continue."
+msgstr "سجّل دخولك للمتابعة."
 
 #: accounts/decorators.py
-msgid "Only admins can add, edit or delete movies."
-msgstr "إضافة الأفلام وتعديلها وحذفها للمشرفين فقط."
+msgid "You don’t have permission to do that."
+msgstr "ليست لديك صلاحية للقيام بذلك."
 
 #: accounts/forms.py
 msgid "Email (optional)"
@@ -83,6 +83,19 @@ msgstr "ملف شخصي"
 msgid "profiles"
 msgstr "الملفات الشخصية"
 
+#: accounts/models.py
+#: templates/admin/base_site.html
+msgid "Admin"
+msgstr "مدير"
+
+#: accounts/models.py
+msgid "Editor"
+msgstr "محرر"
+
+#: accounts/models.py
+msgid "Moderator"
+msgstr "مشرف"
+
 #: accounts/templates/accounts/login.html
 #: accounts/templates/accounts/signup.html
 #: main/templates/main/base.html
@@ -114,12 +127,6 @@ msgstr "أنشئ حسابًا"
 #: accounts/templates/accounts/profile.html
 msgid "Member profile"
 msgstr "الملف الشخصي"
-
-#: accounts/templates/accounts/profile.html
-#: main/templates/main/base.html
-#: templates/admin/base_site.html
-msgid "Admin"
-msgstr "مشرف"
 
 #: accounts/templates/accounts/profile.html
 msgid "You haven’t written anything about yourself yet."
@@ -870,8 +877,17 @@ msgid "on"
 msgstr "على"
 
 #: main/templates/main/partials/review.html
+#: movies/views.py
 msgid "Guest"
 msgstr "زائر"
+
+#: main/templates/main/partials/review.html
+msgid "Delete this review?"
+msgstr "حذف هذه المراجعة؟"
+
+#: main/templates/main/partials/review.html
+msgid "Delete review"
+msgstr "حذف المراجعة"
 
 #: main/templates/main/partials/stars.html
 #, python-format
@@ -1441,6 +1457,11 @@ msgstr "تمت إضافة “%(title)s” إلى مفضلتك."
 #, python-format
 msgid "“%(title)s” was removed from your favorites."
 msgstr "تمت إزالة “%(title)s” من مفضلتك."
+
+#: movies/views.py
+#, python-format
+msgid "The review by %(name)s was deleted."
+msgstr "تم حذف مراجعة %(name)s."
 
 #: MovieSpace/urls.py
 msgid "MovieSpace admin"

@@ -23,6 +23,17 @@ class Profile(models.Model):
         return self.user.username
 
     @property
+    def role(self):
+        if self.user.is_superuser:
+            return _("Admin")
+        groups = set(self.user.groups.values_list("name", flat=True))
+        if "Editors" in groups:
+            return _("Editor")
+        if "Moderators" in groups:
+            return _("Moderator")
+        return ""
+
+    @property
     def age(self):
         if not self.birth_date:
             return None

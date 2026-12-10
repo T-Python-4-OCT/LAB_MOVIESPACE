@@ -56,10 +56,8 @@
           {% endif %}
         </form>
         <a class="btn" href="#reviews">★ {% translate "Write a review" %}</a>
-        {% if user.is_staff %}
-          <a class="btn" href="{% url 'movies:movie_update' movie.id %}">{% translate "Edit" %}</a>
-          <a class="btn btn-danger" href="{% url 'movies:movie_delete' movie.id %}">{% translate "Delete" %}</a>
-        {% endif %}
+        {% if perms.movies.change_movie %}<a class="btn" href="{% url 'movies:movie_update' movie.id %}">{% translate "Edit" %}</a>{% endif %}
+        {% if perms.movies.delete_movie %}<a class="btn btn-danger" href="{% url 'movies:movie_delete' movie.id %}">{% translate "Delete" %}</a>{% endif %}
         {% if movie.trailer_id %}<button class="sound-toggle" type="button" data-sound hidden aria-pressed="false" aria-label="{% translate "Turn trailer sound on" %}"><span class="off">🔇</span><span class="on">🔊</span></button>{% endif %}
       </div>
     </div>
@@ -83,7 +81,7 @@
       {% endfor %}
     </ul>
   {% else %}
-    <div class="empty">{% translate "No cast added yet." %}{% if user.is_staff %} <a href="{% url 'movies:movie_update' movie.id %}">{% translate "Edit the movie" %}</a> {% translate "to add actors." %}{% endif %}</div>
+    <div class="empty">{% translate "No cast added yet." %}{% if perms.movies.change_movie %} <a href="{% url 'movies:movie_update' movie.id %}">{% translate "Edit the movie" %}</a> {% translate "to add actors." %}{% endif %}</div>
   {% endif %}
 </section>
 
@@ -114,7 +112,7 @@
       {% endfor %}
     </div>
   {% else %}
-    <div class="empty">{% translate "No gallery images yet." %}{% if user.is_staff %} <a href="{% url 'movies:movie_update' movie.id %}">{% translate "Add some on the Edit Movie page." %}</a>{% endif %}</div>
+    <div class="empty">{% translate "No gallery images yet." %}{% if perms.movies.change_movie %} <a href="{% url 'movies:movie_update' movie.id %}">{% translate "Add some on the Edit Movie page." %}</a>{% endif %}</div>
   {% endif %}
 </section>
 

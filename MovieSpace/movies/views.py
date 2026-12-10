@@ -7,15 +7,16 @@ from django.core.paginator import Paginator
 from django.db.models import Avg, Count, Q
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
-from accounts.decorators import admin_required
+from accounts.decorators import permission_needed
 
 from . import favorites
 from .forms import MovieForm, MovieImageForm, ReviewForm
-from .models import Movie, MovieImage
+from .models import Movie, MovieImage, Review
 
 MOVIES_PER_PAGE = 6
 
@@ -82,7 +83,7 @@ def movie_detail_view(request: HttpRequest, movie_id: int) -> HttpResponse:
     return render(request, "movies/movie_detail.html", context)
 
 
-@admin_required
+@permission_needed("movies.add_movie", "movies:movie_list")
 def movie_create_view(request: HttpRequest) -> HttpResponse:
     if request.method == "POST":
         form = MovieForm(request.POST, request.FILES)
@@ -97,7 +98,7 @@ def movie_create_view(request: HttpRequest) -> HttpResponse:
     return render(request, "movies/movie_form.html", {"form": form, "is_edit": False})
 
 
-@admin_required
+@permission_needed("movies.change_movie", "movies:movie_list")
 def movie_update_view(request: HttpRequest, movie_id: int) -> HttpResponse:
     movie = get_object_or_404(Movie, pk=movie_id)
 
@@ -124,7 +125,7 @@ def movie_update_view(request: HttpRequest, movie_id: int) -> HttpResponse:
     return render(request, "movies/movie_form.html", context)
 
 
-@admin_required
+@permission_needed("movies.delete_movie", "movies:movie_list")
 def movie_delete_view(request: HttpRequest, movie_id: int) -> HttpResponse:
     movie = get_object_or_404(Movie, pk=movie_id)
 
@@ -141,7 +142,7 @@ def movie_delete_view(request: HttpRequest, movie_id: int) -> HttpResponse:
     return render(request, "movies/movie_confirm_delete.html", {"movie": movie})
 
 
-@admin_required
+@permission_needed("movies.change_movie", "movies:movie_list")
 @require_POST
 def gallery_add_view(request: HttpRequest, movie_id: int) -> HttpResponse:
     movie = get_object_or_404(Movie, pk=movie_id)
@@ -159,7 +160,7 @@ def gallery_add_view(request: HttpRequest, movie_id: int) -> HttpResponse:
     return redirect("movies:movie_update", movie_id=movie.id)
 
 
-@admin_required
+@permission_needed("movies.change_movie", "movies:movie_list")
 @require_POST
 def gallery_delete_view(request: HttpRequest, movie_id: int, image_id: int) -> HttpResponse:
     image = get_object_or_404(MovieImage, pk=image_id, movie_id=movie_id)
@@ -169,7 +170,7 @@ def gallery_delete_view(request: HttpRequest, movie_id: int, image_id: int) -> H
     return redirect("movies:movie_update", movie_id=movie_id)
 
 
-@admin_required
+@permission_needed("movies.change_movie", "movies:movie_list")
 @require_POST
 def imdb_refresh_view(request: HttpRequest) -> HttpResponse:
     try:
@@ -205,3 +206,13 @@ def favorite_toggle_view(request: HttpRequest, movie_id: int) -> HttpResponse:
     if url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
         return redirect(next_url)
     return redirect("movies:movie_detail", movie_id=movie.id)
+
+
+@permission_needed("movies.delete_review", "movies:movie_list")
+@require_POST
+def review_delete_view(request: HttpRequest, movie_id: int, review_id: int) -> HttpResponse:
+    review = get_object_or_404(Review, pk=review_id, movie_id=movie_id)
+    author = review.user.username if review.user else _("Guest")
+    review.delete()
+    messages.success(request, _("The review by %(name)s was deleted.") % {"name": author})
+    return redirect(f"{reverse('movies:movie_detail', args=[movie_id])}#reviews")

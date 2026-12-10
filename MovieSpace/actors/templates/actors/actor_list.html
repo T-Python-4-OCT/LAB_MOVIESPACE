@@ -10,7 +10,7 @@
     <h1>{% translate "All Actors" %}</h1>
     <p class="muted">{% translate "Search for an actor by name." %}</p>
   </div>
-  <a class="btn btn-gold" href="{% url 'actors:actor_create' %}">+ {% translate "Add Actor" %}</a>
+  {% if perms.actors.add_actor %}<a class="btn btn-gold" href="{% url 'actors:actor_create' %}">+ {% translate "Add Actor" %}</a>{% endif %}
 </div>
 
 <form class="filters filters-simple" method="get" action="{% url 'actors:actor_list' %}">
@@ -40,7 +40,7 @@
       {% translate "Try another name or" %} <a href="{% url 'actors:actor_list' %}">{% translate "see all actors" %}</a>
     {% else %}
       <strong>{% translate "There are no actors yet" %}</strong>
-      <a href="{% url 'actors:actor_create' %}">{% translate "Add the first actor" %}</a>
+      {% if perms.actors.add_actor %}<a href="{% url 'actors:actor_create' %}">{% translate "Add the first actor" %}</a>{% endif %}
     {% endif %}
   </div>
 {% endif %}

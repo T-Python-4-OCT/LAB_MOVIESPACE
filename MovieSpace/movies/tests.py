@@ -39,7 +39,7 @@ class MovieSpaceTests(TestCase):
         self.comedy = Movie.objects.create(title="Laugh Track", description="Funny.", release_year=2021,
                                            category="comedy", age_rating="PG")
         self.horror.cast.set([self.lena])
-        self.admin = User.objects.create_user("boss", password="test-pass-123", is_staff=True)
+        self.admin = User.objects.create_superuser("boss", password="test-pass-123")
         self.client.force_login(self.admin)
         self.romance.cast.set([self.lena, self.marcus])
 
@@ -220,7 +220,7 @@ class ImdbFieldTests(TestCase):
 
 class ImdbRefreshTests(TestCase):
     def setUp(self):
-        self.client.force_login(User.objects.create_user("boss", password="test-pass-123", is_staff=True))
+        self.client.force_login(User.objects.create_superuser("boss", password="test-pass-123"))
 
     def test_button_updates_ratings_from_the_imdb_file(self):
         import gzip
@@ -479,7 +479,7 @@ class AuthTests(TestCase):
         self.client.post(reverse("movies:movie_delete", args=[self.movie.id]))
         self.assertTrue(Movie.objects.filter(pk=self.movie.id).exists())
         self.assertNotContains(self.client.get(reverse("movies:movie_detail", args=[self.movie.id])), "Delete")
-        admin = User.objects.create_user("boss", password="test-pass-123", is_staff=True)
+        admin = User.objects.create_superuser("boss", password="test-pass-123")
         self.client.force_login(admin)
         self.assertEqual(self.client.get(urls[0]).status_code, 200)
         self.assertContains(self.client.get(reverse("movies:movie_detail", args=[self.movie.id])), "Delete")

@@ -10,13 +10,15 @@
     <h1>{% translate "All Movies" %}</h1>
     <p class="muted">{% translate "Search by title and filter by category or age rating." %}</p>
   </div>
-  {% if user.is_staff %}
+  {% if perms.movies.change_movie or perms.movies.add_movie %}
   <div class="actions">
+    {% if perms.movies.change_movie %}
     <form method="post" action="{% url 'movies:imdb_refresh' %}" data-imdb-refresh>
       {% csrf_token %}
       <button class="btn btn-glass" type="submit"><b class="imdb-tag">IMDb</b> <span>{% translate "Update ratings" %}</span></button>
     </form>
-    <a class="btn btn-gold" href="{% url 'movies:movie_create' %}">+ {% translate "Add Movie" %}</a>
+    {% endif %}
+    {% if perms.movies.add_movie %}<a class="btn btn-gold" href="{% url 'movies:movie_create' %}">+ {% translate "Add Movie" %}</a>{% endif %}
   </div>
   {% endif %}
 </div>
@@ -67,7 +69,7 @@
       {% translate "Try a different title or filter, or" %} <a href="{% url 'movies:movie_list' %}">{% translate "reset the search" %}</a>
     {% else %}
       <strong>{% translate "There are no movies yet" %}</strong>
-      {% if user.is_staff %}<a href="{% url 'movies:movie_create' %}">{% translate "Add the first movie" %}</a>{% endif %}
+      {% if perms.movies.add_movie %}<a href="{% url 'movies:movie_create' %}">{% translate "Add the first movie" %}</a>{% endif %}
     {% endif %}
   </div>
 {% endif %}

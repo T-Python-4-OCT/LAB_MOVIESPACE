@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from django.contrib.auth.models import User
+from django.contrib.auth.models import Group, User
 from django.core.files import File
 from django.core.management.base import BaseCommand
 
@@ -103,6 +103,10 @@ IMDB = {
 
 REVIEWERS = ["ahmed", "omar", "faisal", "abdullah", "khalid"]
 REVIEWER_PASSWORD = "MovieSpace2026"
+TEAM = {
+    "yousef": ("Editors", "Riyadh", "action", "I keep the movie and actor pages up to date."),
+    "nasser": ("Moderators", "Jeddah", "drama", "I keep the reviews friendly and on topic."),
+}
 REVIEWER_PROFILES = {
     "ahmed": ("Riyadh", "drama", "Big fan of slow, emotional dramas and great endings."),
     "omar": ("Jeddah", "sci-fi", "Space, time travel and anything by Christopher Nolan."),
@@ -209,6 +213,14 @@ class Command(BaseCommand):
             city, category, bio = REVIEWER_PROFILES[username]
             Profile.objects.update_or_create(user=user, defaults={"city": city, "favorite_category": category, "bio": bio})
             reviewers.append(user)
+
+        for username, (group_name, city, category, bio) in TEAM.items():
+            user, created = User.objects.get_or_create(username=username, defaults={"is_staff": True})
+            if created:
+                user.set_password(REVIEWER_PASSWORD)
+                user.save()
+            user.groups.add(Group.objects.get(name=group_name))
+            Profile.objects.update_or_create(user=user, defaults={"city": city, "favorite_category": category, "bio": bio})
 
         for index, (key, score, text) in enumerate(REVIEWS):
             Review.objects.create(movie=movies[key], user=reviewers[index % len(reviewers)], score=score, text=text)
