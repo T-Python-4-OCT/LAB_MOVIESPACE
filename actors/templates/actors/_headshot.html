@@ -1,8 +1,10 @@
-{# An actor card styled as a signed 8x10 headshot. Expects: actor #}
-<a href="{% url 'actors:actor_detail' actor.id %}" class="headshot">
+{# An actor card: portrait with the name over a soft gradient. Expects: actor #}
+<a href="{% url 'actors:actor_detail' actor.id %}" class="actor-card" style="--poster: url('{{ actor.avatar.url }}')">
     <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}" loading="lazy" decoding="async" style="view-transition-name: actor-{{ actor.id }}">
-    <span class="headshot-name">{{ actor.name }}</span>
-    {% if actor.movie_count is not None %}
-        <span class="headshot-count">{{ actor.movie_count }} movie{{ actor.movie_count|pluralize }}</span>
-    {% endif %}
+    <span class="actor-card-text">
+        <span class="actor-card-name">{{ actor.name }}</span>
+        {% if actor.movie_count is not None %}
+            <span class="actor-card-count">{{ actor.movie_count }} movie{{ actor.movie_count|pluralize }}</span>
+        {% endif %}
+    </span>
 </a>

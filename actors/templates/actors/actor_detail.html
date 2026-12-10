@@ -3,10 +3,9 @@
 {% block title %}{{ actor.name }} | MovieSpace{% endblock %}
 
 {% block content %}
-<section class="detail detail-actor">
-    <div class="headshot headshot-large" style="view-transition-name: actor-{{ actor.id }}">
+<section class="detail detail-actor" style="--detail-bg: url('{{ actor.avatar.url }}')">
+    <div class="portrait-frame" style="view-transition-name: actor-{{ actor.id }}; --poster: url('{{ actor.avatar.url }}')">
         <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}" class="detail-image">
-        <span class="headshot-name">{{ actor.name }}</span>
     </div>
 
     <div class="detail-info">
@@ -27,7 +26,7 @@
 <section class="section">
     <h2 class="section-title">Movies with {{ actor.name }}</h2>
 
-    <div class="ticket-grid">
+    <div class="movie-grid">
         {% for movie in movies %}
             {% include 'movies/_ticket.html' %}
         {% empty %}

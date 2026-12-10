@@ -426,7 +426,7 @@ function setupCarousel() {
 
 /* ----- 9. Smooth image loading ----- */
 function setupImageLoading() {
-    const images = document.querySelectorAll('.ticket img, .headshot img, .detail-image, .gallery-item img, .cast-list img, .slide-poster');
+    const images = document.querySelectorAll('.movie-card img, .actor-card img, .detail-image, .gallery-item img, .cast-list img, .slide-poster');
 
     images.forEach(function (img) {
         if (img.complete && img.naturalWidth) return;   // already loaded (from cache)

@@ -10,19 +10,15 @@
 
 {% if top_movies %}
 <section class="hero-carousel" aria-label="Top rated movies">
-    <div class="marquee-board">
+    <div class="screen">
         {% for movie in top_movies|slice:":5" %}
-            <article class="slide{% if forloop.first %} active{% endif %}">
+            <article class="slide{% if forloop.first %} active{% endif %}" style="--poster: url('{{ movie.featured_image.url }}')">
                 <div class="slide-content">
-                    <p class="marquee-kicker">Now showing: No. {{ forloop.counter }} top rated</p>
-                    <h2 class="marquee-title" aria-label="{{ movie.title }}">
-                        {% for word in movie.title.split %}
-                            <span class="word">{% for letter in word %}<span class="tile" style="--i: {{ forloop.counter }}">{{ letter }}</span>{% endfor %}</span>
-                        {% endfor %}
-                    </h2>
-                    <p class="marquee-info">
+                    <p class="slide-kicker">Now showing: No. {{ forloop.counter }} top rated</p>
+                    <h2 class="slide-title">{{ movie.title }}</h2>
+                    <p class="slide-info">
                         {{ movie.release_year }} / {{ movie.category }} / Rated {{ movie.age_rating }}
-                        {% if movie.avg_score %}<span class="marquee-score">★ {{ movie.avg_score|floatformat:1 }}</span>{% endif %}
+                        {% if movie.avg_score %}<span class="slide-score">★ {{ movie.avg_score|floatformat:1 }}</span>{% endif %}
                     </p>
                     <p class="slide-description">{{ movie.description|truncatewords:28 }}</p>
                     <div class="hero-actions">
@@ -52,8 +48,8 @@
     <div class="carousel-progress"><span></span></div>
 </section>
 {% else %}
-<section class="empty-marquee">
-    <p>The marquee is dark. {% if user.is_staff %}Add a movie to light it up.{% else %}Movies are coming soon.{% endif %}</p>
+<section class="empty-screen">
+    <p>The screen is dark. {% if user.is_staff %}Add a movie to start the show.{% else %}Movies are coming soon.{% endif %}</p>
     {% if user.is_staff %}<a href="{% url 'movies:movie_create' %}" class="btn btn-primary">Add a movie</a>{% endif %}
 </section>
 {% endif %}
@@ -64,7 +60,7 @@
         <a href="{% url 'movies:movie_list' %}" class="section-link">View all movies</a>
     </div>
 
-    <div class="ticket-grid">
+    <div class="movie-grid">
         {% for movie in top_movies %}
             {% include 'movies/_ticket.html' %}
         {% empty %}
@@ -79,7 +75,7 @@
         <a href="{% url 'actors:actor_list' %}" class="section-link">View all actors</a>
     </div>
 
-    <div class="headshot-wall">
+    <div class="actor-grid">
         {% for actor in top_actors %}
             {% include 'actors/_headshot.html' %}
         {% empty %}
