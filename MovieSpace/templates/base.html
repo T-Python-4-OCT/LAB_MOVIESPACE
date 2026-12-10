@@ -1,0 +1,287 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}MovieSpace{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <nav class="navbar">
+
+            <a href="{% url 'home' %}" class="logo">
+                MOVIE<span>SPACE</span><i>.</i>
+            </a>
+
+            <div class="nav-links">
+                <a href="{% url 'manage_movies' %}">Movies</a>
+                <a href="{% url 'manage_actors' %}">Actors</a>
+            </div>
+
+            <!-- Account Navigation -->
+            <div class="account-nav">
+
+                {% if request.user.is_authenticated %}
+
+                <a href="{% url 'accounts:my_profile' %}"
+                class="account-user account-profile-link">
+             
+                 {% if request.user.profile.profile_image %}
+                     <img
+                         src="{{ request.user.profile.profile_image.url }}"
+                         alt="{{ request.user.username }}"
+                         class="navbar-profile-image"
+                     >
+                 {% else %}
+                     <span class="account-user-icon">♙</span>
+                 {% endif %}
+             
+                 <span>{{ request.user.username }}</span>
+             
+             </a>
+
+                    <a href="{% url 'my_bookmarks' %}"
+                       class="account-bookmarks-link">
+
+                        <span>★</span>
+                        My Bookmarks
+
+                    </a>
+
+                    <form method="POST" action="{% url 'accounts:log_out' %}">
+                        {% csrf_token %}
+
+                        <button type="submit" class="account-logout-btn">
+                            Logout
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'accounts:sign_in' %}"
+                       class="account-signin-btn">
+                        Sign In
+                    </a>
+
+                    <a href="{% url 'accounts:sign_up' %}"
+                       class="account-signup-btn">
+                        Sign Up
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- Sidebar Navigation -->
+    <aside class="side-navigation">
+
+        <a href="{% url 'home' %}"
+           class="side-nav-item {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+            <span class="side-nav-icon">⌂</span>
+            <span class="side-nav-label">Home</span>
+        </a>
+
+        <a href="{% url 'all_movies' %}"
+           class="side-nav-item {% if request.resolver_match.url_name == 'all_movies' or request.resolver_match.url_name == 'movie_detail' %}active{% endif %}">
+            <span class="side-nav-icon">▣</span>
+            <span class="side-nav-label">Explore Movies</span>
+        </a>
+
+        <a href="{% url 'all_actors' %}"
+           class="side-nav-item {% if request.resolver_match.url_name == 'all_actors' or request.resolver_match.url_name == 'actor_detail' %}active{% endif %}">
+            <span class="side-nav-icon">♙</span>
+            <span class="side-nav-label">Explore Actors</span>
+        </a>
+
+        {% if request.user.is_authenticated %}
+
+            <div class="side-nav-divider"></div>
+
+            <a href="{% url 'my_bookmarks' %}"
+               class="side-nav-item {% if request.resolver_match.url_name == 'my_bookmarks' %}active{% endif %}">
+                <span class="side-nav-icon">★</span>
+                <span class="side-nav-label">My Bookmarks</span>
+            </a>
+
+            <a href="{% url 'accounts:my_profile' %}"
+               class="side-nav-item {% if request.resolver_match.url_name == 'my_profile' or request.resolver_match.url_name == 'update_profile' %}active{% endif %}">
+                <span class="side-nav-icon">♙</span>
+                <span class="side-nav-label">My Profile</span>
+            </a>
+
+        {% endif %}
+
+        <div class="side-nav-divider"></div>
+
+        <a href="{% url 'manage_movies' %}"
+           class="side-nav-item {% if request.resolver_match.url_name == 'manage_movies' or request.resolver_match.url_name == 'add_movie' or request.resolver_match.url_name == 'edit_movie' or request.resolver_match.url_name == 'delete_movie' %}active{% endif %}">
+            <span class="side-nav-icon">▤</span>
+            <span class="side-nav-label">Manage Movies</span>
+        </a>
+
+        <a href="{% url 'manage_actors' %}"
+           class="side-nav-item {% if request.resolver_match.url_name == 'manage_actors' or request.resolver_match.url_name == 'add_actor' or request.resolver_match.url_name == 'edit_actor' or request.resolver_match.url_name == 'delete_actor' %}active{% endif %}">
+            <span class="side-nav-icon">♧</span>
+            <span class="side-nav-label">Manage Actors</span>
+        </a>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Django Messages -->
+        {% if messages %}
+
+            <div class="messages-container">
+
+                {% for message in messages %}
+
+                    <div class="alert-message alert-{{ message.tags }}">
+
+                        <span class="alert-message-icon">
+                            {% if message.tags == 'success' %}
+                                ✓
+                            {% elif message.tags == 'error' %}
+                                !
+                            {% elif message.tags == 'warning' %}
+                                ⚠
+                            {% else %}
+                                i
+                            {% endif %}
+                        </span>
+
+                        <span class="alert-message-text">
+                            {{ message }}
+                        </span>
+
+                        <button
+                            type="button"
+                            class="alert-message-close"
+                            aria-label="Close message"
+                            onclick="this.parentElement.remove()"
+                        >
+                            &times;
+                        </button>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="{% url 'home' %}" class="logo">
+                    MOVIE<span>SPACE</span><i>.</i>
+                </a>
+
+                <p>
+                    Your destination for discovering movies,
+                    exploring actors, and experiencing cinema
+                    through every story.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Explore</h3>
+
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'all_movies' %}">Discover Movies</a>
+                <a href="{% url 'all_actors' %}">Discover Actors</a>
+
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'my_bookmarks' %}">My Bookmarks</a>
+                {% endif %}
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Management</h3>
+
+                <a href="{% url 'manage_movies' %}">Manage Movies</a>
+                <a href="{% url 'add_movie' %}">Add New Movie</a>
+                <a href="{% url 'manage_actors' %}">Manage Actors</a>
+                <a href="{% url 'add_actor' %}">Add New Actor</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 MovieSpace. All rights reserved.
+            </p>
+
+            <span>
+                EVERY MOVIE HAS A STORY.
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Auto Dismiss Messages -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const messages = document.querySelectorAll('.alert-message');
+
+            messages.forEach(function (message) {
+
+                setTimeout(function () {
+
+                    message.classList.add('alert-hidden');
+
+                    setTimeout(function () {
+                        message.remove();
+                    }, 400);
+
+                }, 4000);
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

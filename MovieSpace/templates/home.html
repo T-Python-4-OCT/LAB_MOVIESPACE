@@ -1,0 +1,243 @@
+
+{% extends 'base.html' %}
+
+{% block title %}MovieSpace | Discover Cinema{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="home-hero">
+
+    <div class="hero-content">
+
+        <span class="hero-label">YOUR WORLD OF CINEMA</span>
+
+        <h1>
+            Every Story<br>
+            Deserves the <span>Spotlight.</span>
+        </h1>
+
+        <p>
+            Explore unforgettable movies, discover legendary actors,
+            and experience the magic of cinema.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="{% url 'all_movies' %}" class="btn-primary">
+                Explore Movies
+            </a>
+
+            <a href="{% url 'all_actors' %}" class="btn-outline">
+                Discover Actors
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-overlay"></div>
+
+</section>
+
+
+<!-- Recent Movies -->
+<section class="home-section recent-movies-section">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">NOW SHOWING</span>
+            <h2>Latest <span>Movies</span></h2>
+            <p>Discover the latest additions to our cinema collection.</p>
+        </div>
+
+        <a href="{% url 'all_movies' %}" class="view-all">
+            View All Movies →
+        </a>
+
+    </div>
+
+    <div class="movie-grid home-movie-grid">
+
+        {% for movie in recent_movies %}
+
+            <a href="{% url 'movie_detail' movie.id %}"
+               class="movie-card home-movie-card">
+
+                <div class="movie-poster">
+
+                    {% if movie.feature_image %}
+
+                        <img src="{{ movie.feature_image.url }}"
+                             alt="{{ movie.title }}">
+
+                    {% else %}
+
+                        <div class="movie-poster-placeholder">
+                            <span>No Poster Available</span>
+                        </div>
+
+                    {% endif %}
+
+                    <span class="movie-rating">
+                        {{ movie.age_rating }}
+                    </span>
+
+                    <div class="home-movie-overlay">
+
+                        <span class="home-movie-category">
+                            {{ movie.category }}
+                        </span>
+
+                        <span class="home-movie-year">
+                            {{ movie.release_year }}
+                        </span>
+
+                        <span class="home-movie-action">
+                            DISCOVER MOVIE <span>↗</span>
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="movie-info">
+
+                    <h3>{{ movie.title }}</h3>
+
+                    <p>
+                        {{ movie.category }}
+                        <span>•</span>
+                        {{ movie.release_year }}
+                    </p>
+
+                </div>
+
+            </a>
+
+        {% empty %}
+
+            <p class="empty-message">
+                No movies have been added yet.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- Top Actors -->
+<section class="home-section actors-section">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">THE STARS</span>
+            <h2>Featured <span>Actors</span></h2>
+        </div>
+
+        <a href="{% url 'all_actors' %}" class="view-all">
+            View All Actors →
+        </a>
+
+    </div>
+
+    <div class="actor-grid">
+
+        {% for actor in top_actors %}
+
+            <a href="{% url 'actor_detail' actor.id %}"
+               class="actor-card">
+
+                <div class="actor-avatar">
+
+                    {% if actor.avatar %}
+
+                        <img src="{{ actor.avatar.url }}"
+                             alt="{{ actor.name }}">
+
+                    {% endif %}
+
+                </div>
+
+                <h3>{{ actor.name }}</h3>
+
+                <p>
+                    {{ actor.movie_count }}
+
+                    {% if actor.movie_count == 1 %}
+                        Movie
+                    {% else %}
+                        Movies
+                    {% endif %}
+                </p>
+
+            </a>
+
+        {% empty %}
+
+            <p class="empty-message">
+                No actors have been added yet.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- Latest Reviews -->
+<section class="home-section reviews-section">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">WHAT PEOPLE THINK</span>
+            <h2>Latest <span>Reviews</span></h2>
+        </div>
+
+    </div>
+
+    <div class="reviews-grid">
+
+        {% for review in latest_reviews %}
+
+            <article class="review-card">
+
+                <div class="review-top">
+
+                    <h3>{{ review.movie.title }}</h3>
+
+                    <span class="review-score">
+                        ★ {{ review.score }}/5
+                    </span>
+
+                </div>
+
+                <p>
+                    {{ review.text|truncatewords:25 }}
+                </p>
+
+                <small>
+                    {{ review.created_at|date:"M d, Y" }}
+                </small>
+
+            </article>
+
+        {% empty %}
+
+            <p class="empty-message">
+                No reviews have been submitted yet.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

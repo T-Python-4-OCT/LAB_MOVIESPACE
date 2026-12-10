@@ -1,0 +1,291 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Explore Movies | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="management-section all-movies-section">
+
+    <div class="management-header">
+        <div>
+            <span class="section-label">EXPLORE OUR COLLECTION</span>
+            <h1>Discover <span>Movies.</span></h1>
+            <p>Find your next cinematic experience.</p>
+        </div>
+    </div>
+
+    <form method="GET" class="movie-filter-form" id="movieFilterForm">
+
+        <div class="filter-search">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search movies by title..."
+                value="{{ search_query }}"
+                autocomplete="off"
+            >
+        </div>
+
+        <div class="filter-options">
+
+            <div class="category-multi-select">
+
+                <label class="filter-label">
+                    Movie Categories
+                </label>
+
+                <div class="category-checkboxes">
+
+                    {% for value, label in categories %}
+
+                        <label class="category-option">
+
+                            <input
+                                type="checkbox"
+                                name="category"
+                                value="{{ value }}"
+                                {% if value in selected_categories %}checked{% endif %}
+                                onchange="this.form.submit()"
+                            >
+
+                            <span>{{ label }}</span>
+
+                        </label>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            <select
+                name="age_rating"
+                onchange="this.form.submit()"
+            >
+
+                <option value="">All Age Ratings</option>
+
+                {% for value, label in age_ratings %}
+
+                    <option
+                        value="{{ value }}"
+                        {% if selected_age_rating == value %}selected{% endif %}
+                    >
+                        {{ label }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <a href="{% url 'all_movies' %}" class="btn-reset">
+                Reset Filters
+            </a>
+
+        </div>
+
+    </form>
+
+    <div class="management-count">
+        <span>{{ page_obj.paginator.count }} Movies Found</span>
+    </div>
+
+    <div class="movie-grid">
+
+        {% for movie in movies %}
+
+            <a
+                href="{% url 'movie_detail' movie.id %}"
+                class="movie-card explore-movie-card"
+            >
+
+                <div class="movie-poster">
+
+                    {% if movie.feature_image %}
+
+                        <img
+                            src="{{ movie.feature_image.url }}"
+                            alt="{{ movie.title }}"
+                        >
+
+                    {% else %}
+
+                        <div class="movie-poster-placeholder">
+                            <span>No Poster Available</span>
+                        </div>
+
+                    {% endif %}
+
+                    <span class="movie-rating">
+                        {{ movie.age_rating }}
+                    </span>
+
+                    <div class="explore-movie-overlay">
+
+                        <span class="explore-movie-category">
+                            {{ movie.category }}
+                        </span>
+
+                        <span class="explore-movie-year">
+                            {{ movie.release_year }}
+                        </span>
+
+                        <span class="explore-movie-action">
+                            EXPLORE MOVIE <span>↗</span>
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="movie-info">
+
+                    <h3>{{ movie.title }}</h3>
+
+                    <p>
+                        {{ movie.category }}
+                        <span>•</span>
+                        {{ movie.release_year }}
+                    </p>
+
+                    <div class="movie-card-rating">
+
+                        <span class="rating-star">★</span>
+
+                        {% if movie.average_rating %}
+                            <span class="rating-value">
+                                {{ movie.average_rating|floatformat:1 }}
+                            </span>
+                        {% else %}
+                            <span class="rating-empty">
+                                No ratings yet
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        {% empty %}
+
+            <div class="empty-state movie-empty-state">
+
+                <div class="movie-empty-icon">
+                    <span>⌕</span>
+                </div>
+
+                <span class="section-label">
+                    NOTHING TO DISPLAY
+                </span>
+
+                <h2>No Movies <span>Found.</span></h2>
+
+                <p>
+                    We couldn't find any movies matching your search.
+                    Try adjusting your filters or exploring the full collection.
+                </p>
+
+                <a href="{% url 'all_movies' %}" class="btn-primary">
+                    Explore All Movies
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% if page_obj.has_other_pages %}
+
+        <div class="movie-pagination">
+
+            {% if page_obj.has_previous %}
+
+                <a
+                    href="?search={{ search_query|urlencode }}{% for category in selected_categories %}&category={{ category|urlencode }}{% endfor %}&age_rating={{ selected_age_rating|urlencode }}&page={{ page_obj.previous_page_number }}"
+                    class="pagination-arrow"
+                >
+                    &larr; Previous
+                </a>
+
+            {% else %}
+
+                <span class="pagination-arrow disabled">
+                    &larr; Previous
+                </span>
+
+            {% endif %}
+
+            <div class="pagination-numbers">
+
+                {% for page_number in page_obj.paginator.page_range %}
+
+                    {% if page_obj.number == page_number %}
+
+                        <span class="pagination-number active">
+                            {{ page_number }}
+                        </span>
+
+                    {% else %}
+
+                        <a
+                            href="?search={{ search_query|urlencode }}{% for category in selected_categories %}&category={{ category|urlencode }}{% endfor %}&age_rating={{ selected_age_rating|urlencode }}&page={{ page_number }}"
+                            class="pagination-number"
+                        >
+                            {{ page_number }}
+                        </a>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+            {% if page_obj.has_next %}
+
+                <a
+                    href="?search={{ search_query|urlencode }}{% for category in selected_categories %}&category={{ category|urlencode }}{% endfor %}&age_rating={{ selected_age_rating|urlencode }}&page={{ page_obj.next_page_number }}"
+                    class="pagination-arrow"
+                >
+                    Next &rarr;
+                </a>
+
+            {% else %}
+
+                <span class="pagination-arrow disabled">
+                    Next &rarr;
+                </span>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const filterForm = document.getElementById('movieFilterForm');
+        const searchInput = filterForm.querySelector('input[name="search"]');
+
+        let searchTimeout;
+
+        searchInput.addEventListener('input', function () {
+
+            clearTimeout(searchTimeout);
+
+            searchTimeout = setTimeout(function () {
+                filterForm.submit();
+            }, 500);
+
+        });
+
+    });
+</script>
+
+{% endblock %}

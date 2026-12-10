@@ -1,0 +1,79 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Actors | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="management-section">
+
+    <div class="management-header">
+        <div>
+            <span class="section-label">THE FACES OF CINEMA</span>
+            <h1>Manage <span>Actors.</span></h1>
+            <p>Discover and manage the talented people behind every story.</p>
+        </div>
+
+        <a href="{% url 'add_actor' %}" class="btn-primary">
+            + Add New Actor
+        </a>
+    </div>
+
+    <div class="management-count">
+        <span>{{ actors|length }} Actors in Collection</span>
+    </div>
+
+    <div class="actor-grid">
+
+        {% for actor in actors %}
+
+
+        <article class="actor-card management-actor-card">
+
+            <div class="actor-avatar">
+                {% if actor.avatar %}
+                    <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+                {% endif %}
+        
+                <span class="management-actor-badge">
+                    {{ actor.movies.count }} Movies
+                </span>
+            </div>
+        
+            <div class="actor-info">
+                <h3>{{ actor.name }}</h3>
+        
+                <p>Actor Profile</p>
+        
+                <div class="management-actions">
+                    <a href="{% url 'edit_actor' actor.id %}" class="action-edit">
+                        <span>Edit Profile</span>
+                    </a>
+        
+                    <a href="{% url 'delete_actor' actor.id %}" class="action-delete">
+                        <span>Delete</span>
+                    </a>
+                </div>
+            </div>
+        
+        </article>
+        
+
+        {% empty %}
+
+            <div class="empty-state">
+                <h2>No actors yet.</h2>
+                <p>Start building your collection by adding your first actor.</p>
+
+                <a href="{% url 'add_actor' %}" class="btn-primary">
+                    Add Your First Actor
+                </a>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

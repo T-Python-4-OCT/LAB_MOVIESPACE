@@ -1,0 +1,139 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Movies | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="management-section management-movies-section">
+
+    <div class="management-header">
+        <div>
+            <span class="section-label">YOUR CINEMA COLLECTION</span>
+            <h1>Manage <span>Movies.</span></h1>
+            <p>Explore and manage your movie collection.</p>
+        </div>
+
+        <a href="{% url 'add_movie' %}" class="btn-primary">
+            + Add New Movie
+        </a>
+    </div>
+
+
+    <form method="GET" class="management-movie-search">
+        <div class="management-search-input">
+            <span>⌕</span>
+            <input
+                type="text"
+                name="search"
+                placeholder="Search your movie collection..."
+                value="{{ search_query }}"
+            >
+        </div>
+    
+        <button type="submit" class="btn-primary">Search</button>
+    
+        <a href="{% url 'manage_movies' %}" class="btn-secondary">
+            Reset
+        </a>
+    </form>
+
+
+    <div class="management-count">
+        <span>{{ movies|length }} Movies in Collection</span>
+    </div>
+
+    <div class="movie-grid management-movie-grid">
+
+        {% for movie in movies %}
+
+
+        <article class="movie-card management-movie-card">
+
+            <div class="movie-poster">
+        
+                {% if movie.feature_image %}
+                    <img src="{{ movie.feature_image.url }}"
+                         alt="{{ movie.title }}">
+                {% else %}
+                    <div class="movie-poster-placeholder">
+                        <span>No Poster Available</span>
+                    </div>
+                {% endif %}
+        
+                <span class="movie-rating">
+                    {{ movie.age_rating }}
+                </span>
+        
+                <div class="management-movie-overlay">
+                    <span>{{ movie.category }}</span>
+                    <span>{{ movie.release_year }}</span>
+                </div>
+        
+            </div>
+        
+            <div class="movie-info">
+        
+                <h3>{{ movie.title }}</h3>
+        
+                <p>
+                    {{ movie.category }}
+                    <span>•</span>
+                    {{ movie.release_year }}
+                </p>
+        
+                <div class="management-actions">
+                    <a href="{% url 'edit_movie' movie.id %}"
+                       class="action-edit">
+                        Edit
+                    </a>
+        
+                    <a href="{% url 'delete_movie' movie.id %}"
+                       class="action-delete">
+                        Delete
+                    </a>
+                </div>
+        
+            </div>
+        
+        </article>
+        
+
+
+        {% empty %}
+
+        <div class="empty-state management-movie-empty">
+    
+            <div class="empty-state-icon">⌕</div>
+    
+            {% if search_query %}
+                <h2>No Movies Found.</h2>
+                <p>
+                    We couldn't find any movies matching
+                    "<strong>{{ search_query }}</strong>".
+                </p>
+    
+                <a href="{% url 'manage_movies' %}" class="btn-primary">
+                    View All Movies
+                </a>
+            {% else %}
+                <h2>Your Collection Is Waiting.</h2>
+                <p>
+                    Start building your cinema collection by adding
+                    your first movie.
+                </p>
+    
+                <a href="{% url 'add_movie' %}" class="btn-primary">
+                    Add Your First Movie
+                </a>
+            {% endif %}
+    
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

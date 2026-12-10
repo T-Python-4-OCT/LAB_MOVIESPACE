@@ -1,0 +1,76 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Delete Movie | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="management-section delete-section movie-delete-section">
+
+    <div class="delete-card movie-delete-card">
+
+        <div class="delete-icon">
+            <span>!</span>
+        </div>
+
+        <span class="section-label">CONFIRMATION REQUIRED</span>
+
+        <h1>Delete Movie?</h1>
+
+        <div class="delete-movie-profile">
+
+            <div class="delete-movie-poster">
+                {% if movie.feature_image %}
+                    <img src="{{ movie.feature_image.url }}"
+                         alt="{{ movie.title }}">
+                {% endif %}
+            </div>
+
+            <div class="delete-movie-info">
+
+                <h2>{{ movie.title }}</h2>
+
+                <p>
+                    {{ movie.category }}
+                    <span>•</span>
+                    {{ movie.release_year }}
+                </p>
+
+                <div class="delete-movie-rating">
+                    {{ movie.age_rating }}
+                </div>
+
+                <small>
+                    {{ movie.cast.count }}
+                    {% if movie.cast.count == 1 %}Actor{% else %}Actors{% endif %}
+                    in Cast
+                </small>
+
+            </div>
+
+        </div>
+
+        <p class="delete-warning">
+            Are you sure you want to permanently delete
+            <strong>{{ movie.title }}</strong>?
+            This action cannot be undone. All related reviews
+            and gallery images will also be deleted.
+        </p>
+
+        <form method="POST" class="delete-actions">
+            {% csrf_token %}
+
+            <button type="submit" class="btn-delete">
+                Yes, Delete Movie
+            </button>
+
+            <a href="{% url 'manage_movies' %}" class="btn-secondary">
+                Cancel
+            </a>
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

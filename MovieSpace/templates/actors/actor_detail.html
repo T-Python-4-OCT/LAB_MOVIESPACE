@@ -1,0 +1,93 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ actor.name }} | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="actor-detail">
+
+    <!-- Actor Profile -->
+    <div class="actor-detail-hero">
+
+        <div class="actor-detail-image">
+            {% if actor.avatar %}
+                <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+            {% endif %}
+        </div>
+
+        <div class="actor-detail-info">
+
+            <span class="section-label">THE FACE BEHIND THE STORY</span>
+
+            <h1>{{ actor.name }}</h1>
+
+            <div class="actor-movie-count">
+                <span>{{ actor.movies.count }}</span>
+                <small>Movies</small>
+            </div>
+
+            <h3>Biography</h3>
+
+            <p>{{ actor.bio|linebreaks }}</p>
+
+        </div>
+
+    </div>
+
+    <!-- Actor Movies -->
+    <section class="detail-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">ON THE BIG SCREEN</span>
+                <h2>Film <span>Appearances.</span></h2>
+            </div>
+        </div>
+
+        <div class="movie-grid">
+
+            {% for movie in actor.movies.all %}
+
+                <a href="{% url 'movie_detail' movie.id %}" class="movie-card">
+
+                    <div class="movie-poster">
+
+                        {% if movie.feature_image %}
+                        <img src="{{ movie.feature_image.url }}" alt="{{ movie.title }}">
+                    {% endif %}
+
+                        <span class="movie-rating">
+                            {{ movie.age_rating }}
+                        </span>
+
+                    </div>
+
+                    <div class="movie-info">
+                        <h3>{{ movie.title }}</h3>
+
+                        <p>
+                            {{ movie.category }}
+                            <span>•</span>
+                            {{ movie.release_year }}
+                        </p>
+                    </div>
+
+                </a>
+
+            {% empty %}
+
+                <div class="empty-state">
+                    <h2>No movies found.</h2>
+                    <p>This actor has not been associated with any movies yet.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</section>
+
+{% endblock %}

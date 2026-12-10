@@ -1,0 +1,70 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Profile | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="profile-section">
+
+    <div class="profile-container">
+
+        <div class="profile-header">
+            <span class="section-label">YOUR PERSONAL SPACE</span>
+            <h1>My <span>Profile.</span></h1>
+            <p>Manage your account and personalize your MovieSpace experience.</p>
+        </div>
+
+        <div class="profile-card">
+
+            <div class="profile-image-wrapper">
+
+                {% if profile.profile_image %}
+                    <img
+                        src="{{ profile.profile_image.url }}"
+                        alt="{{ request.user.username }}"
+                        class="profile-image"
+                    >
+                {% else %}
+                    <div class="profile-placeholder">
+                        {{ request.user.username|first|upper }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+            <div class="profile-information">
+
+                <span class="profile-label">MOVIESPACE MEMBER</span>
+
+                <h2>{{ request.user.username }}</h2>
+
+                {% if profile.bio %}
+                    <p class="profile-bio">{{ profile.bio }}</p>
+                {% else %}
+                    <p class="profile-bio profile-empty-bio">
+                        No biography added yet.
+                    </p>
+                {% endif %}
+
+                <div class="profile-meta">
+                    <span>
+                        <strong>Member Since</strong>
+                        {{ request.user.date_joined|date:"F Y" }}
+                    </span>
+                </div>
+
+                <a href="{% url 'accounts:update_profile' %}"
+                   class="profile-edit-btn">
+                    Edit Profile <span>→</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

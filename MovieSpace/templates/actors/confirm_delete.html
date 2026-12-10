@@ -1,0 +1,65 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Delete Actor | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="management-section delete-section actor-delete-section">
+
+    <div class="delete-card actor-delete-card">
+
+        <div class="delete-icon">
+            <span>!</span>
+        </div>
+
+        <span class="section-label">CONFIRMATION REQUIRED</span>
+
+        <h1>Delete Actor?</h1>
+
+        <div class="delete-actor-profile">
+
+            <div class="delete-actor-image">
+                {% if actor.avatar %}
+                    <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+                {% endif %}
+            </div>
+
+            <div class="delete-actor-info">
+                <h2>{{ actor.name }}</h2>
+
+                <p>
+                    {{ actor.movies.count }}
+                    {% if actor.movies.count == 1 %}Movie{% else %}Movies{% endif %}
+                    in the collection
+                </p>
+            </div>
+
+        </div>
+
+        <p class="delete-warning">
+            Are you sure you want to permanently delete
+            <strong>{{ actor.name }}</strong>?
+            This action cannot be undone. The actor will also
+            be removed from all associated movie casts.
+        </p>
+
+        <form method="POST" class="delete-actions">
+
+            {% csrf_token %}
+
+            <button type="submit" class="btn-delete">
+                Yes, Delete Actor
+            </button>
+
+            <a href="{% url 'manage_actors' %}" class="btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}
