@@ -1,0 +1,24 @@
+{% extends "admin/base.html" %}
+{% load static i18n %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title }}{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800{% if LANGUAGE_BIDI %}&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700{% endif %}&display=swap">
+<link rel="stylesheet" href="{% static 'css/admin.css' %}?v=1">
+{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+  <a class="ms-brand" href="{% url 'admin:index' %}">
+    <span class="ms-mark">▶</span>
+    <span class="ms-word">Movie<em>Space</em></span>
+    <span class="ms-tag">{% translate "Admin" %}</span>
+  </a>
+</div>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

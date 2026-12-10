@@ -1,0 +1,160 @@
+{% load static i18n %}
+<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as LANGUAGE_BIDI %}
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}MovieSpace{% endblock %} · MovieSpace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800{% if LANGUAGE_BIDI %}&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700;800{% endif %}&display=swap">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=34">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      if (!sessionStorage.getItem("ms-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("intro-play");
+        sessionStorage.setItem("ms-intro", "1");
+      }
+    } catch (e) {}
+  </script>
+  <script src="{% static 'js/main.js' %}?v=34" defer></script>
+</head>
+<body class="{% block body_class %}{% endblock %}"{% block body_attrs %}{% endblock %}>
+  <div class="intro" aria-hidden="true">
+    <div class="intro-logo">
+      <span class="brand-mark">▶</span>
+      <span class="intro-word">Movie<em class="gold-text">Space</em></span>
+    </div>
+    <span class="intro-line"></span>
+    <span class="intro-sub">{% translate "Every story deserves a front-row seat" %}</span>
+  </div>
+  {% with section=request.resolver_match.app_name page=request.resolver_match.url_name %}
+  <header class="navbar">
+    <nav class="container">
+      <a class="brand" href="{% url 'main:home' %}"><span class="brand-mark">▶</span><span>Movie<em class="gold-text">Space</em></span></a>
+      <ul class="nav-links">
+        <li><a href="{% url 'main:home' %}" class="{% if section == 'main' %}active{% endif %}">{% translate "Home" %}</a></li>
+        <li><a href="{% url 'movies:movie_list' %}" class="{% if section == 'movies' and page != 'favorites' %}active{% endif %}">{% translate "Movies" %}</a></li>
+        <li><a href="{% url 'actors:actor_list' %}" class="{% if section == 'actors' %}active{% endif %}">{% translate "Actors" %}</a></li>
+        <li><a href="{% url 'movies:favorites' %}" class="nav-fav{% if page == 'favorites' %} active{% endif %}" aria-label="{% translate "Favorites" %} ({{ favorite_count }})"><span class="heart">♥</span><span class="nav-fav-text">{% translate "Favorites" %}</span>{% if favorite_count %}<span class="nav-count">{{ favorite_count }}</span>{% endif %}</a></li>
+      </ul>
+
+      <a class="nav-search" href="{% url 'movies:movie_list' %}" data-search-open aria-label="{% translate "Search" %} (Ctrl+K)">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="nav-search-text">{% translate "Search" %}</span><kbd>Ctrl K</kbd>
+      </a>
+
+      <form class="lang-switch" method="post" action="{% url 'set_language' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% if LANGUAGE_CODE == "ar" %}
+          <button type="submit" name="language" value="en" lang="en" title="Switch to English"><span class="lang-globe" aria-hidden="true">🌐</span>EN</button>
+        {% else %}
+          <button type="submit" name="language" value="ar" lang="ar" title="التبديل إلى العربية"><span class="lang-globe" aria-hidden="true">🌐</span>عربي</button>
+        {% endif %}
+      </form>
+
+      {% if user.is_authenticated %}
+        <div class="nav-user">
+          <a class="nav-profile{% if page == 'profile' or page == 'profile_edit' %} active{% endif %}" href="{% url 'accounts:profile' user.username %}" title="{% translate "My profile" %}">
+            {% include "main/partials/user_avatar.html" with person=user size="sm" %}
+            <span class="nav-user-name">{{ user.username }}{% if user.profile.role %}<small class="admin-badge">{{ user.profile.role }}</small>{% endif %}</span>
+          </a>
+          <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button class="nav-logout" type="submit" title="{% translate "Log out" %}" aria-label="{% translate "Log out" %}">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </form>
+        </div>
+      {% else %}
+        <div class="nav-auth">
+          <a class="nav-login{% if page == 'login' %} active{% endif %}" href="{% url 'accounts:login' %}{% if page != 'login' and page != 'signup' %}?next={{ request.get_full_path|urlencode }}{% endif %}">{% translate "Log in" %}</a>
+          <a class="nav-signup" href="{% url 'accounts:signup' %}{% if page != 'login' and page != 'signup' %}?next={{ request.get_full_path|urlencode }}{% endif %}">{% translate "Sign up" %}</a>
+        </div>
+      {% endif %}
+    </nav>
+  </header>
+  {% endwith %}
+
+  {% if messages %}
+    <ul class="toasts">
+      {% for message in messages %}
+        <li class="toast {{ message.tags }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% block hero %}{% endblock %}
+
+  <main class="container page">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="{% url 'main:home' %}"><span class="brand-mark">▶</span><span>Movie<em class="gold-text">Space</em></span></a>
+          <p class="footer-tagline">{% translate "Every story deserves a" %} <span class="gold-text">{% translate "front-row seat." %}</span></p>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <h4>{% translate "Explore" %}</h4>
+            <a href="{% url 'main:home' %}">{% translate "Home" %}</a>
+            <a href="{% url 'movies:movie_list' %}">{% translate "Movies" %}</a>
+            <a href="{% url 'actors:actor_list' %}">{% translate "Actors" %}</a>
+            <a href="{% url 'movies:favorites' %}">{% translate "My favorites" %}</a>
+            {% if user.is_authenticated %}<a href="{% url 'accounts:profile' user.username %}">{% translate "My profile" %}</a>{% endif %}
+          </div>
+          <div>
+            <h4>{% translate "Contribute" %}</h4>
+            {% if perms.movies.add_movie %}<a href="{% url 'movies:movie_create' %}">{% translate "Add a movie" %}</a>{% endif %}
+            {% if perms.actors.add_actor %}<a href="{% url 'actors:actor_create' %}">{% translate "Add an actor" %}</a>{% endif %}
+            {% if not user.is_authenticated %}<a href="{% url 'accounts:signup' %}">{% translate "Create an account" %}</a>{% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© {% now "Y" %} MovieSpace · {% translate "Designed & built by" %} <strong class="signature gold-text" lang="en">Morad Mosa</strong></span>
+        <span>{% translate "Posters & photos: Wikipedia / Wikimedia Commons · Trailers: YouTube" %}</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="to-top" href="#top" data-to-top aria-label="{% translate "Back to top" %}" title="{% translate "Back to top" %}">
+    <svg class="to-top-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="100"/><circle class="to-top-fill" cx="24" cy="24" r="22" pathLength="100"/></svg>
+    <svg class="to-top-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+
+  <dialog class="modal" id="trailer-dialog" aria-label="{% translate "Trailer" %}">
+    <div class="modal-head"><strong data-trailer-title>{% translate "Trailer" %}</strong><button class="modal-close" data-close aria-label="{% translate "Close" %}">×</button></div>
+    <div class="video-frame"><iframe src="" title="{% translate "Trailer" %}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  </dialog>
+  <dialog class="palette" id="search-palette" aria-label="{% translate "Search MovieSpace" %}">
+    <form class="palette-form" method="get" action="{% url 'movies:movie_list' %}" role="search">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="search" name="q" placeholder="{% translate "Search movies and actors…" %}" autocomplete="off" aria-label="{% translate "Search" %}" data-search-input data-endpoint="{% url 'main:search' %}">
+      <kbd>Esc</kbd>
+    </form>
+    <div class="palette-results" data-search-results role="listbox"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> {% translate "to move" %}</span><span><kbd>Enter</kbd> {% translate "to open" %}</span><span><kbd>Esc</kbd> {% translate "to close" %}</span></div>
+  </dialog>
+  <dialog class="lightbox" id="lightbox" aria-label="{% translate "Photo viewer" %}" dir="ltr">
+    <div class="lb-top">
+      <span class="lb-title" data-lb-title></span>
+      <span class="lb-count" data-lb-count></span>
+      <button class="modal-close" type="button" data-lb-close aria-label="{% translate "Close" %}">×</button>
+    </div>
+    <div class="lb-stage">
+      <button class="lb-nav prev" type="button" data-lb-prev aria-label="{% translate "Previous photo" %}">‹</button>
+      <img src="" alt="" data-lb-image>
+      <button class="lb-nav next" type="button" data-lb-next aria-label="{% translate "Next photo" %}">›</button>
+    </div>
+    <div class="lb-thumbs" data-lb-thumbs></div>
+  </dialog>
+  {{ ui_strings|json_script:"ui-strings" }}
+</body>
+</html>

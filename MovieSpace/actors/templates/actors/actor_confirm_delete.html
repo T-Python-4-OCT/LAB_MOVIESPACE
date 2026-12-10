@@ -1,0 +1,21 @@
+{% extends "main/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Delete" %} {{ actor.name }}{% endblock %}
+
+{% block content %}
+<section class="panel confirm">
+  {% include "main/partials/avatar.html" %}
+  <h1>{% blocktranslate with name=actor.name %}Delete {{ name }}?{% endblocktranslate %}</h1>
+  <p class="muted">{% blocktranslate count counter=actor.movies.count %}They will be removed from the cast of {{ counter }} movie. The movies themselves will stay.{% plural %}They will be removed from the cast of {{ counter }} movies. The movies themselves will stay.{% endblocktranslate %}</p>
+  <p class="warning">{% translate "This cannot be undone." %}</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="actions">
+      <button class="btn btn-danger solid" type="submit">{% translate "Yes, delete actor" %}</button>
+      <a class="btn" href="{% url 'actors:actor_detail' actor.id %}">{% translate "Cancel" %}</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

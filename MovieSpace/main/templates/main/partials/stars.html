@@ -1,0 +1,1 @@
+{% load i18n %}<span class="stars" title="{% blocktranslate %}{{ score }} out of 5{% endblocktranslate %}">{% for i in "12345" %}{% if forloop.counter <= score %}★{% else %}<span class="off">★</span>{% endif %}{% endfor %}</span>

@@ -1,0 +1,21 @@
+{% extends "main/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Log in" %}{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+  <div class="panel auth-card">
+    <span class="eyebrow">{% translate "Welcome back" %}</span>
+    <h1>{% translate "Log in to MovieSpace" %}</h1>
+    <p class="muted">{% translate "Log in to rate movies and share your reviews." %}</p>
+    <form class="form" method="post" action="{% url 'accounts:login' %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {% for field in form %}{% include "main/partials/form_field.html" %}{% endfor %}
+      <button class="btn btn-gold btn-block" type="submit">{% translate "Log in" %}</button>
+    </form>
+    <p class="auth-switch">{% translate "New to MovieSpace?" %} <a href="{% url 'accounts:signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Create an account" %}</a></p>
+  </div>
+</section>
+{% endblock %}

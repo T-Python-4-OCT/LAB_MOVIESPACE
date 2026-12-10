@@ -1,0 +1,40 @@
+{% extends "main/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "My Favorites" %}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <span class="eyebrow">{% translate "Your list" %}</span>
+    <h1>{% translate "My Favorites" %}</h1>
+    {% if user.is_authenticated %}
+      <p class="muted">{% translate "Movies you saved with the ♥ button. They are saved to your account and shown on your profile." %}</p>
+    {% else %}
+      <p class="muted">{% translate "Movies you saved with the ♥ button. They stay in this browser for now." %} <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">{% translate "Log in to keep them in your account." %}</a></p>
+    {% endif %}
+  </div>
+  <a class="btn btn-glass" href="{% url 'movies:movie_list' %}">{% translate "Browse movies" %}</a>
+</div>
+
+{% if movies %}
+  <p class="muted results-count">{% blocktranslate count counter=movies|length %}{{ counter }} favorite{% plural %}{{ counter }} favorites{% endblocktranslate %}</p>
+  <div class="grid grid-movies">
+    {% for movie in movies %}
+      <div class="fav-item">
+        {% include "main/partials/movie_card.html" %}
+        <form method="post" action="{% url 'movies:favorite_toggle' movie.id %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button class="btn btn-small btn-fav-remove" type="submit">♥ {% translate "Remove" %}</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty">
+    <strong>{% translate "No favorites yet" %} ♡</strong>
+    {% translate "Open any movie and press" %} <b>{% translate "Add to favorites" %}</b> {% translate "to keep it here." %} <a href="{% url 'movies:movie_list' %}">{% translate "Browse all movies" %}</a>
+  </div>
+{% endif %}
+{% endblock %}

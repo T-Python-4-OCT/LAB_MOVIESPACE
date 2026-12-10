@@ -1,0 +1,26 @@
+{% load i18n %}<article class="review">
+  <div class="review-head">
+    <span class="on-movie">
+      {% if show_movie and review.movie.featured_image %}<img src="{{ review.movie.featured_image.url }}" alt="">{% endif %}
+      <span>
+        {% include "main/partials/stars.html" with score=review.score %}
+        <strong class="score">{{ review.score }}/5</strong>
+        {% if show_movie %}<br>{% translate "on" %} <a href="{% url 'movies:movie_detail' review.movie.id %}">{{ review.movie.title }}</a>{% endif %}
+      </span>
+    </span>
+    <span class="review-meta">
+      {% if review.user %}<a class="review-author" href="{% url 'accounts:profile' review.user.username %}">{% include "main/partials/user_avatar.html" with person=review.user size="xs" %}{{ review.user.username }}</a>{% else %}<span class="review-author"><span class="user-avatar xs" aria-hidden="true">?</span>{% translate "Guest" %}</span>{% endif %}
+      <time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:"M j, Y" }}</time>
+    </span>
+  </div>
+  <p>{{ review.text }}</p>
+  {% if perms.movies.delete_review %}
+    <form class="review-mod" method="post" action="{% url 'movies:review_delete' review.movie_id review.id %}" data-confirm="{% translate "Delete this review?" %}">
+      {% csrf_token %}
+      <button class="review-delete" type="submit" title="{% translate "Delete review" %}">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        {% translate "Delete review" %}
+      </button>
+    </form>
+  {% endif %}
+</article>

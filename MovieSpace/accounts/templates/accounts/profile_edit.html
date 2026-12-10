@@ -1,0 +1,35 @@
+{% extends "main/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Edit profile" %}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <span class="eyebrow">{% translate "Your account" %}</span>
+    <h1>{% translate "Edit profile" %}</h1>
+    <p class="muted">{% translate "Add a photo and a few details so other members know who is behind the reviews." %}</p>
+  </div>
+</div>
+
+<form class="profile-edit" method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <section class="panel">
+    <h3>{% translate "Profile" %}</h3>
+    <div class="form">
+      {% for field in profile_form %}{% include "main/partials/form_field.html" %}{% endfor %}
+    </div>
+  </section>
+  <section class="panel">
+    <h3>{% translate "Account" %}</h3>
+    <div class="form">
+      <div class="field"><label>{% translate "Username" %}</label><input type="text" value="{{ user.username }}" disabled dir="ltr"></div>
+      {% for field in user_form %}{% include "main/partials/form_field.html" %}{% endfor %}
+    </div>
+    <div class="actions">
+      <button class="btn btn-gold" type="submit">{% translate "Save changes" %}</button>
+      <a class="btn" href="{% url 'accounts:profile' user.username %}">{% translate "Cancel" %}</a>
+    </div>
+  </section>
+</form>
+{% endblock %}

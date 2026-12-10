@@ -1,0 +1,37 @@
+{% load i18n l10n %}<a class="movie-card{% if movie.theme_style %} themed{% endif %}" href="{% url 'movies:movie_detail' movie.id %}"{% if movie.theme_style %} style="{{ movie.theme_style }}"{% endif %}>
+  <div class="poster">
+    {% if movie.featured_image %}
+      <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}" loading="lazy">
+    {% else %}
+      <div class="placeholder">{{ movie.title|slice:":1"|upper }}</div>
+    {% endif %}
+    {% if movie.id in favorite_ids %}<span class="fav-badge" title="{% translate "In your favorites" %}">♥</span>{% endif %}
+    <div class="poster-badges">
+      {% if movie.imdb_rating %}<span class="imdb imdb-chip" title="{% translate "IMDb rating" %}"><b>IMDb</b><span><strong>{{ movie.imdb_rating|unlocalize }}</strong></span></span>
+      {% else %}<span></span>{% endif %}
+      {% if movie.trailer_url %}<span class="play-chip" title="{% translate "Trailer available" %}">▶</span>{% endif %}
+    </div>
+    <div class="poster-hover">
+      <span class="badge badge-rating">{{ movie.get_age_rating_display }}</span>
+      <p>{{ movie.description|truncatewords:18 }}</p>
+      <span class="more">{% translate "View details" %} <span class="arrow">→</span></span>
+    </div>
+  </div>
+  <div class="card-text">
+    <div class="card-title">{{ movie.title }}</div>
+    <div class="card-meta">
+      <span>{{ movie.release_year }}</span><span class="dot"></span>
+      <span>{{ movie.get_category_display }}</span>
+    </div>
+    <div class="card-score{% if not movie.avg_score %} is-empty{% endif %}" title="{% translate "Average rating from reviews" %}">
+      {% if movie.avg_score %}
+        {% include "main/partials/star_bar.html" with score=movie.avg_score %}
+        <strong>{{ movie.avg_score|floatformat:"1u" }}</strong>
+        <small>({% blocktranslate count counter=movie.review_count %}{{ counter }} review{% plural %}{{ counter }} reviews{% endblocktranslate %})</small>
+      {% else %}
+        {% include "main/partials/star_bar.html" with score=0 %}
+        <small>{% translate "No reviews yet" %}</small>
+      {% endif %}
+    </div>
+  </div>
+</a>

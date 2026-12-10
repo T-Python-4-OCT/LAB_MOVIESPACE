@@ -220,3 +220,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# MovieSpace: local database and uploaded files (recreate with `python manage.py migrate` + `python manage.py seed_data`)
+MovieSpace/db.sqlite3
+MovieSpace/media/

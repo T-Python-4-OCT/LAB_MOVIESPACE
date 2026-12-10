@@ -1,0 +1,43 @@
+{% extends "main/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ actor.name }}{% endblock %}
+{% block body_class %}has-hero{% endblock %}
+
+{% block hero %}
+<section class="hero detail-hero actor-hero">
+  <div class="hero-bg blurred">{% if actor.avatar %}<img src="{{ actor.avatar.url }}" alt="">{% endif %}</div>
+  <div class="container">
+    <div class="actor-photo">
+      {% include "main/partials/avatar.html" with size="avatar-lg" %}
+    </div>
+    <div class="detail-info">
+      <span class="eyebrow">{% translate "Actor" %}</span>
+      <h1>{{ actor.name }}</h1>
+      <div class="hero-meta">
+        <span class="big-score"><span class="gold-text">{{ movies|length }}</span><small>{% blocktranslate count counter=movies|length %}movie on MovieSpace{% plural %}movies on MovieSpace{% endblocktranslate %}</small></span>
+      </div>
+      <p class="description">{{ actor.bio|linebreaksbr }}</p>
+      {% if perms.actors.change_actor or perms.actors.delete_actor %}
+      <div class="actions">
+        {% if perms.actors.change_actor %}<a class="btn" href="{% url 'actors:actor_update' actor.id %}">{% translate "Edit" %}</a>{% endif %}
+        {% if perms.actors.delete_actor %}<a class="btn btn-danger" href="{% url 'actors:actor_delete' actor.id %}">{% translate "Delete" %}</a>{% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="section reveal">
+  <div class="section-title"><div><span class="eyebrow">{% translate "Filmography" %}</span><h2>{% translate "Movies" %}</h2></div></div>
+  {% if movies %}
+    <div class="grid grid-movies">
+      {% for movie in movies %}{% include "main/partials/movie_card.html" %}{% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">{% blocktranslate with name=actor.name %}{{ name }} is not in any movie yet.{% endblocktranslate %}</div>
+  {% endif %}
+</section>
+{% endblock %}

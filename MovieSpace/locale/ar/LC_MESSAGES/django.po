@@ -1,0 +1,1472 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: MovieSpace\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#: accounts/decorators.py
+msgid "Please log in to continue."
+msgstr "سجّل دخولك للمتابعة."
+
+#: accounts/decorators.py
+msgid "You don’t have permission to do that."
+msgstr "ليست لديك صلاحية للقيام بذلك."
+
+#: accounts/forms.py
+msgid "Email (optional)"
+msgstr "البريد الإلكتروني (اختياري)"
+
+#: accounts/forms.py
+msgid "e.g. movie_fan"
+msgstr "مثال: movie_fan"
+
+#: accounts/forms.py
+msgid "Your username"
+msgstr "اسم المستخدم"
+
+#: accounts/forms.py
+msgid "First name"
+msgstr "الاسم الأول"
+
+#: accounts/forms.py
+msgid "Last name"
+msgstr "اسم العائلة"
+
+#: accounts/forms.py
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#: accounts/forms.py
+msgid "A few words about you and the movies you love"
+msgstr "بضع كلمات عنك وعن الأفلام التي تحبها"
+
+#: accounts/forms.py
+msgid "e.g. Riyadh"
+msgstr "مثال: الرياض"
+
+#: accounts/forms.py
+msgid "Choose a genre"
+msgstr "اختر التصنيف"
+
+#: accounts/forms.py
+msgid "Enter a real birth date."
+msgstr "أدخل تاريخ ميلاد صحيح."
+
+#: accounts/models.py
+msgid "Profile photo"
+msgstr "الصورة الشخصية"
+
+#: accounts/models.py
+msgid "About me"
+msgstr "نبذة عني"
+
+#: accounts/models.py
+msgid "City"
+msgstr "المدينة"
+
+#: accounts/models.py
+msgid "Birth date"
+msgstr "تاريخ الميلاد"
+
+#: accounts/models.py
+msgid "Favorite genre"
+msgstr "التصنيف المفضل"
+
+#: accounts/models.py
+msgid "profile"
+msgstr "ملف شخصي"
+
+#: accounts/models.py
+msgid "profiles"
+msgstr "الملفات الشخصية"
+
+#: accounts/models.py
+#: templates/admin/base_site.html
+msgid "Admin"
+msgstr "مدير"
+
+#: accounts/models.py
+msgid "Editor"
+msgstr "محرر"
+
+#: accounts/models.py
+msgid "Moderator"
+msgstr "مشرف"
+
+#: accounts/templates/accounts/login.html
+#: accounts/templates/accounts/signup.html
+#: main/templates/main/base.html
+#: movies/templates/movies/movie_detail.html
+msgid "Log in"
+msgstr "تسجيل الدخول"
+
+#: accounts/templates/accounts/login.html
+msgid "Welcome back"
+msgstr "أهلًا بعودتك"
+
+#: accounts/templates/accounts/login.html
+msgid "Log in to MovieSpace"
+msgstr "سجّل دخولك إلى MovieSpace"
+
+#: accounts/templates/accounts/login.html
+msgid "Log in to rate movies and share your reviews."
+msgstr "سجّل دخولك لتقييم الأفلام ومشاركة مراجعاتك."
+
+#: accounts/templates/accounts/login.html
+msgid "New to MovieSpace?"
+msgstr "جديد على MovieSpace؟"
+
+#: accounts/templates/accounts/login.html
+#: main/templates/main/base.html
+msgid "Create an account"
+msgstr "أنشئ حسابًا"
+
+#: accounts/templates/accounts/profile.html
+msgid "Member profile"
+msgstr "الملف الشخصي"
+
+#: accounts/templates/accounts/profile.html
+msgid "You haven’t written anything about yourself yet."
+msgstr "لم تكتب شيئًا عن نفسك بعد."
+
+#: accounts/templates/accounts/profile.html
+#, python-format
+msgid "%(counter)s year old"
+msgid_plural "%(counter)s years old"
+msgstr[0] "%(counter)s سنة"
+msgstr[1] "سنة واحدة"
+msgstr[2] "سنتان"
+msgstr[3] "%(counter)s سنوات"
+msgstr[4] "%(counter)s سنة"
+msgstr[5] "%(counter)s سنة"
+
+#: accounts/templates/accounts/profile.html
+msgid "Loves"
+msgstr "يحب"
+
+#: accounts/templates/accounts/profile.html
+msgid "Joined"
+msgstr "انضم في"
+
+#: accounts/templates/accounts/profile.html
+#: accounts/templates/accounts/profile_edit.html
+msgid "Edit profile"
+msgstr "تعديل الملف الشخصي"
+
+#: accounts/templates/accounts/profile.html
+#: movies/templates/movies/movie_detail.html
+msgid "Reviews"
+msgstr "المراجعات"
+
+#: accounts/templates/accounts/profile.html
+#: main/templates/main/base.html
+msgid "Favorites"
+msgstr "المفضلة"
+
+#: accounts/templates/accounts/profile.html
+msgid "Average score"
+msgstr "متوسط تقييماته"
+
+#: accounts/templates/accounts/profile.html
+msgid "Saved movies"
+msgstr "الأفلام المحفوظة"
+
+#: accounts/templates/accounts/profile.html
+msgid "No favorite movies yet."
+msgstr "لا توجد أفلام مفضلة بعد."
+
+#: accounts/templates/accounts/profile.html
+#: movies/templates/movies/favorites.html
+msgid "Browse all movies"
+msgstr "تصفح كل الأفلام"
+
+#: accounts/templates/accounts/profile.html
+#: movies/templates/movies/movie_detail.html
+msgid "Audience"
+msgstr "الجمهور"
+
+#: accounts/templates/accounts/profile.html
+msgid "No reviews yet."
+msgstr "لا توجد مراجعات بعد."
+
+#: accounts/templates/accounts/profile_edit.html
+msgid "Your account"
+msgstr "حسابك"
+
+#: accounts/templates/accounts/profile_edit.html
+msgid "Add a photo and a few details so other members know who is behind the reviews."
+msgstr "أضف صورة وبعض التفاصيل ليعرف الأعضاء من يكتب المراجعات."
+
+#: accounts/templates/accounts/profile_edit.html
+msgid "Profile"
+msgstr "الملف الشخصي"
+
+#: accounts/templates/accounts/profile_edit.html
+msgid "Account"
+msgstr "الحساب"
+
+#: accounts/templates/accounts/profile_edit.html
+msgid "Username"
+msgstr "اسم المستخدم"
+
+#: accounts/templates/accounts/profile_edit.html
+#: actors/templates/actors/actor_form.html
+#: movies/templates/movies/movie_form.html
+msgid "Save changes"
+msgstr "حفظ التغييرات"
+
+#: accounts/templates/accounts/profile_edit.html
+#: actors/templates/actors/actor_confirm_delete.html
+#: actors/templates/actors/actor_form.html
+#: movies/templates/movies/movie_confirm_delete.html
+#: movies/templates/movies/movie_form.html
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: accounts/templates/accounts/signup.html
+#: main/templates/main/base.html
+msgid "Sign up"
+msgstr "إنشاء حساب"
+
+#: accounts/templates/accounts/signup.html
+msgid "Join MovieSpace"
+msgstr "انضم إلى MovieSpace"
+
+#: accounts/templates/accounts/signup.html
+msgid "Create your account"
+msgstr "أنشئ حسابك"
+
+#: accounts/templates/accounts/signup.html
+msgid "Sign up to rate movies and share your reviews."
+msgstr "أنشئ حسابًا لتقييم الأفلام ومشاركة مراجعاتك."
+
+#: accounts/templates/accounts/signup.html
+msgid "Already have an account?"
+msgstr "لديك حساب بالفعل؟"
+
+#: accounts/views.py
+#, python-format
+msgid "Welcome to MovieSpace, %(name)s! Your account is ready."
+msgstr "أهلًا بك في MovieSpace يا %(name)s! حسابك جاهز."
+
+#: accounts/views.py
+#: actors/views.py
+#: movies/views.py
+msgid "Please fix the errors below."
+msgstr "يرجى تصحيح الأخطاء أدناه."
+
+#: accounts/views.py
+#, python-format
+msgid "Welcome back, %(name)s!"
+msgstr "أهلًا بعودتك يا %(name)s!"
+
+#: accounts/views.py
+msgid "Wrong username or password. Please try again."
+msgstr "اسم المستخدم أو كلمة المرور غير صحيحة. حاول مرة أخرى."
+
+#: accounts/views.py
+msgid "You have been logged out. See you soon!"
+msgstr "تم تسجيل خروجك. نراك قريبًا!"
+
+#: accounts/views.py
+msgid "Your profile was updated."
+msgstr "تم تحديث ملفك الشخصي."
+
+#: actors/apps.py
+#: main/context_processors.py
+#: main/templates/main/base.html
+msgid "Actors"
+msgstr "الممثلون"
+
+#: actors/forms.py
+msgid "e.g. Emma Stone"
+msgstr "مثال: إيما ستون"
+
+#: actors/forms.py
+msgid "A short biography"
+msgstr "نبذة قصيرة"
+
+#: actors/forms.py
+#: actors/templates/actors/actor_list.html
+msgid "Name"
+msgstr "الاسم"
+
+#: actors/forms.py
+msgid "Bio"
+msgstr "النبذة"
+
+#: actors/forms.py
+msgid "Avatar"
+msgstr "الصورة الشخصية"
+
+#: actors/models.py
+msgid "actor"
+msgstr "ممثل"
+
+#: actors/models.py
+msgid "actors"
+msgstr "الممثلون"
+
+#: actors/templates/actors/actor_confirm_delete.html
+#: actors/templates/actors/actor_detail.html
+#: movies/templates/movies/movie_confirm_delete.html
+#: movies/templates/movies/movie_detail.html
+msgid "Delete"
+msgstr "حذف"
+
+#: actors/templates/actors/actor_confirm_delete.html
+#, python-format
+msgid "Delete %(name)s?"
+msgstr "حذف %(name)s؟"
+
+#: actors/templates/actors/actor_confirm_delete.html
+#, python-format
+msgid "They will be removed from the cast of %(counter)s movie. The movies themselves will stay."
+msgid_plural "They will be removed from the cast of %(counter)s movies. The movies themselves will stay."
+msgstr[0] "لن يُزال من أي فيلم."
+msgstr[1] "سيُزال من طاقم فيلم واحد، والفيلم نفسه سيبقى."
+msgstr[2] "سيُزال من طاقم فيلمين، والأفلام نفسها ستبقى."
+msgstr[3] "سيُزال من طاقم %(counter)s أفلام، والأفلام نفسها ستبقى."
+msgstr[4] "سيُزال من طاقم %(counter)s فيلمًا، والأفلام نفسها ستبقى."
+msgstr[5] "سيُزال من طاقم %(counter)s فيلم، والأفلام نفسها ستبقى."
+
+#: actors/templates/actors/actor_confirm_delete.html
+msgid "This cannot be undone."
+msgstr "لا يمكن التراجع عن هذا."
+
+#: actors/templates/actors/actor_confirm_delete.html
+msgid "Yes, delete actor"
+msgstr "نعم، احذف الممثل"
+
+#: actors/templates/actors/actor_detail.html
+msgid "Actor"
+msgstr "ممثل"
+
+#: actors/templates/actors/actor_detail.html
+msgid "movie on MovieSpace"
+msgid_plural "movies on MovieSpace"
+msgstr[0] "فيلم على MovieSpace"
+msgstr[1] "فيلم على MovieSpace"
+msgstr[2] "فيلمان على MovieSpace"
+msgstr[3] "أفلام على MovieSpace"
+msgstr[4] "فيلمًا على MovieSpace"
+msgstr[5] "فيلم على MovieSpace"
+
+#: actors/templates/actors/actor_detail.html
+#: actors/templates/actors/actor_form.html
+#: movies/templates/movies/movie_detail.html
+#: movies/templates/movies/movie_form.html
+msgid "Edit"
+msgstr "تعديل"
+
+#: actors/templates/actors/actor_detail.html
+msgid "Filmography"
+msgstr "الأعمال"
+
+#: actors/templates/actors/actor_detail.html
+#: main/context_processors.py
+#: main/templates/main/base.html
+#: movies/apps.py
+msgid "Movies"
+msgstr "الأفلام"
+
+#: actors/templates/actors/actor_detail.html
+#, python-format
+msgid "%(name)s is not in any movie yet."
+msgstr "%(name)s غير مضاف لأي فيلم بعد."
+
+#: actors/templates/actors/actor_form.html
+#: actors/templates/actors/actor_list.html
+msgid "Add Actor"
+msgstr "إضافة ممثل"
+
+#: actors/templates/actors/actor_form.html
+msgid "Actor profile"
+msgstr "ملف الممثل"
+
+#: actors/templates/actors/actor_form.html
+msgid "Edit Actor"
+msgstr "تعديل الممثل"
+
+#: actors/templates/actors/actor_form.html
+#, python-format
+msgid "Update %(name)s’s details or replace their avatar."
+msgstr "حدّث بيانات %(name)s أو غيّر صورته."
+
+#: actors/templates/actors/actor_form.html
+msgid "Add a name, a short bio and an avatar."
+msgstr "أضف الاسم ونبذة قصيرة وصورة شخصية."
+
+#: actors/templates/actors/actor_form.html
+msgid "Create actor"
+msgstr "إضافة الممثل"
+
+#: actors/templates/actors/actor_list.html
+msgid "All Actors"
+msgstr "كل الممثلين"
+
+#: actors/templates/actors/actor_list.html
+msgid "The faces behind the films"
+msgstr "الوجوه خلف الأفلام"
+
+#: actors/templates/actors/actor_list.html
+msgid "Search for an actor by name."
+msgstr "ابحث عن ممثل بالاسم."
+
+#: actors/templates/actors/actor_list.html
+msgid "Search actors by name…"
+msgstr "ابحث عن ممثل بالاسم…"
+
+#: actors/templates/actors/actor_list.html
+#: main/templates/main/base.html
+#: movies/templates/movies/movie_list.html
+msgid "Search"
+msgstr "بحث"
+
+#: actors/templates/actors/actor_list.html
+#: movies/templates/movies/movie_list.html
+msgid "Reset"
+msgstr "إعادة تعيين"
+
+#: actors/templates/actors/actor_list.html
+#, python-format
+msgid "%(counter)s actor found for “%(query)s”."
+msgid_plural "%(counter)s actors found for “%(query)s”."
+msgstr[0] "لا يوجد ممثلون لـ “%(query)s”."
+msgstr[1] "ممثل واحد لـ “%(query)s”."
+msgstr[2] "ممثلان لـ “%(query)s”."
+msgstr[3] "%(counter)s ممثلين لـ “%(query)s”."
+msgstr[4] "%(counter)s ممثلًا لـ “%(query)s”."
+msgstr[5] "%(counter)s ممثل لـ “%(query)s”."
+
+#: actors/templates/actors/actor_list.html
+#, python-format
+msgid "%(counter)s actor found."
+msgid_plural "%(counter)s actors found."
+msgstr[0] "لا يوجد ممثلون."
+msgstr[1] "ممثل واحد."
+msgstr[2] "ممثلان."
+msgstr[3] "%(counter)s ممثلين."
+msgstr[4] "%(counter)s ممثلًا."
+msgstr[5] "%(counter)s ممثل."
+
+#: actors/templates/actors/actor_list.html
+#, python-format
+msgid "No actors match “%(query)s”"
+msgstr "لا يوجد ممثل يطابق “%(query)s”"
+
+#: actors/templates/actors/actor_list.html
+msgid "Try another name or"
+msgstr "جرّب اسمًا آخر أو"
+
+#: actors/templates/actors/actor_list.html
+msgid "see all actors"
+msgstr "اعرض كل الممثلين"
+
+#: actors/templates/actors/actor_list.html
+msgid "There are no actors yet"
+msgstr "لا يوجد ممثلون بعد"
+
+#: actors/templates/actors/actor_list.html
+msgid "Add the first actor"
+msgstr "أضف أول ممثل"
+
+#: actors/views.py
+#, python-format
+msgid "%(name)s was added."
+msgstr "تمت إضافة %(name)s."
+
+#: actors/views.py
+#, python-format
+msgid "%(name)s was updated."
+msgstr "تم تحديث %(name)s."
+
+#: actors/views.py
+#, python-format
+msgid "%(name)s was deleted."
+msgstr "تم حذف %(name)s."
+
+#: main/context_processors.py
+#: main/templates/main/base.html
+#: main/templates/main/home.html
+#: movies/templates/movies/movie_detail.html
+msgid "Trailer"
+msgstr "الإعلان"
+
+#: main/context_processors.py
+msgid "Trailer playing in the background"
+msgstr "الإعلان يعمل في الخلفية"
+
+#: main/context_processors.py
+#: main/templates/main/home.html
+#: movies/templates/movies/movie_detail.html
+msgid "Turn trailer sound on"
+msgstr "تشغيل صوت الإعلان"
+
+#: main/context_processors.py
+msgid "Mute trailer"
+msgstr "كتم صوت الإعلان"
+
+#: main/context_processors.py
+msgid "Updating…"
+msgstr "جارٍ التحديث…"
+
+#: main/context_processors.py
+msgid "Start typing a movie title or an actor's name."
+msgstr "اكتب اسم فيلم أو ممثل."
+
+#: main/context_processors.py
+msgid "1 movie on MovieSpace"
+msgstr "فيلم واحد على MovieSpace"
+
+#: main/context_processors.py
+msgid "{n} movies on MovieSpace"
+msgstr "عدد الأفلام: {n}"
+
+#: main/context_processors.py
+msgid "Nothing found for “{q}”. Try another word."
+msgstr "لا توجد نتائج لـ “{q}”. جرّب كلمة أخرى."
+
+#: main/templates/main/base.html
+msgid "Every story deserves a front-row seat"
+msgstr "كل قصة تستحق مقعدًا في الصف الأول"
+
+#: main/templates/main/base.html
+#: main/templates/main/home.html
+msgid "Home"
+msgstr "الرئيسية"
+
+#: main/templates/main/base.html
+msgid "My profile"
+msgstr "ملفي الشخصي"
+
+#: main/templates/main/base.html
+msgid "Log out"
+msgstr "تسجيل الخروج"
+
+#: main/templates/main/base.html
+msgid "Every story deserves a"
+msgstr "كل قصة تستحق"
+
+#: main/templates/main/base.html
+msgid "front-row seat."
+msgstr "مقعدًا في الصف الأول."
+
+#: main/templates/main/base.html
+msgid "Explore"
+msgstr "استكشف"
+
+#: main/templates/main/base.html
+msgid "My favorites"
+msgstr "مفضلتي"
+
+#: main/templates/main/base.html
+msgid "Contribute"
+msgstr "شارك"
+
+#: main/templates/main/base.html
+#: main/templates/main/home.html
+msgid "Add a movie"
+msgstr "أضف فيلمًا"
+
+#: main/templates/main/base.html
+#: main/templates/main/home.html
+msgid "Add an actor"
+msgstr "أضف ممثلًا"
+
+#: main/templates/main/base.html
+msgid "Designed & built by"
+msgstr "تصميم وتطوير"
+
+#: main/templates/main/base.html
+msgid "Posters & photos: Wikipedia / Wikimedia Commons · Trailers: YouTube"
+msgstr "الملصقات والصور: ويكيبيديا / ويكيميديا كومنز · الإعلانات: يوتيوب"
+
+#: main/templates/main/base.html
+msgid "Back to top"
+msgstr "العودة للأعلى"
+
+#: main/templates/main/base.html
+msgid "Close"
+msgstr "إغلاق"
+
+#: main/templates/main/base.html
+msgid "Search MovieSpace"
+msgstr "البحث في MovieSpace"
+
+#: main/templates/main/base.html
+msgid "Search movies and actors…"
+msgstr "ابحث عن الأفلام والممثلين…"
+
+#: main/templates/main/base.html
+msgid "to move"
+msgstr "للتنقل"
+
+#: main/templates/main/base.html
+msgid "to open"
+msgstr "للفتح"
+
+#: main/templates/main/base.html
+msgid "to close"
+msgstr "للإغلاق"
+
+#: main/templates/main/base.html
+msgid "Photo viewer"
+msgstr "عارض الصور"
+
+#: main/templates/main/base.html
+msgid "Previous photo"
+msgstr "الصورة السابقة"
+
+#: main/templates/main/base.html
+msgid "Next photo"
+msgstr "الصورة التالية"
+
+#: main/templates/main/home.html
+#, python-format
+msgid "%(n)s of %(total)s"
+msgstr "%(n)s من %(total)s"
+
+#: main/templates/main/home.html
+#, python-format
+msgid "Nº %(n)s · Top rated on IMDb"
+msgstr "رقم %(n)s · الأعلى تقييمًا على IMDb"
+
+#: main/templates/main/home.html
+#, python-format
+msgid "Nº %(n)s · Top rated on MovieSpace"
+msgstr "رقم %(n)s · الأعلى تقييمًا على MovieSpace"
+
+#: main/templates/main/home.html
+msgid "New on MovieSpace"
+msgstr "جديد على MovieSpace"
+
+#: main/templates/main/home.html
+msgid "MovieSpace reviews"
+msgstr "مراجعات MovieSpace"
+
+#: main/templates/main/home.html
+#: movies/templates/movies/movie_detail.html
+msgid "Watch trailer"
+msgstr "شاهد الإعلان"
+
+#: main/templates/main/home.html
+msgid "More details"
+msgstr "التفاصيل"
+
+#: main/templates/main/home.html
+#, python-format
+msgid "Show %(title)s"
+msgstr "اعرض %(title)s"
+
+#: main/templates/main/home.html
+msgid "Welcome"
+msgstr "أهلًا بك"
+
+#: main/templates/main/home.html
+msgid "Your home for"
+msgstr "وجهتك إلى"
+
+#: main/templates/main/home.html
+msgid "great movies"
+msgstr "أروع الأفلام"
+
+#: main/templates/main/home.html
+msgid "Discover movies, explore their casts and share what you think."
+msgstr "اكتشف الأفلام وتعرّف على أبطالها وشارك رأيك."
+
+#: main/templates/main/home.html
+#: movies/templates/movies/movie_list.html
+msgid "Add the first movie"
+msgstr "أضف أول فيلم"
+
+#: main/templates/main/home.html
+msgid "Find your mood"
+msgstr "اختر مزاجك"
+
+#: main/templates/main/home.html
+msgid "Browse by category"
+msgstr "تصفح حسب التصنيف"
+
+#: main/templates/main/home.html
+msgid "All movies"
+msgstr "كل الأفلام"
+
+#: main/templates/main/home.html
+#: main/templates/main/partials/movie_row.html
+msgid "Scroll back"
+msgstr "السابق"
+
+#: main/templates/main/home.html
+#: main/templates/main/partials/actor_card.html
+#, python-format
+msgid "%(counter)s movie"
+msgid_plural "%(counter)s movies"
+msgstr[0] "لا أفلام"
+msgstr[1] "فيلم واحد"
+msgstr[2] "فيلمان"
+msgstr[3] "%(counter)s أفلام"
+msgstr[4] "%(counter)s فيلمًا"
+msgstr[5] "%(counter)s فيلم"
+
+#: main/templates/main/home.html
+#: main/templates/main/partials/movie_row.html
+msgid "Scroll forward"
+msgstr "التالي"
+
+#: main/templates/main/home.html
+msgid "Ranked by IMDb rating"
+msgstr "مرتبة حسب تقييم IMDb"
+
+#: main/templates/main/home.html
+msgid "Top rated movies"
+msgstr "الأعلى تقييمًا"
+
+#: main/templates/main/home.html
+msgid "Trailer spotlight"
+msgstr "إعلان مميز"
+
+#: main/templates/main/home.html
+msgid "Play trailer"
+msgstr "شغّل الإعلان"
+
+#: main/templates/main/home.html
+msgid "Movie details"
+msgstr "تفاصيل الفيلم"
+
+#: main/templates/main/home.html
+#: movies/templates/movies/movie_detail.html
+#, python-format
+msgid "Play the %(title)s trailer"
+msgstr "شغّل إعلان %(title)s"
+
+#: main/templates/main/home.html
+msgid "Fresh picks"
+msgstr "اختيارات جديدة"
+
+#: main/templates/main/home.html
+msgid "Recently released"
+msgstr "أحدث الإصدارات"
+
+#: main/templates/main/home.html
+msgid "No movies yet"
+msgstr "لا توجد أفلام بعد"
+
+#: main/templates/main/home.html
+msgid "Most featured"
+msgstr "الأكثر ظهورًا"
+
+#: main/templates/main/home.html
+msgid "Top actors"
+msgstr "أبرز الممثلين"
+
+#: main/templates/main/home.html
+msgid "All actors"
+msgstr "كل الممثلين"
+
+#: main/templates/main/home.html
+msgid "No actors in any movie yet"
+msgstr "لا يوجد ممثلون في أي فيلم بعد"
+
+#: main/templates/main/home.html
+msgid "What people say"
+msgstr "ماذا يقول الناس"
+
+#: main/templates/main/home.html
+msgid "Latest reviews"
+msgstr "أحدث المراجعات"
+
+#: main/templates/main/home.html
+#: main/templates/main/partials/movie_card.html
+#: movies/templates/movies/movie_detail.html
+msgid "No reviews yet"
+msgstr "لا توجد مراجعات بعد"
+
+#: main/templates/main/home.html
+msgid "Open a movie and be the first to review it."
+msgstr "افتح أي فيلم وكن أول من يراجعه."
+
+#: main/templates/main/home.html
+msgid "Join in"
+msgstr "شاركنا"
+
+#: main/templates/main/home.html
+msgid "Know a film everyone"
+msgstr "تعرف فيلمًا يجب أن"
+
+#: main/templates/main/home.html
+msgid "should see?"
+msgstr "يشاهده الجميع؟"
+
+#: main/templates/main/home.html
+msgid "Add it to MovieSpace with its cast, poster and trailer — or write a review for one you just watched."
+msgstr "أضفه إلى MovieSpace مع أبطاله وملصقه وإعلانه — أو اكتب مراجعة لفيلم شاهدته للتو."
+
+#: main/templates/main/home.html
+msgid "Sign up to write reviews"
+msgstr "سجّل لكتابة المراجعات"
+
+#: main/templates/main/partials/imdb.html
+#: main/templates/main/partials/movie_card.html
+#: movies/forms.py
+msgid "IMDb rating"
+msgstr "تقييم IMDb"
+
+#: main/templates/main/partials/movie_card.html
+msgid "In your favorites"
+msgstr "في مفضلتك"
+
+#: main/templates/main/partials/movie_card.html
+msgid "Trailer available"
+msgstr "الإعلان متوفر"
+
+#: main/templates/main/partials/movie_card.html
+msgid "View details"
+msgstr "عرض التفاصيل"
+
+#: main/templates/main/partials/movie_card.html
+msgid "Average rating from reviews"
+msgstr "متوسط التقييم من المراجعات"
+
+#: main/templates/main/partials/movie_card.html
+#, python-format
+msgid "%(counter)s review"
+msgid_plural "%(counter)s reviews"
+msgstr[0] "لا مراجعات"
+msgstr[1] "مراجعة واحدة"
+msgstr[2] "مراجعتان"
+msgstr[3] "%(counter)s مراجعات"
+msgstr[4] "%(counter)s مراجعة"
+msgstr[5] "%(counter)s مراجعة"
+
+#: main/templates/main/partials/pagination.html
+msgid "Pages"
+msgstr "الصفحات"
+
+#: main/templates/main/partials/pagination.html
+msgid "First page"
+msgstr "الصفحة الأولى"
+
+#: main/templates/main/partials/pagination.html
+msgid "Previous"
+msgstr "السابق"
+
+#: main/templates/main/partials/pagination.html
+#, python-format
+msgid "Page %(number)s"
+msgstr "الصفحة %(number)s"
+
+#: main/templates/main/partials/pagination.html
+msgid "Next"
+msgstr "التالي"
+
+#: main/templates/main/partials/pagination.html
+msgid "Last page"
+msgstr "الصفحة الأخيرة"
+
+#: main/templates/main/partials/pagination.html
+#, python-format
+msgid "Page %(n)s of %(total)s"
+msgstr "الصفحة %(n)s من %(total)s"
+
+#: main/templates/main/partials/review.html
+msgid "on"
+msgstr "على"
+
+#: main/templates/main/partials/review.html
+#: movies/views.py
+msgid "Guest"
+msgstr "زائر"
+
+#: main/templates/main/partials/review.html
+msgid "Delete this review?"
+msgstr "حذف هذه المراجعة؟"
+
+#: main/templates/main/partials/review.html
+msgid "Delete review"
+msgstr "حذف المراجعة"
+
+#: main/templates/main/partials/stars.html
+#, python-format
+msgid "%(score)s out of 5"
+msgstr "%(score)s من 5"
+
+#: movies/forms.py
+msgid "IMDb ID"
+msgstr "معرّف IMDb"
+
+#: movies/forms.py
+msgid "From the IMDb page address, e.g. tt0111161"
+msgstr "من رابط صفحة الفيلم على IMDb، مثل tt0111161"
+
+#: movies/forms.py
+msgid "tt0111161 or the IMDb page link"
+msgstr "tt0111161 أو رابط صفحة IMDb"
+
+#: movies/forms.py
+msgid "e.g. The Long Night"
+msgstr "مثال: The Long Night"
+
+#: movies/forms.py
+msgid "A short summary of the movie"
+msgstr "ملخص قصير للفيلم"
+
+#: movies/forms.py
+msgid "e.g. 2024"
+msgstr "مثال: 2024"
+
+#: movies/forms.py
+msgid "e.g. 8.7"
+msgstr "مثال: 8.7"
+
+#: movies/forms.py
+#: movies/templates/movies/movie_list.html
+msgid "Title"
+msgstr "العنوان"
+
+#: movies/forms.py
+msgid "Description"
+msgstr "الوصف"
+
+#: movies/forms.py
+msgid "Release year"
+msgstr "سنة الإصدار"
+
+#: movies/forms.py
+msgid "Category"
+msgstr "التصنيف"
+
+#: movies/forms.py
+#: movies/templates/movies/movie_list.html
+msgid "Age rating"
+msgstr "التصنيف العمري"
+
+#: movies/forms.py
+#: movies/templates/movies/movie_detail.html
+msgid "Cast"
+msgstr "طاقم التمثيل"
+
+#: movies/forms.py
+msgid "Featured image"
+msgstr "الصورة الرئيسية"
+
+#: movies/forms.py
+msgid "Trailer (YouTube link)"
+msgstr "الإعلان (رابط يوتيوب)"
+
+#: movies/forms.py
+msgid "Select every actor who appears in this movie."
+msgstr "اختر كل ممثل يظهر في هذا الفيلم."
+
+#: movies/forms.py
+msgid "A YouTube link to the trailer, e.g. https://www.youtube.com/watch?v=..."
+msgstr "رابط الإعلان على يوتيوب، مثل https://www.youtube.com/watch?v=..."
+
+#: movies/forms.py
+msgid "The score out of 10 shown on IMDb, e.g. 9.3"
+msgstr "التقييم من 10 كما يظهر في IMDb، مثل 9.3"
+
+#: movies/forms.py
+msgid "Choose a category"
+msgstr "اختر التصنيف"
+
+#: movies/forms.py
+msgid "Choose an age rating"
+msgstr "اختر التصنيف العمري"
+
+#: movies/forms.py
+#, python-format
+msgid "Enter a year between 1888 and %(max_year)s."
+msgstr "أدخل سنة بين 1888 و %(max_year)s."
+
+#: movies/forms.py
+msgid "Enter a YouTube link, for example https://www.youtube.com/watch?v=abc123XYZ_0"
+msgstr "أدخل رابط يوتيوب، مثل https://www.youtube.com/watch?v=abc123XYZ_0"
+
+#: movies/forms.py
+msgid "Enter an IMDb ID like tt0111161 or a link to the movie's IMDb page."
+msgstr "أدخل معرّف IMDb مثل tt0111161 أو رابط صفحة الفيلم على IMDb."
+
+#: movies/forms.py
+msgid "What did you think of this movie?"
+msgstr "ما رأيك في هذا الفيلم؟"
+
+#: movies/forms.py
+msgid "Your review"
+msgstr "مراجعتك"
+
+#: movies/forms.py
+msgid "Your score"
+msgstr "تقييمك"
+
+#: movies/forms.py
+msgid "Choose a score"
+msgstr "اختر تقييمك"
+
+#: movies/forms.py
+msgid "Add a gallery image"
+msgstr "أضف صورة للمعرض"
+
+#: movies/models.py
+msgid "Action"
+msgstr "أكشن"
+
+#: movies/models.py
+msgid "Comedy"
+msgstr "كوميديا"
+
+#: movies/models.py
+msgid "Drama"
+msgstr "دراما"
+
+#: movies/models.py
+msgid "Horror"
+msgstr "رعب"
+
+#: movies/models.py
+msgid "Sci-Fi"
+msgstr "خيال علمي"
+
+#: movies/models.py
+msgid "Romance"
+msgstr "رومانسي"
+
+#: movies/models.py
+msgid "Animation"
+msgstr "رسوم متحركة"
+
+#: movies/models.py
+msgid "Thriller"
+msgstr "إثارة"
+
+#: movies/models.py
+msgid "movie"
+msgstr "فيلم"
+
+#: movies/models.py
+msgid "movies"
+msgstr "الأفلام"
+
+#: movies/models.py
+msgid "1 - Poor"
+msgstr "1 - ضعيف"
+
+#: movies/models.py
+msgid "2 - Fair"
+msgstr "2 - مقبول"
+
+#: movies/models.py
+msgid "3 - Good"
+msgstr "3 - جيد"
+
+#: movies/models.py
+msgid "4 - Very good"
+msgstr "4 - جيد جدًا"
+
+#: movies/models.py
+msgid "5 - Excellent"
+msgstr "5 - ممتاز"
+
+#: movies/models.py
+msgid "review"
+msgstr "مراجعة"
+
+#: movies/models.py
+msgid "reviews"
+msgstr "المراجعات"
+
+#: movies/models.py
+msgid "bookmark"
+msgstr "مفضلة"
+
+#: movies/models.py
+msgid "bookmarks"
+msgstr "المفضلة"
+
+#: movies/models.py
+msgid "gallery image"
+msgstr "صورة معرض"
+
+#: movies/models.py
+msgid "gallery images"
+msgstr "صور المعرض"
+
+#: movies/templates/movies/favorites.html
+msgid "My Favorites"
+msgstr "مفضلتي"
+
+#: movies/templates/movies/favorites.html
+msgid "Your list"
+msgstr "قائمتك"
+
+#: movies/templates/movies/favorites.html
+msgid "Movies you saved with the ♥ button. They are saved to your account and shown on your profile."
+msgstr "الأفلام التي حفظتها بزر ♥. محفوظة في حسابك وتظهر في ملفك الشخصي."
+
+#: movies/templates/movies/favorites.html
+msgid "Movies you saved with the ♥ button. They stay in this browser for now."
+msgstr "الأفلام التي حفظتها بزر ♥. محفوظة في هذا المتصفح حاليًا."
+
+#: movies/templates/movies/favorites.html
+msgid "Log in to keep them in your account."
+msgstr "سجّل دخولك لحفظها في حسابك."
+
+#: movies/templates/movies/favorites.html
+msgid "Browse movies"
+msgstr "تصفح الأفلام"
+
+#: movies/templates/movies/favorites.html
+#, python-format
+msgid "%(counter)s favorite"
+msgid_plural "%(counter)s favorites"
+msgstr[0] "لا مفضلات"
+msgstr[1] "فيلم مفضل واحد"
+msgstr[2] "فيلمان مفضلان"
+msgstr[3] "%(counter)s أفلام مفضلة"
+msgstr[4] "%(counter)s فيلمًا مفضلًا"
+msgstr[5] "%(counter)s فيلم مفضل"
+
+#: movies/templates/movies/favorites.html
+#: movies/templates/movies/movie_form.html
+msgid "Remove"
+msgstr "إزالة"
+
+#: movies/templates/movies/favorites.html
+msgid "No favorites yet"
+msgstr "لا توجد مفضلات بعد"
+
+#: movies/templates/movies/favorites.html
+msgid "Open any movie and press"
+msgstr "افتح أي فيلم واضغط"
+
+#: movies/templates/movies/favorites.html
+#: movies/templates/movies/movie_detail.html
+msgid "Add to favorites"
+msgstr "أضف إلى المفضلة"
+
+#: movies/templates/movies/favorites.html
+msgid "to keep it here."
+msgstr "ليظهر هنا."
+
+#: movies/templates/movies/movie_confirm_delete.html
+#, python-format
+msgid "Delete “%(title)s”?"
+msgstr "حذف “%(title)s”؟"
+
+#: movies/templates/movies/movie_confirm_delete.html
+msgid "This will also delete its reviews and gallery images. This cannot be undone."
+msgstr "سيتم حذف مراجعاته وصور معرضه أيضًا. لا يمكن التراجع عن هذا."
+
+#: movies/templates/movies/movie_confirm_delete.html
+msgid "Yes, delete movie"
+msgstr "نعم، احذف الفيلم"
+
+#: movies/templates/movies/movie_detail.html
+#, python-format
+msgid "%(counter)s MovieSpace review"
+msgid_plural "%(counter)s MovieSpace reviews"
+msgstr[0] "لا مراجعات على MovieSpace"
+msgstr[1] "مراجعة واحدة على MovieSpace"
+msgstr[2] "مراجعتان على MovieSpace"
+msgstr[3] "%(counter)s مراجعات على MovieSpace"
+msgstr[4] "%(counter)s مراجعة على MovieSpace"
+msgstr[5] "%(counter)s مراجعة على MovieSpace"
+
+#: movies/templates/movies/movie_detail.html
+#, python-format
+msgid "%(counter)s photo"
+msgid_plural "%(counter)s photos"
+msgstr[0] "لا صور"
+msgstr[1] "صورة واحدة"
+msgstr[2] "صورتان"
+msgstr[3] "%(counter)s صور"
+msgstr[4] "%(counter)s صورة"
+msgstr[5] "%(counter)s صورة"
+
+#: movies/templates/movies/movie_detail.html
+msgid "In favorites"
+msgstr "في المفضلة"
+
+#: movies/templates/movies/movie_detail.html
+msgid "Write a review"
+msgstr "اكتب مراجعة"
+
+#: movies/templates/movies/movie_detail.html
+msgid "Starring"
+msgstr "بطولة"
+
+#: movies/templates/movies/movie_detail.html
+msgid "View profile"
+msgstr "عرض الملف"
+
+#: movies/templates/movies/movie_detail.html
+msgid "No cast added yet."
+msgstr "لم يُضف طاقم التمثيل بعد."
+
+#: movies/templates/movies/movie_detail.html
+msgid "Edit the movie"
+msgstr "عدّل الفيلم"
+
+#: movies/templates/movies/movie_detail.html
+msgid "to add actors."
+msgstr "لإضافة الممثلين."
+
+#: movies/templates/movies/movie_detail.html
+msgid "Official trailer"
+msgstr "الإعلان الرسمي"
+
+#: movies/templates/movies/movie_detail.html
+msgid "Behind the scenes"
+msgstr "خلف الكواليس"
+
+#: movies/templates/movies/movie_detail.html
+msgid "Gallery"
+msgstr "المعرض"
+
+#: movies/templates/movies/movie_detail.html
+#, python-format
+msgid "View all %(n)s photos"
+msgstr "عرض كل الصور (%(n)s)"
+
+#: movies/templates/movies/movie_detail.html
+#: movies/templates/movies/movie_form.html
+#, python-format
+msgid "photo %(n)s"
+msgstr "صورة %(n)s"
+
+#: movies/templates/movies/movie_detail.html
+msgid "No gallery images yet."
+msgstr "لا توجد صور في المعرض بعد."
+
+#: movies/templates/movies/movie_detail.html
+msgid "Add some on the Edit Movie page."
+msgstr "أضف صورًا من صفحة تعديل الفيلم."
+
+#: movies/templates/movies/movie_detail.html
+msgid "Average rating"
+msgstr "متوسط التقييم"
+
+#: movies/templates/movies/movie_detail.html
+#, python-format
+msgid "Based on %(counter)s review"
+msgid_plural "Based on %(counter)s reviews"
+msgstr[0] "بدون مراجعات"
+msgstr[1] "بناءً على مراجعة واحدة"
+msgstr[2] "بناءً على مراجعتين"
+msgstr[3] "بناءً على %(counter)s مراجعات"
+msgstr[4] "بناءً على %(counter)s مراجعة"
+msgstr[5] "بناءً على %(counter)s مراجعة"
+
+#: movies/templates/movies/movie_detail.html
+msgid "Be the first to share what you think."
+msgstr "كن أول من يشارك رأيه."
+
+#: movies/templates/movies/movie_detail.html
+msgid "Posting as"
+msgstr "تنشر باسم"
+
+#: movies/templates/movies/movie_detail.html
+msgid "Post review"
+msgstr "انشر المراجعة"
+
+#: movies/templates/movies/movie_detail.html
+msgid "Want to rate this movie?"
+msgstr "هل تريد تقييم هذا الفيلم؟"
+
+#: movies/templates/movies/movie_detail.html
+msgid "Sign up for a free account to add your review and score."
+msgstr "أنشئ حسابًا مجانيًا لإضافة مراجعتك وتقييمك."
+
+#: movies/templates/movies/movie_detail.html
+msgid "Sign up to review"
+msgstr "سجّل لكتابة مراجعة"
+
+#: movies/templates/movies/movie_detail.html
+msgid "Already a member?"
+msgstr "لديك حساب بالفعل؟"
+
+#: movies/templates/movies/movie_form.html
+#: movies/templates/movies/movie_list.html
+msgid "Add Movie"
+msgstr "إضافة فيلم"
+
+#: movies/templates/movies/movie_form.html
+msgid "Movie studio"
+msgstr "استوديو الأفلام"
+
+#: movies/templates/movies/movie_form.html
+msgid "Edit Movie"
+msgstr "تعديل الفيلم"
+
+#: movies/templates/movies/movie_form.html
+#, python-format
+msgid "Update “%(title)s”, its cast and images."
+msgstr "حدّث “%(title)s” وطاقمه وصوره."
+
+#: movies/templates/movies/movie_form.html
+msgid "Fill in the details, select the cast and upload a featured image."
+msgstr "املأ التفاصيل واختر طاقم التمثيل وارفع صورة رئيسية."
+
+#: movies/templates/movies/movie_form.html
+msgid "Create movie"
+msgstr "إضافة الفيلم"
+
+#: movies/templates/movies/movie_form.html
+msgid "The first image is used as the page background"
+msgstr "أول صورة تُستخدم كخلفية للصفحة"
+
+#: movies/templates/movies/movie_form.html
+msgid "Gallery images"
+msgstr "صور المعرض"
+
+#: movies/templates/movies/movie_form.html
+msgid "This movie has no gallery images yet."
+msgstr "لا توجد صور في معرض هذا الفيلم بعد."
+
+#: movies/templates/movies/movie_form.html
+msgid "Upload image"
+msgstr "رفع الصورة"
+
+#: movies/templates/movies/movie_list.html
+msgid "All Movies"
+msgstr "كل الأفلام"
+
+#: movies/templates/movies/movie_list.html
+msgid "Browse the collection"
+msgstr "تصفح المجموعة"
+
+#: movies/templates/movies/movie_list.html
+msgid "Search by title and filter by category or age rating."
+msgstr "ابحث بالعنوان وصفِّ حسب التصنيف أو التصنيف العمري."
+
+#: movies/templates/movies/movie_list.html
+msgid "Update ratings"
+msgstr "تحديث التقييمات"
+
+#: movies/templates/movies/movie_list.html
+msgid "Search movies by title…"
+msgstr "ابحث عن فيلم بالعنوان…"
+
+#: movies/templates/movies/movie_list.html
+msgid "All age ratings"
+msgstr "كل الفئات العمرية"
+
+#: movies/templates/movies/movie_list.html
+msgid "Categories"
+msgstr "التصنيفات"
+
+#: movies/templates/movies/movie_list.html
+msgid "choose one or more"
+msgstr "اختر واحدًا أو أكثر"
+
+#: movies/templates/movies/movie_list.html
+#, python-format
+msgid "%(counter)s movie found for your search."
+msgid_plural "%(counter)s movies found for your search."
+msgstr[0] "لا توجد أفلام لبحثك."
+msgstr[1] "وُجد فيلم واحد لبحثك."
+msgstr[2] "وُجد فيلمان لبحثك."
+msgstr[3] "وُجدت %(counter)s أفلام لبحثك."
+msgstr[4] "وُجد %(counter)s فيلمًا لبحثك."
+msgstr[5] "وُجد %(counter)s فيلم لبحثك."
+
+#: movies/templates/movies/movie_list.html
+#, python-format
+msgid "%(counter)s movie found."
+msgid_plural "%(counter)s movies found."
+msgstr[0] "لا توجد أفلام."
+msgstr[1] "فيلم واحد."
+msgstr[2] "فيلمان."
+msgstr[3] "%(counter)s أفلام."
+msgstr[4] "%(counter)s فيلمًا."
+msgstr[5] "%(counter)s فيلم."
+
+#: movies/templates/movies/movie_list.html
+msgid "No movies match your search"
+msgstr "لا توجد أفلام تطابق بحثك"
+
+#: movies/templates/movies/movie_list.html
+msgid "Try a different title or filter, or"
+msgstr "جرّب عنوانًا أو تصفية مختلفة، أو"
+
+#: movies/templates/movies/movie_list.html
+msgid "reset the search"
+msgstr "أعد تعيين البحث"
+
+#: movies/templates/movies/movie_list.html
+msgid "There are no movies yet"
+msgstr "لا توجد أفلام بعد"
+
+#: movies/views.py
+msgid "Please sign up or log in to write a review."
+msgstr "سجّل أو ادخل بحسابك لكتابة مراجعة."
+
+#: movies/views.py
+msgid "Thanks! Your review was posted."
+msgstr "شكرًا! تم نشر مراجعتك."
+
+#: movies/views.py
+msgid "Your review could not be posted. Please fix the errors below."
+msgstr "تعذّر نشر مراجعتك. يرجى تصحيح الأخطاء أدناه."
+
+#: movies/views.py
+#, python-format
+msgid "“%(title)s” was added. You can now add gallery images."
+msgstr "تمت إضافة “%(title)s”. يمكنك الآن إضافة صور للمعرض."
+
+#: movies/views.py
+#, python-format
+msgid "“%(title)s” was updated."
+msgstr "تم تحديث “%(title)s”."
+
+#: movies/views.py
+#, python-format
+msgid "“%(title)s” was deleted."
+msgstr "تم حذف “%(title)s”."
+
+#: movies/views.py
+msgid "Gallery image added."
+msgstr "تمت إضافة الصورة إلى المعرض."
+
+#: movies/views.py
+#, python-format
+msgid "The image could not be added. %(errors)s"
+msgstr "تعذّرت إضافة الصورة. %(errors)s"
+
+#: movies/views.py
+msgid "Gallery image removed."
+msgstr "تمت إزالة الصورة من المعرض."
+
+#: movies/views.py
+msgid "Could not update the IMDb ratings. Check your internet connection and try again."
+msgstr "تعذّر تحديث تقييمات IMDb. تحقق من اتصالك بالإنترنت وحاول مرة أخرى."
+
+#: movies/views.py
+msgid "IMDb ratings are up to date."
+msgstr "تقييمات IMDb محدّثة."
+
+#: movies/views.py
+#, python-format
+msgid "“%(title)s” was added to your favorites."
+msgstr "تمت إضافة “%(title)s” إلى مفضلتك."
+
+#: movies/views.py
+#, python-format
+msgid "“%(title)s” was removed from your favorites."
+msgstr "تمت إزالة “%(title)s” من مفضلتك."
+
+#: movies/views.py
+#, python-format
+msgid "The review by %(name)s was deleted."
+msgstr "تم حذف مراجعة %(name)s."
+
+#: MovieSpace/urls.py
+msgid "MovieSpace admin"
+msgstr "إدارة MovieSpace"
+
+#: MovieSpace/urls.py
+msgid "Dashboard"
+msgstr "لوحة التحكم"

@@ -1,0 +1,28 @@
+{% extends "main/base.html" %}
+{% load i18n %}
+
+{% block title %}{% if is_edit %}{% translate "Edit" %} {{ actor.name }}{% else %}{% translate "Add Actor" %}{% endif %}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <span class="eyebrow">{% translate "Actor profile" %}</span>
+    <h1>{% if is_edit %}{% translate "Edit Actor" %}{% else %}{% translate "Add Actor" %}{% endif %}</h1>
+    <p class="muted">{% if is_edit %}{% blocktranslate with name=actor.name %}Update {{ name }}’s details or replace their avatar.{% endblocktranslate %}{% else %}{% translate "Add a name, a short bio and an avatar." %}{% endif %}</p>
+  </div>
+</div>
+
+<section class="panel">
+  <form class="form form-narrow" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<ul class="errorlist nonfield">{% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+    {% for field in form %}
+      {% include "main/partials/form_field.html" %}
+    {% endfor %}
+    <div class="actions">
+      <button class="btn btn-gold" type="submit">{% if is_edit %}{% translate "Save changes" %}{% else %}{% translate "Create actor" %}{% endif %}</button>
+      <a class="btn" href="{% if is_edit %}{% url 'actors:actor_detail' actor.id %}{% else %}{% url 'actors:actor_list' %}{% endif %}">{% translate "Cancel" %}</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

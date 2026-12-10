@@ -1,0 +1,76 @@
+{% extends "main/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "All Movies" %}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <span class="eyebrow">{% translate "Browse the collection" %}</span>
+    <h1>{% translate "All Movies" %}</h1>
+    <p class="muted">{% translate "Search by title and filter by category or age rating." %}</p>
+  </div>
+  {% if perms.movies.change_movie or perms.movies.add_movie %}
+  <div class="actions">
+    {% if perms.movies.change_movie %}
+    <form method="post" action="{% url 'movies:imdb_refresh' %}" data-imdb-refresh>
+      {% csrf_token %}
+      <button class="btn btn-glass" type="submit"><b class="imdb-tag">IMDb</b> <span>{% translate "Update ratings" %}</span></button>
+    </form>
+    {% endif %}
+    {% if perms.movies.add_movie %}<a class="btn btn-gold" href="{% url 'movies:movie_create' %}">+ {% translate "Add Movie" %}</a>{% endif %}
+  </div>
+  {% endif %}
+</div>
+
+<form class="filters" method="get" action="{% url 'movies:movie_list' %}">
+  <div class="search-field">
+    <label for="q">{% translate "Title" %}</label>
+    <input type="search" id="q" name="q" value="{{ query }}" placeholder="{% translate "Search movies by title…" %}">
+  </div>
+  <div>
+    <label for="age_rating">{% translate "Age rating" %}</label>
+    <select id="age_rating" name="age_rating">
+      <option value="">{% translate "All age ratings" %}</option>
+      {% for value, label in age_ratings %}
+        <option value="{{ value }}" {% if value == selected_age_rating %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <fieldset class="category-filter">
+    <legend>{% translate "Categories" %} <small>{% translate "choose one or more" %}</small></legend>
+    <div class="chips">
+      {% for value, label in categories %}
+        <label class="chip"><input type="checkbox" name="category" value="{{ value }}"{% if value in selected_categories %} checked{% endif %}><span>{{ label }}</span></label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  <div class="actions">
+    <button class="btn btn-gold" type="submit">{% translate "Search" %}</button>
+    <a class="btn" href="{% url 'movies:movie_list' %}">{% translate "Reset" %}</a>
+  </div>
+</form>
+
+<p class="results-info">
+  {% if is_filtered %}{% blocktranslate count counter=page_obj.paginator.count %}{{ counter }} movie found for your search.{% plural %}{{ counter }} movies found for your search.{% endblocktranslate %}{% else %}{% blocktranslate count counter=page_obj.paginator.count %}{{ counter }} movie found.{% plural %}{{ counter }} movies found.{% endblocktranslate %}{% endif %}
+</p>
+
+{% if movies %}
+  <div class="grid grid-movies">
+    {% for movie in movies %}
+      {% include "main/partials/movie_card.html" %}
+    {% endfor %}
+  </div>
+  {% include "main/partials/pagination.html" %}
+{% else %}
+  <div class="empty">
+    {% if is_filtered %}
+      <strong>{% translate "No movies match your search" %} 🎬</strong>
+      {% translate "Try a different title or filter, or" %} <a href="{% url 'movies:movie_list' %}">{% translate "reset the search" %}</a>
+    {% else %}
+      <strong>{% translate "There are no movies yet" %}</strong>
+      {% if perms.movies.add_movie %}<a href="{% url 'movies:movie_create' %}">{% translate "Add the first movie" %}</a>{% endif %}
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

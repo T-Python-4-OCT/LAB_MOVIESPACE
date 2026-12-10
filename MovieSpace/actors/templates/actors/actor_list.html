@@ -1,0 +1,47 @@
+{% extends "main/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "All Actors" %}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <span class="eyebrow">{% translate "The faces behind the films" %}</span>
+    <h1>{% translate "All Actors" %}</h1>
+    <p class="muted">{% translate "Search for an actor by name." %}</p>
+  </div>
+  {% if perms.actors.add_actor %}<a class="btn btn-gold" href="{% url 'actors:actor_create' %}">+ {% translate "Add Actor" %}</a>{% endif %}
+</div>
+
+<form class="filters filters-simple" method="get" action="{% url 'actors:actor_list' %}">
+  <div>
+    <label for="q">{% translate "Name" %}</label>
+    <input type="search" id="q" name="q" value="{{ query }}" placeholder="{% translate "Search actors by name…" %}">
+  </div>
+  <div class="actions">
+    <button class="btn btn-gold" type="submit">{% translate "Search" %}</button>
+    <a class="btn" href="{% url 'actors:actor_list' %}">{% translate "Reset" %}</a>
+  </div>
+</form>
+
+<p class="results-info">{% if query %}{% blocktranslate count counter=page_obj.paginator.count %}{{ counter }} actor found for “{{ query }}”.{% plural %}{{ counter }} actors found for “{{ query }}”.{% endblocktranslate %}{% else %}{% blocktranslate count counter=page_obj.paginator.count %}{{ counter }} actor found.{% plural %}{{ counter }} actors found.{% endblocktranslate %}{% endif %}</p>
+
+{% if actors %}
+  <div class="grid grid-actors">
+    {% for actor in actors %}
+      {% include "main/partials/actor_card.html" %}
+    {% endfor %}
+  </div>
+  {% include "main/partials/pagination.html" %}
+{% else %}
+  <div class="empty">
+    {% if query %}
+      <strong>{% blocktranslate %}No actors match “{{ query }}”{% endblocktranslate %} 🎭</strong>
+      {% translate "Try another name or" %} <a href="{% url 'actors:actor_list' %}">{% translate "see all actors" %}</a>
+    {% else %}
+      <strong>{% translate "There are no actors yet" %}</strong>
+      {% if perms.actors.add_actor %}<a href="{% url 'actors:actor_create' %}">{% translate "Add the first actor" %}</a>{% endif %}
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}
