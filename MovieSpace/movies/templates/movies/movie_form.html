@@ -1,0 +1,45 @@
+{% extends "main/base.html" %}
+{% block title %}{{ page_title }} — MovieSpace{% endblock %}
+{% block content %}
+<div class="detail-actions"><a class="back-link" href="{% if movie %}{% url 'movie_detail' movie.pk %}{% else %}{% url 'movie_list' %}{% endif %}">← {% if movie %}Back to movie{% else %}Back to movies{% endif %}</a></div>
+<section class="form-page">
+  <div class="form-intro"><span class="eyebrow">THE COLLECTION</span><h1>{{ page_title }}<span class="headline-period">.</span></h1><p>Add the details and make this entry your own. You can always update it later.</p></div>
+  <form class="form-panel edit-form" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+    {% for field in form %}
+      <div class="form-field{% if field.errors %} has-error{% endif %}{% if field.name == 'description' or field.name == 'categories' or field.name == 'cast' or field.name == 'gallery_images' %} field-wide{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required-mark"> *</span>{% endif %}</label>
+        {% if field.name == 'cast' %}
+          <div class="cast-picker" role="group" aria-label="{{ field.label }}">
+            {% for actor in form.cast_actors %}
+              <label class="cast-option">
+                <input type="checkbox" name="{{ field.html_name }}" value="{{ actor.pk }}" {% if actor.pk|stringformat:"s" in form.selected_cast_ids %}checked{% endif %}>
+                <span class="cast-option-avatar">{% if actor.avatar %}<img src="{{ actor.avatar.url }}" alt="">{% else %}{{ actor.name|first|upper }}{% endif %}</span>
+                <span class="cast-option-name">{{ actor.name }}</span>
+              </label>
+            {% empty %}
+              <p class="muted-copy">Add actors before assigning them to this movie.</p>
+            {% endfor %}
+          </div>
+        {% else %}
+          {{ field }}
+        {% endif %}
+        {% if field.help_text %}<small class="help-text">{{ field.help_text }}</small>{% endif %}
+        {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      </div>
+    {% endfor %}
+    <div class="form-actions field-wide"><button class="button button-primary" type="submit">{{ submit_label }} <span>→</span></button><a class="button button-quiet" href="{% if movie %}{% url 'movie_detail' movie.pk %}{% else %}{% url 'movie_list' %}{% endif %}">Cancel</a></div>
+  </form>
+  {% if movie %}
+    <div class="gallery-manager">
+      <div class="section-heading"><div><span class="eyebrow">STILLS & MOMENTS</span><h2>Current gallery</h2></div><span class="subtle-count">{{ movie.gallery.count }} images</span></div>
+      {% if movie.gallery.all %}
+        <div class="manage-gallery-grid">{% for image in movie.gallery.all %}
+          <div class="manage-gallery-item"><img src="{{ image.image.url }}" alt="Gallery image for {{ movie.title }}"><form method="post" action="{% url 'gallery_image_delete' movie.pk image.pk %}">{% csrf_token %}<button type="submit">Remove image</button></form></div>
+        {% endfor %}</div>
+      {% else %}<p class="muted-copy">Your gallery is empty. Add images using the field above.</p>{% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

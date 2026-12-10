@@ -1,0 +1,14 @@
+{% extends "main/base.html" %}
+{% block title %}{{ actor.name }} — MovieSpace{% endblock %}
+{% block content %}
+<div class="detail-actions"><a class="back-link" href="{% url 'actor_list' %}">← Back to actors</a>{% if user.is_staff or user.is_superuser %}<div><a class="button button-secondary button-small" href="{% url 'actor_update' actor.pk %}">Edit actor</a><a class="button button-danger-quiet button-small" href="{% url 'actor_delete' actor.pk %}">Delete</a></div>{% endif %}</div>
+<section class="actor-profile">
+  <div class="profile-avatar">{% if actor.avatar %}<img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">{% else %}<span>{{ actor.name|first|upper }}</span>{% endif %}</div>
+  <div class="profile-copy"><span class="eyebrow">CAST & CREW</span><h1>{{ actor.name }}<span class="headline-period">.</span></h1><p>{{ actor.bio|linebreaksbr }}</p><span class="profile-count">{{ actor.movies.count }} {% if actor.movies.count == 1 %}movie{% else %}movies{% endif %} in the collection</span></div>
+</section>
+<section class="section-block">
+  <div class="section-heading"><div><span class="eyebrow">ON SCREEN</span><h2>Movies featuring {{ actor.name|truncatewords:2 }}</h2></div></div>
+  {% if actor.movies.all %}<div class="movie-grid">{% for movie in actor.movies.all %}{% include "movies/partials/movie_card.html" with movie=movie %}{% endfor %}</div>
+  {% else %}<div class="empty-inline"><span class="empty-index">01</span><p>No movies featuring {{ actor.name }} have been added yet.</p>{% if user.is_staff or user.is_superuser %}<a href="{% url 'movie_create' %}">Add a movie →</a>{% endif %}</div>{% endif %}
+</section>
+{% endblock %}

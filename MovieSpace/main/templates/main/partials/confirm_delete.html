@@ -1,0 +1,11 @@
+<section class="confirm-wrap"><div class="confirm-card">
+  <span class="confirm-icon">!</span><span class="eyebrow">A MOMENT BEFORE YOU GO</span>
+  <h1>Delete this {{ item_type }}?</h1>
+  {% if item_type == "movie" %}
+    <p>You’re about to remove <strong>{{ item }}</strong>. Its reviews and gallery records will also be deleted. This can’t be undone.</p>
+    <div class="confirm-actions"><form method="post">{% csrf_token %}<button class="button button-danger" type="submit">Yes, delete movie</button></form><a class="button button-secondary" href="{% url cancel_url cancel_pk %}">Keep it</a></div>
+  {% else %}
+    <p>You’re about to remove <strong>{{ item }}</strong>. They will also be removed from movie casts. This can’t be undone.</p>
+    <div class="confirm-actions"><form method="post">{% csrf_token %}<button class="button button-danger" type="submit">Yes, delete actor</button></form><a class="button button-secondary" href="{% url cancel_url cancel_pk %}">Keep them</a></div>
+  {% endif %}
+</div></section>

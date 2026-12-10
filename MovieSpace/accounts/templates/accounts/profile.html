@@ -1,0 +1,73 @@
+{% extends "main/base.html" %}
+{% block title %}{{ display_name }} — MovieSpace{% endblock %}
+{% block content %}
+<div class="detail-actions"><a class="back-link" href="{% url 'home' %}">← Back to MovieSpace</a>{% if can_edit_profile %}<a class="button button-secondary button-small" href="{% url 'profile_update' profile_user.pk %}">Edit profile</a>{% endif %}</div>
+<section class="account-profile">
+  <div class="account-avatar">
+    {% if profile.avatar %}<img src="{{ profile.avatar.url }}" alt="Profile photo for {{ display_name }}">
+    {% else %}<span aria-label="Default profile image">{{ profile_user.first_name|first|default:profile_user.email|first|upper }}</span>{% endif %}
+  </div>
+  <div class="account-profile-copy">
+    <span class="eyebrow">MOVIESPACE MEMBER</span>
+    <h1>{{ display_name }}<span class="headline-period">.</span></h1>
+    {% if profile.about %}<p>{{ profile.about|linebreaksbr }}</p>{% else %}<p class="muted-copy">This member has not added a bio yet.</p>{% endif %}
+    {% if profile.imdb_url %}<a class="imdb-link" href="{{ profile.imdb_url }}" target="_blank" rel="noopener noreferrer" aria-label="Visit IMDb profile for {{ display_name }}"><span>IMDb</span><small>View profile ↗</small></a>{% endif %}
+  </div>
+</section>
+
+<div class="profile-content-grid{% if not is_own_profile %} profile-content-grid-visitor{% endif %}">
+  <section class="section-block profile-reviews">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">COMMUNITY NOTES</span>
+        <h2>{% if is_own_profile %}My reviews{% else %}Reviews{% endif %} <span class="heading-count">{{ profile_reviews|length }}</span></h2>
+      </div>
+    </div>
+    {% if profile_reviews %}
+      <div class="profile-review-scroller" aria-label="User reviews">
+        {% for review in profile_reviews %}
+          <article class="review-card profile-review-card">
+            <div class="review-card-top">
+              <span class="score-pill">{{ review.score }}<small> / 5</small></span>
+              <time>{{ review.created_at|date:"M j, Y" }}</time>
+            </div>
+            <p>{{ review.text|linebreaksbr }}</p>
+            <a class="review-movie" href="{% url 'movie_detail' review.movie.pk %}">
+              On <strong>{{ review.movie.title }}</strong><span>↗</span>
+            </a>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-inline">
+        <span class="empty-index">01</span>
+        <p>{% if is_own_profile %}You have not written any reviews yet.{% else %}This member has not written any reviews yet.{% endif %}</p>
+        {% if is_own_profile %}<a href="{% url 'movie_list' %}">Explore movies →</a>{% endif %}
+      </div>
+    {% endif %}
+  </section>
+
+  {% if is_own_profile %}
+    <section class="section-block profile-favorites">
+      <div class="section-heading"><div><span class="eyebrow">SAVED FOR LATER</span><h2>My favorites <span class="heading-count">{{ bookmarks|length }}</span></h2></div></div>
+      {% if bookmarks %}
+        <div class="profile-favorite-scroller" aria-label="Favorite movies">
+          {% for movie in bookmarks %}
+            <div class="bookmark-card profile-bookmark-card">
+              {% include "movies/partials/movie_card.html" with movie=movie %}
+              <form method="post" action="{% url 'toggle_bookmark' movie.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="remove">
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <button class="bookmark-action is-saved" type="submit" aria-label="Remove {{ movie.title }} from favorites">Remove from favorites</button>
+              </form>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-inline"><span class="empty-index">01</span><p>Your favorites are private to you. Save movies from their detail pages and they will appear here.</p><a href="{% url 'movie_list' %}">Explore movies →</a></div>
+      {% endif %}
+    </section>
+  {% endif %}
+</div>
+{% endblock %}

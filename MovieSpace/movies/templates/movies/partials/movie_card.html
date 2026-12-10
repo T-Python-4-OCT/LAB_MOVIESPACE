@@ -1,0 +1,14 @@
+<article class="movie-card">
+  <a class="poster-frame" href="{% url 'movie_detail' movie.pk %}" aria-label="View {{ movie.title }}">
+    {% if movie.featured_image %}<img src="{{ movie.featured_image.url }}" alt="Poster for {{ movie.title }}">
+    {% else %}<span class="poster-placeholder"><span>{{ movie.title|first|upper }}</span><small>NO POSTER YET</small></span>{% endif %}
+    <span class="poster-rating">{{ movie.get_age_rating_display }}</span>
+  </a>
+  <div class="movie-card-info">
+    <div><a class="card-title" href="{% url 'movie_detail' movie.pk %}">{{ movie.title }}</a><span class="card-subtitle">{{ movie.release_year }} <i>·</i> {{ movie.get_category_display }}</span></div>
+    <div class="movie-card-scores">
+      {% if movie.average_review_score != None %}<span class="mini-review-score" title="Average audience review score">{{ movie.average_review_score|floatformat:1 }}<small> / 5</small></span>{% endif %}
+      {% if movie.rating != None %}<span class="mini-score">{{ movie.rating|floatformat:1 }}<small> / 10</small></span>{% endif %}
+    </div>
+  </div>
+</article>

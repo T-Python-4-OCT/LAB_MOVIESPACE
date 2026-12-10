@@ -1,0 +1,21 @@
+{% extends "main/base.html" %}
+{% block title %}{{ page_title }} — MovieSpace{% endblock %}
+{% block content %}
+<div class="detail-actions"><a class="back-link" href="{% if actor %}{% url 'actor_detail' actor.pk %}{% else %}{% url 'actor_list' %}{% endif %}">← {% if actor %}Back to actor{% else %}Back to actors{% endif %}</a></div>
+<section class="form-page">
+  <div class="form-intro"><span class="eyebrow">THE PEOPLE</span><h1>{{ page_title }}<span class="headline-period">.</span></h1><p>Give this talented person a place in your movie universe.</p></div>
+  <form class="form-panel edit-form actor-edit-form" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+    {% for field in form %}
+      <div class="form-field{% if field.errors %} has-error{% endif %}{% if field.name == 'bio' %} field-wide{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required-mark"> *</span>{% endif %}</label>
+        {{ field }}
+        {% if field.help_text %}<small class="help-text">{{ field.help_text }}</small>{% endif %}
+        {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      </div>
+    {% endfor %}
+    <div class="form-actions field-wide"><button class="button button-primary" type="submit">{{ submit_label }} <span>→</span></button><a class="button button-quiet" href="{% if actor %}{% url 'actor_detail' actor.pk %}{% else %}{% url 'actor_list' %}{% endif %}">Cancel</a></div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% if user.is_authenticated %}
+  {% if user.is_staff or user.is_superuser %}
+    <a class="auth-nav-link" href="{% url 'admin:index' %}">Admin</a>
+    <a class="button button-small button-primary nav-add" href="{% url 'movie_create' %}" aria-label="Add movie"><span class="add-symbol" aria-hidden="true">+</span><span>Add title</span></a>
+  {% endif %}
+  <span class="auth-user-name">{{ user.get_full_name|default:user.email }}</span>
+  <a class="auth-nav-link" href="{% url 'profile_detail' user.pk %}">My profile</a>
+  <form action="{% url 'logout' %}" method="post" class="logout-form">
+    {% csrf_token %}
+    <button class="auth-nav-link" type="submit">Log out</button>
+  </form>
+{% else %}
+  <a class="auth-nav-link" href="{% url 'login' %}">Log in</a>
+  <a class="button button-small button-primary auth-signup" href="{% url 'signup' %}">Sign up</a>
+{% endif %}

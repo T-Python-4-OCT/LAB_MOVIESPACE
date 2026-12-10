@@ -1,0 +1,20 @@
+{% extends "main/base.html" %}
+{% block title %}All actors — MovieSpace{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <div><span class="eyebrow">THE PEOPLE</span><h1>All actors<span class="headline-period">.</span></h1><p>Meet the talent bringing every story to life.</p></div>
+  {% if user.is_staff or user.is_superuser %}<a class="button button-primary" href="{% url 'actor_create' %}">＋ Add actor</a>{% endif %}
+</header>
+<form class="filter-panel actor-search-panel" method="get" action="{% url 'actor_list' %}">
+  <label class="search-field"><span aria-hidden="true">⌕</span><input type="search" name="q" value="{{ query }}" placeholder="Search actor names..." aria-label="Search actor names"></label>
+  <button class="button button-primary" type="submit">Search</button>
+  {% if query %}<a class="reset-link" href="{% url 'actor_list' %}">Reset</a>{% endif %}
+</form>
+<div class="results-line"><span>{{ page_obj.paginator.count }} {% if page_obj.paginator.count == 1 %}actor{% else %}actors{% endif %}</span></div>
+{% if actors %}
+  <div class="actor-grid actor-list-grid">{% for actor in actors %}{% include "actors/partials/actor_card.html" with actor=actor %}{% endfor %}</div>
+  {% include "main/partials/pagination.html" %}
+{% else %}
+  <div class="empty-state compact-empty"><span class="empty-index">02</span><h3>{% if query %}No actors found{% else %}Your cast is waiting{% endif %}</h3><p>{% if query %}Try another name or check your spelling.{% else %}Add an actor to start building your movie universe.{% endif %}</p>{% if query %}<a class="button button-secondary" href="{% url 'actor_list' %}">Clear search</a>{% elif user.is_staff or user.is_superuser %}<a class="button button-primary" href="{% url 'actor_create' %}">Add the first actor</a>{% endif %}</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "main/base.html" %}
+{% block title %}Edit profile — MovieSpace{% endblock %}
+{% block content %}
+<div class="detail-actions"><a class="back-link" href="{% url 'profile_detail' profile_user.pk %}">← Back to profile</a></div>
+<section class="form-page auth-form-page">
+  <div class="form-intro"><span class="eyebrow">YOUR ACCOUNT</span><h1>Edit profile<span class="headline-period">.</span></h1><p>Share a little about yourself and link your IMDb profile.</p></div>
+  <form class="form-panel edit-form auth-form-panel" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors field-wide">{{ form.non_field_errors }}</div>{% endif %}
+    {% for field in form %}
+      <div class="form-field field-wide{% if field.errors %} has-error{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required-mark"> *</span>{% endif %}</label>
+        {{ field }}
+        {% if field.help_text %}<small class="help-text">{{ field.help_text }}</small>{% endif %}
+        {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      </div>
+    {% endfor %}
+    <div class="form-actions field-wide"><button class="button button-primary" type="submit">Save profile <span>→</span></button><a class="button button-quiet" href="{% url 'profile_detail' profile_user.pk %}">Cancel</a></div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151b">
+  <title>{% block title %}MovieSpace — your world of movies{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'main/site.css' %}">
+</head>
+<body data-theme="{% if request.COOKIES.theme == 'light' %}light{% else %}dark{% endif %}">
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="{% url 'home' %}" aria-label="MovieSpace home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M8 19h32v21H8zM8 19l3-10 29 5-1 5M16 10l5 9m2-8 6 9m2-7 6 8" />
+          <path d="M13 25h22M13 30h16" />
+        </svg>
+        <span class="brand-wordmark">MovieSpace<small>FILM JOURNAL</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a>
+        <a href="{% url 'movie_list' %}" class="{% if 'movie' in request.resolver_match.url_name %}active{% endif %}">Movies</a>
+        <a href="{% url 'actor_list' %}" class="{% if 'actor' in request.resolver_match.url_name %}active{% endif %}">Actors</a>
+      </nav>
+      <div class="nav-actions">
+        <form action="{% url 'toggle_theme' %}" method="post" class="theme-form">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button class="theme-toggle" type="submit" aria-label="Switch color theme">
+            <span class="theme-glyph" aria-hidden="true"></span>
+            <span class="theme-label">{% if request.COOKIES.theme == 'light' %}Dark{% else %}Light{% endif %}</span>
+          </button>
+        </form>
+        {% include "accounts/partials/navigation.html" %}
+      </div>
+    </div>
+  </header>
+  {% if messages %}
+    <div class="message-stack" aria-live="polite">
+      {% for message in messages %}<div class="site-message site-message-{{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+    </div>
+  {% endif %}
+  <main class="page-shell">{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand footer-brand" href="{% url 'home' %}" aria-label="MovieSpace home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M8 19h32v21H8zM8 19l3-10 29 5-1 5M16 10l5 9m2-8 6 9m2-7 6 8" />
+          <path d="M13 25h22M13 30h16" />
+        </svg>
+        <span class="brand-wordmark">MovieSpace<small>FILM JOURNAL</small></span>
+      </a>
+      <p>A considered home for the films worth keeping.</p>
+      <span class="footer-credit">A personal film archive</span>
+    </div>
+  </footer>
+  <script src="{% static 'main/site.js' %}" defer></script>
+</body>
+</html>

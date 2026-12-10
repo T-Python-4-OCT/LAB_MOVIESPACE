@@ -1,0 +1,5 @@
+<a class="actor-card" href="{% url 'actor_detail' actor.pk %}">
+  <span class="actor-avatar">{% if actor.avatar %}<img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">{% else %}<span>{{ actor.name|first|upper }}</span>{% endif %}</span>
+  <span class="actor-card-info"><strong>{{ actor.name }}</strong><small>{{ actor.movie_count }} {% if actor.movie_count == 1 %}movie{% else %}movies{% endif %}</small></span>
+  <span class="actor-arrow" aria-hidden="true">→</span>
+</a>
