@@ -1,0 +1,59 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Sign Up | MovieSpace{% endblock %}
+
+{% block content %}
+
+<div class="form-page auth-page">
+    <h1 class="page-title">Sign Up</h1>
+
+    <form method="post" enctype="multipart/form-data" class="form panel">
+        {% csrf_token %}
+
+        <div class="field">
+            <label for="username">Username</label>
+            <input type="text" name="username" id="username" value="{{ request.POST.username }}" required>
+        </div>
+
+        <div class="field">
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" value="{{ request.POST.email }}" required>
+        </div>
+
+        <div class="field">
+            <label for="first_name">First name</label>
+            <input type="text" name="first_name" id="first_name" value="{{ request.POST.first_name }}" required>
+        </div>
+
+        <div class="field">
+            <label for="last_name">Last name</label>
+            <input type="text" name="last_name" id="last_name" value="{{ request.POST.last_name }}" required>
+        </div>
+
+        <div class="field">
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password" required>
+        </div>
+
+        <div class="field">
+            <label for="about">About you <span class="optional">(optional)</span></label>
+            <textarea name="about" id="about" rows="4">{{ request.POST.about }}</textarea>
+        </div>
+
+        <div class="field">
+            <label for="x_link">X profile link <span class="optional">(optional)</span></label>
+            <input type="url" name="x_link" id="x_link" value="{{ request.POST.x_link }}">
+        </div>
+
+        <div class="field">
+            <label for="avatar">Avatar <span class="optional">(optional)</span></label>
+            <input type="file" name="avatar" id="avatar" accept="image/*">
+        </div>
+
+        <button type="submit" class="btn">Sign Up</button>
+
+        <p class="auth-switch">Already have an account? <a href="{% url 'accounts:sign_in_view' %}">Sign in</a></p>
+    </form>
+</div>
+
+{% endblock %}

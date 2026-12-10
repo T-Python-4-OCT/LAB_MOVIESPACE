@@ -1,0 +1,36 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Actors | MovieSpace{% endblock %}
+
+{% block content %}
+
+<div class="page-head">
+    <h1 class="page-title">All Actors</h1>
+    {% if request.user.is_staff and perms.actors.add_actor %}
+        <a href="{% url 'actors:add_actor_view' %}" class="btn">Add Actor</a>
+    {% endif %}
+</div>
+
+<form method="get" class="filter-bar">
+    <input type="search" name="q" value="{{ query }}" placeholder="Search actors by name">
+    <button type="submit" class="btn">Search</button>
+    <a href="{% url 'actors:all_actors_view' %}" class="btn btn-outline">Reset</a>
+</form>
+
+<div class="actors-grid">
+    {% for actor in page_obj %}
+        {% include 'actors/actor_card.html' %}
+    {% empty %}
+        <p class="empty">
+            {% if query %}
+                No actors match "{{ query }}". Try another name.
+            {% else %}
+                No actors yet. Add the first one.
+            {% endif %}
+        </p>
+    {% endfor %}
+</div>
+
+{% include 'main/pagination.html' %}
+
+{% endblock %}

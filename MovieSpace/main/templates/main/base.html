@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MovieSpace{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/main.js' %}" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="{% url 'main:home_view' %}" class="logo">MovieSpace</a>
+            <nav class="nav-links">
+                <a href="{% url 'main:home_view' %}" class="nav-link {% if request.resolver_match.app_name == 'main' %}active{% endif %}">Home</a>
+                <a href="{% url 'movies:all_movies_view' %}" class="nav-link {% if request.resolver_match.app_name == 'movies' %}active{% endif %}">Movies</a>
+                <a href="{% url 'actors:all_actors_view' %}" class="nav-link {% if request.resolver_match.app_name == 'actors' %}active{% endif %}">Actors</a>
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'accounts:user_profile_view' request.user.username %}" class="nav-link {% if request.resolver_match.kwargs.user_name == request.user.username or request.resolver_match.url_name == 'update_profile_view' %}active{% endif %}">Profile</a>
+                {% endif %}
+            </nav>
+            <div class="nav-auth">
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'accounts:user_profile_view' request.user.username %}" class="nav-user">
+                        <img src="{{ request.user.profile.avatar.url }}" alt="" class="nav-avatar">
+                        {{ request.user.username }}
+                    </a>
+                    <a href="{% url 'accounts:log_out_view' %}?next={{ request.path }}" class="nav-link">Log out</a>
+                {% else %}
+                    <a href="{% url 'accounts:sign_in_view' %}?next={{ request.path }}" class="nav-link">Sign in</a>
+                    <a href="{% url 'accounts:sign_up_view' %}" class="btn btn-small">Sign up</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main class="container page">
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}" role="status">
+                        <input type="checkbox" id="close-message-{{ forloop.counter }}" class="visually-hidden">
+                        <p>{{ message }}</p>
+                        <label for="close-message-{{ forloop.counter }}" class="message-close" title="Close">&times;</label>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a href="{% url 'main:home_view' %}" class="footer-logo">MovieSpace</a>
+            <div class="footer-text">
+                <p>Discover movies, meet their casts, and share your reviews.</p>
+                <p class="footer-credit">Editor: Mohammed Alnsafi</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

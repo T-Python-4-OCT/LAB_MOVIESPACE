@@ -1,3 +1,15 @@
+| Username | Role |
+|---|---|
+| `admin` | Superuser |
+| `mohammed` | Staff, Editors group |
+| `Ahmed` | Staff, Moderators group |
+| `Faiz` | Registered user |
+| `sim` | Registered user |
+
+Editor: Mohammed Alnsafi
+
+---
+
 # LAB_MOVIEWSPACE
 
 # Build a Movie Website named "MovieSpace"

@@ -1,0 +1,70 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Movies | MovieSpace{% endblock %}
+
+{% block content %}
+
+<div class="page-head">
+    <h1 class="page-title">All Movies</h1>
+    {% if request.user.is_staff and perms.movies.add_movie %}
+        <a href="{% url 'movies:add_movie_view' %}" class="btn">Add Movie</a>
+    {% endif %}
+</div>
+
+<form method="get" class="filter-bar">
+    <input type="search" name="q" value="{{ query }}" placeholder="Search movies by title">
+
+    <div class="category-filter">
+        <input type="checkbox" id="category-toggle" class="category-toggle visually-hidden">
+        <label for="category-toggle" class="category-summary">
+            {% if selected_categories %}
+                Categories <span class="category-selected">{{ selected_categories|length }}</span>
+            {% else %}
+                All categories
+            {% endif %}
+        </label>
+        <label for="category-toggle" class="category-backdrop" aria-hidden="true"></label>
+        <div class="category-menu">
+            {% for value, label, total in categories %}
+                <label class="category-option">
+                    <input type="checkbox" name="category" value="{{ value }}" {% if value in selected_categories %}checked{% endif %}>
+                    {{ label }}
+                    <span class="category-count">{{ total }}</span>
+                </label>
+            {% endfor %}
+        </div>
+    </div>
+
+    <select name="age_rating" aria-label="Age rating">
+        <option value="">All age ratings</option>
+        {% for value, label in age_ratings %}
+            <option value="{{ value }}" {% if age_rating == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+
+    <select name="sort" aria-label="Sort movies">
+        <option value="">Newest first</option>
+        <option value="top_rated" {% if sort == "top_rated" %}selected{% endif %}>Top rated</option>
+    </select>
+
+    <button type="submit" class="btn">Search</button>
+    <a href="{% url 'movies:all_movies_view' %}" class="btn btn-outline">Reset</a>
+</form>
+
+<div class="movies-grid">
+    {% for movie in page_obj %}
+        {% include 'movies/movie_card.html' %}
+    {% empty %}
+        <p class="empty">
+            {% if query or selected_categories or age_rating %}
+                No movies match your search. Try other filters or press Reset.
+            {% else %}
+                No movies yet. Add the first one.
+            {% endif %}
+        </p>
+    {% endfor %}
+</div>
+
+{% include 'main/pagination.html' %}
+
+{% endblock %}

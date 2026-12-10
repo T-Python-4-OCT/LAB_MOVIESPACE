@@ -1,0 +1,53 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Edit Profile | MovieSpace{% endblock %}
+
+{% block content %}
+
+<div class="form-page">
+    <h1 class="page-title">Edit Profile</h1>
+
+    <form method="post" enctype="multipart/form-data" class="form panel">
+        {% csrf_token %}
+
+        <div class="field">
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" value="{{ request.user.email }}" required>
+        </div>
+
+        <div class="field">
+            <label for="first_name">First name</label>
+            <input type="text" name="first_name" id="first_name" value="{{ request.user.first_name }}" required>
+        </div>
+
+        <div class="field">
+            <label for="last_name">Last name</label>
+            <input type="text" name="last_name" id="last_name" value="{{ request.user.last_name }}" required>
+        </div>
+
+        <div class="field">
+            <label for="about">About you</label>
+            <textarea name="about" id="about" rows="4">{{ request.user.profile.about }}</textarea>
+        </div>
+
+        <div class="field">
+            <label for="x_link">X profile link</label>
+            <input type="url" name="x_link" id="x_link" value="{{ request.user.profile.x_link }}">
+        </div>
+
+        <div class="field">
+            <label for="avatar">Avatar</label>
+            <div class="avatar-field">
+                <img src="{{ request.user.profile.avatar.url }}" alt="Current avatar" class="avatar-preview">
+                <input type="file" name="avatar" id="avatar" accept="image/*">
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Save changes</button>
+            <a href="{% url 'accounts:user_profile_view' request.user.username %}" class="btn btn-outline">Back to profile</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

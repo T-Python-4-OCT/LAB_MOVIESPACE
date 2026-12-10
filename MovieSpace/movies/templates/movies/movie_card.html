@@ -1,0 +1,19 @@
+<a href="{% url 'movies:movie_detail_view' movie.id %}" class="movie-card">
+    <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}" class="movie-card-image">
+    <div class="movie-card-body">
+        <h3 class="movie-card-title">{{ movie.title }}</h3>
+        <p class="movie-meta">
+            <span>{{ movie.release_year }}</span>
+            <span>{{ movie.get_category_display }}</span>
+            <span class="badge">{{ movie.get_age_rating_display }}</span>
+            {% with score=movie.avg_score %}
+                {% if score %}
+                    <span class="card-rating">
+                        {% include 'movies/stars.html' with score=score %}
+                        <strong>{{ score|floatformat:1 }}</strong>
+                    </span>
+                {% endif %}
+            {% endwith %}
+        </p>
+    </div>
+</a>

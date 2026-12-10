@@ -1,0 +1,1 @@
+<span class="stars" role="img" aria-label="{{ score|floatformat }} out of 5">{% for star in "12345" %}<span{% if forloop.counter <= score %} class="star-on"{% endif %}>&#9733;</span>{% endfor %}</span>

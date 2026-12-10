@@ -1,0 +1,13 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Page Not Found | MovieSpace{% endblock %}
+
+{% block content %}
+
+<div class="panel not-found">
+    <h1 class="page-title">Page not found</h1>
+    <p class="muted">The page you are looking for doesn't exist or was removed.</p>
+    <a href="{% url 'main:home_view' %}" class="btn">Back to home</a>
+</div>
+
+{% endblock %}
