@@ -1,0 +1,102 @@
+
+{% extends 'main/base.html' %}
+
+{% block title %}All Actors | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <p class="section-label">MEET THE STARS</p>
+    <h1>All Actors</h1>
+    <p>Discover talented actors and explore their movie collections.</p>
+</section>
+
+<section class="home-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-label">PEOPLE DATABASE</p>
+            <h2>Actors Collection</h2>
+        </div>
+
+        {% if perms.actors.add_actor %}
+            <a href="{% url 'add_actor' %}" class="btn-primary">
+                + Add New Actor
+            </a>
+        {% endif %}
+    </div>
+
+    <form method="GET" class="filter-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search actors..."
+            value="{{ search|default:'' }}"
+        >
+
+        <button type="submit">Search</button>
+
+        <a href="{% url 'all_actors' %}" class="reset-link">
+            Reset
+        </a>
+
+    </form>
+
+    <div class="actor-grid">
+
+        {% for actor in actors %}
+
+            {% include 'main/partials/actor_card.html' %}
+
+        {% empty %}
+
+            <div class="empty-state">
+                <h3>No Actors Found</h3>
+                <p>Try another search or add a new actor.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% if page_obj.has_other_pages %}
+
+        <div class="pagination">
+
+            {% if page_obj.has_previous %}
+
+                <a href="?page=1&search={{ search|default:'' }}">
+                    First
+                </a>
+
+                <a href="?page={{ page_obj.previous_page_number }}&search={{ search|default:'' }}">
+                    Previous
+                </a>
+
+            {% endif %}
+
+            <span>
+                Page {{ page_obj.number }}
+                of {{ page_obj.paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+
+                <a href="?page={{ page_obj.next_page_number }}&search={{ search|default:'' }}">
+                    Next
+                </a>
+
+                <a href="?page={{ page_obj.paginator.num_pages }}&search={{ search|default:'' }}">
+                    Last
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

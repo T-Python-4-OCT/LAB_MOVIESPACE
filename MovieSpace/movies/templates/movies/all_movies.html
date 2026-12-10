@@ -1,0 +1,138 @@
+
+{% extends 'main/base.html' %}
+
+{% block title %}All Movies | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <p class="section-label">EXPLORE OUR COLLECTION</p>
+    <h1>All Movies</h1>
+    <p>Discover movies, explore genres and find your next favorite story.</p>
+</section>
+
+<section class="home-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-label">MOVIES DATABASE</p>
+            <h2>Movie Collection</h2>
+        </div>
+
+        {% if perms.movies.add_movie or user.is_superuser %}
+            <a href="{% url 'add_movie' %}" class="btn-primary">
+                + Add New Movie
+            </a>
+        {% endif %}
+    </div>
+
+    <form method="GET" class="filter-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search movies..."
+            value="{{ search|default:'' }}"
+        >
+
+        <details class="category-dropdown">
+
+            <summary>
+                Categories
+                <span>▼</span>
+            </summary>
+
+            <div class="category-options">
+
+                {% for value, label in categories %}
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="category"
+                            value="{{ value }}"
+                            {% if value in selected_categories %}checked{% endif %}
+                        >
+                        {{ label }}
+                    </label>
+
+                {% endfor %}
+
+            </div>
+
+        </details>
+
+        <select name="age_rating">
+
+            <option value="">All Age Ratings</option>
+
+            {% for value, label in age_ratings %}
+                <option
+                    value="{{ value }}"
+                    {% if selected_age_rating == value %}selected{% endif %}
+                >
+                    {{ label }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">Search</button>
+
+        <a href="{% url 'all_movies' %}" class="reset-link">
+            Reset
+        </a>
+
+    </form>
+
+    <div class="movie-grid">
+
+        {% for movie in movies %}
+
+            {% include 'main/partials/movie_card.html' %}
+
+        {% empty %}
+
+            <div class="empty-state">
+                <h3>No Movies Found</h3>
+                <p>Try another search or add a new movie.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% if page_obj.has_other_pages %}
+
+        <div class="pagination">
+
+            {% if page_obj.has_previous %}
+                <a href="{% querystring page=1 %}">First</a>
+
+                <a href="{% querystring page=page_obj.previous_page_number %}">
+                    Previous
+                </a>
+            {% endif %}
+
+            <span>
+                Page {{ page_obj.number }}
+                of {{ page_obj.paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="{% querystring page=page_obj.next_page_number %}">
+                    Next
+                </a>
+
+                <a href="{% querystring page=page_obj.paginator.num_pages %}">
+                    Last
+                </a>
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,83 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}MovieSpace{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+
+        <a href="{% url 'home' %}" class="logo">
+            Movie<span>Space</span>
+        </a>
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'all_movies' %}">Movies</a>
+            <a href="{% url 'all_actors' %}">Actors</a>
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'profile' user.username %}" class="nav-username">
+                    Hello, {{ user.username }}
+                </a>
+
+                {% if user.is_superuser %}
+                    <a href="{% url 'admin:index' %}">Admin</a>
+                {% endif %}
+
+                <form method="POST" action="{% url 'logout' %}" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-logout">
+                        Logout
+                    </button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+</nav>
+
+<main class="main-container">
+
+    {% if messages %}
+        <div class="messages-container">
+
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    <span>{{ message }}</span>
+                </div>
+            {% endfor %}
+
+        </div>
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+<footer class="footer">
+    <p>MovieSpace - Discover Your Favorite Movies</p>
+    <p>© 2026 MovieSpace. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

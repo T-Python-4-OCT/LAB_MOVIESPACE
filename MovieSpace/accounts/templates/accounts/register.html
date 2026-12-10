@@ -1,0 +1,77 @@
+
+{% extends 'main/base.html' %}
+
+{% block title %}Register | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-container">
+
+        <h1>Create Account</h1>
+        <p>Join MovieSpace and explore movies</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div>
+                <label>First Name</label>
+                <input type="text" name="first_name" required>
+            </div>
+
+            <div>
+                <label>Last Name</label>
+                <input type="text" name="last_name" required>
+            </div>
+
+            <div>
+                <label>Username</label>
+                <input type="text" name="username" required>
+            </div>
+
+            <div>
+                <label>Bio</label>
+                <textarea name="bio"
+                          placeholder="Tell us about yourself..."
+                          rows="4"></textarea>
+            </div>
+
+            <div>
+                <label>Profile Picture</label>
+                <input type="file"
+                       name="profile_picture"
+                       accept="image/*">
+            </div>
+
+            <div>
+                <label>Twitter Link</label>
+                <input type="url"
+                       name="twitter_link"
+                       placeholder="https://twitter.com/username">
+            </div>
+
+            <div>
+                <label>Password</label>
+                <input type="password" name="password" required>
+            </div>
+
+            <div>
+                <label>Confirm Password</label>
+                <input type="password" name="confirm_password" required>
+            </div>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <p>
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

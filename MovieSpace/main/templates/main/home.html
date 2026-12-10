@@ -1,0 +1,194 @@
+
+{% extends 'main/base.html' %}
+
+{% block title %}Home | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <p class="hero-label">WELCOME TO MOVIESPACE</p>
+    <h1>Discover Movies.<br><span>Explore Stories.</span></h1>
+    <p class="hero-description">
+        Find your next favorite movie and explore the people behind it.
+    </p>
+
+    <div class="hero-actions">
+        <a href="{% url 'all_movies' %}" class="btn-primary">
+            Explore Movies
+        </a>
+
+        <a href="{% url 'all_actors' %}" class="btn-secondary">
+            Explore Actors
+        </a>
+    </div>
+</section>
+
+
+<!-- Latest Movies -->
+
+<section class="home-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-label">DISCOVER</p>
+            <h2>Latest Movies</h2>
+            <p class="section-description">
+                Explore the latest movies in our collection.
+            </p>
+        </div>
+
+        <a href="{% url 'all_movies' %}" class="view-all">
+            View All Movies →
+        </a>
+    </div>
+
+    <div class="movie-grid">
+
+        {% for movie in movies %}
+            {% include 'main/partials/movie_card.html' %}
+        {% empty %}
+            <p>No movies available yet.</p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- Top Actors -->
+
+<section class="home-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-label">THE STARS</p>
+            <h2>Popular Actors</h2>
+            <p class="section-description">
+                Discover the actors behind your favorite movies.
+            </p>
+        </div>
+
+        <a href="{% url 'all_actors' %}" class="view-all">
+            View All Actors →
+        </a>
+    </div>
+
+    <div class="actor-grid">
+
+        {% for actor in actors %}
+            {% include 'main/partials/actor_card.html' %}
+        {% empty %}
+            <p>No actors available yet.</p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- Top Reviews -->
+
+<section class="home-section reviews-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-label">COMMUNITY</p>
+            <h2>Top Reviews</h2>
+            <p class="section-description">
+                Discover what viewers think about their favorite movies.
+            </p>
+        </div>
+    </div>
+
+    <div class="review-slider">
+
+        {% for review in reviews %}
+
+            <div class="review-slide {% if forloop.first %}active{% endif %}">
+
+                <div class="review-stars">
+                    {% for star in "12345" %}
+                        {% if forloop.counter <= review.score %}
+                            ★
+                        {% else %}
+                            ☆
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+                <p class="review-text">
+                    "{{ review.text }}"
+                </p>
+
+                <a href="{% url 'movie_detail' review.movie.id %}"
+                   class="review-movie">
+                    {{ review.movie.title }}
+                </a>
+
+                <p class="review-date">
+                    {{ review.created_at|date:"F d, Y" }}
+                </p>
+
+            </div>
+
+        {% empty %}
+
+            <p>No reviews available yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+    {% if reviews|length > 1 %}
+        <div class="review-dots">
+            {% for review in reviews %}
+                <span class="review-dot {% if forloop.first %}active{% endif %}"></span>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+</section>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const slides = document.querySelectorAll('.review-slide');
+    const dots = document.querySelectorAll('.review-dot');
+
+    if (slides.length <= 1) {
+        return;
+    }
+
+    let currentIndex = 0;
+
+    function showReview(index) {
+
+        slides.forEach(function (slide) {
+            slide.classList.remove('active');
+        });
+
+        dots.forEach(function (dot) {
+            dot.classList.remove('active');
+        });
+
+        slides[index].classList.add('active');
+        dots[index].classList.add('active');
+    }
+
+    setInterval(function () {
+
+        currentIndex++;
+
+        if (currentIndex >= slides.length) {
+            currentIndex = 0;
+        }
+
+        showReview(currentIndex);
+
+    }, 5000);
+
+});
+</script>
+
+{% endblock %}

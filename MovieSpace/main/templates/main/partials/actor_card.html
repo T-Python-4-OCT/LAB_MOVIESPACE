@@ -1,0 +1,28 @@
+
+<article class="actor-card">
+
+    <a href="{% url 'actor_detail' actor.id %}" class="actor-image-link">
+        <img
+            src="{{ actor.avatar.url }}"
+            alt="{{ actor.name }}"
+            class="actor-image"
+        >
+    </a>
+
+    <div class="actor-card-info">
+
+        <h3>
+            <a href="{% url 'actor_detail' actor.id %}">
+                {{ actor.name }}
+            </a>
+        </h3>
+
+        <p>{{ actor.bio|truncatewords:12 }}</p>
+
+        <span class="actor-movie-count">
+            {{ actor.movie_count|default:actor.movies.count }} Movies
+        </span>
+
+    </div>
+
+</article>
