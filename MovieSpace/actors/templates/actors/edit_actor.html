@@ -1,0 +1,21 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Add Actor{% endblock %}
+
+{% block content %}
+
+<h1>Add Actor</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Save</button>
+
+    <a href="{% url 'actors:all_actors' %}">Cancel</a>
+
+</form>
+
+{% endblock %}

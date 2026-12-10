@@ -1,0 +1,117 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<h1>Welcome to MovieSpace</h1>
+
+<p>Discover movies, actors and reviews.</p>
+
+<h2>Latest Movies</h2>
+
+{% for movie in movies %}
+
+    <div class="card">
+
+        {% if movie.featured_image %}
+            <a href="{% url 'movies:movie_detail' movie.id %}">
+                <img src="{{ movie.featured_image.url }}" width="150">
+            </a>
+        {% endif %}
+
+        <h3>
+            <a href="{% url 'movies:movie_detail' movie.id %}">
+                {{ movie.title }}
+            </a>
+        </h3>
+
+        <p>{{ movie.release_year }}</p>
+        <p class="average-rating">
+            {% if movie.average_rating %}
+                ★ {{ movie.average_rating|floatformat:1 }} / 5
+            {% else %}
+                No ratings yet.
+            {% endif %}
+        </p>
+    </div>
+
+{% empty %}
+
+    <p>No movies found.</p>
+
+{% endfor %}
+
+<a href="{% url 'movies:all_movies' %}">View All Movies</a>
+
+<hr>
+
+<h2>Top Actors</h2>
+
+{% for actor in actors %}
+
+    <div class="card">
+
+        {% if actor.avatar %}
+            <a href="{% url 'actors:actor_detail' actor.id %}">
+                <img src="{{ actor.avatar.url }}" width="150">
+            </a>
+        {% endif %}
+
+        <h3>
+            <a href="{% url 'actors:actor_detail' actor.id %}">
+                {{ actor.name }}
+            </a>
+        </h3>
+
+        <p>Movies: {{ actor.movie_count }}</p>
+
+    </div>
+
+{% empty %}
+
+    <p>No actors found.</p>
+
+{% endfor %}
+
+<a href="{% url 'actors:all_actors' %}">View All Actors</a>
+
+<hr>
+
+<h2>Latest Reviews</h2>
+
+<div class="reviews-grid">
+
+    {% for review in reviews %}
+
+        <div class="card">
+
+            <h3>
+                <a href="{% url 'movies:movie_detail' review.movie.id %}">
+                    {{ review.movie.title }}
+                </a>
+            </h3>
+
+            <p class="review-stars">
+                {% for star in "12345" %}
+                    {% if forloop.counter <= review.score %}
+                        ★
+                    {% else %}
+                        <span class="empty-star">☆</span>
+                    {% endif %}
+                {% endfor %}
+            </p>
+
+            <p>{{ review.text }}</p>
+
+        </div>
+
+    {% empty %}
+
+        <p>No reviews yet.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Actors{% endblock %}
+
+{% block content %}
+
+<h1>All Actors</h1>
+
+{% if perms.actors.add_actor %}
+    <a href="{% url 'actors:add_actor' %}">Add Actor</a>
+{% endif %}
+
+<form method="GET">
+    <input type="text" name="search" value="{{ search }}" placeholder="Search actors">
+    <button type="submit">Search</button>
+    <a href="{% url 'actors:all_actors' %}">Reset</a>
+</form>
+<div class="actors-grid">
+{% for actor in actors %}
+
+    <div class="card">
+
+       {% if actor.avatar %}
+    <a href="{% url 'actors:actor_detail' actor.id %}">
+        <img src="{{ actor.avatar.url }}" width="150">
+    </a>
+{% endif %}
+        <h2>
+            <a href="{% url 'actors:actor_detail' actor.id %}">
+                {{ actor.name }}
+            </a>
+        </h2>
+
+    </div>
+
+{% empty %}
+
+    <p>No actors found.</p>
+
+{% endfor %}
+</div>
+<div class="pagination">
+
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}&search={{ search|urlencode }}">
+            Previous
+        </a>
+    {% endif %}
+
+    <span>
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}&search={{ search|urlencode }}">
+            Next
+        </a>
+    {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Public Profile{% endblock %}
+
+{% block content %}
+
+<div class="profile-container">
+
+    <h1>{{ profile_user.username }}</h1>
+
+    {% if account.avatar %}
+        <img src="{{ account.avatar.url }}" width="150">
+    {% endif %}
+
+    <h2>{{ account.first_name }} {{ account.last_name }}</h2>
+
+    <p>{{ account.about }}</p>
+
+    {% if account.twitter_link %}
+        <a href="{{ account.twitter_link }}" target="_blank" rel="noopener noreferrer">
+            Twitter
+        </a>
+    {% endif %}
+
+    {% if user == profile_user %}
+        <p>
+            <a href="{% url 'accounts:profile' %}">
+                Edit Profile
+            </a>
+        </p>
+    {% endif %}
+
+    <hr>
+
+    <h2>Reviews</h2>
+
+    {% for review in reviews %}
+
+        <div class="review-card">
+
+            <h3>
+                <a href="{% url 'movies:movie_detail' review.movie.id %}">
+                    {{ review.movie.title }}
+                </a>
+            </h3>
+
+            <p style="color: #f5c518;">
+                {% for i in "12345" %}
+                    {% if forloop.counter <= review.score %}
+                        ★
+                    {% else %}
+                        ☆
+                    {% endif %}
+                {% endfor %}
+            </p>
+
+            <p>{{ review.text }}</p>
+
+            <small>{{ review.created_at|date:"d M Y" }}</small>
+
+        </div>
+
+    {% empty %}
+
+        <p>No reviews yet.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

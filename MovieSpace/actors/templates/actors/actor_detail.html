@@ -1,0 +1,65 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Actor Details{% endblock %}
+
+{% block content %}
+
+<h1>{{ actor.name }}</h1>
+
+{% if actor.avatar %}
+    <img src="{{ actor.avatar.url }}" width="200">
+{% endif %}
+
+<p>{{ actor.bio }}</p>
+
+<div class="actor-actions">
+
+    {% if perms.actors.change_actor %}
+        <a class="edit-btn" href="{% url 'actors:edit_actor' actor.id %}">
+            Edit Actor
+        </a>
+    {% endif %}
+
+    {% if perms.actors.delete_actor %}
+        <a class="delete-btn" href="{% url 'actors:delete_actor' actor.id %}">
+            Delete Actor
+        </a>
+    {% endif %}
+
+</div>
+
+<hr>
+
+<h2>Movies</h2>
+
+{% for movie in actor.movies.all %}
+
+    <div class="card">
+
+        {% if movie.featured_image %}
+            <a href="{% url 'movies:movie_detail' movie.id %}">
+                <img src="{{ movie.featured_image.url }}">
+            </a>
+        {% endif %}
+
+        <h3>
+            <a href="{% url 'movies:movie_detail' movie.id %}">
+                {{ movie.title }}
+            </a>
+        </h3>
+
+        <p>{{ movie.release_year }}</p>
+
+    </div>
+
+{% empty %}
+
+    <p>No movies found.</p>
+
+{% endfor %}
+
+<hr>
+
+<a href="{% url 'actors:all_actors' %}">Back to Actors</a>
+
+{% endblock %}

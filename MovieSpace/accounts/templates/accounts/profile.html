@@ -1,0 +1,71 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+
+<div class="profile-container">
+
+    <h1>My Profile</h1>
+
+    {% if account.avatar %}
+        <img src="{{ account.avatar.url }}" width="150">
+    {% endif %}
+
+    <p>Username: {{ account.user.username }}</p>
+
+    <p>First Name: {{ account.first_name }}</p>
+
+    <p>Last Name: {{ account.last_name }}</p>
+
+    <p>About: {{ account.about }}</p>
+
+    {% if account.twitter_link %}
+        <p>
+            <a href="{{ account.twitter_link }}" target="_blank" rel="noopener noreferrer">
+                Twitter
+            </a>
+        </p>
+    {% endif %}
+
+    <a href="{% url 'accounts:update_profile' %}">
+        Update Profile
+    </a>
+
+</div>
+
+<hr>
+
+<h2>My Bookmarks</h2>
+
+<div class="bookmarks-grid">
+
+    {% for bookmark in bookmarks %}
+
+        <div class="card">
+
+            {% if bookmark.movie.featured_image %}
+                <a href="{% url 'movies:movie_detail' bookmark.movie.id %}">
+                    <img src="{{ bookmark.movie.featured_image.url }}">
+                </a>
+            {% endif %}
+
+            <h3>
+                <a href="{% url 'movies:movie_detail' bookmark.movie.id %}">
+                    {{ bookmark.movie.title }}
+                </a>
+            </h3>
+
+            <p>{{ bookmark.movie.release_year }}</p>
+
+        </div>
+
+    {% empty %}
+
+        <p>No bookmarked movies yet.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

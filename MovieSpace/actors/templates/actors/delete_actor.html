@@ -1,0 +1,21 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Delete Actor{% endblock %}
+
+{% block content %}
+
+<h1>Delete Actor</h1>
+
+<p>Are you sure you want to delete {{ actor.name }}?</p>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <button type="submit">Delete</button>
+
+    <a href="{% url 'actors:actor_detail' actor.id %}">Cancel</a>
+
+</form>
+
+{% endblock %}

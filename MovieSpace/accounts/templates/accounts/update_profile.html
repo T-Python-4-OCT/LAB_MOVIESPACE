@@ -1,0 +1,49 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Update Profile{% endblock %}
+
+{% block content %}
+
+<div class="profile-container">
+
+    <h1>Update Profile</h1>
+
+    {% if account.avatar %}
+        <img src="{{ account.avatar.url }}" width="150">
+    {% endif %}
+
+    <p>Username: {{ account.user.username }}</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <p>First Name:</p>
+        <input type="text" name="first_name"
+               value="{{ account.first_name }}" required>
+
+        <p>Last Name:</p>
+        <input type="text" name="last_name"
+               value="{{ account.last_name }}" required>
+
+        <p>About:</p>
+        <textarea name="about">{{ account.about }}</textarea>
+
+        <p>Avatar:</p>
+        <input type="file" name="avatar" accept="image/*">
+
+        <p>Twitter Link:</p>
+        <input type="url" name="twitter_link"
+               value="{{ account.twitter_link }}">
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <p>
+        <a href="{% url 'accounts:profile' %}">Cancel</a>
+    </p>
+
+</div>
+
+{% endblock %}
