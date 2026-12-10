@@ -157,37 +157,30 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.08; l
 .logo:hover .logo-icon { transform: translateY(-1px); box-shadow: 0 0 26px rgba(157, 184, 255, 0.8); }
 
 .nav-menu { display: flex; align-items: center; gap: 20px; }
-.nav-links {
-    position: relative;
-    display: flex; gap: 2px;
-    padding: 4px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--panel);
-}
+.nav-links { position: relative; display: flex; gap: 6px; }
 .nav-links a {
     position: relative; z-index: 1;
     display: inline-flex; align-items: center; gap: 8px;
-    padding: 8px 16px;
-    border-radius: 999px;
+    padding: 8px 14px 12px;
     color: var(--muted);
-    font-weight: 600; font-size: 0.93rem;
+    font-weight: 600; font-size: 0.95rem;
     transition: color 0.3s var(--ease);
 }
 .nav-links a svg {
     width: 17px; height: 17px;
     fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
 }
-.nav-links a:hover, .nav-links a.active { color: var(--text); }
-.nav-links a.lit { color: var(--night-deep); }
+.nav-links a:hover { color: var(--text-soft); }
+.nav-links a.active, .nav-links a.lit { color: var(--text); }
+.nav-links a.lit svg { color: var(--lamp); }
 
-/* Pill that slides under the links (moved by main.js) */
+/* A line of projector light under the current link (moved by main.js) */
 .nav-indicator {
     position: absolute; z-index: 0;
-    top: 4px; bottom: 4px; left: 0; width: 0;
-    border-radius: 999px;
-    background: linear-gradient(180deg, #fff, var(--screen));
-    box-shadow: 0 0 22px rgba(157, 184, 255, 0.45);
+    left: 0; bottom: 0; width: 0; height: 2px;
+    border-radius: 2px;
+    background: var(--lamp);
+    box-shadow: 0 0 12px var(--lamp), 0 -4px 18px rgba(255, 180, 84, 0.35);
     opacity: 0;
     transition: transform 0.45s var(--ease), width 0.45s var(--ease), opacity 0.3s;
 }
@@ -907,8 +900,9 @@ input[type="file"]::file-selector-button {
         border-bottom: 1px solid var(--line);
     }
     .nav-menu.open { display: flex; animation: fadeIn 0.25s; }
-    .nav-links { flex-direction: column; border-radius: 16px; }
-    .nav-links a.active { background: var(--text); color: var(--night-deep); }
+    .nav-links { flex-direction: column; gap: 2px; }
+    .nav-links a { padding: 10px 14px; border-left: 2px solid transparent; }
+    .nav-links a.active { border-left-color: var(--lamp); background: var(--panel); color: var(--text); }
     .nav-indicator { display: none; }
     .nav-account { justify-content: space-between; padding: 12px 0 0; border-left: none; border-top: 1px solid var(--line); }
 
