@@ -1,0 +1,62 @@
+{% extends "core/base.html" %}
+
+{% block title %}All Actors | MovieSpace{% endblock %}
+
+{% block content %}
+<section class="actors-page">
+    <div class="page-heading-row">
+        <div>
+            <p class="eyebrow">Meet the cast</p>
+            <h1>All Actors</h1>
+            <p class="page-intro">Explore the people behind the movies.</p>
+        </div>
+        <a class="button button-gold" href="{% url 'actor_create' %}">Add Actor <span aria-hidden="true">＋</span></a>
+    </div>
+
+    <form class="actor-search-panel" method="get" data-live-search>
+        <div class="form-field">
+            <label for="q">Search by name</label>
+            <input
+                id="q"
+                type="search"
+                name="q"
+                value="{{ search_query }}"
+                placeholder="Search actors..."
+            >
+        </div>
+        <button type="submit">Search</button>
+        <a class="text-link" href="{% url 'all_actors' %}">Reset</a>
+    </form>
+
+    <div class="actor-grid">
+        {% for actor in actors %}
+            <article class="actor-card">
+                <a class="actor-card-link" href="{% url 'actor_detail' actor.id %}">
+                    {% if actor.avatar %}
+                        <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+                    {% endif %}
+                    <h2>{{ actor.name }}</h2>
+                </a>
+                <p>{{ actor.bio|truncatewords:18 }}</p>
+                <p class="card-meta">{{ actor.movies.count }} {% if actor.movies.count == 1 %}movie{% else %}movies{% endif %}</p>
+            </article>
+        {% empty %}
+            <p class="empty-state">No actors match your search.</p>
+        {% endfor %}
+        <p class="empty-state live-search-empty" hidden>No actors match your search.</p>
+    </div>
+    {% if page_obj.has_other_pages %}
+<nav class="pagination" aria-label="Actor pages">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}{% if querystring %}&{{ querystring }}{% endif %}">Previous</a>
+    {% endif %}
+
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}{% if querystring %}&{{ querystring }}{% endif %}">Next</a>
+    {% endif %}
+</nav>
+{% endif %}
+</section>
+{% endblock %}

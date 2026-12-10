@@ -1,0 +1,80 @@
+{% extends "core/base.html" %}
+
+{% block title %}My Profile | MovieSpace{% endblock %}
+
+{% block content %}
+<section class="profile-page">
+    <div class="profile-heading">
+        <div class="profile-avatar">
+            {% if profile.avatar %}
+                <img src="{{ profile.avatar.url }}" alt="{{ request.user.username }} profile image">
+            {% endif %}
+        </div>
+        <div>
+            <p class="eyebrow">MovieSpace member</p>
+            <h1>{{ request.user.username }}</h1>
+            <p>Manage your public profile information.</p>
+        </div>
+    </div>
+
+    {% if errors %}
+        <ul class="form-errors" role="alert">
+            {% for error in errors %}<li>{{ error }}</li>{% endfor %}
+        </ul>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <p>
+            <label for="username">Username</label>
+            <input id="username" type="text" name="username" maxlength="150" required value="{{ profile_username }}">
+        </p>
+        <div class="profile-form-grid">
+            <p>
+                <label for="first_name">First name</label>
+                <input id="first_name" type="text" name="first_name" value="{{ request.user.first_name }}">
+            </p>
+            <p>
+                <label for="last_name">Last name</label>
+                <input id="last_name" type="text" name="last_name" value="{{ request.user.last_name }}">
+            </p>
+        </div>
+        <p>
+            <label for="about">About</label>
+            <textarea id="about" name="about" rows="5">{{ profile.about }}</textarea>
+        </p>
+        <p>
+            <label for="avatar">Profile image</label>
+            <input id="avatar" type="file" name="avatar" accept="image/*">
+        </p>
+        <p>
+            <label for="twitch_link">Twitch link</label>
+            <input id="twitch_link" type="url" name="twitch_link" value="{{ profile.twitch_link }}" placeholder="https://www.twitch.tv/yourname">
+        </p>
+        <button type="submit">Save Profile</button>
+    </form>
+
+    <section class="profile-reviews">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Your thoughts on film</p>
+                <h2>My Reviews</h2>
+            </div>
+        </div>
+        <div class="profile-review-list">
+            {% for review in user_reviews %}
+                <article class="review-card">
+                    <div class="review-card-heading">
+                        <a class="profile-review-movie" href="{% url 'movie_detail' review.movie.id %}">{{ review.movie.title }}</a>
+                        <span class="review-score">★ {{ review.score }} / 5</span>
+                        <time>{{ review.created_at|date:"M d, Y" }}</time>
+                    </div>
+                    <p>{{ review.text }}</p>
+                </article>
+            {% empty %}
+                <p class="empty-state">You haven't written any reviews yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+</section>
+{% endblock %}

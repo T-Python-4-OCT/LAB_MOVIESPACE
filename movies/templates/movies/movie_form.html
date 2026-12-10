@@ -1,0 +1,85 @@
+{% extends "core/base.html" %}
+
+{% block title %}
+    {% if movie %}Edit {{ movie.title }} | MovieSpace{% else %}Add Movie | MovieSpace{% endif %}
+{% endblock %}
+
+{% block content %}
+<!-- Movie form -->
+<section class="movie-form-page">
+    <h1>
+        {% if movie %}
+            Edit {{ movie.title }}
+        {% else %}
+            Add a Movie
+        {% endif %}
+    </h1>
+
+    <p>
+        {% if movie %}
+            Update the movie details or upload a replacement image.
+        {% else %}
+            Add the movie details, cast, and featured image.
+        {% endif %}
+    </p>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">
+            {% if movie %}Save Changes{% else %}Save Movie{% endif %}
+        </button>
+        <a href="{% url 'all_movies' %}">Cancel</a>
+    </form>
+    {% if movie %}
+    <section class="gallery-manager">
+        <h2>Additional Images</h2>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="add_gallery">
+
+            <label for="gallery_images">Choose additional images</label>
+            <input
+                id="gallery_images"
+                type="file"
+                name="gallery_images"
+                accept="image/*"
+                multiple
+            >
+
+            {% if gallery_errors %}
+                <ul class="errorlist" role="alert">
+                    {% for error in gallery_errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <button type="submit">Add Images</button>
+        </form>
+
+        <div class="movie-gallery-grid">
+            {% for gallery_image in gallery_images %}
+                <article>
+                    <img
+                        src="{{ gallery_image.image.url }}"
+                        alt="{{ movie.title }} additional image"
+                    >
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="delete_gallery">
+                        <input type="hidden" name="image_id" value="{{ gallery_image.id }}">
+                        <button type="submit">Remove Image</button>
+                    </form>
+                </article>
+            {% empty %}
+                <p>No additional images yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,120 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Home | MovieSpace{% endblock %}
+
+{% block content %}
+<section class="home-hero"{% if featured_movie.featured_image %} style="--hero-image: url('{{ featured_movie.featured_image.url }}')"{% endif %}>
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"{% if featured_movie.featured_image %} poster="{{ featured_movie.featured_image.url }}"{% endif %}>
+        <source src="{% static 'core/videos/cinema-projector.mp4' %}" type="video/mp4">
+    </video>
+    <div class="hero-copy">
+        <p class="eyebrow">Featured movie</p>
+        {% if featured_movie %}
+            <h1>{{ featured_movie.title }}</h1>
+            <p class="hero-description">{{ featured_movie.description|truncatewords:28 }}</p>
+            <div class="hero-meta">
+                <span>{{ featured_movie.release_year }}</span>
+                <span>{{ featured_movie.get_category_display }}</span>
+                <span>{{ featured_movie.age_rating }}</span>
+            </div>
+            <div class="hero-actions">
+                <a class="button button-gold" href="{% url 'movie_detail' featured_movie.id %}">View Details</a>
+                <a class="button button-outline" href="{% url 'all_movies' %}">Browse Movies</a>
+            </div>
+        {% else %}
+            <h1>Find your next favorite movie</h1>
+            <p class="hero-description">Explore films, discover their casts, and share your reviews.</p>
+            <a class="button button-gold" href="{% url 'all_movies' %}">Browse Movies</a>
+        {% endif %}
+    </div>
+    {% if featured_movie.featured_image %}
+        <a class="hero-poster" href="{% url 'movie_detail' featured_movie.id %}" aria-label="View {{ featured_movie.title }}">
+            <img src="{{ featured_movie.featured_image.url }}" alt="{{ featured_movie.title }} poster">
+        </a>
+    {% endif %}
+</section>
+
+<section class="home-section">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">The collection</p>
+            <h2>Recent Movies</h2>
+        </div>
+        <a class="text-link" href="{% url 'all_movies' %}">See all movies <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="movie-grid">
+        {% for movie in recent_movies %}
+            <article class="movie-card">
+                <a class="movie-card-image" href="{% url 'movie_detail' movie.id %}">
+                    {% if movie.featured_image %}
+                        <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }} poster">
+                    {% endif %}
+                </a>
+                <div class="movie-card-content">
+                    <h3><a href="{% url 'movie_detail' movie.id %}">{{ movie.title }}</a></h3>
+                    <p class="card-meta">{{ movie.release_year }} <span>·</span> {{ movie.get_category_display }}</p>
+                    <p class="card-average-rating">
+                        {% if movie.average_score %}
+                            <span aria-label="Average rating {{ movie.average_score|floatformat:1 }} out of 5">★ {{ movie.average_score|floatformat:1 }} <small>avg</small></span>
+                        {% else %}
+                            <span class="unrated">No ratings yet</span>
+                        {% endif %}
+                    </p>
+                    <span class="rating-pill">{{ movie.age_rating }}</span>
+                </div>
+            </article>
+        {% empty %}
+            <p class="empty-state">No movies have been added yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="home-section">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">On screen</p>
+            <h2>Top Actors</h2>
+        </div>
+        <a class="text-link" href="{% url 'all_actors' %}">See all actors <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="actor-grid">
+        {% for actor in top_actors %}
+            <article class="actor-card">
+                <a class="actor-card-link" href="{% url 'actor_detail' actor.id %}">
+                    {% if actor.avatar %}
+                        <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+                    {% endif %}
+                    <h3>{{ actor.name }}</h3>
+                </a>
+                <p>{{ actor.movie_count }} {% if actor.movie_count == 1 %}movie{% else %}movies{% endif %}</p>
+            </article>
+        {% empty %}
+            <p class="empty-state">No actors have been added yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="home-section">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">From movie fans</p>
+            <h2>Latest Reviews</h2>
+        </div>
+    </div>
+    <div class="review-grid">
+        {% for review in latest_reviews %}
+            <article class="review-card">
+                <div class="review-card-heading">
+                    <span class="review-score">★ {{ review.score }} / 5</span>
+                    <time>{{ review.created_at|date:"M d, Y" }}</time>
+                </div>
+                <p>{{ review.text }}</p>
+                <a class="text-link" href="{% url 'movie_detail' review.movie.id %}">{{ review.movie.title }} <span aria-hidden="true">→</span></a>
+            </article>
+        {% empty %}
+            <p class="empty-state">No reviews have been posted yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

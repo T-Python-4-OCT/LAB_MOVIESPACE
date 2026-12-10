@@ -1,0 +1,181 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MovieSpace{% endblock %}</title>
+    <script>
+        try {
+            const savedTheme = localStorage.getItem("moviespace-theme");
+            if (savedTheme === "dark" || savedTheme === "light") {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch (error) {
+            document.documentElement.dataset.theme = "light";
+        }
+    </script>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=8">
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a class="site-logo" href="{% url 'home' %}">
+    <svg class="site-logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M5 12h22v15H5z" fill="currentColor"/>
+        <path d="m5 10 20-6 3 7-21 6z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <path d="m10 9 3 5m4-7 3 5" fill="none" stroke="currentColor" stroke-width="2"/>
+    </svg>
+    <span class="site-logo-name">Movie<span>Space</span></span>
+</a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'all_movies' %}">Movies</a>
+                <a href="{% url 'all_actors' %}">Actors</a>
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'accounts:profile' %}">Profile</a>
+                    <form method="post" action="{% url 'accounts:logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="site-nav-logout">Log out</button>
+                    </form>
+{% else %}
+    <a href="{% url 'accounts:signin' %}">Sign in</a>
+    <a href="{% url 'accounts:signup' %}">Sign up</a>
+{% endif %}
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+                    <span aria-hidden="true">☾</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        {% if request.user.is_authenticated %}
+            <p class="site-welcome">Welcome, {{ request.user.first_name|default:request.user.username }}</p>
+        {% endif %}
+        {% if messages %}
+            <div class="site-messages" aria-live="polite">
+                {% for message in messages %}
+                    <p class="site-message {{ message.tags }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="footer-brand">
+                <a class="site-logo" href="{% url 'home' %}">Movie<span>Space</span></a>
+                <p>Discover movies, explore casts, and share your reviews.</p>
+            </div>
+            <span class="footer-divider" aria-hidden="true"></span>
+            <nav class="footer-nav" aria-label="Footer navigation">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'all_movies' %}">Movies</a>
+                <a href="{% url 'all_actors' %}">Actors</a>
+            </nav>
+            <span class="footer-divider" aria-hidden="true"></span>
+            <div class="footer-search">
+                <h2>Find your next story</h2>
+                <div class="footer-search-links">
+                    <a href="{% url 'all_movies' %}#q">Search Movies</a>
+                    <a href="{% url 'all_actors' %}#q">Search Actors</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-bottom-inner">
+                <p>© 2026 MovieSpace</p>
+                <p>Made for movie lovers</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.querySelectorAll(".site-message").forEach(function (message) {
+            window.setTimeout(function () {
+                message.classList.add("is-hiding");
+                window.setTimeout(function () {
+                    message.remove();
+                }, 300);
+            }, 8000);
+        });
+
+        const themeToggle = document.getElementById("theme-toggle");
+
+        function updateThemeButton(theme) {
+            const darkMode = theme === "dark";
+            themeToggle.setAttribute("aria-label", darkMode ? "Switch to light mode" : "Switch to dark mode");
+            themeToggle.setAttribute("aria-pressed", darkMode);
+            themeToggle.firstElementChild.textContent = darkMode ? "☀" : "☾";
+        }
+
+        updateThemeButton(document.documentElement.dataset.theme || "light");
+
+        themeToggle.addEventListener("click", function () {
+            const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+            document.documentElement.dataset.theme = nextTheme;
+            updateThemeButton(nextTheme);
+
+            try {
+                localStorage.setItem("moviespace-theme", nextTheme);
+            } catch (error) {}
+        });
+
+        document.querySelectorAll("[data-live-search]").forEach(function (form) {
+            const searchInput = form.querySelector('input[type="search"]');
+            const page = form.closest(".movies-page, .actors-page");
+            const results = page && page.querySelector(".movie-grid, .actor-grid");
+
+            if (!searchInput || !results) return;
+
+            const cards = Array.from(results.querySelectorAll(".movie-card, .actor-card"));
+            const emptyMessage = results.querySelector(".live-search-empty");
+
+            function filterCards() {
+                const query = searchInput.value.trim().toLocaleLowerCase();
+                let visibleCount = 0;
+
+                cards.forEach(function (card) {
+                    const title = card.querySelector("h2, h3").textContent.toLocaleLowerCase();
+                    const matches = title.includes(query);
+                    card.hidden = !matches;
+                    if (matches) visibleCount += 1;
+                });
+
+                if (emptyMessage) emptyMessage.hidden = visibleCount > 0;
+            }
+
+            searchInput.addEventListener("input", filterCards);
+            filterCards();
+        });
+
+        document.querySelectorAll(".category-dropdown").forEach(function (dropdown) {
+            const label = dropdown.querySelector(".category-dropdown-label");
+            const checkboxes = dropdown.querySelectorAll('input[name="category"]');
+
+            function updateCategoryLabel() {
+                const selectedCount = dropdown.querySelectorAll('input[name="category"]:checked').length;
+                label.textContent = selectedCount ? selectedCount + " selected" : "All categories";
+            }
+
+            checkboxes.forEach(function (checkbox) {
+                checkbox.addEventListener("change", updateCategoryLabel);
+            });
+
+            document.addEventListener("click", function (event) {
+                if (!dropdown.contains(event.target)) dropdown.open = false;
+            });
+
+            dropdown.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    dropdown.open = false;
+                    dropdown.querySelector("summary").focus();
+                }
+            });
+
+            updateCategoryLabel();
+        });
+    </script>
+</body>
+</html>
