@@ -28,8 +28,9 @@
                     </span>
                 </div>
             </div>
-            {% if user.is_superuser %}
-                <div class="actions">
+            <div class="actions">
+                {% include 'favorite_button.html' with show_label=True %}
+                {% if user.is_superuser %}
                     <a class="button subtle"
                        href="{% url 'movies:edit' movie.pk %}">
                         Edit movie
@@ -38,8 +39,8 @@
                        href="{% url 'movies:delete' movie.pk %}">
                         Delete
                     </a>
-                </div>
-            {% endif %}
+                {% endif %}
+            </div>
         </div>
         <div class="media-grid">
             <div class="feature">

@@ -1537,3 +1537,160 @@ textarea {
     transform: translateX(110%);
     pointer-events: none;
 }
+
+.account-profile:hover {
+    text-decoration: none;
+}
+
+.profile-avatar {
+    width: 112px;
+    height: 112px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--yellow);
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 28px;
+    padding: 30px;
+}
+
+.profile-heading {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.profile-heading h1 {
+    font-size: 34px;
+    margin: 6px 0;
+}
+
+.profile-heading p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.profile-info dt {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.profile-info dd {
+    margin: 4px 0 18px;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+}
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.profile-stats small {
+    display: block;
+    color: var(--muted);
+}
+
+.profile-stats strong {
+    display: block;
+    font-size: 27px;
+    margin-top: 8px;
+}
+
+.profile-reviews {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    overflow-wrap: anywhere;
+}
+
+.profile-edit .profile-avatar {
+    margin: 0 auto 24px;
+}
+
+.profile-edit .auth-field {
+    margin-bottom: 20px;
+}
+
+.profile-edit .field-error {
+    display: block;
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.form .avatar-upload {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 24px;
+}
+
+.form .avatar-upload .profile-avatar {
+    display: block;
+    margin: 0 auto;
+}
+
+.form .avatar-upload input.avatar-file-input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    opacity: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.form .avatar-upload label.avatar-upload-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 26px;
+    background: #f5c518;
+    color: #191919;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.form .avatar-upload label.avatar-upload-button:hover {
+    background: #e5b500;
+}
+
+.avatar-file-input:focus-visible + .avatar-upload-button {
+    outline: 2px solid #191919;
+    outline-offset: 3px;
+}
+
+.form .avatar-upload .avatar-remove {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.form .avatar-upload .avatar-remove input {
+    width: auto;
+    margin: 0;
+}

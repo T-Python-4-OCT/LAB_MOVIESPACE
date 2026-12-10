@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
     Register · MovieSpace
@@ -20,11 +21,14 @@
             Join MovieSpace and explore your favorite movies.
         </p>
 
-        <form method="post" class="form">
+        <form method="post" enctype="multipart/form-data" class="form">
 
             {% csrf_token %}
 
             {{ form.non_field_errors }}
+            {{ profile_form.non_field_errors }}
+
+            {% include 'accounts/avatar_upload.html' with field=profile_form.avatar only %}
 
             {% for field in form %}
 

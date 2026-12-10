@@ -1,10 +1,11 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.core.exceptions import PermissionDenied
 from django.contrib.auth.views import redirect_to_login
-from django.shortcuts import render, redirect, get_object_or_404
-from django.db.models import Avg
+from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
+from django.db.models import Avg
+from django.shortcuts import render, redirect, get_object_or_404
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 from django.views.decorators.cache import never_cache
 
@@ -222,3 +223,36 @@ def delete_view(request, pk):
         'cancel': 'movies:detail',
         'pk': pk
     })
+
+
+@login_required
+@require_POST
+def favorite_view(request, pk):
+    movie = get_object_or_404(Movie, pk=pk)
+
+    if request.POST.get('action') == 'remove':
+        movie.liked_by.remove(request.user)
+
+        messages.info(
+            request,
+            'Movie removed from your favorites.'
+        )
+
+    else:
+        movie.liked_by.add(request.user)
+
+        messages.success(
+            request,
+            'Movie added to your favorites.'
+        )
+
+    next_url = request.POST.get('next')
+
+    if next_url and url_has_allowed_host_and_scheme(
+        next_url,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure()
+    ):
+        return redirect(next_url)
+
+    return redirect('movies:detail', pk=pk)

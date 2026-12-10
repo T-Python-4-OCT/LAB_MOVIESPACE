@@ -1,0 +1,18 @@
+{% load favorites %}
+{% if user.is_authenticated %}
+    {% is_favorite movie as liked %}
+    <form class="favorite-form" method="post" action="{% url 'movies:favorite' movie.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <input type="hidden" name="action" value="{% if liked %}remove{% else %}add{% endif %}">
+        <button type="submit" class="favorite-button{% if liked %} is-liked{% endif %}"
+                aria-pressed="{% if liked %}true{% else %}false{% endif %}"
+                aria-label="{% if liked %}Remove from favorites{% else %}Add to favorites{% endif %}"
+                title="{% if liked %}Remove from favorites{% else %}Add to favorites{% endif %}">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z"/>
+            </svg>
+            {% if show_label %}<span>{% if liked %}Liked{% else %}Like{% endif %}</span>{% endif %}
+        </button>
+    </form>
+{% endif %}

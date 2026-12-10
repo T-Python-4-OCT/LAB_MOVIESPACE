@@ -11,7 +11,9 @@
         {% endblock %}
     </title>
     <link rel="stylesheet"
-          href="{% static 'css/style.css' %}?v=24">
+          href="{% static 'css/style.css' %}?v=27">
+    <link rel="stylesheet" href="{% static 'css/favorites.css' %}?v=3">
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
           rel="stylesheet">
 </head>
@@ -34,22 +36,12 @@
             </form>
             <div class="account-nav">
                 {% if user.is_authenticated %}
-                    <div class="account-profile">
-                        <span class="account-avatar">
-                            {% if user.is_superuser %}
-                                A
-                            {% else %}
-                                {{ user.username|first|upper }}
-                            {% endif %}
-                        </span>
+                    <a class="account-profile" href="{% url 'accounts:profile' %}">
+                        {% include 'avatar.html' with person=user avatar_class='account-avatar' only %}
                         <span class="account-name">
-                            {% if user.is_superuser %}
-                                Admin
-                            {% else %}
-                                {{ user.username }}
-                            {% endif %}
+                            {% if user.is_superuser %}Admin{% else %}{{ user.username }}{% endif %}
                         </span>
-                    </div>
+                    </a>
                     <form action="{% url 'accounts:logout' %}"
                           method="post">
                         {% csrf_token %}

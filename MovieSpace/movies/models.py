@@ -46,6 +46,11 @@ class Movie(models.Model):
         related_name='movies',
         blank=True
     )
+    liked_by = models.ManyToManyField(
+        settings.AUTH_USER_MODEL,
+        related_name='favorite_movies',
+        blank=True
+    )
     featured_image = models.ImageField(
         upload_to='movies/'
     )
