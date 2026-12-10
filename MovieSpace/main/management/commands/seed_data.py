@@ -4,6 +4,7 @@ from django.contrib.auth.models import User
 from django.core.files import File
 from django.core.management.base import BaseCommand
 
+from accounts.models import Profile
 from actors.models import Actor
 from movies.models import Movie, MovieImage, Review
 
@@ -102,6 +103,13 @@ IMDB = {
 
 REVIEWERS = ["ahmed", "omar", "faisal", "abdullah", "khalid"]
 REVIEWER_PASSWORD = "MovieSpace2026"
+REVIEWER_PROFILES = {
+    "ahmed": ("Riyadh", "drama", "Big fan of slow, emotional dramas and great endings."),
+    "omar": ("Jeddah", "sci-fi", "Space, time travel and anything by Christopher Nolan."),
+    "faisal": ("Dammam", "action", "If there is a car chase, I am watching it."),
+    "abdullah": ("Makkah", "thriller", "I love a twist I did not see coming."),
+    "khalid": ("Madinah", "comedy", "Movie nights with friends and a lot of popcorn."),
+}
 
 REVIEWS = [
     ("the-shawshank-redemption", 5, "Hope is a good thing, maybe the best of things. A perfect film from start to finish."),
@@ -198,6 +206,8 @@ class Command(BaseCommand):
             if created:
                 user.set_password(REVIEWER_PASSWORD)
                 user.save()
+            city, category, bio = REVIEWER_PROFILES[username]
+            Profile.objects.update_or_create(user=user, defaults={"city": city, "favorite_category": category, "bio": bio})
             reviewers.append(user)
 
         for index, (key, score, text) in enumerate(REVIEWS):

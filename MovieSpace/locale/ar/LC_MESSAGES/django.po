@@ -27,6 +27,62 @@ msgstr "مثال: movie_fan"
 msgid "Your username"
 msgstr "اسم المستخدم"
 
+#: accounts/forms.py
+msgid "First name"
+msgstr "الاسم الأول"
+
+#: accounts/forms.py
+msgid "Last name"
+msgstr "اسم العائلة"
+
+#: accounts/forms.py
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#: accounts/forms.py
+msgid "A few words about you and the movies you love"
+msgstr "بضع كلمات عنك وعن الأفلام التي تحبها"
+
+#: accounts/forms.py
+msgid "e.g. Riyadh"
+msgstr "مثال: الرياض"
+
+#: accounts/forms.py
+msgid "Choose a genre"
+msgstr "اختر التصنيف"
+
+#: accounts/forms.py
+msgid "Enter a real birth date."
+msgstr "أدخل تاريخ ميلاد صحيح."
+
+#: accounts/models.py
+msgid "Profile photo"
+msgstr "الصورة الشخصية"
+
+#: accounts/models.py
+msgid "About me"
+msgstr "نبذة عني"
+
+#: accounts/models.py
+msgid "City"
+msgstr "المدينة"
+
+#: accounts/models.py
+msgid "Birth date"
+msgstr "تاريخ الميلاد"
+
+#: accounts/models.py
+msgid "Favorite genre"
+msgstr "التصنيف المفضل"
+
+#: accounts/models.py
+msgid "profile"
+msgstr "ملف شخصي"
+
+#: accounts/models.py
+msgid "profiles"
+msgstr "الملفات الشخصية"
+
 #: accounts/templates/accounts/login.html
 #: accounts/templates/accounts/signup.html
 #: main/templates/main/base.html
@@ -54,6 +110,114 @@ msgstr "جديد على MovieSpace؟"
 #: main/templates/main/base.html
 msgid "Create an account"
 msgstr "أنشئ حسابًا"
+
+#: accounts/templates/accounts/profile.html
+msgid "Member profile"
+msgstr "الملف الشخصي"
+
+#: accounts/templates/accounts/profile.html
+#: main/templates/main/base.html
+#: templates/admin/base_site.html
+msgid "Admin"
+msgstr "مشرف"
+
+#: accounts/templates/accounts/profile.html
+msgid "You haven’t written anything about yourself yet."
+msgstr "لم تكتب شيئًا عن نفسك بعد."
+
+#: accounts/templates/accounts/profile.html
+#, python-format
+msgid "%(counter)s year old"
+msgid_plural "%(counter)s years old"
+msgstr[0] "%(counter)s سنة"
+msgstr[1] "سنة واحدة"
+msgstr[2] "سنتان"
+msgstr[3] "%(counter)s سنوات"
+msgstr[4] "%(counter)s سنة"
+msgstr[5] "%(counter)s سنة"
+
+#: accounts/templates/accounts/profile.html
+msgid "Loves"
+msgstr "يحب"
+
+#: accounts/templates/accounts/profile.html
+msgid "Joined"
+msgstr "انضم في"
+
+#: accounts/templates/accounts/profile.html
+#: accounts/templates/accounts/profile_edit.html
+msgid "Edit profile"
+msgstr "تعديل الملف الشخصي"
+
+#: accounts/templates/accounts/profile.html
+#: movies/templates/movies/movie_detail.html
+msgid "Reviews"
+msgstr "المراجعات"
+
+#: accounts/templates/accounts/profile.html
+#: main/templates/main/base.html
+msgid "Favorites"
+msgstr "المفضلة"
+
+#: accounts/templates/accounts/profile.html
+msgid "Average score"
+msgstr "متوسط تقييماته"
+
+#: accounts/templates/accounts/profile.html
+msgid "Saved movies"
+msgstr "الأفلام المحفوظة"
+
+#: accounts/templates/accounts/profile.html
+msgid "No favorite movies yet."
+msgstr "لا توجد أفلام مفضلة بعد."
+
+#: accounts/templates/accounts/profile.html
+#: movies/templates/movies/favorites.html
+msgid "Browse all movies"
+msgstr "تصفح كل الأفلام"
+
+#: accounts/templates/accounts/profile.html
+#: movies/templates/movies/movie_detail.html
+msgid "Audience"
+msgstr "الجمهور"
+
+#: accounts/templates/accounts/profile.html
+msgid "No reviews yet."
+msgstr "لا توجد مراجعات بعد."
+
+#: accounts/templates/accounts/profile_edit.html
+msgid "Your account"
+msgstr "حسابك"
+
+#: accounts/templates/accounts/profile_edit.html
+msgid "Add a photo and a few details so other members know who is behind the reviews."
+msgstr "أضف صورة وبعض التفاصيل ليعرف الأعضاء من يكتب المراجعات."
+
+#: accounts/templates/accounts/profile_edit.html
+msgid "Profile"
+msgstr "الملف الشخصي"
+
+#: accounts/templates/accounts/profile_edit.html
+msgid "Account"
+msgstr "الحساب"
+
+#: accounts/templates/accounts/profile_edit.html
+msgid "Username"
+msgstr "اسم المستخدم"
+
+#: accounts/templates/accounts/profile_edit.html
+#: actors/templates/actors/actor_form.html
+#: movies/templates/movies/movie_form.html
+msgid "Save changes"
+msgstr "حفظ التغييرات"
+
+#: accounts/templates/accounts/profile_edit.html
+#: actors/templates/actors/actor_confirm_delete.html
+#: actors/templates/actors/actor_form.html
+#: movies/templates/movies/movie_confirm_delete.html
+#: movies/templates/movies/movie_form.html
+msgid "Cancel"
+msgstr "إلغاء"
 
 #: accounts/templates/accounts/signup.html
 #: main/templates/main/base.html
@@ -99,6 +263,10 @@ msgstr "اسم المستخدم أو كلمة المرور غير صحيحة. ح
 #: accounts/views.py
 msgid "You have been logged out. See you soon!"
 msgstr "تم تسجيل خروجك. نراك قريبًا!"
+
+#: accounts/views.py
+msgid "Your profile was updated."
+msgstr "تم تحديث ملفك الشخصي."
 
 #: actors/apps.py
 #: main/context_processors.py
@@ -166,13 +334,6 @@ msgstr "لا يمكن التراجع عن هذا."
 msgid "Yes, delete actor"
 msgstr "نعم، احذف الممثل"
 
-#: actors/templates/actors/actor_confirm_delete.html
-#: actors/templates/actors/actor_form.html
-#: movies/templates/movies/movie_confirm_delete.html
-#: movies/templates/movies/movie_form.html
-msgid "Cancel"
-msgstr "إلغاء"
-
 #: actors/templates/actors/actor_detail.html
 msgid "Actor"
 msgstr "ممثل"
@@ -231,11 +392,6 @@ msgstr "حدّث بيانات %(name)s أو غيّر صورته."
 #: actors/templates/actors/actor_form.html
 msgid "Add a name, a short bio and an avatar."
 msgstr "أضف الاسم ونبذة قصيرة وصورة شخصية."
-
-#: actors/templates/actors/actor_form.html
-#: movies/templates/movies/movie_form.html
-msgid "Save changes"
-msgstr "حفظ التغييرات"
 
 #: actors/templates/actors/actor_form.html
 msgid "Create actor"
@@ -377,13 +533,8 @@ msgid "Home"
 msgstr "الرئيسية"
 
 #: main/templates/main/base.html
-msgid "Favorites"
-msgstr "المفضلة"
-
-#: main/templates/main/base.html
-#: templates/admin/base_site.html
-msgid "Admin"
-msgstr "مشرف"
+msgid "My profile"
+msgstr "ملفي الشخصي"
 
 #: main/templates/main/base.html
 msgid "Log out"
@@ -912,6 +1063,14 @@ msgid "reviews"
 msgstr "المراجعات"
 
 #: movies/models.py
+msgid "bookmark"
+msgstr "مفضلة"
+
+#: movies/models.py
+msgid "bookmarks"
+msgstr "المفضلة"
+
+#: movies/models.py
 msgid "gallery image"
 msgstr "صورة معرض"
 
@@ -928,8 +1087,16 @@ msgid "Your list"
 msgstr "قائمتك"
 
 #: movies/templates/movies/favorites.html
-msgid "Movies you saved with the ♥ button. They stay in this browser, no account needed."
-msgstr "الأفلام التي حفظتها بزر ♥. تبقى محفوظة في هذا المتصفح بدون حساب."
+msgid "Movies you saved with the ♥ button. They are saved to your account and shown on your profile."
+msgstr "الأفلام التي حفظتها بزر ♥. محفوظة في حسابك وتظهر في ملفك الشخصي."
+
+#: movies/templates/movies/favorites.html
+msgid "Movies you saved with the ♥ button. They stay in this browser for now."
+msgstr "الأفلام التي حفظتها بزر ♥. محفوظة في هذا المتصفح حاليًا."
+
+#: movies/templates/movies/favorites.html
+msgid "Log in to keep them in your account."
+msgstr "سجّل دخولك لحفظها في حسابك."
 
 #: movies/templates/movies/favorites.html
 msgid "Browse movies"
@@ -967,10 +1134,6 @@ msgstr "أضف إلى المفضلة"
 #: movies/templates/movies/favorites.html
 msgid "to keep it here."
 msgstr "ليظهر هنا."
-
-#: movies/templates/movies/favorites.html
-msgid "Browse all movies"
-msgstr "تصفح كل الأفلام"
 
 #: movies/templates/movies/movie_confirm_delete.html
 #, python-format
@@ -1065,14 +1228,6 @@ msgstr "لا توجد صور في المعرض بعد."
 #: movies/templates/movies/movie_detail.html
 msgid "Add some on the Edit Movie page."
 msgstr "أضف صورًا من صفحة تعديل الفيلم."
-
-#: movies/templates/movies/movie_detail.html
-msgid "Audience"
-msgstr "الجمهور"
-
-#: movies/templates/movies/movie_detail.html
-msgid "Reviews"
-msgstr "المراجعات"
 
 #: movies/templates/movies/movie_detail.html
 msgid "Average rating"

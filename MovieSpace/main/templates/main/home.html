@@ -183,7 +183,7 @@
             <time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:"M j, Y" }}</time>
           </div>
           <blockquote>{{ review.text }}</blockquote>
-          {% if review.user %}<span class="quote-author">— {{ review.user.username }}</span>{% endif %}
+          {% if review.user %}<a class="quote-author" href="{% url 'accounts:profile' review.user.username %}">{% include "main/partials/user_avatar.html" with person=review.user size="xs" %}{{ review.user.username }}</a>{% endif %}
           <a class="quote-movie" href="{% url 'movies:movie_detail' review.movie.id %}">
             {% if review.movie.featured_image %}<img src="{{ review.movie.featured_image.url }}" alt="">{% endif %}
             <span>{{ review.movie.title }}<small>{{ review.score }}/5 · {{ review.movie.release_year }}</small></span>

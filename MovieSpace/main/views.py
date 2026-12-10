@@ -20,7 +20,7 @@ def home_view(request: HttpRequest) -> HttpResponse:
         .filter(movie_count__gt=0)
         .order_by("-movie_count", "name")[:12]
     )
-    latest_reviews = Review.objects.select_related("movie", "user")[:6]
+    latest_reviews = Review.objects.select_related("movie", "user__profile")[:6]
 
     featured = (top_movies or recent_movies)[:5]
 

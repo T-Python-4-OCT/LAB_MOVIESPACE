@@ -122,6 +122,21 @@ class Review(models.Model):
         return f"{self.movie.title} - {self.score}/5"
 
 
+class Bookmark(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="bookmarks")
+    movie = models.ForeignKey(Movie, on_delete=models.CASCADE, related_name="bookmarks")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+        verbose_name = _("bookmark")
+        verbose_name_plural = _("bookmarks")
+        constraints = [models.UniqueConstraint(fields=["user", "movie"], name="unique_bookmark")]
+
+    def __str__(self):
+        return f"{self.user} - {self.movie.title}"
+
+
 class MovieImage(models.Model):
     movie = models.ForeignKey(Movie, on_delete=models.CASCADE, related_name="gallery")
     image = models.ImageField(upload_to="movies/gallery/")

@@ -1,0 +1,50 @@
+{% extends "main/base.html" %}
+{% load i18n l10n %}
+
+{% block title %}{{ member.get_full_name|default:member.username }}{% endblock %}
+
+{% block content %}
+<section class="profile-hero reveal">
+  <div class="profile-avatar-wrap">{% include "main/partials/user_avatar.html" with person=member size="xl" %}</div>
+  <div class="profile-main">
+    <span class="eyebrow">{% translate "Member profile" %}</span>
+    <h1>{{ member.get_full_name|default:member.username }}</h1>
+    <p class="profile-handle" dir="ltr">@{{ member.username }}{% if member.is_staff %}<small class="admin-badge">{% translate "Admin" %}</small>{% endif %}</p>
+    {% if profile.bio %}<p class="profile-bio">{{ profile.bio }}</p>{% elif is_owner %}<p class="profile-bio muted">{% translate "You haven’t written anything about yourself yet." %}</p>{% endif %}
+    <ul class="profile-facts">
+      {% if profile.city %}<li><span aria-hidden="true">📍</span>{{ profile.city }}</li>{% endif %}
+      {% if profile.age %}<li><span aria-hidden="true">🎂</span>{% blocktranslate count counter=profile.age %}{{ counter }} year old{% plural %}{{ counter }} years old{% endblocktranslate %}</li>{% endif %}
+      {% if profile.favorite_category %}<li><span aria-hidden="true">🎬</span>{% translate "Loves" %} {{ profile.get_favorite_category_display }}</li>{% endif %}
+      <li><span aria-hidden="true">🗓</span>{% translate "Joined" %} {{ member.date_joined|date:"F Y" }}</li>
+    </ul>
+    {% if is_owner %}<div class="actions"><a class="btn btn-gold" href="{% url 'accounts:profile_edit' %}">✎ {% translate "Edit profile" %}</a></div>{% endif %}
+  </div>
+  <div class="profile-stats">
+    <div><strong class="gold-text">{{ reviews|length }}</strong><span>{% translate "Reviews" %}</span></div>
+    <div><strong class="gold-text">{{ bookmarked|length }}</strong><span>{% translate "Favorites" %}</span></div>
+    <div><strong class="gold-text">{% if avg_given %}{{ avg_given|floatformat:"1u" }}{% else %}–{% endif %}</strong><span>{% translate "Average score" %}</span></div>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-title"><div><span class="eyebrow">{% translate "Saved movies" %}</span><h2>{% translate "Favorites" %}</h2></div></div>
+  {% if bookmarked %}
+    <div class="grid grid-movies">
+      {% for movie in bookmarked %}{% include "main/partials/movie_card.html" %}{% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">{% translate "No favorite movies yet." %}{% if is_owner %} <a href="{% url 'movies:movie_list' %}">{% translate "Browse all movies" %}</a>{% endif %}</div>
+  {% endif %}
+</section>
+
+<section class="section reveal">
+  <div class="section-title"><div><span class="eyebrow">{% translate "Audience" %}</span><h2>{% translate "Reviews" %}</h2></div></div>
+  {% if reviews %}
+    <div class="reviews">
+      {% for review in reviews %}{% include "main/partials/review.html" with show_movie=True %}{% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">{% translate "No reviews yet." %}</div>
+  {% endif %}
+</section>
+{% endblock %}

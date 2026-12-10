@@ -75,7 +75,7 @@ def movie_detail_view(request: HttpRequest, movie_id: int) -> HttpResponse:
         "movie": movie,
         "cast": movie.cast.all(),
         "gallery": movie.gallery.all(),
-        "reviews": movie.reviews.select_related("user"),
+        "reviews": movie.reviews.select_related("user__profile"),
         "avg_score": movie.reviews.aggregate(avg=Avg("score"))["avg"],
         "review_form": review_form,
     }

@@ -8,7 +8,11 @@
   <div>
     <span class="eyebrow">{% translate "Your list" %}</span>
     <h1>{% translate "My Favorites" %}</h1>
-    <p class="muted">{% translate "Movies you saved with the ♥ button. They stay in this browser, no account needed." %}</p>
+    {% if user.is_authenticated %}
+      <p class="muted">{% translate "Movies you saved with the ♥ button. They are saved to your account and shown on your profile." %}</p>
+    {% else %}
+      <p class="muted">{% translate "Movies you saved with the ♥ button. They stay in this browser for now." %} <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">{% translate "Log in to keep them in your account." %}</a></p>
+    {% endif %}
   </div>
   <a class="btn btn-glass" href="{% url 'movies:movie_list' %}">{% translate "Browse movies" %}</a>
 </div>
