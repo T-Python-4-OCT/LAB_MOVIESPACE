@@ -819,6 +819,11 @@ button {
     font-weight: 600;
 }
 
+.optional {
+    color: var(--ink-soft);
+    font-weight: 400;
+}
+
 .field input[type="text"],
 .field input[type="email"],
 .field input[type="password"],

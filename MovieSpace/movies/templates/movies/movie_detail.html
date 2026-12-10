@@ -35,11 +35,11 @@
                 {% endif %}
             </form>
 
-            {% if request.user.is_staff %}
+            {% if request.user.is_staff and perms.movies.change_movie %}
                 <a href="{% url 'movies:update_movie_view' movie.id %}" class="btn btn-outline">Edit</a>
-                {% if request.user.is_superuser %}
-                    <a href="{% url 'movies:delete_movie_view' movie.id %}" class="btn btn-danger">Delete</a>
-                {% endif %}
+            {% endif %}
+            {% if request.user.is_staff and perms.movies.delete_movie %}
+                <a href="{% url 'movies:delete_movie_view' movie.id %}" class="btn btn-danger">Delete</a>
             {% endif %}
         </div>
 
@@ -105,7 +105,7 @@
                         </span>
                         <span class="review-side">
                             <time class="muted" datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:"M j, Y" }}</time>
-                            {% if request.user.is_staff or request.user == review.user %}
+                            {% if review.user == request.user or request.user.is_staff and perms.movies.delete_review %}
                                 <form action="{% url 'movies:delete_review_view' review.id %}" method="post" class="review-delete">
                                     {% csrf_token %}
                                     <button type="submit">Delete</button>

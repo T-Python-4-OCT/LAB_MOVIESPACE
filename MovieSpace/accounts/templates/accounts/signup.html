@@ -36,17 +36,17 @@
         </div>
 
         <div class="field">
-            <label for="about">About you</label>
+            <label for="about">About you <span class="optional">(optional)</span></label>
             <textarea name="about" id="about" rows="4">{{ request.POST.about }}</textarea>
         </div>
 
         <div class="field">
-            <label for="x_link">X profile link</label>
+            <label for="x_link">X profile link <span class="optional">(optional)</span></label>
             <input type="url" name="x_link" id="x_link" value="{{ request.POST.x_link }}">
         </div>
 
         <div class="field">
-            <label for="avatar">Avatar</label>
+            <label for="avatar">Avatar <span class="optional">(optional)</span></label>
             <input type="file" name="avatar" id="avatar" accept="image/*">
         </div>
 

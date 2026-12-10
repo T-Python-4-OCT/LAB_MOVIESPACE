@@ -1,73 +1,10 @@
-# MovieSpace
-
-An IMDb-inspired movie website built with Django, using the Model–View–Template pattern and function-based views. Visitors browse movies and actors, and registered users rate and review movies.
-
-## Features
-
-- Home page with top-rated movies, latest movies, top actors, and latest reviews
-- All Movies: search by title, filter by one or more categories and by age rating, 4 movies per page
-- All Actors: search by name, 10 actors per page
-- Movie details: featured image, cast, YouTube trailer, image gallery, average rating, and reviews
-- Star ratings, with the average rating on every movie card
-- Feedback messages after adding, editing, or deleting
-- Accounts: sign up, sign in, and sign out
-- Every review is linked to the user who wrote it
-- Django admin panel for movies, movie images, actors, and reviews
-
-## Roles
-
-| Action | Visitor | Registered user | Staff | Superuser |
-|---|:---:|:---:|:---:|:---:|
-| Browse movies and actors | ✅ | ✅ | ✅ | ✅ |
-| Write a review | | ✅ | ✅ | ✅ |
-| Delete a review | | Own reviews | Any review | Any review |
-| Edit movies and actors | | | ✅ | ✅ |
-| Add and delete movies and actors | | | | ✅ |
-| Admin panel | | | Movies, movie images, actors | Everything |
-
-## Run it locally
-
-```bash
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-cd MovieSpace
-python manage.py migrate
-python manage.py runserver
-```
-
-On macOS or Linux, activate the environment with `source venv/bin/activate`. Then open http://127.0.0.1:8000/.
-
-## Sample accounts
-
-The included database has three accounts:
-
 | Username | Role |
 |---|---|
-| `mohammed` | Superuser |
-| `moh` | Staff: can edit movies and actors |
-| `Ahmed` | Registered user |
-
-Passwords are not shared in this repository. To try a role, set a new password for that account:
-
-```bash
-python manage.py changepassword moh
-```
-
-Or create your own superuser:
-
-```bash
-python manage.py createsuperuser
-```
-
-To make a user staff, open `/admin/`, choose **Users**, pick the user, check **Staff status**, and choose their permissions.
-
-## Apps
-
-- `main`: home page, base template, and shared static files
-- `movies`: movies, reviews, and gallery images
-- `actors`: actors
-- `accounts`: sign up, sign in, and sign out
+| `admin` | Superuser |
+| `mohammed` | Staff, Editors group |
+| `Ahmed` | Staff, Moderators group |
+| `Faiz` | Registered user |
+| `sim` | Registered user |
 
 Editor: Mohammed Alnsafi
 

@@ -6,7 +6,7 @@
 
 <div class="page-head">
     <h1 class="page-title">All Actors</h1>
-    {% if request.user.is_superuser %}
+    {% if request.user.is_staff and perms.actors.add_actor %}
         <a href="{% url 'actors:add_actor_view' %}" class="btn">Add Actor</a>
     {% endif %}
 </div>
@@ -33,4 +33,4 @@
 
 {% include 'main/pagination.html' %}
 
-{% endblock %}
+{% endblock %}

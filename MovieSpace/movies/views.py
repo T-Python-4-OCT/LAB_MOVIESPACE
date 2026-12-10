@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect
 from django.http import HttpRequest
 from django.core.paginator import Paginator
 from django.contrib import messages
-from django.db.models import Avg, Count
+from django.db.models import Avg, Count, F
 from .models import Movie, MovieImage, Review
 from .forms import MovieForm, ReviewForm, GalleryForm
 from accounts.models import Bookmark
@@ -13,6 +13,7 @@ def all_movies_view(request: HttpRequest):
     query = request.GET.get("q", "").strip()
     selected_categories = request.GET.getlist("category")
     age_rating = request.GET.get("age_rating", "")
+    sort = request.GET.get("sort", "")
 
     movies = Movie.objects.annotate(avg_score=Avg("reviews__score")).order_by("-release_year", "title")
     if query:
@@ -21,6 +22,8 @@ def all_movies_view(request: HttpRequest):
         movies = movies.filter(category__in=selected_categories)
     if age_rating:
         movies = movies.filter(age_rating=age_rating)
+    if sort == "top_rated":
+        movies = movies.order_by(F("avg_score").desc(nulls_last=True), "title")
 
     paginator = Paginator(movies, 4)
     page_obj = paginator.get_page(request.GET.get("page"))
@@ -33,6 +36,7 @@ def all_movies_view(request: HttpRequest):
         "query": query,
         "selected_categories": selected_categories,
         "age_rating": age_rating,
+        "sort": sort,
         "categories": categories,
         "age_ratings": Movie.AgeRating.choices,
     })
@@ -70,8 +74,8 @@ def movie_detail_view(request: HttpRequest, movie_id: int):
 
 def add_movie_view(request: HttpRequest):
 
-    if not request.user.is_superuser:
-        messages.warning(request, "Only the super admin can add movies.")
+    if not (request.user.is_staff and request.user.has_perm("movies.add_movie")):
+        messages.warning(request, "You don't have permission to add movies.")
         return redirect("movies:all_movies_view")
 
     if request.method == "POST":
@@ -89,8 +93,8 @@ def add_movie_view(request: HttpRequest):
 
 def update_movie_view(request: HttpRequest, movie_id: int):
 
-    if not request.user.is_staff:
-        messages.warning(request, "Only admins can edit movies.")
+    if not (request.user.is_staff and request.user.has_perm("movies.change_movie")):
+        messages.warning(request, "You don't have permission to edit movies.")
         return redirect("movies:movie_detail_view", movie_id=movie_id)
 
     try:
@@ -118,8 +122,8 @@ def update_movie_view(request: HttpRequest, movie_id: int):
 
 def delete_movie_view(request: HttpRequest, movie_id: int):
 
-    if not request.user.is_superuser:
-        messages.warning(request, "Only the super admin can delete movies.")
+    if not (request.user.is_staff and request.user.has_perm("movies.delete_movie")):
+        messages.warning(request, "You don't have permission to delete movies.")
         return redirect("movies:movie_detail_view", movie_id=movie_id)
 
     try:
@@ -137,8 +141,8 @@ def delete_movie_view(request: HttpRequest, movie_id: int):
 
 def add_movie_image_view(request: HttpRequest, movie_id: int):
 
-    if not request.user.is_staff:
-        messages.warning(request, "Only admins can edit movies.")
+    if not (request.user.is_staff and request.user.has_perm("movies.change_movie")):
+        messages.warning(request, "You don't have permission to edit movies.")
         return redirect("movies:movie_detail_view", movie_id=movie_id)
 
     try:
@@ -175,8 +179,8 @@ def delete_movie_image_view(request: HttpRequest, image_id: int):
 
     movie_id = movie_image.movie.id
 
-    if not request.user.is_staff:
-        messages.warning(request, "Only admins can edit movies.")
+    if not (request.user.is_staff and request.user.has_perm("movies.change_movie")):
+        messages.warning(request, "You don't have permission to edit movies.")
         return redirect("movies:movie_detail_view", movie_id=movie_id)
 
     if request.method == "POST":
@@ -195,8 +199,8 @@ def delete_review_view(request: HttpRequest, review_id: int):
 
     movie_id = review.movie.id
 
-    if not (request.user.is_staff or request.user == review.user):
-        messages.warning(request, "You can only delete your own reviews.")
+    if not (request.user.is_staff and request.user.has_perm("movies.delete_review")) and review.user != request.user:
+        messages.warning(request, "You can't delete this review.")
         return redirect("movies:movie_detail_view", movie_id=movie_id)
 
     if request.method == "POST":

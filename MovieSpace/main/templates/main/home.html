@@ -14,7 +14,7 @@
 <section class="section">
     <div class="section-head">
         <h2 class="section-title">Top Rated</h2>
-        <a href="{% url 'movies:all_movies_view' %}" class="see-all">See all movies</a>
+        <a href="{% url 'movies:all_movies_view' %}?sort=top_rated" class="see-all">See all movies</a>
     </div>
     <div class="movies-grid">
         {% for movie in top_rated_movies %}

@@ -34,8 +34,8 @@ def actor_detail_view(request: HttpRequest, actor_id: int):
 
 def add_actor_view(request: HttpRequest):
 
-    if not request.user.is_superuser:
-        messages.warning(request, "Only the super admin can add actors.")
+    if not (request.user.is_staff and request.user.has_perm("actors.add_actor")):
+        messages.warning(request, "You don't have permission to add actors.")
         return redirect("actors:all_actors_view")
 
     if request.method == "POST":
@@ -53,8 +53,8 @@ def add_actor_view(request: HttpRequest):
 
 def update_actor_view(request: HttpRequest, actor_id: int):
 
-    if not request.user.is_staff:
-        messages.warning(request, "Only admins can edit actors.")
+    if not (request.user.is_staff and request.user.has_perm("actors.change_actor")):
+        messages.warning(request, "You don't have permission to edit actors.")
         return redirect("actors:actor_detail_view", actor_id=actor_id)
 
     try:
@@ -77,8 +77,8 @@ def update_actor_view(request: HttpRequest, actor_id: int):
 
 def delete_actor_view(request: HttpRequest, actor_id: int):
 
-    if not request.user.is_superuser:
-        messages.warning(request, "Only the super admin can delete actors.")
+    if not (request.user.is_staff and request.user.has_perm("actors.delete_actor")):
+        messages.warning(request, "You don't have permission to delete actors.")
         return redirect("actors:actor_detail_view", actor_id=actor_id)
 
     try:

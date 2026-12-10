@@ -6,7 +6,7 @@
 
 <div class="page-head">
     <h1 class="page-title">All Movies</h1>
-    {% if request.user.is_superuser %}
+    {% if request.user.is_staff and perms.movies.add_movie %}
         <a href="{% url 'movies:add_movie_view' %}" class="btn">Add Movie</a>
     {% endif %}
 </div>
@@ -42,6 +42,11 @@
         {% endfor %}
     </select>
 
+    <select name="sort" aria-label="Sort movies">
+        <option value="">Newest first</option>
+        <option value="top_rated" {% if sort == "top_rated" %}selected{% endif %}>Top rated</option>
+    </select>
+
     <button type="submit" class="btn">Search</button>
     <a href="{% url 'movies:all_movies_view' %}" class="btn btn-outline">Reset</a>
 </form>
@@ -62,4 +67,4 @@
 
 {% include 'main/pagination.html' %}
 
-{% endblock %}
+{% endblock %}

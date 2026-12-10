@@ -13,8 +13,10 @@
 
         {% if request.user.is_staff %}
             <div class="detail-actions">
-                <a href="{% url 'actors:update_actor_view' actor.id %}" class="btn btn-outline">Edit</a>
-                {% if request.user.is_superuser %}
+                {% if perms.actors.change_actor %}
+                    <a href="{% url 'actors:update_actor_view' actor.id %}" class="btn btn-outline">Edit</a>
+                {% endif %}
+                {% if perms.actors.delete_actor %}
                     <a href="{% url 'actors:delete_actor_view' actor.id %}" class="btn btn-danger">Delete</a>
                 {% endif %}
             </div>
@@ -33,4 +35,4 @@
     </div>
 </div>
 
-{% endblock %}
+{% endblock %}
