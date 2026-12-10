@@ -84,19 +84,16 @@ def update_profile_view(request: HttpRequest):
         messages.warning(request, "Sign in to edit your profile.")
         return redirect("accounts:sign_in_view")
 
-    if not Profile.objects.filter(user=request.user).exists():
-        Profile(user=request.user).save()
-
     if request.method == "POST":
         try:
             with transaction.atomic():
-                user = request.user
+                user: User = request.user
                 user.first_name = request.POST["first_name"]
                 user.last_name = request.POST["last_name"]
                 user.email = request.POST["email"]
                 user.save()
 
-                profile = user.profile
+                profile: Profile = user.profile
                 profile.about = request.POST["about"]
                 profile.x_link = request.POST["x_link"]
                 if "avatar" in request.FILES:
@@ -104,8 +101,6 @@ def update_profile_view(request: HttpRequest):
                 profile.save()
 
             messages.success(request, "Your profile was updated.")
-            return redirect("accounts:user_profile_view", user_name=request.user.username)
-
         except Exception:
             messages.error(request, "Your profile was not updated. Try again.")
 
