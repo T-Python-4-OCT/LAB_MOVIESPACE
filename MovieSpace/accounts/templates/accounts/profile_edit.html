@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Edit profile · MovieSpace{% endblock %}
+{% block content %}
+<div class="wrap page narrow">
+    <div class="breadcrumb"><a href="{% url 'accounts:profile' %}">My Profile</a> / Edit profile</div>
+    <h1>Edit profile</h1>
+    <form method="post" enctype="multipart/form-data" class="panel form profile-edit">
+        {% csrf_token %}
+        {% include 'accounts/avatar_upload.html' with field=profile_form.avatar current_avatar=profile.avatar only %}
+        {{ user_form.non_field_errors }}
+        {{ profile_form.non_field_errors }}
+        {% for field in user_form %}
+            {% include 'profile_field.html' with field=field only %}
+        {% endfor %}
+        {% include 'profile_field.html' with field=profile_form.bio only %}
+        <div class="actions">
+            <button class="button" type="submit">Save changes</button>
+            <a class="button subtle" href="{% url 'accounts:profile' %}">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,190 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+    {{ movie.title }} · MovieSpace
+{% endblock %}
+{% block content %}
+<div class="detail-top">
+    <div class="wrap page">
+        <div class="breadcrumb">
+            <a href="{% url 'movies:list' %}">
+                Movies
+            </a>
+            / {{ movie.category }} / {{ movie.title }}
+        </div>
+        <div class="section-head">
+            <div>
+                <h1>{{ movie.title }}</h1>
+                <div class="detail-meta">
+                    {{ movie.release_year }} ·
+                    {{ movie.category }} ·
+                    {{ movie.age_rating }}
+                    <span class="rating">
+                        {% if rating %}
+                            ★ {{ rating|floatformat:1 }}/5
+                        {% else %}
+                            Not rated
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+            <div class="actions">
+                {% include 'favorite_button.html' with show_label=True %}
+                {% if perms.movies.change_movie %}
+                    <a class="button subtle"
+                       href="{% url 'movies:edit' movie.pk %}">
+                        Edit movie
+                    </a>
+                    {% endif %}
+                    {% if perms.movies.delete_movie %}
+                    <a class="button danger-outline"
+                       href="{% url 'movies:delete' movie.pk %}">
+                        Delete
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="media-grid">
+            <div class="feature">
+                {% if movie.gallery.first.image %}
+                    <a class="gallery-link feature-image"
+                       href="{{ movie.gallery.first.image.url }}">
+                        <img src="{{ movie.gallery.first.image.url }}"
+                             alt="{{ movie.title }}">
+                    </a>
+                {% elif movie.featured_image %}
+                    <img src="{{ movie.featured_image.url }}"
+                         alt="{{ movie.title }}">
+                {% endif %}
+                <div class="feature-caption">
+                    <span class="eyebrow">
+                        MOVIESPACE FEATURE
+                    </span>
+                    <p>
+                        {{ movie.description|truncatewords:24 }}
+                    </p>
+                    <a class="button white" href="#storyline">
+                        Explore movie ↓
+                    </a>
+                </div>
+            </div>
+            {% if movie.featured_image %}
+                <img class="detail-poster"
+                     src="{{ movie.featured_image.url }}"
+                     alt="{{ movie.title }}">
+            {% endif %}
+            <div class="preview-stack">
+                {% for photo in movie.gallery.all|slice:'1:4' %}
+                    {% if photo.image %}
+                        <a href="{{ photo.image.url }}"
+                           class="gallery-link">
+                            <img src="{{ photo.image.url }}"
+                                 alt="Movie still">
+                        </a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        <div class="panel facts">
+            <span class="eyebrow">
+                ABOUT THIS MOVIE
+            </span>
+            <div class="facts-grid">
+                <div>
+                    <small>Release year</small>
+                    <b>{{ movie.release_year }}</b>
+                </div>
+                <div>
+                    <small>Category</small>
+                    <b>{{ movie.category }}</b>
+                </div>
+                <div>
+                    <small>Age rating</small>
+                    <b>{{ movie.age_rating }}</b>
+                </div>
+                <div>
+                    <small>Reviews</small>
+                    <b>{{ reviews.count }}</b>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="wrap page detail-body">
+    <div class="two-cols">
+        <section id="storyline">
+            <h2>Storyline</h2>
+            <p class="story">
+                {{ movie.description|linebreaksbr }}
+            </p>
+            <div class="tags">
+                <span class="pill">
+                    {{ movie.category }}
+                </span>
+                <span class="pill">
+                    {{ movie.age_rating }}
+                </span>
+            </div>
+        </section>
+        <section>
+            <h2>Cast</h2>
+            <div class="cast-grid">
+                {% for actor in movie.cast.all %}
+                    <a class="cast-person"
+                       href="{% url 'actors:detail' actor.pk %}">
+                        {% if actor.avatar %}
+                            <img src="{{ actor.avatar.url }}"
+                                 alt="{{ actor.name }}">
+                        {% endif %}
+                        <span>
+                            <b>{{ actor.name }}</b>
+                            <small>Actor</small>
+                        </span>
+                    </a>
+                {% empty %}
+                    <p>No cast added yet.</p>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+    <section>
+        <div class="section-head">
+            <h2>Gallery</h2>
+            {% if perms.movies.change_movie %}
+                <a href="{% url 'movies:edit' movie.pk %}">
+                    Manage gallery →
+                </a>
+            {% endif %}
+        </div>
+        <div class="gallery-grid" id="movie-gallery">
+            {% for photo in movie.gallery.all %}
+                {% if photo.image %}
+                    <a class="gallery-link"
+                       href="{{ photo.image.url }}">
+                        <img src="{{ photo.image.url }}"
+                             alt="{{ movie.title }}">
+                    </a>
+                {% endif %}
+            {% empty %}
+                <p>No gallery images available.</p>
+            {% endfor %}
+        </div>
+    </section>
+    <section class="two-cols">
+        <div>
+            <h2>Reviews</h2>
+            {% for review in reviews %}
+                {% include 'review_card.html' with show_movie=False %}
+            {% empty %}
+                <p>No reviews yet.</p>
+            {% endfor %}
+        </div>
+        <div>
+            <h2>Write a review</h2>
+            {% include 'movies/review_form.html' %}
+        </div>
+    </section>
+</div>
+{% include 'movies/gallery_modal.html' %}
+<script src="{% static 'js/gallery.js' %}?v=24" defer></script>
+{% endblock %}

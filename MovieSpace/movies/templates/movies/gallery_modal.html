@@ -1,0 +1,43 @@
+<dialog id="gallery-modal"
+        class="gallery-modal"
+        aria-labelledby="gallery-title">
+    <div class="gallery-modal-header">
+        <h3 id="gallery-title">
+            {{ movie.title }} — Gallery
+        </h3>
+        <span id="gallery-counter"
+              aria-live="polite">
+        </span>
+        <button type="button"
+                class="gallery-close"
+                aria-label="Close gallery">
+            &times;
+        </button>
+    </div>
+    <div class="gallery-viewer">
+        <button type="button"
+                class="gallery-arrow gallery-prev"
+                aria-label="Previous image">
+            &#10094;
+        </button>
+        <img id="gallery-current-image"
+             alt="{{ movie.title }} gallery image">
+        <button type="button"
+                class="gallery-arrow gallery-next"
+                aria-label="Next image">
+            &#10095;
+        </button>
+    </div>
+    <div class="gallery-thumbnails">
+        {% for photo in movie.gallery.all %}
+            {% if photo.image %}
+                <button type="button"
+                        class="gallery-thumbnail"
+                        aria-label="Show image {{ forloop.counter }}">
+                    <img src="{{ photo.image.url }}"
+                         alt="Movie image {{ forloop.counter }}">
+                </button>
+            {% endif %}
+        {% endfor %}
+    </div>
+</dialog>

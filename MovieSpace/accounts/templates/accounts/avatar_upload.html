@@ -1,0 +1,89 @@
+{% load static %}
+
+<div class="avatar-upload">
+    {% if current_avatar %}
+        <img
+            class="profile-avatar"
+            src="{{ current_avatar.url }}"
+            alt="Profile picture"
+        >
+    {% else %}
+        <img
+            class="profile-avatar"
+            src="{% static 'images/default-avatar.png' %}"
+            alt="Default profile picture"
+        >
+    {% endif %}
+
+    <input
+        type="file"
+        name="{{ field.html_name }}"
+        id="{{ field.id_for_label }}"
+        accept="image/*"
+        class="avatar-file-input"
+        aria-label="Upload profile picture (optional)"
+    >
+
+    <label
+        class="avatar-upload-button"
+        for="{{ field.id_for_label }}"
+    >
+        Upload
+    </label>
+
+    {% if current_avatar %}
+        <label class="avatar-remove">
+            <input
+                type="checkbox"
+                name="{{ field.html_name }}-clear"
+                id="{{ field.html_name }}-clear_id"
+            >
+            Remove picture
+        </label>
+    {% endif %}
+
+    {% for error in field.errors %}
+        <span class="field-error">{{ error }}</span>
+    {% endfor %}
+</div>
+
+<script>
+    document.querySelectorAll('.avatar-upload').forEach(container => {
+        const input = container.querySelector('.avatar-file-input');
+        const avatar = container.querySelector('.profile-avatar');
+        const remove = container.querySelector('.avatar-remove input');
+
+        const originalImage = avatar.src;
+        const defaultImage = "{% static 'images/default-avatar.png' %}";
+
+        input.addEventListener('change', function () {
+            const file = this.files[0];
+
+            if (!file) return;
+
+            if (file.type && !file.type.startsWith('image/')) return;
+
+            if (remove) {
+                remove.checked = false;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function (event) {
+                avatar.src = event.target.result;
+            };
+
+            reader.readAsDataURL(file);
+        });
+
+        if (remove) {
+            remove.addEventListener('change', function () {
+                input.value = '';
+
+                avatar.src = this.checked
+                    ? defaultImage
+                    : originalImage;
+            });
+        }
+    });
+</script>

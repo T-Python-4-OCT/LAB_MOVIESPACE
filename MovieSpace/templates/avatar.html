@@ -1,0 +1,6 @@
+{% load static %}
+{% if person.profile.avatar %}
+    <img class="{{ avatar_class }}" src="{{ person.profile.avatar.url }}" alt="Profile picture">
+{% else %}
+    <img class="{{ avatar_class }}" src="{% static 'images/default-avatar.png' %}" alt="Default profile picture">
+{% endif %}

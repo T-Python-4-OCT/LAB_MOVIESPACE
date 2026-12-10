@@ -1,0 +1,12 @@
+<div class="review-user">
+    {% include 'avatar.html' with person=reviewer avatar_class='review-avatar' only %}
+    <div class="review-user-info">
+        {% if reviewer.is_superuser %}
+            <strong>Admin</strong>
+        {% elif reviewer %}
+            <strong>{{ reviewer.username }}</strong>
+        {% else %}
+            <strong>Anonymous</strong>
+        {% endif %}
+    </div>
+</div>

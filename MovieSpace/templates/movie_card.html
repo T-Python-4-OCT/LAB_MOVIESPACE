@@ -1,0 +1,36 @@
+<article class="movie-card">
+    <a href="{% url 'movies:detail' movie.pk %}">
+        {% if movie.featured_image %}
+            <img class="poster"
+                 src="{{ movie.featured_image.url }}"
+                 alt="{{ movie.title }}">
+        {% else %}
+            <div class="poster empty">
+                No image available
+            </div>
+        {% endif %}
+    </a>
+    {% include 'favorite_button.html' %}
+    <div class="card-info">
+        <div class="meta">
+            {{ movie.release_year }} · {{ movie.category }}
+        </div>
+        <a class="card-title" href="{% url 'movies:detail' movie.pk %}">
+            {{ movie.title }}
+        </a>
+        <div class="card-bottom">
+            <span class="rating">
+                ★
+                <span>
+                    {{ movie.rating|floatformat:1|default:'—' }}
+                </span>
+            </span>
+            <span class="pill">
+                {{ movie.age_rating }}
+            </span>
+        </div>
+        <a class="button subtle full" href="{% url 'movies:detail' movie.pk %}">
+            View details
+        </a>
+    </div>
+</article>

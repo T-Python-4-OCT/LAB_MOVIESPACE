@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="wrap page">
+    <div class="breadcrumb">
+        <a href="{% url 'main:home' %}">
+            Home
+        </a>
+        / Actors
+    </div>
+    <div class="section-head">
+        <h1>All actors</h1>
+        {% if perms.actors.add_actor %}
+            <a class="button"
+               href="{% url 'actors:add' %}">
+                + Add Actor
+            </a>
+        {% endif %}
+    </div>
+    <form class="filters panel" method="get">
+        <label>
+            Actor name
+            <input name="q"
+                   value="{{ q }}"
+                   placeholder="Search by name">
+        </label>
+        <button class="button">
+            Search
+        </button>
+        <a class="button subtle"
+           href="{% url 'actors:list' %}">
+            Reset
+        </a>
+    </form>
+    <p class="meta">
+        {{ page_obj.paginator.count }} actors found
+    </p>
+    <div class="actor-grid paginated-actors">
+        {% for actor in actors %}
+            {% include 'actor_card.html' %}
+        {% empty %}
+            <p>No actors match your search.</p>
+        {% endfor %}
+    </div>
+    {% include 'pagination.html' %}
+</div>
+{% endblock %}

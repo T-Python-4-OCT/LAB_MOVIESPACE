@@ -1,0 +1,69 @@
+{% if user.is_authenticated %}
+    <form method="post" class="panel form">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% include 'review_user.html' with reviewer=user only %}
+        <div>
+            {{ form.text.label_tag }}
+            {{ form.text }}
+            {{ form.text.errors }}
+        </div>
+        <fieldset class="star-field">
+            <legend>Score:</legend>
+            <div class="star-rating" dir="ltr">
+                {% for value, label in form.score.field.choices %}
+                    {% if value %}
+                        <label class="star-choice"
+                               title="{{ value }} out of 5">
+                            <input type="radio"
+                                   name="score"
+                                   value="{{ value }}"
+                                   required
+                                   aria-label="{{ value }} out of 5"
+                                   {% if form.score.value|stringformat:'s' == value|stringformat:'s' %}
+                                       checked
+                                   {% endif %}>
+                            <span aria-hidden="true">
+                                ★
+                            </span>
+                        </label>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            {{ form.score.errors }}
+        </fieldset>
+        <button type="submit" class="button">
+            Submit review
+        </button>
+    </form>
+{% else %}
+    <div class="panel review-login">
+        <div class="review-login-icon">
+            <svg width="30"
+                 height="30"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.6">
+                <rect x="3"
+                      y="11"
+                      width="18"
+                      height="11"
+                      rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+        </div>
+        <h3>Sign in to write a review</h3>
+        <p>
+            Share your thoughts and rate your favorite movies.
+        </p>
+        <a class="button"
+           href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">
+            Sign In
+        </a>
+        <a class="register-link"
+           href="{% url 'accounts:register' %}">
+            Create an account
+        </a>
+    </div>
+{% endif %}

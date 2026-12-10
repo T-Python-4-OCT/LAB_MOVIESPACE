@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}
+    Login · MovieSpace
+{% endblock %}
+{% block content %}
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="auth-logo">
+            MovieSpace
+        </div>
+        <h1>Welcome back</h1>
+        <p class="auth-subtitle">
+            Sign in to your MovieSpace account.
+        </p>
+        <form method="post" class="form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+            {{ form.as_p }}
+            <button type="submit" class="button full">
+                Sign In
+            </button>
+        </form>
+        <div class="auth-divider"></div>
+        <p class="auth-bottom">
+            Don't have an account?
+            <a href="{% url 'accounts:register' %}">
+                Create account
+            </a>
+        </p>
+    </div>
+</div>
+{% endblock %}
