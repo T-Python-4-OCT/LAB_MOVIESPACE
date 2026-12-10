@@ -1,0 +1,53 @@
+
+{% extends "main/base.html" %}
+
+{% block title %}Sign Up | MovieSpace{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-card">
+        <span class="auth-eyebrow">JOIN THE CINEMATIC UNIVERSE</span>
+
+        <h1 class="auth-title">
+            Create Your <span>Account.</span>
+        </h1>
+
+        <p class="auth-description">
+            Join MovieSpace and start sharing your movie experiences.
+        </p>
+
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+                <div class="auth-field">
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <div class="auth-help">{{ field.help_text }}</div>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <p class="auth-error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="auth-submit">
+                Create Account
+            </button>
+        </form>
+
+        <p class="auth-switch">
+            Already have an account?
+            <a href="{% url 'users:login' %}">Login</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

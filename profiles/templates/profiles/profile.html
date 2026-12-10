@@ -1,0 +1,58 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}My Profile | MovieSpace{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'profiles/profiles.css' %}">
+<section class="ms-account">
+    <div class="ms-account-inner">
+        <span class="ms-eyebrow">YOUR CINEMA IDENTITY</span>
+        <h1>My <span>Profile</span></h1>
+        <div class="ms-panel ms-profile-grid">
+            <div class="ms-avatar-wrapper">
+                {% if profile.avatar %}
+                    <img class="ms-avatar" src="{{ profile.avatar.url }}" alt="{{ user.username }} avatar">
+                {% else %}
+                    <div class="ms-avatar ms-avatar-empty">{{ user.username|first|upper }}</div>
+                {% endif %}
+            </div>
+            <div>
+                <h2>{{ user.username }}</h2>
+                <p class="ms-muted">{{ user.email|default:"MovieSpace member" }}</p>
+                <p class="ms-muted">{{ bookmarks_count }} saved movies</p>
+                <form method="post" enctype="multipart/form-data" class="ms-avatar-form">
+                    {% csrf_token %}
+                    <p class="ms-muted">Change your profile picture (JPG, PNG or WebP, max 3 MB).</p>
+                    <label class="ms-avatar-picker" for="{{ form.avatar.id_for_label }}">Choose Profile Picture</label>
+                    <div class="ms-avatar-file">{{ form.avatar }}</div>
+                    {% for error in form.avatar.errors %}<p class="ms-error">{{ error }}</p>{% endfor %}
+                    <button class="ms-button" type="submit">Save Profile Picture</button>
+                </form>
+                <a class="ms-secondary-link" href="{% url 'profiles:bookmarks' %}">View My Bookmarks →</a>
+            </div>
+        </div>
+        <section class="ms-my-reviews" aria-labelledby="ms-my-reviews-heading">
+            <div class="ms-reviews-heading">
+                <span class="ms-eyebrow">YOUR WATCH HISTORY</span>
+                <h2 id="ms-my-reviews-heading">My <span>Reviews</span></h2>
+                <p class="ms-muted">Reviews written by your account only.</p>
+            </div>
+            <div class="ms-reviews-grid">
+                {% for review in my_reviews %}
+                    <article class="ms-panel ms-personal-review">
+                        <div class="ms-personal-review-head">
+                            <a href="{% url 'movies:detail' review.movie.id %}" class="ms-review-movie">{{ review.movie.title }}</a>
+                            <span class="ms-review-rating">★ {{ review.score }}/5</span>
+                        </div>
+                        <p class="ms-review-content">{{ review.text|linebreaksbr }}</p>
+                        <time class="ms-review-date">{{ review.created_at|date:"M d, Y" }}</time>
+                    </article>
+                {% empty %}
+                    <div class="ms-panel ms-no-reviews">You haven't written any reviews yet. Explore a movie and share your thoughts!</div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+</section>
+{% endblock %}

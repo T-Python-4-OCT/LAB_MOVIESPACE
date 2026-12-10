@@ -1,0 +1,38 @@
+
+<article class="movie-card">
+    <a href="{% url 'movies:detail' movie.id %}" class="movie-card-image-link">
+        <img
+            src="{{ movie.featured_image.url }}"
+            alt="{{ movie.title }}"
+            class="movie-card-image"
+        >
+    <span class="lab-movie-rating">
+    {% if movie.average_rating is not None %}
+        ★ {{ movie.average_rating|floatformat:1 }} / 5
+    {% else %}
+        ☆ Not rated
+    {% endif %}
+</span>
+</a>
+
+    <div class="movie-card-content">
+        <div class="movie-card-meta">
+            <span>{{ movie.get_category_display }}</span>
+            <span>{{ movie.release_year }}</span>
+        </div>
+
+        <h2>{{ movie.title }}</h2>
+
+        <p>{{ movie.description|truncatewords:18 }}</p>
+
+        <div class="movie-card-bottom">
+            <span class="movie-age-rating">
+                {{ movie.get_age_rating_display }}
+            </span>
+
+            <a href="{% url 'movies:detail' movie.id %}">
+                View Details →
+            </a>
+        </div>
+    </div>
+</article>

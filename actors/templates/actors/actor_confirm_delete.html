@@ -1,0 +1,35 @@
+
+{% extends "main/base.html" %}
+
+{% block title %}Delete Actor | MovieSpace{% endblock %}
+
+{% block content %}
+<section class="actor-delete-section">
+    <div class="mb-7 text-5xl">⚠️</div>
+
+    <span class="text-sm font-semibold uppercase tracking-[0.3em] text-[#e8bb6b]">
+        CONFIRM DELETION
+    </span>
+
+    <h1 class="mt-4 font-outfit text-4xl font-bold">
+        Delete {{ actor.name }}?
+    </h1>
+
+    <p class="mt-5 leading-8 text-ivory/60">
+        Are you sure you want to remove this actor from MovieSpace?
+        This action cannot be undone.
+    </p>
+
+    <form method="POST" class="mt-9 flex items-center gap-5">
+        {% csrf_token %}
+
+        <button type="submit" class="actor-delete-confirm">
+            Yes, Delete Actor
+        </button>
+
+        <a href="{% url 'actors:detail' actor.id %}" class="text-ivory/60 hover:text-tiffany">
+            Cancel
+        </a>
+    </form>
+</section>
+{% endblock %}

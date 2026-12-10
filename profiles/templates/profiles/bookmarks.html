@@ -1,0 +1,32 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}My Bookmarks | MovieSpace{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'profiles/profiles.css' %}">
+<section class="ms-account">
+    <div class="ms-account-inner">
+        <span class="ms-eyebrow">YOUR PERSONAL WATCHLIST</span>
+        <h1>My <span>Favorites</span></h1>
+        <p class="ms-muted">{{ bookmarks_count }} saved · Movies you saved with the heart on each movie page.</p>
+        <div class="ms-movie-grid">
+            {% for movie in movies %}
+                <article class="ms-panel ms-movie-card">
+                    <div>
+                        <span class="ms-eyebrow">{{ movie.release_year }}</span>
+                        <h2><a href="{% url 'movies:detail' movie.id %}">{{ movie.title }}</a></h2>
+                    </div>
+                    <form method="post" action="{% url 'profiles:bookmark_toggle' movie.id %}">
+                        {% csrf_token %}
+                        <button class="ms-button ms-button-remove" type="submit">♥ Remove from Favorites</button>
+                    </form>
+                </article>
+            {% empty %}
+                <p class="ms-muted">No favorites yet. Open a movie and tap the heart to save it.</p>
+            {% endfor %}
+        </div>
+        <a class="ms-secondary-link" href="{% url 'profiles:profile' %}">← Back to Profile</a>
+    </div>
+</section>
+{% endblock %}

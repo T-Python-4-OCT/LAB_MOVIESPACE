@@ -1,0 +1,95 @@
+
+{% extends "main/base.html" %}
+
+{% block title %}Actors | MovieSpace{% endblock %}
+
+{% block content %}
+
+<section class="mb-12 flex items-end justify-between">
+    <div>
+        <span class="text-sm font-semibold uppercase tracking-[0.3em] text-tiffany">
+            THE PEOPLE BEHIND THE STORIES
+        </span>
+
+        <h1 class="mt-4 font-outfit text-5xl font-bold">
+            Explore <span class="text-tiffany">Actors.</span>
+        </h1>
+
+        <p class="mt-4 text-ivory/60">
+            Discover iconic performers and their unforgettable films.
+        </p>
+    </div>
+
+  
+{% if user.is_authenticated and user.is_staff %}
+    <a
+        href="{% url 'actors:create' %}"
+        class="rounded-full bg-tiffany px-7 py-3 font-semibold text-midnight transition hover:-translate-y-1 hover:bg-[#74e9d1]"
+    >
+        + Add Actor
+    </a>
+{% endif %}
+
+</section>
+
+<form method="GET" action="{% url 'actors:list' %}" class="actor-search-form">
+    <div class="movie-search-field">
+        <label for="actor-search">Search Actors</label>
+
+        <input
+            type="search"
+            id="actor-search"
+            name="q"
+            value="{{ query }}"
+            placeholder="Search by actor name..."
+        >
+    </div>
+
+    <button type="submit" class="movie-primary-button">
+        Search
+    </button>
+
+    <a href="{% url 'actors:list' %}" class="movie-reset-button">
+        Reset
+    </a>
+</form>
+
+<div class="actors-grid">
+    {% for actor in actors %}
+        {% include "actors/components/actor_card.html" with actor=actor %}
+    {% empty %}
+        <p class="text-ivory/60">
+            No actors found matching your search.
+        </p>
+    {% endfor %}
+</div>
+
+{% if page_obj.has_other_pages %}
+    <nav class="lab-pagination" aria-label="Actors pagination">
+        {% if page_obj.has_previous %}
+            <a href="?{% if page_query %}{{ page_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">
+                ← Previous
+            </a>
+        {% endif %}
+
+        {% for number in page_obj.paginator.page_range %}
+            {% if number == page_obj.number %}
+                <span class="lab-page-current" aria-current="page">
+                    {{ number }}
+                </span>
+            {% else %}
+                <a href="?{% if page_query %}{{ page_query }}&amp;{% endif %}page={{ number }}">
+                    {{ number }}
+                </a>
+            {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+            <a href="?{% if page_query %}{{ page_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}">
+                Next →
+            </a>
+        {% endif %}
+    </nav>
+{% endif %}
+
+{% endblock %}

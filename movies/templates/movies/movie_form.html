@@ -1,0 +1,173 @@
+
+{% extends "main/base.html" %}
+
+{% block title %}
+    {% if is_edit %}Edit Movie{% else %}Add Movie{% endif %} | MovieSpace
+{% endblock %}
+
+{% block content %}
+<section class="movie-form-section">
+    <div class="mb-10">
+        <span class="text-sm font-semibold uppercase tracking-[0.3em] text-tiffany">
+            MOVIE MANAGEMENT
+        </span>
+
+        <h1 class="mt-4 font-outfit text-5xl font-bold">
+            {% if is_edit %}Edit Movie{% else %}Add New Movie{% endif %}
+        </h1>
+
+        <p class="mt-4 text-ivory/60">
+            {% if is_edit %}
+                Update movie information, cast, and images.
+            {% else %}
+                Add a new film to the MovieSpace collection.
+            {% endif %}
+        </p>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data" class="movie-form">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <div class="movie-form-group">
+            <label for="{{ form.title.id_for_label }}">Movie Title</label>
+            {{ form.title }}
+            {{ form.title.errors }}
+        </div>
+
+        <div class="movie-form-group">
+            <label for="{{ form.description.id_for_label }}">Description</label>
+            {{ form.description }}
+            {{ form.description.errors }}
+        </div>
+
+        <div class="movie-form-group">
+            <label for="{{ form.release_year.id_for_label }}">Release Year</label>
+            {{ form.release_year }}
+            {{ form.release_year.errors }}
+        </div>
+
+        <div class="movie-form-row">
+            <div class="movie-form-group">
+                <label for="{{ form.category.id_for_label }}">Category</label>
+                {{ form.category }}
+                {{ form.category.errors }}
+            </div>
+
+            <div class="movie-form-group">
+                <label for="{{ form.age_rating.id_for_label }}">Age Rating</label>
+                {{ form.age_rating }}
+                {{ form.age_rating.errors }}
+            </div>
+        </div>
+
+        <div class="movie-form-group">
+            <label>Movie Cast</label>
+
+            <div class="movie-cast-selection">
+                {{ form.cast }}
+            </div>
+
+            {{ form.cast.errors }}
+        </div>
+
+        <div class="movie-form-group">
+            <label for="{{ form.featured_image.id_for_label }}">
+                Featured Image
+            </label>
+
+            {% if is_edit and movie.featured_image %}
+                <img
+                    src="{{ movie.featured_image.url }}"
+                    alt="{{ movie.title }}"
+                    class="movie-current-image"
+                >
+            {% endif %}
+
+            {{ form.featured_image }}
+            {{ form.featured_image.errors }}
+        </div>
+
+        <div class="mt-10 flex items-center gap-5">
+            <button type="submit" class="movie-primary-button">
+                {% if is_edit %}Save Changes{% else %}Add Movie{% endif %}
+            </button>
+
+            {% if is_edit %}
+                <a href="{% url 'movies:detail' movie.id %}" class="movie-cancel-link">
+                    Cancel
+                </a>
+            {% else %}
+                <a href="{% url 'movies:list' %}" class="movie-cancel-link">
+                    Cancel
+                </a>
+            {% endif %}
+        </div>
+    </form>
+
+    {% if is_edit %}
+        <section class="movie-gallery-section">
+            <span class="text-sm font-semibold uppercase tracking-[0.3em] text-tiffany">
+                MOVIE IMAGES
+            </span>
+
+            <h2 class="mt-3 mb-6 font-outfit text-3xl font-bold">
+                Manage <span class="text-tiffany">Gallery.</span>
+            </h2>
+
+            <form
+                method="POST"
+                action="{% url 'movies:image_add' movie.id %}"
+                enctype="multipart/form-data"
+                class="movie-gallery-upload"
+            >
+                {% csrf_token %}
+
+                <label for="{{ image_form.image.id_for_label }}">
+                    Add Gallery Image
+                </label>
+
+                {{ image_form.image }}
+
+                <button type="submit" class="movie-primary-button">
+                    Upload Image
+                </button>
+            </form>
+
+            <div class="movie-gallery-grid">
+                {% for image in gallery %}
+                    <div class="movie-gallery-item">
+                        <img
+                            src="{{ image.image.url }}"
+                            alt="Scene from {{ movie.title }}"
+                            loading="lazy"
+                        >
+
+                        <form
+                            method="POST"
+                            action="{% url 'movies:image_delete' movie.id image.id %}"
+                            class="movie-gallery-delete-form"
+                        >
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="movie-gallery-delete"
+                                aria-label="Delete gallery image"
+                                onclick="return confirm('Delete this image?')"
+                            >
+                                ×
+                            </button>
+                        </form>
+                    </div>
+                {% empty %}
+                    <p class="text-ivory/60">
+                        No gallery images yet. Upload the first one!
+                    </p>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+</section>
+{% endblock %}

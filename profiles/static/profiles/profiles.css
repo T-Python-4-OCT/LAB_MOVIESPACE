@@ -1,0 +1,27 @@
+.ms-account{min-height:68vh;padding:110px 24px 80px;background:#101d20;color:#f4f5ed}.ms-account-inner{max-width:1020px;margin:auto}.ms-eyebrow{color:#57d8bf;font-size:12px;letter-spacing:.19em;font-weight:700}.ms-account h1{font-size:clamp(36px,6vw,64px);font-weight:800;margin:10px 0 28px}.ms-account h1 span{color:#57d8bf}.ms-panel{border:1px solid #36504b;border-radius:22px;background:#18282a;padding:26px}.ms-profile-grid{display:grid;grid-template-columns:180px 1fr;align-items:center;gap:36px}.ms-avatar-wrapper{display:flex;justify-content:center}.ms-avatar{width:160px;height:160px;border-radius:50%;object-fit:cover;border:3px solid #57d8bf}.ms-avatar-empty{display:flex;align-items:center;justify-content:center;background:#263d3d;color:#57d8bf;font-size:70px;font-weight:800}.ms-account h2{font-size:23px;font-weight:700;margin:5px 0}.ms-muted{color:#a3b4b0;margin:8px 0 16px}.ms-avatar-form{display:flex;align-items:flex-start;flex-direction:column;gap:12px;margin-top:20px}.ms-avatar-form label{font-size:14px;color:#d2e1dc}.ms-avatar-form input{max-width:100%;font-size:13px}.ms-button{border:0;cursor:pointer;background:#57d8bf;color:#102321;padding:11px 18px;border-radius:12px;font-weight:800;transition:transform .2s,background .2s}.ms-button:hover{background:#7aebd6;transform:translateY(-2px)}.ms-button-remove{background:#2b4645;color:#e6f3ef}.ms-button-remove:hover{background:#385d59}.ms-secondary-link{display:inline-block;color:#57d8bf;text-decoration:none;font-weight:700;margin-top:22px}.ms-secondary-link:hover{text-decoration:underline}.ms-error{color:#ffb4ad}.ms-movie-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:25px 0}.ms-movie-card{display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:160px}.ms-movie-card a{color:#f4f5ed;text-decoration:none}.ms-movie-card a:hover{color:#57d8bf}@media(max-width:620px){.ms-account{padding:80px 15px 50px}.ms-profile-grid{grid-template-columns:1fr;text-align:center;gap:18px}.ms-avatar-form{align-items:center}.ms-movie-grid{grid-template-columns:1fr}}
+
+.ms-avatar-picker{display:inline-flex;align-items:center;justify-content:center;border:1px solid #57d8bf;border-radius:12px;padding:12px 18px;color:#57d8bf;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+.ms-avatar-picker:hover{background:#57d8bf;color:#101d20}
+.ms-avatar-file input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.ms-avatar-file input[type=file]::file-selector-button{display:none}
+.ms-favorite-container{max-width:1200px;margin:18px auto 8px;padding:0 24px}
+.ms-favorite-movie-form{display:inline-block}
+.ms-favorite-toggle{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;border:1px solid #57d8bf;color:#57d8bf;background:#18282a;text-decoration:none;font-size:14px;font-weight:800;cursor:pointer;transition:background .2s,color .2s}
+.ms-favorite-toggle:hover,.ms-favorite-active{background:#57d8bf;color:#101d20}
+.ms-favorite-toggle span{font-size:26px;line-height:1}
+.ms-review-byline{display:inline-flex;vertical-align:middle;margin:0 10px 8px 0}
+.ms-review-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #57d8bf}
+.ms-review-avatar-empty{display:flex;align-items:center;justify-content:center;background:#243638;color:#57d8bf;font-weight:800;font-size:17px}
+
+.ms-my-reviews{margin-top:48px}
+.ms-reviews-heading h2{font-size:clamp(27px,4vw,38px);font-weight:800;margin:6px 0}
+.ms-reviews-heading h2 span{color:#57d8bf}
+.ms-reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:22px}
+.ms-personal-review{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ms-personal-review-head{display:flex;gap:12px;align-items:start;justify-content:space-between;flex-wrap:wrap}
+.ms-review-movie{color:#f4f5ed;font-size:19px;font-weight:800;text-decoration:none}
+.ms-review-movie:hover{color:#57d8bf}
+.ms-review-rating{color:#e8bb6b;font-weight:800;white-space:nowrap}
+.ms-review-content{color:#d5e2df;line-height:1.75;overflow-wrap:anywhere;margin:0}
+.ms-review-date{color:#97aaa4;font-size:12px;margin-top:auto}
+.ms-no-reviews{color:#a3b4b0}

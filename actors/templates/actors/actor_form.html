@@ -1,0 +1,74 @@
+
+{% extends "main/base.html" %}
+
+{% block title %}
+    {% if is_edit %}Edit Actor{% else %}Add Actor{% endif %} | MovieSpace
+{% endblock %}
+
+{% block content %}
+<section class="actor-form-section">
+    <div class="mb-10">
+        <span class="text-sm font-semibold uppercase tracking-[0.3em] text-tiffany">
+            ACTOR MANAGEMENT
+        </span>
+
+        <h1 class="mt-4 font-outfit text-5xl font-bold">
+            {% if is_edit %}Edit Actor{% else %}Add New Actor{% endif %}
+        </h1>
+
+        <p class="mt-4 text-ivory/60">
+            {% if is_edit %}
+                Update the actor's information and profile picture.
+            {% else %}
+                Add an actor to the MovieSpace collection.
+            {% endif %}
+        </p>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data" class="actor-form">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <div class="actor-form-group">
+            <label for="{{ form.name.id_for_label }}">Actor Name</label>
+            {{ form.name }}
+            {{ form.name.errors }}
+        </div>
+
+        <div class="actor-form-group">
+            <label for="{{ form.bio.id_for_label }}">Biography</label>
+            {{ form.bio }}
+            {{ form.bio.errors }}
+        </div>
+
+        <div class="actor-form-group">
+            <label for="{{ form.avatar.id_for_label }}">Profile Picture</label>
+
+            {% if is_edit and actor.avatar %}
+                <img
+                    src="{{ actor.avatar.url }}"
+                    alt="{{ actor.name }}"
+                    class="actor-current-avatar"
+                >
+            {% endif %}
+
+            {{ form.avatar }}
+            {{ form.avatar.errors }}
+        </div>
+
+        <div class="mt-10 flex items-center gap-5">
+            <button type="submit" class="actor-edit-button">
+                {% if is_edit %}Save Changes{% else %}Add Actor{% endif %}
+            </button>
+
+            <a
+                href="{% if is_edit %}{% url 'actors:detail' actor.id %}{% else %}{% url 'actors:list' %}{% endif %}"
+                class="text-ivory/60 hover:text-tiffany"
+            >
+                Cancel
+            </a>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,276 @@
+
+{% extends "main/base.html" %}
+
+{% block title %}{{ movie.title }} | MovieSpace{% endblock %}
+
+{% block content %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'profiles/profiles.css' %}">
+
+<div class="ms-favorite-container">
+    {% if user.is_authenticated %}
+        <form class="ms-favorite-movie-form" method="post" action="{% url 'profiles:bookmark_toggle' movie.id %}">
+            {% csrf_token %}
+            <button type="submit" class="ms-favorite-toggle {% if is_bookmarked %}ms-favorite-active{% endif %}" aria-label="{% if is_bookmarked %}Remove from favorites{% else %}Add to favorites{% endif %}">
+                <span aria-hidden="true">{% if is_bookmarked %}♥{% else %}♡{% endif %}</span>
+                {% if is_bookmarked %}Saved to Favorites{% else %}Add to Favorites{% endif %}
+            </button>
+        </form>
+    {% else %}
+        <a class="ms-favorite-toggle" href="{% url 'users:login' %}?next={{ request.path|urlencode }}">♡ Log in to save this movie</a>
+    {% endif %}
+</div>
+
+<a href="{% url 'movies:list' %}" class="mb-9 inline-block text-tiffany hover:underline">
+    ← Back to Movies
+</a>
+
+<section class="movie-detail">
+    <div class="movie-detail-image">
+        <img
+            src="{{ movie.featured_image.url }}"
+            alt="{{ movie.title }}"
+        >
+    </div>
+
+    <div class="movie-detail-info">
+        <span class="text-sm font-semibold uppercase tracking-[0.3em] text-tiffany">
+            FEATURED FILM
+        </span>
+
+        <h1 class="mt-4 font-outfit text-6xl font-bold">
+            {{ movie.title }}
+        </h1>
+
+        <div class="movie-rating-summary">
+            {% if average_rating is not None %}
+                <span class="movie-rating-average">
+                    ★ {{ average_rating|floatformat:1 }} / 5
+                </span>
+
+                <span class="movie-rating-count">
+                    Based on {{ reviews_count }}
+                    review{{ reviews_count|pluralize }}
+                </span>
+            {% else %}
+                <span class="movie-rating-count">
+                    Not rated yet
+                </span>
+            {% endif %}
+        </div>
+
+        <div class="movie-detail-meta">
+            <span>{{ movie.release_year }}</span>
+            <span>{{ movie.get_category_display }}</span>
+            <span class="movie-age-rating">
+                {{ movie.get_age_rating_display }}
+            </span>
+        </div>
+
+        <h2 class="mt-10 text-2xl font-semibold">Storyline</h2>
+
+        <div class="mt-4 leading-8 text-ivory/65">
+            {{ movie.description|linebreaks }}
+        </div>
+
+        <div class="mt-8 flex gap-4">
+          
+{% if user.is_authenticated and user.is_staff %}
+    <div class="mt-8 flex gap-4">
+        <a href="{% url 'movies:update' movie.id %}" class="movie-primary-button">
+            Edit Movie
+        </a>
+
+        <a href="{% url 'movies:delete' movie.id %}" class="movie-danger-button">
+            Delete Movie
+        </a>
+    </div>
+{% endif %}
+
+        </div>
+
+        <section class="movie-reviews-section">
+            <span class="text-sm font-semibold uppercase tracking-[0.2em] text-tiffany">
+                AUDIENCE REVIEWS
+            </span>
+
+            <h2 class="mt-3 font-outfit text-3xl font-bold">
+                Rate This <span class="text-tiffany">Movie.</span>
+            </h2>
+
+           {% if user.is_authenticated %}
+    <form method="POST" action="{% url 'movies:review_create' movie.id %}" class="movie-review-form">
+                {% csrf_token %}
+
+                {{ review_form.non_field_errors }}
+
+                <div class="rating-container">
+                    <div class="rating-top">
+                        <span>Your Rating</span>
+                        <span id="rating-value">Select a rating</span>
+                    </div>
+
+                    <div class="rating-interaction">
+                        <div class="rating-stars" id="rating-stars">
+                            {% for choice in review_form.score %}
+                                {% if choice.data.value %}
+                                    <label class="rating-star" for="{{ choice.id_for_label }}">
+                                        {{ choice.tag }}
+                                        <span aria-hidden="true">★</span>
+                                    </label>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+
+                        <span class="rating-face" id="rating-face" aria-hidden="true">
+                            😶
+                        </span>
+                    </div>
+
+                    <p class="rating-description" id="rating-description" aria-live="polite">
+                        How did this movie make you feel?
+                    </p>
+
+                    {{ review_form.score.errors }}
+                </div>
+
+                <div class="movie-form-group">
+                    <label for="{{ review_form.text.id_for_label }}">
+                        Your Review
+                    </label>
+
+                    {{ review_form.text }}
+                    {{ review_form.text.errors }}
+                </div>
+
+                <button type="submit" class="movie-primary-button">
+                    Submit Review
+                </button>
+            </form>
+
+            {% else %}
+                <div class="movie-login-prompt">
+                    <h3>Want to share your thoughts?</h3>
+
+                    <p>
+                        Join MovieSpace to rate this movie and write your review.
+                    </p>
+
+                    <div class="flex gap-4">
+                        <a href="{% url 'users:login' %}?next={{ request.path|urlencode }}" class="movie-primary-button">
+                            Login to Review
+                        </a>
+
+                        <a href="{% url 'users:signup' %}" class="movie-reset-button">
+                            Create Account
+                        </a>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="movie-reviews-list">
+                <h3 class="font-outfit text-xl font-semibold">
+                    Audience Feedback
+                </h3>
+
+                {% for review in reviews %}
+                    <article class="movie-review-card">
+    <div class="ms-review-byline">
+        {% if review.user and review.user.profile.avatar %}
+            <img class="ms-review-avatar" src="{{ review.user.profile.avatar.url }}" alt="{{ review.user.username }} profile picture">
+        {% else %}
+            <span class="ms-review-avatar ms-review-avatar-empty" aria-hidden="true">{% if review.user %}{{ review.user.username|first|upper }}{% else %}G{% endif %}</span>
+        {% endif %}
+    </div>
+                        <div class="movie-review-header">
+
+                            <p class="movie-review-author">
+                                {% if review.user %}
+                                    Reviewed by {{ review.user.username }}
+                                {% else %}
+                                    Reviewed by Guest
+                                {% endif %}
+                            </p>
+
+                            <span class="movie-review-score">
+                                ★ {{ review.score }}/5
+                            </span>
+                              
+                            <time class="text-sm text-ivory/50">
+                                {{ review.created_at|date:"M d, Y" }}
+                            </time>
+                        </div>
+
+                        <p class="mt-4 leading-7 text-ivory/75">
+                            {{ review.text|linebreaksbr }}
+                        </p>
+                    </article>
+                {% empty %}
+                    <p class="text-ivory/60">
+                        No reviews yet. Be the first to rate this movie!
+                    </p>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+</section>
+
+<section class="movie-cast-section">
+    <span class="text-sm font-semibold uppercase tracking-[0.3em] text-tiffany">
+        BEHIND THE CHARACTERS
+    </span>
+
+    <h2 class="mt-3 font-outfit text-4xl font-bold">
+        Meet the Cast
+    </h2>
+
+    <div class="movie-cast-grid">
+        {% for actor in cast %}
+            <a href="{% url 'actors:detail' actor.id %}" class="movie-cast-card">
+                <img
+                    src="{{ actor.avatar.url }}"
+                    alt="{{ actor.name }}"
+                    loading="lazy"
+                >
+                <span>{{ actor.name }}</span>
+            </a>
+        {% empty %}
+            <p class="text-ivory/60">
+                No actors have been linked to this movie yet.
+            </p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="movie-gallery-section">
+    <div class="movie-gallery-header">
+        <span class="text-sm font-semibold uppercase tracking-[0.3em] text-tiffany">
+            BEHIND THE SCENES
+        </span>
+
+        <h2 class="mt-3 font-outfit text-4xl font-bold">
+            Movie <span class="text-tiffany">Gallery.</span>
+        </h2>
+
+        <p class="mt-3 text-ivory/60">
+            Explore memorable scenes and cinematic moments.
+        </p>
+    </div>
+
+    <div class="movie-gallery-grid">
+        {% for image in gallery %}
+            <div class="movie-gallery-item">
+                <img
+                    src="{{ image.image.url }}"
+                    alt="Scene from {{ movie.title }}"
+                    loading="lazy"
+                >
+            </div>
+        {% empty %}
+            <p class="text-ivory/60">
+                No gallery images available yet.
+            </p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

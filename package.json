@@ -1,0 +1,25 @@
+{
+  "name": "lab_moviespace",
+  "version": "1.0.0",
+  "description": "Build a movie website inspired by IMDb. Visitors can discover movies, explore their casts, write reviews, and manage the movies and actors on the site. Build the whole site without accounts, login, or authentication.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Abdulmajeed-mo/LAB_MOVIESPACE.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Abdulmajeed-mo/LAB_MOVIESPACE/issues"
+  },
+  "homepage": "https://github.com/Abdulmajeed-mo/LAB_MOVIESPACE#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

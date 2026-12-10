@@ -1,0 +1,36 @@
+
+{% extends "main/base.html" %}
+
+{% block title %}404 | Lost in MovieSpace{% endblock %}
+
+{% block content %}
+<section class="cinema-error-page">
+    <div class="cinema-error-content">
+        <span class="cinema-error-eyebrow">
+            A SCENE WENT MISSING
+        </span>
+
+        <div class="cinema-error-number">
+            4<span>0</span>4
+        </div>
+
+        <h1>Looks Like You're Lost in the Cinema.</h1>
+
+        <p>
+            This scene didn't make the final cut.
+            The page you're looking for may have moved
+            or never existed.
+        </p>
+
+        <div class="cinema-error-actions">
+            <a href="{% url 'main:home' %}" class="movie-primary-button">
+                Back to Home
+            </a>
+
+            <a href="{% url 'movies:list' %}" class="movie-reset-button">
+                Explore Movies
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

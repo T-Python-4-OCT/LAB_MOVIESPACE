@@ -1,0 +1,52 @@
+
+{% load static %}
+
+<footer class="cinema-footer">
+    <div class="footer-filmstrip" aria-hidden="true"></div>
+
+    <div class="cinema-footer-content">
+        <a href="{% url 'main:home' %}" class="cinema-footer-logo">
+            <img
+                src="{% static 'main/images/branding/logo.png' %}"
+                alt=""
+                class="cinema-footer-logo-image"
+            >
+
+            <span class="cinema-footer-logo-text">
+                MOVIE<span>SPACE</span>
+            </span>
+        </a>
+
+        <p class="cinema-footer-tagline">
+            EVERY GREAT STORY DESERVES AN AUDIENCE
+        </p>
+
+        <div class="cinema-footer-divider" aria-hidden="true">
+            <span></span>
+            <span class="cinema-footer-diamond"></span>
+            <span></span>
+        </div>
+
+        <nav class="cinema-footer-navigation" aria-label="Footer navigation">
+            <a href="{% url 'main:home' %}">Home</a>
+            <a href="{% url 'movies:list' %}">Movies</a>
+            <a href="{% url 'actors:list' %}">Actors</a>
+        </nav>
+
+        <p class="cinema-footer-description">
+            Discover extraordinary films, explore iconic actors,
+            and share your cinematic experiences.
+        </p>
+    </div>
+
+    <div class="cinema-footer-bottom">
+        <span>
+            © {% now "Y" %} MovieSpace. All rights reserved.
+        </span>
+
+        <span class="cinema-footer-credit">
+            MADE FOR THE LOVE OF CINEMA
+            <span aria-hidden="true">✦</span>
+        </span>
+    </div>
+</footer>

@@ -1,0 +1,36 @@
+
+{% extends "main/base.html" %}
+
+{% block title %}Delete Movie | MovieSpace{% endblock %}
+
+{% block content %}
+<section class="movie-delete-section">
+    <div class="mb-7 text-5xl">⚠️</div>
+
+    <span class="text-sm font-semibold uppercase tracking-[0.3em] text-[#e8bb6b]">
+        CONFIRM DELETION
+    </span>
+
+    <h1 class="mt-4 font-outfit text-4xl font-bold">
+        Delete {{ movie.title }}?
+    </h1>
+
+    <p class="mt-5 leading-8 text-ivory/60">
+        Are you sure you want to remove this movie from MovieSpace?
+        Its reviews and gallery images will also be removed from
+        the database. This action cannot be undone.
+    </p>
+
+    <form method="POST" class="mt-9 flex items-center gap-5">
+        {% csrf_token %}
+
+        <button type="submit" class="movie-delete-confirm">
+            Yes, Delete Movie
+        </button>
+
+        <a href="{% url 'movies:detail' movie.id %}" class="movie-cancel-link">
+            Cancel
+        </a>
+    </form>
+</section>
+{% endblock %}

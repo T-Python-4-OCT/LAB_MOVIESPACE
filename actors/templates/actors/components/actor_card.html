@@ -1,0 +1,20 @@
+
+<article class="actor-card">
+    <a href="{% url 'actors:detail' actor.id %}">
+        <img
+            src="{{ actor.avatar.url }}"
+            alt="{{ actor.name }}"
+            class="actor-card-image"
+        >
+    </a>
+
+    <div class="actor-card-content">
+        <h2>{{ actor.name }}</h2>
+
+        <p>{{ actor.bio|truncatewords:15 }}</p>
+
+        <a href="{% url 'actors:detail' actor.id %}">
+            View Profile →
+        </a>
+    </div>
+</article>

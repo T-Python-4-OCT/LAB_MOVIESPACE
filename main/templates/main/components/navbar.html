@@ -1,0 +1,60 @@
+
+{% load static %}
+
+<header class="site-header">
+    <nav class="cinema-navbar">
+        <a href="{% url 'main:home' %}" class="cinema-logo">
+            <img
+                src="{% static 'main/images/branding/logo.png' %}"
+                alt="MovieSpace Logo"
+                class="cinema-logo-image"
+            >
+
+            <span class="cinema-logo-text">
+                MOVIE<span>SPACE</span>
+            </span>
+        </a>
+
+        <div class="cinema-nav-links">
+            <a href="{% url 'main:home' %}" class="cinema-nav-link">
+                Home
+            </a>
+
+            <a href="{% url 'movies:list' %}" class="cinema-nav-link">
+                Movies
+            </a>
+
+            <a href="{% url 'actors:list' %}" class="cinema-nav-link">
+                Actors
+            </a>
+        
+            {% if user.is_authenticated %}
+                <a href="{% url 'profiles:profile' %}" class="cinema-nav-link">Profile</a>
+                <a href="{% url 'profiles:bookmarks' %}" class="cinema-nav-link">Bookmarks</a>
+            {% endif %}
+        </div>
+
+        <div class="cinema-nav-auth">
+            {% if user.is_authenticated %}
+                <form
+                    method="POST"
+                    action="{% url 'users:logout' %}"
+                    class="navbar-logout-form"
+                >
+                    {% csrf_token %}
+                    <button type="submit" class="navbar-auth-link">
+                        Logout
+                    </button>
+                </form>
+            {% else %}
+                <a href="{% url 'users:login' %}" class="navbar-auth-link">
+                    Login
+                </a>
+
+                <a href="{% url 'users:signup' %}" class="navbar-signup-button">
+                    Sign Up
+                </a>
+            {% endif %}
+        </div>
+    </nav>
+</header>
