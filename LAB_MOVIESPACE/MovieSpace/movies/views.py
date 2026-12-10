@@ -3,9 +3,24 @@ from .models import Movie, Review, MovieImage
 from MovieSpace.actors.models import Actor
 from .forms import MovieForm, ReviewForm
 from django.db.models import Q
+from django.db import transaction
 from django.core.paginator import Paginator
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test
+
+
+# Delete Image After Successful Transaction
+def delete_image_after_commit(image):
+
+    if image:
+
+        storage = image.storage
+        name = image.name
+
+        transaction.on_commit(
+            lambda: storage.delete(name),
+            robust=True
+        )
 
 
 # All Movies
@@ -71,14 +86,26 @@ def add_movie(request):
 
         if form.is_valid():
 
-            movie = form.save()
+            try:
 
-            messages.success(
-                request,
-                f'{movie.title} was added successfully!'
-            )
+                with transaction.atomic():
 
-            return redirect('all_movies')
+                    movie = form.save()
+
+            except Exception:
+
+                error = "Something went wrong while adding the movie."
+
+                messages.error(request, error)
+
+            else:
+
+                messages.success(
+                    request,
+                    f'{movie.title} was added successfully!'
+                )
+
+                return redirect('all_movies')
 
         else:
 
@@ -187,46 +214,67 @@ def update_movie(request, movie_id):
 
         if form.is_valid():
 
-            # Update Movie Information and Cast
-            form.save()
+            try:
 
-            # Add New Gallery Images
-            new_images = request.FILES.getlist('gallery_images')
+                with transaction.atomic():
 
-            for image in new_images:
+                    # Update Movie Information and Cast
+                    form.save()
 
-                MovieImage.objects.create(
-                    movie=movie,
-                    image=image
+                    # Add New Gallery Images
+                    new_images = request.FILES.getlist(
+                        'gallery_images'
+                    )
+
+                    for image in new_images:
+
+                        MovieImage.objects.create(
+                            movie=movie,
+                            image=image
+                        )
+
+                    # Delete Selected Gallery Images
+                    delete_image_ids = request.POST.getlist(
+                        'delete_gallery_images'
+                    )
+
+                    images_to_delete = movie.gallery.filter(
+                        id__in=delete_image_ids
+                    )
+
+                    for gallery_image in images_to_delete:
+
+                        # Delete Physical Image After Commit
+                        delete_image_after_commit(
+                            gallery_image.image
+                        )
+
+                        # Delete Database Record
+                        gallery_image.delete()
+
+            except Exception:
+
+                messages.error(
+                    request,
+                    'Something went wrong while updating the movie.'
                 )
 
-            # Delete Selected Gallery Images
-            delete_image_ids = request.POST.getlist(
-                'delete_gallery_images'
-            )
+                return redirect(
+                    'update_movie',
+                    movie_id=movie_id
+                )
 
-            images_to_delete = movie.gallery.filter(
-                id__in=delete_image_ids
-            )
+            else:
 
-            for gallery_image in images_to_delete:
+                messages.success(
+                    request,
+                    f'{movie.title} was updated successfully!'
+                )
 
-                # Delete Physical Image File
-                if gallery_image.image:
-                    gallery_image.image.delete(save=False)
-
-                # Delete Database Record
-                gallery_image.delete()
-
-            messages.success(
-                request,
-                f'{movie.title} was updated successfully!'
-            )
-
-            return redirect(
-                'movie_detail',
-                movie_id=movie.id
-            )
+                return redirect(
+                    'movie_detail',
+                    movie_id=movie.id
+                )
 
         else:
 
@@ -275,25 +323,45 @@ def delete_movie(request, movie_id):
 
         movie_title = movie.title
 
-        # Delete Gallery Image Files
-        for gallery_image in movie.gallery.all():
+        try:
 
-            if gallery_image.image:
-                gallery_image.image.delete(save=False)
+            with transaction.atomic():
 
-        # Delete Featured Image
-        if movie.featured_image:
-            movie.featured_image.delete(save=False)
+                # Delete Gallery Image Files After Commit
+                for gallery_image in movie.gallery.all():
 
-        # Delete Movie and Related Database Records
-        movie.delete()
+                    delete_image_after_commit(
+                        gallery_image.image
+                    )
 
-        messages.success(
-            request,
-            f'{movie_title} was deleted successfully!'
-        )
+                # Delete Featured Image After Commit
+                delete_image_after_commit(
+                    movie.featured_image
+                )
 
-        return redirect('all_movies')
+                # Delete Movie and Related Database Records
+                movie.delete()
+
+        except Exception:
+
+            messages.error(
+                request,
+                'Something went wrong while deleting the movie.'
+            )
+
+            return redirect(
+                'movie_detail',
+                movie_id=movie_id
+            )
+
+        else:
+
+            messages.success(
+                request,
+                f'{movie_title} was deleted successfully!'
+            )
+
+            return redirect('all_movies')
 
     return render(request, 'movies/delete_movie.html', {
         'movie': movie
@@ -312,17 +380,30 @@ def add_gallery_image(request, movie_id):
 
         if images:
 
-            for image in images:
+            try:
 
-                MovieImage.objects.create(
-                    movie=movie,
-                    image=image
+                with transaction.atomic():
+
+                    for image in images:
+
+                        MovieImage.objects.create(
+                            movie=movie,
+                            image=image
+                        )
+
+            except Exception:
+
+                messages.error(
+                    request,
+                    'Something went wrong while adding gallery images.'
                 )
 
-            messages.success(
-                request,
-                'Gallery images were added successfully!'
-            )
+            else:
+
+                messages.success(
+                    request,
+                    'Gallery images were added successfully!'
+                )
 
         else:
 
@@ -350,17 +431,31 @@ def delete_gallery_image(request, image_id):
 
     if request.method == 'POST':
 
-        # Delete Physical Image File
-        if gallery_image.image:
-            gallery_image.image.delete(save=False)
+        try:
 
-        # Delete Database Record
-        gallery_image.delete()
+            with transaction.atomic():
 
-        messages.success(
-            request,
-            'Gallery image was deleted successfully!'
-        )
+                # Delete Physical Image After Commit
+                delete_image_after_commit(
+                    gallery_image.image
+                )
+
+                # Delete Database Record
+                gallery_image.delete()
+
+        except Exception:
+
+            messages.error(
+                request,
+                'Something went wrong while deleting the image.'
+            )
+
+        else:
+
+            messages.success(
+                request,
+                'Gallery image was deleted successfully!'
+            )
 
     return redirect(
         'movie_detail',

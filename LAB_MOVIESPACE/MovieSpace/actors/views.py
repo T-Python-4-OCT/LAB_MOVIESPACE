@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator
 from django.contrib import messages
 from django.contrib.auth.decorators import user_passes_test
+from django.db import transaction
 
 from .models import Actor
 from .forms import ActorForm
@@ -51,14 +52,26 @@ def add_actor(request):
 
         if form.is_valid():
 
-            actor = form.save()
+            try:
 
-            messages.success(
-                request,
-                f'{actor.name} was added successfully!'
-            )
+                with transaction.atomic():
 
-            return redirect('all_actors')
+                    actor = form.save()
+
+            except Exception:
+
+                error = "Something went wrong while adding the actor."
+
+                messages.error(request, error)
+
+            else:
+
+                messages.success(
+                    request,
+                    f'{actor.name} was added successfully!'
+                )
+
+                return redirect('all_actors')
 
         else:
 
@@ -107,17 +120,35 @@ def update_actor(request, actor_id):
 
         if form.is_valid():
 
-            actor = form.save()
+            try:
 
-            messages.success(
-                request,
-                f'{actor.name} was updated successfully!'
-            )
+                with transaction.atomic():
 
-            return redirect(
-                'actor_detail',
-                actor_id=actor.id
-            )
+                    actor = form.save()
+
+            except Exception:
+
+                messages.error(
+                    request,
+                    'Something went wrong while updating the actor.'
+                )
+
+                return redirect(
+                    'update_actor',
+                    actor_id=actor_id
+                )
+
+            else:
+
+                messages.success(
+                    request,
+                    f'{actor.name} was updated successfully!'
+                )
+
+                return redirect(
+                    'actor_detail',
+                    actor_id=actor.id
+                )
 
         else:
 
@@ -146,14 +177,32 @@ def delete_actor(request, actor_id):
 
         actor_name = actor.name
 
-        actor.delete()
+        try:
 
-        messages.success(
-            request,
-            f'{actor_name} was deleted successfully!'
-        )
+            with transaction.atomic():
 
-        return redirect('all_actors')
+                actor.delete()
+
+        except Exception:
+
+            messages.error(
+                request,
+                'Something went wrong while deleting the actor.'
+            )
+
+            return redirect(
+                'actor_detail',
+                actor_id=actor_id
+            )
+
+        else:
+
+            messages.success(
+                request,
+                f'{actor_name} was deleted successfully!'
+            )
+
+            return redirect('all_actors')
 
     return render(request, 'actors/delete_actor.html', {
         'actor': actor

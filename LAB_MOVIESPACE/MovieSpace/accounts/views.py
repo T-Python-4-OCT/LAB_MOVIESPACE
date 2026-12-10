@@ -4,6 +4,7 @@ from django.contrib import messages
 from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
+from django.db import transaction
 from .forms import RegisterForm
 from .models import Profile
 
@@ -72,16 +73,27 @@ def register_view(request):
 
         if form.is_valid():
 
-            user = form.save()
+            try:
 
-            Profile.objects.get_or_create(user=user)
+                with transaction.atomic():
 
-            messages.success(
-                request,
-                f'Account created successfully, {user.username}!'
-            )
+                    user = form.save()
 
-            return redirect('login')
+                    Profile.objects.get_or_create(user=user)
+
+                messages.success(
+                    request,
+                    f'Account created successfully, {user.username}!'
+                )
+
+                return redirect('login')
+
+            except Exception:
+
+                messages.error(
+                    request,
+                    'Something went wrong while creating your account.'
+                )
 
         else:
 
@@ -129,47 +141,56 @@ def edit_profile_view(request):
 
         return redirect('login')
 
-
     if request.method == 'POST':
 
-        # Get Current User
-        user = request.user
+        try:
 
-        # Update User Information
-        user.first_name = request.POST.get('first_name')
-        user.last_name = request.POST.get('last_name')
-        user.email = request.POST.get('email')
+            with transaction.atomic():
 
-        user.save()
+                # Get Current User
+                user = request.user
 
+                # Update User Information
+                user.first_name = request.POST.get('first_name')
+                user.last_name = request.POST.get('last_name')
+                user.email = request.POST.get('email')
 
-        # Get User Profile
-        profile, created = Profile.objects.get_or_create(
-            user=user
-        )
+                user.save()
 
-        # Update Profile Information
-        profile.bio = request.POST.get('bio')
-        profile.city = request.POST.get('city')
+                # Get User Profile
+                profile, created = Profile.objects.get_or_create(
+                    user=user
+                )
 
-        profile.birth_date = request.POST.get('birth_date') or None
+                # Update Profile Information
+                profile.bio = request.POST.get('bio')
+                profile.city = request.POST.get('city')
 
-        # Update Profile Picture
-        profile.avatar = request.FILES.get(
-            'avatar',
-            profile.avatar
-        )
+                profile.birth_date = request.POST.get('birth_date') or None
 
-        profile.save()
+                # Update Profile Picture
+                profile.avatar = request.FILES.get(
+                    'avatar',
+                    profile.avatar
+                )
 
+                profile.save()
 
-        messages.success(
-            request,
-            'Your profile was updated successfully!'
-        )
+            messages.success(
+                request,
+                'Your profile was updated successfully!'
+            )
 
-        return redirect('profile')
+            return redirect('profile')
 
+        except Exception:
+
+            messages.error(
+                request,
+                'Something went wrong while updating your profile.'
+            )
+
+            return redirect('edit_profile')
 
     # Get Profile Information
     profile, created = Profile.objects.get_or_create(
@@ -183,6 +204,7 @@ def edit_profile_view(request):
             'profile': profile
         }
     )
+
 
 # View Another User Profile
 def user_profile_view(request, user_id):
