@@ -105,3 +105,34 @@ class MovieImage(models.Model):
 
     def __str__(self):
         return f'{self.movie.title} Image'
+
+
+# Bookmark Model
+class Bookmark(models.Model):
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='bookmarks'
+    )
+
+    movie = models.ForeignKey(
+        Movie,
+        on_delete=models.CASCADE,
+        related_name='bookmarks'
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'movie'],
+                name='unique_user_movie_bookmark'
+            )
+        ]
+
+    def __str__(self):
+        return f'{self.user.username} - {self.movie.title}'

@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Movie, Review, MovieImage
+from .models import Movie, Review, MovieImage, Bookmark
 from MovieSpace.actors.models import Actor
 from .forms import MovieForm, ReviewForm
 from django.db.models import Q
@@ -7,6 +7,7 @@ from django.db import transaction
 from django.core.paginator import Paginator
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test
+from django.views.decorators.http import require_POST
 
 
 # Delete Image After Successful Transaction
@@ -137,13 +138,58 @@ def movie_detail(request, movie_id):
 
     cast = movie.cast.all()
 
+    # Check Bookmark
+    is_bookmarked = False
+
+    if request.user.is_authenticated:
+
+        is_bookmarked = Bookmark.objects.filter(
+            user=request.user,
+            movie=movie
+        ).exists()
+
     return render(request, 'movies/movie_detail.html', {
         'movie': movie,
         'reviews': reviews,
         'gallery': gallery,
         'cast': cast,
-        'review_form': ReviewForm()
+        'review_form': ReviewForm(),
+        'is_bookmarked': is_bookmarked
     })
+
+
+# Toggle Bookmark - Logged-in Users Only
+@login_required(login_url='login')
+@require_POST
+def toggle_bookmark(request, movie_id):
+
+    movie = get_object_or_404(Movie, id=movie_id)
+
+    bookmark, created = Bookmark.objects.get_or_create(
+        user=request.user,
+        movie=movie
+    )
+
+    if created:
+
+        messages.success(
+            request,
+            'Bookmarked added'
+        )
+
+    else:
+
+        bookmark.delete()
+
+        messages.success(
+            request,
+            'Bookmark removed'
+        )
+
+    return redirect(
+        'movie_detail',
+        movie_id=movie.id
+    )
 
 
 # Add Review - Logged-in Users Only
@@ -182,12 +228,19 @@ def add_review(request, movie_id):
             'Please check your review information.'
         )
 
+        # Check Bookmark
+        is_bookmarked = Bookmark.objects.filter(
+            user=request.user,
+            movie=movie
+        ).exists()
+
         return render(request, 'movies/movie_detail.html', {
             'movie': movie,
             'reviews': movie.reviews.all().order_by('-created_at'),
             'gallery': movie.gallery.all(),
             'cast': movie.cast.all(),
-            'review_form': form
+            'review_form': form,
+            'is_bookmarked': is_bookmarked
         })
 
     return redirect(

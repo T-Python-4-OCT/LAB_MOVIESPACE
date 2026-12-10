@@ -3219,3 +3219,28 @@ footer {
     color: var(--gold);
     line-height: 1;
 }
+/* Bookmark Button */
+
+.bookmark-toggle {
+    background: transparent;
+    border: none;
+    color: #f8f9fa;
+    font-size: 24px;
+    cursor: pointer;
+    text-decoration: none;
+    padding: 5px 10px;
+    transition: 0.2s ease;
+}
+
+.bookmark-toggle:hover {
+    color: #ffc107;
+    transform: scale(1.1);
+}
+
+.bookmark-toggle:focus {
+    outline: none;
+}
+
+.bookmark-toggle i {
+    display: block;
+}

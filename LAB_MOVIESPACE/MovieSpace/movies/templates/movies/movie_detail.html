@@ -43,7 +43,54 @@
                 MOVIESPACE COLLECTION
             </span>
 
-            <h1>{{ movie.title }}</h1>
+
+            <!-- Movie Title and Bookmark -->
+
+            <div class="d-flex justify-content-between align-items-center gap-3">
+
+                <h1>{{ movie.title }}</h1>
+
+
+                <!-- Bookmark Button -->
+
+                {% if user.is_authenticated %}
+
+                    <form method="POST"
+                          action="{% url 'toggle_bookmark' movie.id %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="bookmark-toggle"
+                                title="{% if is_bookmarked %}Remove Bookmark{% else %}Add Bookmark{% endif %}">
+
+                            {% if is_bookmarked %}
+
+                                <i class="bi bi-bookmark-check-fill"></i>
+
+                            {% else %}
+
+                                <i class="bi bi-bookmark-plus"></i>
+
+                            {% endif %}
+
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}"
+                       class="bookmark-toggle"
+                       title="Login to Bookmark">
+
+                        <i class="bi bi-bookmark-plus"></i>
+
+                    </a>
+
+                {% endif %}
+
+            </div>
 
 
             <!-- Movie Metadata -->
@@ -180,6 +227,7 @@
     </section>
 
 
+
     <!-- REVIEWS -->
 
     <section class="reviews-section">
@@ -298,6 +346,7 @@
             {% endfor %}
 
         </div>
+
 
 
         <!-- Add Review - Logged-in Users Only -->

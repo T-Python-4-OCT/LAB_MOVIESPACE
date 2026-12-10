@@ -17,6 +17,13 @@ urlpatterns = [
     # Reviews
     path('<int:movie_id>/review/', views.add_review, name='add_review'),
 
+    # Bookmark
+    path(
+        'bookmark/<int:movie_id>/',
+        views.toggle_bookmark,
+        name='toggle_bookmark'
+    ),
+
     # Gallery
     path('<int:movie_id>/gallery/add/', views.add_gallery_image, name='add_gallery_image'),
 
