@@ -1,0 +1,30 @@
+{# One review: needs "review". "show_movie" adds the movie's poster and a link to it (Home page) #}
+<article class="review-card">
+  {% if show_movie %}
+    <a class="review-movie" href="{% url 'movies:detail' review.movie.id %}#reviews">
+      <img src="{{ review.movie.featured_image.url }}" alt="">
+      <span>{{ review.movie.title }}</span>
+    </a>
+  {% endif %}
+  <div class="review-top">
+    <span class="review-author"><i class="bi bi-person-circle"></i> {% if review.user %}{{ review.user.username }}{% else %}Legacy review{% endif %}</span>
+    {% include "movies/partials/stars.html" with score=review.score %}
+    <b>{{ review.score }}/5</b>
+    <time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|timesince }} ago</time>
+  </div>
+  {% if review.movie_avg_score != None %}
+    <p class="meta" title="All reviews for this movie">Movie average: {{ review.movie_avg_score|floatformat:1 }}/5
+      &middot; Highest: {{ review.movie_highest_score }}/5
+      &middot; {{ review.movie_review_count }} review{{ review.movie_review_count|pluralize }}
+    </p>
+  {% endif %}
+  <p>{{ review.text|linebreaksbr }}</p>
+  {% if perms.movies.delete_review %}
+  <form method="post" action="{% url 'movies:review_delete' review.id %}" class="review-delete-form">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-dark btn-danger" aria-label="Delete review">
+      <i class="bi bi-trash3"></i> Delete review
+    </button>
+  </form>
+  {% endif %}
+</article>

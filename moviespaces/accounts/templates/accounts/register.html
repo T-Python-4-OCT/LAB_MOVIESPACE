@@ -1,0 +1,14 @@
+{% extends "main/base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="container page"><div class="card form-card auth-card">
+  <p class="eyebrow">Join MovieSpaces</p><h1>Create an account</h1>
+  <form method="post" action="{% url 'accounts:register' %}">
+    {% csrf_token %}
+    {% if request.GET.next %}<input type="hidden" name="next" value="{{ request.GET.next }}">{% endif %}
+    {% for field in form %}{% include "main/partials/field.html" with field=field %}{% endfor %}
+    <button class="btn btn-yellow" type="submit">Create account</button>
+  </form>
+  <p class="muted">Already registered? <a href="{% url 'accounts:login' %}">Log in</a>.</p>
+</div></div>
+{% endblock %}

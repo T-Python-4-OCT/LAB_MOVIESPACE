@@ -1,0 +1,1 @@
+{% load movie_tags %}<span class="stars" title="{{ score|default:0|floatformat:1 }} out of 5">{% for star in score|stars %}<i class="bi bi-star{% if star == 'full' %}-fill{% elif star == 'half' %}-half{% endif %}"></i>{% endfor %}</span>

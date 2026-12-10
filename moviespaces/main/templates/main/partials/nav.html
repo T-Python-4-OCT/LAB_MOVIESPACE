@@ -1,0 +1,49 @@
+{% with app=request.resolver_match.app_name %}
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="logo" href="{% url 'main:home' %}">Movie<span>Spaces</span></a>
+
+    {# The menus open with CSS only (:hover and :focus-within), no JavaScript #}
+    <nav class="menu">
+      <a class="menu-link {% if app == 'main' %}active{% endif %}" href="{% url 'main:home' %}">Home</a>
+
+      <div class="dropdown">
+        <a class="menu-link {% if app == 'movies' %}active{% endif %}" href="{% url 'movies:all' %}">Movies <i class="caret"></i></a>
+        <div class="dropdown-menu">
+          <a href="{% url 'movies:all' %}"><i class="bi bi-collection-play"></i> All Movies</a>
+          {% if perms.movies.add_movie %}<a href="{% url 'movies:add' %}"><i class="bi bi-plus-circle"></i> Add Movie</a>{% endif %}
+          <span class="dropdown-label">Categories</span>
+          <div class="dropdown-grid">
+            {% for value, label in menu_categories %}
+              <a href="{% url 'movies:all' %}?category={{ value }}">{{ label }}</a>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <a class="menu-link {% if app == 'actors' %}active{% endif %}" href="{% url 'actors:all' %}">Actors <i class="caret"></i></a>
+        <div class="dropdown-menu">
+          <a href="{% url 'actors:all' %}"><i class="bi bi-people"></i> All Actors</a>
+          {% if perms.actors.add_actor %}<a href="{% url 'actors:add' %}"><i class="bi bi-person-plus"></i> Add Actor</a>{% endif %}
+        </div>
+      </div>
+    </nav>
+
+    <form class="nav-search" action="{% url 'movies:all' %}" method="get" role="search">
+      <i class="bi bi-search"></i>
+      <input type="search" name="q" placeholder="Search movies" aria-label="Search movies by title">
+    </form>
+    <div class="auth-nav">
+      {% if user.is_authenticated %}
+        <a class="btn btn-dark" href="{% url 'accounts:profile' %}"><i class="bi bi-person-circle"></i> My Profile</a>
+        {% if user.is_staff or user.is_superuser %}<a class="btn btn-dark" href="{% url 'admin:index' %}">Admin</a>{% endif %}
+        <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn btn-dark" type="submit">Log out</button></form>
+      {% else %}
+        <a class="btn btn-dark" href="{% url 'accounts:login' %}">Log in</a>
+        <a class="btn btn-yellow" href="{% url 'accounts:register' %}">Register</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+{% endwith %}

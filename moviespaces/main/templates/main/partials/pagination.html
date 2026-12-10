@@ -1,0 +1,16 @@
+{# Shared navigation: page_obj + query_string are supplied by the list view. #}
+{% if page_obj.has_other_pages %}
+<nav class="lab-pagination" aria-label="Results pagination">
+  {% if page_obj.has_previous %}
+    <a class="btn btn-dark" href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">&larr; Previous 6</a>
+  {% else %}
+    <span class="btn btn-dark lab-pagination-disabled" aria-disabled="true">&larr; Previous 6</span>
+  {% endif %}
+  <span class="lab-pagination-info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}
+    <a class="btn btn-yellow" href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next 6 &rarr;</a>
+  {% else %}
+    <span class="btn btn-dark lab-pagination-disabled" aria-disabled="true">Next 6 &rarr;</span>
+  {% endif %}
+</nav>
+{% endif %}

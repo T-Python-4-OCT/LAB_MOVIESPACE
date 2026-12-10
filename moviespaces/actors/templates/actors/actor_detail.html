@@ -1,0 +1,53 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ actor.name }}{% endblock %}
+{% block body_class %}has-hero{% endblock %}
+
+{% block content %}
+<section class="hero actor-hero">
+  <div class="hero-bg blurred" style="background-image: url('{{ actor.avatar.url }}');"></div>
+  <div class="hero-shade"></div>
+
+  <div class="container actor-hero-grid">
+    <img class="actor-avatar" src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+    <div>
+      <p class="eyebrow"><i class="bi bi-person-badge"></i> Actor</p>
+      <h1 class="hero-title">{{ actor.name }}</h1>
+      <div class="tags">
+        <span class="pill pill-white">{{ actor.movie_count }} movie{{ actor.movie_count|pluralize }}</span>
+        {% if actor.review_count %}
+          <span class="tag">Average review: {{ actor.avg_score|floatformat:1 }}/5</span>
+          <span class="tag">Highest review: {{ actor.highest_score }}/5</span>
+          <span class="tag">{{ actor.review_count }} reviews</span>
+        {% endif %}
+        {% for movie in movies|slice:":3" %}<a class="tag" href="{% url 'movies:detail' movie.id %}">{{ movie.title }}</a>{% endfor %}
+      </div>
+      <h3 class="label">Bio</h3>
+      <p class="bio">{{ actor.bio|linebreaksbr }}</p>
+      {% if perms.actors.change_actor or perms.actors.delete_actor %}<div class="actions">
+        {% if perms.actors.change_actor %}<a class="btn btn-yellow" href="{% url 'actors:edit' actor.id %}"><span class="btn-icon"><i class="bi bi-pencil"></i></span> Edit Actor</a>{% endif %}
+        {% if perms.actors.delete_actor %}<a class="btn btn-dark btn-danger" href="{% url 'actors:delete' actor.id %}"><span class="btn-icon"><i class="bi bi-trash3"></i></span> Delete</a>{% endif %}
+      </div>{% endif %}
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  {# The other side of the ManyToMany: the movies this actor appears in #}
+  <section class="section">
+    <div class="section-head">
+      <h2>Movies with {{ actor.name }}</h2>
+      <a class="view-all" href="{% url 'actors:all' %}">All actors <i class="bi bi-arrow-right-circle-fill"></i></a>
+    </div>
+    {% if movies %}
+      <div class="movie-grid">
+        {% for movie in movies %}
+          {% include "movies/partials/movie_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty">{{ actor.name }} is not in any movie yet. Add them to a cast from Edit Movie.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
