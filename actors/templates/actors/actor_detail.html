@@ -3,7 +3,7 @@
 {% block title %}{{ actor.name }} | MovieSpace{% endblock %}
 
 {% block content %}
-<section class="detail detail-actor" style="--detail-bg: url('{{ actor.avatar.url }}')">
+<section class="detail detail-actor">
     <div class="portrait-frame" style="view-transition-name: actor-{{ actor.id }}; --poster: url('{{ actor.avatar.url }}')">
         <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}" class="detail-image">
     </div>

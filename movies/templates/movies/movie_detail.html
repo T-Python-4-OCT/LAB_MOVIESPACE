@@ -3,7 +3,7 @@
 {% block title %}{{ movie.title }} | MovieSpace{% endblock %}
 
 {% block content %}
-<section class="detail" style="--detail-bg: url('{{ movie.featured_image.url }}')">
+<section class="detail">
     <div class="poster-case" style="view-transition-name: poster-{{ movie.id }}; --poster: url('{{ movie.featured_image.url }}')">
         <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }} poster" class="detail-image">
     </div>

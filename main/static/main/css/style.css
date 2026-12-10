@@ -86,18 +86,6 @@ body {
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;   /* glows and the beam may spill past the edges */
 }
-/* Faint light from the screen at the top of the room. A fixed layer of its own,
-   so scrolling never repaints it. */
-body::before {
-    content: "";
-    position: fixed; inset: 0; z-index: -1;
-    background:
-        radial-gradient(70% 45% at 50% -8%, rgba(157, 184, 255, 0.14), transparent 70%),
-        radial-gradient(40% 30% at 85% 110%, rgba(255, 180, 84, 0.06), transparent 70%);
-    pointer-events: none;
-    transform: translateZ(0);
-}
-
 a { color: var(--screen); text-decoration: none; transition: color 0.2s; }
 a:hover { color: #fff; }
 
@@ -110,8 +98,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.08; l
 :focus-visible { outline: 2px solid var(--screen); outline-offset: 3px; }
 
 ::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: var(--night-deep); }
-::-webkit-scrollbar-thumb { background: #232c4a; border: 2px solid var(--night-deep); border-radius: 10px; }
+::-webkit-scrollbar-track { background: var(--night); }
+::-webkit-scrollbar-thumb { background: #232c4a; border: 2px solid var(--night); border-radius: 10px; }
 
 .container { width: 92%; max-width: 1180px; margin: 0 auto; }
 .page { flex: 1; padding: 40px 0 80px; }
@@ -123,13 +111,13 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.08; l
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(7, 11, 23, 0.72);
+    background: rgba(12, 18, 36, 0.85);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid transparent;
     transition: border-color 0.3s, background 0.3s;
 }
-.navbar.scrolled { background: rgba(7, 11, 23, 0.9); border-bottom-color: var(--line); }
+.navbar.scrolled { background: rgba(12, 18, 36, 0.95); border-bottom-color: var(--line); }
 
 .nav-inner { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; }
 
@@ -239,7 +227,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.08; l
 
 
 /* ===== 5. Footer ===== */
-.footer { padding-top: 52px; background: var(--night-deep); border-top: 1px solid var(--line); }
+.footer { padding-top: 52px; background: var(--night); border-top: 1px solid var(--line); }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; padding-bottom: 40px; }
 .footer-brand p { max-width: 320px; margin-top: 14px; color: var(--muted); }
 .footer-col h4 { margin-bottom: 12px; color: var(--text); font-family: var(--display); font-size: 1.05rem; font-weight: 700; }
@@ -268,24 +256,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.08; l
 .lobby h1 { font-size: clamp(2.4rem, 5.5vw, 3.8rem); }
 .lobby p { margin-top: 8px; color: var(--text-soft); font-size: 1.1rem; }
 
-/* The screen. A projector beam falls on it from above (::before),
-   and the current poster's colors spill around it (.slide::before). */
+/* The screen: the current poster's colors light it from behind (.slide::before) */
 .hero-carousel {
     position: relative;
     isolation: isolate;
     margin-bottom: 72px;
 }
-.hero-carousel::before {
-    content: "";
-    position: absolute; left: 50%; top: -120px; z-index: -1;
-    width: 120%; height: 260px;
-    transform: translateX(-50%);
-    background: conic-gradient(from 180deg at 50% 0%, transparent 160deg, rgba(220, 230, 255, 0.10) 172deg,
-                rgba(255, 255, 255, 0.16) 180deg, rgba(220, 230, 255, 0.10) 188deg, transparent 200deg);
-    filter: blur(6px);
-    pointer-events: none;
-}
-
 .screen {
     position: relative;
     display: grid;
@@ -706,17 +682,6 @@ input[type="file"]::file-selector-button {
     display: flex; gap: 48px; flex-wrap: wrap; align-items: flex-start;
     margin-bottom: 64px;
 }
-/* The page's own image lights the room behind the details */
-.detail::before {
-    content: "";
-    position: absolute; left: -10%; right: -10%; top: -80px; height: 520px; z-index: -1;
-    background: var(--detail-bg) center 25% / cover;
-    filter: blur(80px) saturate(1.4);
-    opacity: 0.28;
-    mask-image: linear-gradient(180deg, #000 40%, transparent);
-    -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent);
-    pointer-events: none;
-}
 .detail .poster-case { width: 320px; }
 .detail-image { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
 .detail-info { flex: 1; min-width: 280px; padding-top: 6px; }
@@ -919,7 +884,7 @@ input[type="file"]::file-selector-button {
         display: none;
         flex-direction: column; align-items: stretch; gap: 10px;
         padding: 10px 4% 16px;
-        background: var(--night-deep);
+        background: var(--night);
         border-bottom: 1px solid var(--line);
     }
     .nav-menu.open { display: flex; animation: fadeIn 0.25s; }
