@@ -6,7 +6,7 @@ from django.db.models import Q
 from django.db import transaction
 from django.core.paginator import Paginator
 from django.contrib import messages
-from django.contrib.auth.decorators import login_required, user_passes_test
+from django.contrib.auth.decorators import login_required, permission_required
 from django.views.decorators.http import require_POST
 
 
@@ -70,8 +70,9 @@ def all_movies(request):
     return render(request, 'movies/all_movies.html', context)
 
 
-# Add Movie - Staff and Admin Only
-@user_passes_test(lambda user: user.is_staff or user.is_superuser, login_url='login')
+# Add Movie - Editors Only
+@login_required(login_url='login')
+@permission_required('movies.add_movie', raise_exception=True)
 def add_movie(request):
 
     actors = Actor.objects.all().order_by('name')
@@ -249,8 +250,48 @@ def add_review(request, movie_id):
     )
 
 
-# Update Movie - Staff and Admin Only
-@user_passes_test(lambda user: user.is_staff or user.is_superuser, login_url='login')
+# Delete Review - Moderators Only
+@login_required(login_url='login')
+@permission_required('movies.delete_review', raise_exception=True)
+@require_POST
+def delete_review(request, review_id):
+
+    review = get_object_or_404(
+        Review,
+        id=review_id
+    )
+
+    movie_id = review.movie.id
+
+    try:
+
+        with transaction.atomic():
+
+            review.delete()
+
+    except Exception:
+
+        messages.error(
+            request,
+            'Something went wrong while deleting the review.'
+        )
+
+    else:
+
+        messages.success(
+            request,
+            'Review was deleted successfully!'
+        )
+
+    return redirect(
+        'movie_detail',
+        movie_id=movie_id
+    )
+
+
+# Update Movie - Editors Only
+@login_required(login_url='login')
+@permission_required('movies.change_movie', raise_exception=True)
 def update_movie(request, movie_id):
 
     movie = get_object_or_404(Movie, id=movie_id)
@@ -366,8 +407,9 @@ def update_movie(request, movie_id):
     })
 
 
-# Delete Movie - Staff and Admin Only
-@user_passes_test(lambda user: user.is_staff or user.is_superuser, login_url='login')
+# Delete Movie - Editors Only
+@login_required(login_url='login')
+@permission_required('movies.delete_movie', raise_exception=True)
 def delete_movie(request, movie_id):
 
     movie = get_object_or_404(Movie, id=movie_id)
@@ -421,8 +463,9 @@ def delete_movie(request, movie_id):
     })
 
 
-# Add Gallery Images - Staff and Admin Only
-@user_passes_test(lambda user: user.is_staff or user.is_superuser, login_url='login')
+# Add Gallery Images - Editors Only
+@login_required(login_url='login')
+@permission_required('movies.change_movie', raise_exception=True)
 def add_gallery_image(request, movie_id):
 
     movie = get_object_or_404(Movie, id=movie_id)
@@ -471,8 +514,10 @@ def add_gallery_image(request, movie_id):
     )
 
 
-# Delete Gallery Image - Staff and Admin Only
-@user_passes_test(lambda user: user.is_staff or user.is_superuser, login_url='login')
+# Delete Gallery Image - Editors Only
+@login_required(login_url='login')
+@permission_required('movies.change_movie', raise_exception=True)
+@require_POST
 def delete_gallery_image(request, image_id):
 
     gallery_image = get_object_or_404(
@@ -482,33 +527,31 @@ def delete_gallery_image(request, image_id):
 
     movie_id = gallery_image.movie.id
 
-    if request.method == 'POST':
+    try:
 
-        try:
+        with transaction.atomic():
 
-            with transaction.atomic():
-
-                # Delete Physical Image After Commit
-                delete_image_after_commit(
-                    gallery_image.image
-                )
-
-                # Delete Database Record
-                gallery_image.delete()
-
-        except Exception:
-
-            messages.error(
-                request,
-                'Something went wrong while deleting the image.'
+            # Delete Physical Image After Commit
+            delete_image_after_commit(
+                gallery_image.image
             )
 
-        else:
+            # Delete Database Record
+            gallery_image.delete()
 
-            messages.success(
-                request,
-                'Gallery image was deleted successfully!'
-            )
+    except Exception:
+
+        messages.error(
+            request,
+            'Something went wrong while deleting the image.'
+        )
+
+    else:
+
+        messages.success(
+            request,
+            'Gallery image was deleted successfully!'
+        )
 
     return redirect(
         'movie_detail',

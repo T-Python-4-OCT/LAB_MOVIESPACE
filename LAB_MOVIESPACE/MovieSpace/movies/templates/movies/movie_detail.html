@@ -191,11 +191,11 @@
             </div>
 
 
-            <!-- Movie Actions - Staff and Admin Only -->
+            <!-- Movie Actions - Editors Only -->
 
-            {% if user.is_staff or user.is_superuser %}
+            <div class="movie-actions">
 
-                <div class="movie-actions">
+                {% if perms.movies.change_movie %}
 
                     <a href="{% url 'update_movie' movie.id %}"
                        class="btn btn-yellow">
@@ -205,6 +205,11 @@
 
                     </a>
 
+                {% endif %}
+
+
+                {% if perms.movies.delete_movie %}
+
                     <a href="{% url 'delete_movie' movie.id %}"
                        class="btn btn-danger">
 
@@ -213,9 +218,9 @@
 
                     </a>
 
-                </div>
+                {% endif %}
 
-            {% endif %}
+            </div>
 
         </div>
 
@@ -334,6 +339,30 @@
                         </p>
 
                     {% endif %}
+
+
+                    <!-- Delete Review - Moderators Only -->
+
+                    {% if perms.movies.delete_review %}
+
+                        <form method="POST"
+                              action="{% url 'delete_review' review.id %}"
+                              class="mt-3">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm">
+
+                                <i class="bi bi-trash"></i>
+                                Delete Review
+
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
 
                 </div>
 

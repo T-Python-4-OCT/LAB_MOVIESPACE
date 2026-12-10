@@ -28,5 +28,6 @@ urlpatterns = [
     path('<int:movie_id>/gallery/add/', views.add_gallery_image, name='add_gallery_image'),
 
     path('gallery/<int:image_id>/delete/', views.delete_gallery_image, name='delete_gallery_image'),
+    path('review/<int:review_id>/delete/',views.delete_review,name='delete_review'),
 
 ]

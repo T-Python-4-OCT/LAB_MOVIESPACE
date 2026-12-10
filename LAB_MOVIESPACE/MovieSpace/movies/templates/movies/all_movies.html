@@ -21,9 +21,9 @@
         </div>
 
 
-        <!-- Add Movie - Staff and Admin Only -->
+        <!-- Add Movie - Editors Only -->
 
-        {% if user.is_staff or user.is_superuser %}
+        {% if perms.movies.add_movie %}
 
             <a href="{% url 'add_movie' %}" class="btn btn-yellow add-movie-btn">
 

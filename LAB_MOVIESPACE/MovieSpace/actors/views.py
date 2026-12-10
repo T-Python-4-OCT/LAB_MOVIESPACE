@@ -1,8 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator
 from django.contrib import messages
-from django.contrib.auth.decorators import user_passes_test
-from django.db import transaction
+from django.contrib.auth.decorators import login_required, permission_required
 
 from .models import Actor
 from .forms import ActorForm
@@ -37,8 +36,9 @@ def all_actors(request):
     })
 
 
-# Add Actor - Staff and Admin Only
-@user_passes_test(lambda user: user.is_staff or user.is_superuser, login_url='login')
+# Add Actor - Editors Only
+@login_required(login_url='login')
+@permission_required('actors.add_actor', raise_exception=True)
 def add_actor(request):
 
     error = None
@@ -52,26 +52,14 @@ def add_actor(request):
 
         if form.is_valid():
 
-            try:
+            actor = form.save()
 
-                with transaction.atomic():
+            messages.success(
+                request,
+                f'{actor.name} was added successfully!'
+            )
 
-                    actor = form.save()
-
-            except Exception:
-
-                error = "Something went wrong while adding the actor."
-
-                messages.error(request, error)
-
-            else:
-
-                messages.success(
-                    request,
-                    f'{actor.name} was added successfully!'
-                )
-
-                return redirect('all_actors')
+            return redirect('all_actors')
 
         else:
 
@@ -102,8 +90,9 @@ def actor_detail(request, actor_id):
     })
 
 
-# Update Actor - Staff and Admin Only
-@user_passes_test(lambda user: user.is_staff or user.is_superuser, login_url='login')
+# Update Actor - Editors Only
+@login_required(login_url='login')
+@permission_required('actors.change_actor', raise_exception=True)
 def update_actor(request, actor_id):
 
     actor = get_object_or_404(Actor, id=actor_id)
@@ -120,35 +109,17 @@ def update_actor(request, actor_id):
 
         if form.is_valid():
 
-            try:
+            actor = form.save()
 
-                with transaction.atomic():
+            messages.success(
+                request,
+                f'{actor.name} was updated successfully!'
+            )
 
-                    actor = form.save()
-
-            except Exception:
-
-                messages.error(
-                    request,
-                    'Something went wrong while updating the actor.'
-                )
-
-                return redirect(
-                    'update_actor',
-                    actor_id=actor_id
-                )
-
-            else:
-
-                messages.success(
-                    request,
-                    f'{actor.name} was updated successfully!'
-                )
-
-                return redirect(
-                    'actor_detail',
-                    actor_id=actor.id
-                )
+            return redirect(
+                'actor_detail',
+                actor_id=actor.id
+            )
 
         else:
 
@@ -167,8 +138,9 @@ def update_actor(request, actor_id):
     })
 
 
-# Delete Actor - Staff and Admin Only
-@user_passes_test(lambda user: user.is_staff or user.is_superuser, login_url='login')
+# Delete Actor - Editors Only
+@login_required(login_url='login')
+@permission_required('actors.delete_actor', raise_exception=True)
 def delete_actor(request, actor_id):
 
     actor = get_object_or_404(Actor, id=actor_id)
@@ -177,32 +149,14 @@ def delete_actor(request, actor_id):
 
         actor_name = actor.name
 
-        try:
+        actor.delete()
 
-            with transaction.atomic():
+        messages.success(
+            request,
+            f'{actor_name} was deleted successfully!'
+        )
 
-                actor.delete()
-
-        except Exception:
-
-            messages.error(
-                request,
-                'Something went wrong while deleting the actor.'
-            )
-
-            return redirect(
-                'actor_detail',
-                actor_id=actor_id
-            )
-
-        else:
-
-            messages.success(
-                request,
-                f'{actor_name} was deleted successfully!'
-            )
-
-            return redirect('all_actors')
+        return redirect('all_actors')
 
     return render(request, 'actors/delete_actor.html', {
         'actor': actor

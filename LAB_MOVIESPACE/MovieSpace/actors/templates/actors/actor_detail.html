@@ -78,11 +78,14 @@
             </div>
 
 
-            <!-- Actor Actions - Staff and Admin Only -->
+            <!-- Actor Actions - Editors Only -->
 
-            {% if user.is_staff or user.is_superuser %}
+            <div class="form-actions actor-detail-actions">
 
-                <div class="form-actions actor-detail-actions">
+
+                <!-- Edit Actor -->
+
+                {% if perms.actors.change_actor %}
 
                     <a href="{% url 'update_actor' actor.id %}"
                        class="btn btn-yellow">
@@ -92,6 +95,12 @@
 
                     </a>
 
+                {% endif %}
+
+
+                <!-- Delete Actor -->
+
+                {% if perms.actors.delete_actor %}
 
                     <a href="{% url 'delete_actor' actor.id %}"
                        class="btn btn-danger">
@@ -101,9 +110,10 @@
 
                     </a>
 
-                </div>
+                {% endif %}
 
-            {% endif %}
+
+            </div>
 
         </div>
 

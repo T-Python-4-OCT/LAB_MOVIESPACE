@@ -21,13 +21,15 @@
         </div>
 
 
-        <!-- Add Actor - Staff and Admin Only -->
+        <!-- Add Actor - Editors Only -->
 
-        {% if user.is_staff or user.is_superuser %}
+        {% if perms.actors.add_actor %}
 
             <a href="{% url 'add_actor' %}" class="btn btn-yellow">
+
                 <i class="bi bi-plus-lg"></i>
                 Add Actor
+
             </a>
 
         {% endif %}
