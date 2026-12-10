@@ -5,6 +5,24 @@
 <div class="detail-page">
     <div class="detail-toolbar">
         <a class="back-link" href="{% url 'movies:home' %}">← Back to movies</a>
+        {% if user.is_authenticated %}
+        <form class="bookmark-form" method="post" action="{% url 'accounts:bookmark_toggle' movie.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.path }}">
+            <button class="bookmark-button" type="submit" aria-pressed="{% if is_bookmarked %}true{% else %}false{% endif %}" aria-label="{% if is_bookmarked %}Remove from bookmarks{% else %}Save to bookmarks{% endif %}" title="{% if is_bookmarked %}Remove from bookmarks{% else %}Save to bookmarks{% endif %}">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    {% if is_bookmarked %}
+                    <path d="M6 3.75A1.75 1.75 0 0 1 7.75 2h8.5A1.75 1.75 0 0 1 18 3.75V22l-6-4-6 4V3.75Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/>
+                    {% else %}
+                    <path d="M6 3.75A1.75 1.75 0 0 1 7.75 2h8.5A1.75 1.75 0 0 1 18 3.75V22l-6-4-6 4V3.75Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/>
+                    {% endif %}
+                </svg>
+                <span class="sr-only">{% if is_bookmarked %}Remove from bookmarks{% else %}Save to bookmarks{% endif %}</span>
+            </button>
+        </form>
+        {% else %}
+        <a class="bookmark-login-link" href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">Log in to bookmark</a>
+        {% endif %}
         {% if user.is_staff %}
         <div class="crud-actions">
             <a class="action-link" href="{% url 'movies:edit' movie.pk %}">Edit movie</a>

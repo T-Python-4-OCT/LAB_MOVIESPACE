@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}My profile · MovieSpace{% endblock %}
+{% block content %}
+<h1>My profile</h1>
+<p class="intro">Your account details and personal information.</p>
+<section class="account-panel">
+    <div class="profile-heading">
+        {% if profile_user.profile.avatar %}
+            <img class="profile-avatar" src="{{ profile_user.profile.avatar.url }}" alt="{{ profile_user.username }}'s avatar">
+        {% else %}
+            <img class="profile-avatar" src="{% static 'images/avatar-placeholder.svg' %}" alt="Default profile avatar">
+        {% endif %}
+        <div class="profile-details">
+            <h2>{{ profile_user.username }}</h2>
+            <p>{{ profile_user.email|default:"No email added" }}</p>
+        </div>
+    </div>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save profile</button>
+    </form>
+</section>
+
+<section class="detail-section saved-movies-section">
+    <div class="detail-section-heading">
+        <div><p class="eyebrow">YOUR COLLECTION</p><h3>Bookmarked movies</h3></div>
+        <span class="section-count">{{ bookmarks|length }} saved</span>
+    </div>
+    <div class="bookmark-grid">
+        {% for bookmark in bookmarks %}
+            <article class="bookmark-card">
+                <a href="{% url 'movies:detail' bookmark.movie.pk %}">
+                    {% if bookmark.movie.image_url %}
+                        <img src="{{ bookmark.movie.image_url }}" alt="{{ bookmark.movie.title }} poster" data-placeholder="{% static 'images/poster-placeholder.svg' %}" onerror="this.onerror=null; this.src=this.dataset.placeholder;">
+                    {% else %}
+                        <img src="{% static 'images/poster-placeholder.svg' %}" alt="No poster">
+                    {% endif %}
+                    <h4>{{ bookmark.movie.title }}</h4>
+                </a>
+                <p>{{ bookmark.movie.release_year }} · {{ bookmark.movie.category }}</p>
+                <form method="post" action="{% url 'accounts:bookmark_toggle' bookmark.movie.pk %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.path }}">
+                    <button class="bookmark-remove" type="submit" aria-label="Remove {{ bookmark.movie.title }} from bookmarks" title="Remove bookmark">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M6 3.75A1.75 1.75 0 0 1 7.75 2h8.5A1.75 1.75 0 0 1 18 3.75V22l-6-4-6 4V3.75Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/>
+                        </svg>
+                    </button>
+                </form>
+            </article>
+        {% empty %}
+            <p class="muted-note">You have not bookmarked any movies yet. Open a film and choose “Save to bookmarks”.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="detail-section profile-reviews-section">
+    <div class="detail-section-heading">
+        <div><p class="eyebrow">YOUR THOUGHTS</p><h3>My reviews</h3></div>
+        <span class="section-count">{{ reviews|length }} reviews</span>
+    </div>
+    <div class="review-feed">
+        {% for review in reviews %}
+            <article class="review-item">
+                <div class="review-item-heading">
+                    <strong>★ {{ review.score }}/5</strong>
+                    <small>{{ review.created_at|date:"M j, Y" }}</small>
+                </div>
+                <p><a class="text-link" href="{% url 'movies:detail' review.movie.pk %}">{{ review.movie.title }}</a></p>
+                <p>{{ review.text }}</p>
+            </article>
+        {% empty %}
+            <p class="muted-note">You have not written any reviews yet.</p>
+        {% endfor %}
+    </div>
+</section>
+<script>
+(() => {
+    const input = document.querySelector("[data-date-picker]");
+    if (!input) return;
+
+    const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const today = new Date();
+    const currentYear = today.getFullYear();
+    const parseValue = () => {
+        const match = input.value.match(/^(\d{4}) \/ ([A-Za-z]+) \/ (\d{2})$/);
+        if (!match) return null;
+        const month = months.indexOf(match[2]);
+        return month < 0 ? null : new Date(Number(match[1]), month, Number(match[3]));
+    };
+    let selected = parseValue();
+    let shownYear = selected ? selected.getFullYear() : currentYear;
+    let shownMonth = selected ? selected.getMonth() : today.getMonth();
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "date-picker-widget";
+    wrapper.dir = "ltr";
+    input.parentNode.insertBefore(wrapper, input);
+    wrapper.appendChild(input);
+
+    input.setAttribute("aria-haspopup", "dialog");
+    input.setAttribute("aria-expanded", "false");
+    input.title = "Select date from the calendar";
+
+    const calendar = document.createElement("div");
+    calendar.className = "english-date-calendar";
+    calendar.hidden = true;
+    calendar.setAttribute("role", "dialog");
+    calendar.setAttribute("aria-label", "Choose date of birth");
+    wrapper.appendChild(calendar);
+
+    const formatDate = (date) => `${date.getFullYear()} / ${months[date.getMonth()]} / ${String(date.getDate()).padStart(2, "0")}`;
+    const closeCalendar = () => {
+        calendar.hidden = true;
+        input.setAttribute("aria-expanded", "false");
+    };
+    const render = () => {
+        calendar.replaceChildren();
+
+        const controls = document.createElement("div");
+        controls.className = "date-calendar-controls";
+        const yearSelect = document.createElement("select");
+        yearSelect.setAttribute("aria-label", "Year");
+        for (let year = currentYear; year >= 1900; year -= 1) {
+            const option = new Option(String(year), String(year), year === shownYear, year === shownYear);
+            yearSelect.add(option);
+        }
+        yearSelect.addEventListener("change", () => { shownYear = Number(yearSelect.value); render(); });
+
+        const monthSelect = document.createElement("select");
+        monthSelect.setAttribute("aria-label", "Month");
+        months.forEach((month, index) => monthSelect.add(new Option(month, String(index), index === shownMonth, index === shownMonth)));
+        monthSelect.addEventListener("change", () => { shownMonth = Number(monthSelect.value); render(); });
+        controls.append(yearSelect, monthSelect);
+        calendar.appendChild(controls);
+
+        const weekdayRow = document.createElement("div");
+        weekdayRow.className = "date-calendar-grid date-calendar-weekdays";
+        weekdays.forEach((weekday) => {
+            const label = document.createElement("span");
+            label.textContent = weekday;
+            weekdayRow.appendChild(label);
+        });
+        calendar.appendChild(weekdayRow);
+
+        const dayGrid = document.createElement("div");
+        dayGrid.className = "date-calendar-grid date-calendar-days";
+        const firstWeekday = new Date(shownYear, shownMonth, 1).getDay();
+        const daysInMonth = new Date(shownYear, shownMonth + 1, 0).getDate();
+        for (let blank = 0; blank < firstWeekday; blank += 1) dayGrid.appendChild(document.createElement("span"));
+        for (let day = 1; day <= daysInMonth; day += 1) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = String(day);
+            button.setAttribute("aria-label", `${months[shownMonth]} ${day}, ${shownYear}`);
+            const candidate = new Date(shownYear, shownMonth, day);
+            if (candidate > today) button.disabled = true;
+            if (selected && candidate.toDateString() === selected.toDateString()) button.classList.add("is-selected");
+            button.addEventListener("click", () => {
+                selected = candidate;
+                input.value = formatDate(candidate);
+                input.dispatchEvent(new Event("input", { bubbles: true }));
+                input.dispatchEvent(new Event("change", { bubbles: true }));
+                closeCalendar();
+            });
+            dayGrid.appendChild(button);
+        }
+        calendar.appendChild(dayGrid);
+    };
+
+    const toggleCalendar = () => {
+        const opening = calendar.hidden;
+        calendar.hidden = !opening;
+        input.setAttribute("aria-expanded", String(opening));
+        if (opening) render();
+    };
+    input.addEventListener("click", toggleCalendar);
+    input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            toggleCalendar();
+        }
+    });
+    document.addEventListener("click", (event) => {
+        if (!wrapper.contains(event.target)) closeCalendar();
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeCalendar();
+    });
+})();
+</script>
+{% endblock %}

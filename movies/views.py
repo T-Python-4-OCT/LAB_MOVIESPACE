@@ -4,6 +4,7 @@ from django.contrib.admin.views.decorators import staff_member_required
 from django.core.paginator import Paginator
 from django.db.models import Avg, Count, Q
 from actors.models import Actor
+from accounts.models import Bookmark
 from .forms import MovieForm, MovieImageForm
 from .models import Movie, MovieImage
 from reviews.forms import ReviewForm
@@ -59,7 +60,14 @@ def movie_detail(request, pk):
         Movie.objects.prefetch_related("cast", "credits", "gallery", "reviews__user"),
         pk=pk,
     )
-    return render(request, "movies/movie_detail.html", {"movie": movie, "review_form": ReviewForm()})
+    is_bookmarked = False
+    if request.user.is_authenticated:
+        is_bookmarked = Bookmark.objects.filter(profile__user=request.user, movie=movie).exists()
+    return render(request, "movies/movie_detail.html", {
+        "movie": movie,
+        "review_form": ReviewForm(),
+        "is_bookmarked": is_bookmarked,
+    })
 
 
 @staff_member_required
