@@ -1,0 +1,52 @@
+{% extends "main/base.html" %}
+
+{% block title %}MovieSpace | Edit profile{% endblock %}
+
+{% block content %}
+  <a href="{% url 'accounts:profile' user.username %}" class="back-link">
+    <i class="ti ti-arrow-left" aria-hidden="true"></i> Back to your profile
+  </a>
+  <h1 class="page-title form-title">Edit profile</h1>
+
+  <form method="post" enctype="multipart/form-data" class="form-card" novalidate>
+    {% csrf_token %}
+
+    {% if user_form.errors or profile_form.errors %}
+      <div class="form-alert" role="alert">
+        <i class="ti ti-alert-circle" aria-hidden="true"></i>
+        Some fields need fixing. Check the messages below.
+      </div>
+    {% endif %}
+
+    <h2 class="form-card-title">Account</h2>
+    {% for field in user_form %}
+      <div class="field">
+        {{ field.label_tag }}
+        {{ field }}
+        {{ field.errors }}
+      </div>
+    {% endfor %}
+
+    <h2 class="form-card-title form-section-title">Profile</h2>
+
+    {% if profile.avatar %}
+      <div class="current-image">
+        <img src="{{ profile.avatar.url }}" alt="Your current photo" class="avatar">
+        <span class="muted">Current photo. Choose a new image below to replace it.</span>
+      </div>
+    {% endif %}
+
+    {% for field in profile_form %}
+      <div class="field">
+        {{ field.label_tag }}
+        {{ field }}
+        {{ field.errors }}
+      </div>
+    {% endfor %}
+
+    <div class="form-actions">
+      <a href="{% url 'accounts:profile' user.username %}" class="link-cancel">Cancel</a>
+      <button type="submit" class="btn">Save changes</button>
+    </div>
+  </form>
+{% endblock %}

@@ -1,9 +1,19 @@
 <article class="review-card">
   <div class="review-head">
-    <span class="review-author">
-      <i class="ti ti-user-circle" aria-hidden="true"></i>
-      {{ review.user.username|default:"Anonymous" }}
-    </span>
+    {% if review.user %}
+      <a href="{% url 'accounts:profile' review.user.username %}" class="review-author">
+        {% if review.user.profile.avatar %}
+          <img src="{{ review.user.profile.avatar.url }}" alt="" class="review-avatar">
+        {% else %}
+          <i class="ti ti-user-circle" aria-hidden="true"></i>
+        {% endif %}
+        {{ review.user.username }}
+      </a>
+    {% else %}
+      <span class="review-author">
+        <i class="ti ti-user-circle" aria-hidden="true"></i> Anonymous
+      </span>
+    {% endif %}
     <div class="stars" aria-label="{{ review.score }} out of 5">
       {% for i in "12345" %}{% if forloop.counter <= review.score %}★{% else %}<span class="off">★</span>{% endif %}{% endfor %}
     </div>

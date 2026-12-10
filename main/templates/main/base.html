@@ -26,11 +26,15 @@
 
       <div class="nav-account">
         {% if user.is_authenticated %}
-          <span class="nav-user">
-            <i class="ti ti-user-circle" aria-hidden="true"></i>
+                    <a href="{% url 'accounts:profile' user.username %}" class="nav-user">
+            {% if user.profile.avatar %}
+              <img src="{{ user.profile.avatar.url }}" alt="" class="nav-avatar">
+            {% else %}
+              <i class="ti ti-user-circle" aria-hidden="true"></i>
+            {% endif %}
             <span class="nav-user-name">{{ user.username }}</span>
             {% if user.is_staff %}<span class="nav-badge">Admin</span>{% endif %}
-          </span>
+          </a>
           <form method="post" action="{% url 'accounts:logout' %}">
             {% csrf_token %}
             <button type="submit" class="btn btn-secondary btn-sm">Log out</button>

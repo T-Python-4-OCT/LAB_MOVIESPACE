@@ -1,0 +1,85 @@
+{% extends "main/base.html" %}
+
+{% block title %}MovieSpace | {{ profile_user.username }}{% endblock %}
+
+{% block content %}
+  <section class="actor-profile">
+    {% if profile.avatar %}
+      <img src="{{ profile.avatar.url }}" alt="Photo of {{ profile_user.username }}" class="actor-profile-avatar">
+    {% else %}
+      <div class="actor-profile-avatar avatar-placeholder" aria-hidden="true">{{ profile_user.username|first|upper }}</div>
+    {% endif %}
+
+    <div class="actor-profile-info">
+      <div class="profile-head">
+        <h1 class="page-title">
+          {% if profile_user.get_full_name %}{{ profile_user.get_full_name }}{% else %}{{ profile_user.username }}{% endif %}
+        </h1>
+        {% if is_own_profile %}
+          <div class="profile-actions">
+            <a href="{% url 'accounts:edit_profile' %}" class="btn btn-secondary btn-sm">
+              <i class="ti ti-edit" aria-hidden="true"></i> Edit profile
+            </a>
+          </div>
+        {% endif %}
+      </div>
+
+      <p class="muted">
+        @{{ profile_user.username }}
+        {% if profile_user.is_staff %}<span class="nav-badge">Admin</span>{% endif %}
+      </p>
+
+      <ul class="profile-facts">
+        {% if profile.city %}
+          <li><i class="ti ti-map-pin" aria-hidden="true"></i> {{ profile.city }}</li>
+        {% endif %}
+        {% if profile.age is not None %}
+          <li><i class="ti ti-cake" aria-hidden="true"></i> {{ profile.age }} years old</li>
+        {% endif %}
+        <li><i class="ti ti-calendar" aria-hidden="true"></i> Joined {{ profile_user.date_joined|date:"M Y" }}</li>
+      </ul>
+
+      {% if profile.bio %}
+        <p class="actor-bio">{{ profile.bio|linebreaksbr }}</p>
+      {% elif is_own_profile %}
+        <p class="actor-bio muted">
+          Your profile is a bit empty. <a href="{% url 'accounts:edit_profile' %}" class="text-link">Add a photo and a short bio</a>.
+        </p>
+      {% endif %}
+
+      <div class="profile-stats">
+        <div class="stat">
+          <span class="stat-value">{{ review_count }}</span>
+          <span class="stat-label">Review{{ review_count|pluralize }}</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">{% if avg_given %}{{ avg_given|floatformat:1 }}{% else %}–{% endif %}</span>
+          <span class="stat-label">Average score given</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">Reviews</h2>
+    </div>
+
+    {% if reviews %}
+      <div class="review-grid">
+        {% for review in reviews %}
+          {% include "movies/_review_card.html" with show_movie=True %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty">
+        <p class="empty-title">No reviews yet</p>
+        {% if is_own_profile %}
+          <p>Open a movie and share what you think.</p>
+        {% else %}
+          <p>{{ profile_user.username }} hasn't reviewed any movies yet.</p>
+        {% endif %}
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}
