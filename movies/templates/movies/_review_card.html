@@ -1,0 +1,26 @@
+<article class="review-card">
+  <div class="review-head">
+    {% if review.user %}
+      <a href="{% url 'accounts:profile' review.user.username %}" class="review-author">
+        {% if review.user.profile.avatar %}
+          <img src="{{ review.user.profile.avatar.url }}" alt="" class="review-avatar">
+        {% else %}
+          <i class="ti ti-user-circle" aria-hidden="true"></i>
+        {% endif %}
+        {{ review.user.username }}
+      </a>
+    {% else %}
+      <span class="review-author">
+        <i class="ti ti-user-circle" aria-hidden="true"></i> Anonymous
+      </span>
+    {% endif %}
+    <div class="stars" aria-label="{{ review.score }} out of 5">
+      {% for i in "12345" %}{% if forloop.counter <= review.score %}★{% else %}<span class="off">★</span>{% endif %}{% endfor %}
+    </div>
+  </div>
+  <p class="review-text">{{ review.text|linebreaksbr }}</p>
+  <p class="review-meta">
+    {% if show_movie %}on <a href="{% url 'movies:movie_detail' review.movie.id %}">{{ review.movie.title }}</a> · {% endif %}
+    {{ review.created_at|timesince }} ago
+  </p>
+</article>
