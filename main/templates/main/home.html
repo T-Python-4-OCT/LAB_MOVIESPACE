@@ -92,7 +92,7 @@
             <article class="review">
                 <div class="review-header">
                     <div class="review-score">
-                        <span class="review-author">{{ review.user.username|default:"Guest" }}</span>
+                        {% if review.user %}<a href="{% url 'accounts:profile' review.user.username %}"><span class="review-author">{{ review.user.username }}</span></a>{% else %}<span class="review-author">Guest</span>{% endif %}
                         <span class="stars" aria-label="{{ review.score }} out of 5">{% for i in "12345" %}<span class="star{% if forloop.counter <= review.score %} on{% endif %}">★</span>{% endfor %}</span>
                         <span class="score-pill">{{ review.score }}.0</span>
                     </div>

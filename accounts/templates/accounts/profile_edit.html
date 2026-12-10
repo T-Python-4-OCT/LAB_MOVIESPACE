@@ -1,0 +1,26 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Edit profile | MovieSpace{% endblock %}
+
+{% block content %}
+<h1 class="section-title">Edit profile</h1>
+
+{# enctype is needed for the browser to send the picture file #}
+<form method="post" enctype="multipart/form-data" class="form-box">
+    {% csrf_token %}
+    <div class="profile-edit-current">
+        {% include 'accounts/_avatar.html' with who=user size='avatar-lg' %}
+        <div>
+            <strong>{{ user.username }}</strong>
+            <p class="muted">Choose a new picture below to replace this one.</p>
+        </div>
+    </div>
+
+    {{ form.as_p }}
+
+    <div class="actions">
+        <button type="submit" class="btn btn-primary">Save profile</button>
+        <a href="{% url 'accounts:profile' user.username %}" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+{% endblock %}

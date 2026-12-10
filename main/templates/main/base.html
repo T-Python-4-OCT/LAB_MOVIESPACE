@@ -51,10 +51,11 @@
 
             <div class="nav-account">
                 {% if user.is_authenticated %}
-                    <span class="nav-user">
+                    <a href="{% url 'accounts:profile' user.username %}" class="nav-user" title="Your profile">
+                        {% include 'accounts/_avatar.html' with who=user size='avatar-sm' %}
                         {{ user.username }}
                         {% if user.is_staff %}<span class="nav-role">Admin</span>{% endif %}
-                    </span>
+                    </a>
                     <form method="post" action="{% url 'accounts:logout' %}">
                         {% csrf_token %}
                         <button type="submit" class="btn btn-secondary btn-small">Log out</button>

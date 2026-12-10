@@ -1,0 +1,9 @@
+{% comment %}
+A user's picture. Without a picture, the first letter of the username is shown instead.
+Use: {% include 'accounts/_avatar.html' with who=some_user size='avatar-sm' %}
+{% endcomment %}
+{% if who.profile.avatar %}
+<img src="{{ who.profile.avatar.url }}" alt="" class="avatar {{ size }}">
+{% else %}
+<span class="avatar avatar-letter {{ size }}" aria-hidden="true">{{ who.username|first|upper }}</span>
+{% endif %}

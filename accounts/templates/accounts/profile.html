@@ -1,0 +1,58 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ profile_user.username }} | MovieSpace{% endblock %}
+
+{% block content %}
+<section class="profile-head">
+    {% include 'accounts/_avatar.html' with who=profile_user size='avatar-xl' %}
+
+    <div class="profile-info">
+        <h1>{{ profile_user.username }}</h1>
+        <p class="facts">
+            <span>Member since {{ profile_user.date_joined|date:"F Y" }}</span>
+            <span>{{ reviews|length }} review{{ reviews|length|pluralize }}</span>
+            {% if profile_user.is_staff %}<span>Admin</span>{% endif %}
+        </p>
+
+        {% if profile.bio %}
+            <p class="description">{{ profile.bio|linebreaksbr }}</p>
+        {% elif is_owner %}
+            <p class="muted">You haven't written anything about yourself yet.</p>
+        {% endif %}
+
+        {% if is_owner %}
+            <div class="actions">
+                <a href="{% url 'accounts:profile_edit' %}" class="btn btn-primary">Edit profile</a>
+            </div>
+        {% endif %}
+    </div>
+
+    {% if favorite %}
+        <aside class="profile-favorite">
+            <h2>Favorite movie</h2>
+            {% include 'movies/_ticket.html' with movie=favorite %}
+        </aside>
+    {% endif %}
+</section>
+
+<section class="section">
+    <h2 class="section-title">Reviews by {{ profile_user.username }}</h2>
+    <div class="reviews">
+        {% for review in reviews %}
+            <article class="review">
+                <div class="review-header">
+                    <div class="review-score">
+                        <span class="stars" aria-label="{{ review.score }} out of 5">{% for i in "12345" %}<span class="star{% if forloop.counter <= review.score %} on{% endif %}">★</span>{% endfor %}</span>
+                        <span class="score-pill">{{ review.score }}.0</span>
+                    </div>
+                    <span class="muted">{{ review.created_at|date:"M d, Y" }}</span>
+                </div>
+                <p>{{ review.text|linebreaksbr }}</p>
+                <p class="review-movie">On <a href="{% url 'movies:movie_detail' review.movie.id %}">{{ review.movie.title }}</a></p>
+            </article>
+        {% empty %}
+            <p class="empty">{{ profile_user.username }} hasn't reviewed any movies yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

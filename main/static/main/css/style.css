@@ -187,7 +187,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.08; l
 .nav-indicator.ready { opacity: 1; }
 
 .nav-account { display: flex; align-items: center; gap: 12px; padding-left: 20px; border-left: 1px solid var(--line); }
-.nav-user { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.nav-user { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 600; }
+.nav-user:hover { color: #fff; }
+.nav-user:hover .avatar { box-shadow: 0 0 0 2px var(--lamp); }
 .nav-role { padding: 1px 8px; border-radius: 999px; background: rgba(255, 180, 84, 0.16); color: var(--lamp); font-size: 0.72rem; font-weight: 700; }
 .nav-login { color: var(--text-soft); font-weight: 600; }
 .nav-login:hover { color: #fff; }
@@ -857,6 +859,27 @@ input[type="file"]::file-selector-button {
 .auth-switch { margin: 18px 0 0; color: var(--muted); font-size: 0.92rem; text-align: center; }
 
 
+/* Profile */
+.avatar { flex-shrink: 0; width: 40px; height: 40px; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 1px var(--line-strong); transition: box-shadow 0.2s; }
+.avatar-letter {
+    display: inline-grid; place-items: center;
+    background: linear-gradient(160deg, #2a3660, #161e3a);
+    color: var(--lamp); font-family: var(--display); font-weight: 800; font-size: 1.1rem;
+}
+.avatar-sm { width: 30px; height: 30px; font-size: 0.85rem; }
+.avatar-lg { width: 72px; height: 72px; font-size: 1.8rem; }
+.avatar-xl { width: 160px; height: 160px; font-size: 4rem; box-shadow: 0 0 0 1px var(--line-strong), 0 0 60px rgba(157, 184, 255, 0.18); }
+
+.profile-head { display: flex; align-items: flex-start; gap: 40px; flex-wrap: wrap; margin-bottom: 64px; }
+.profile-info { flex: 1; min-width: 260px; padding-top: 8px; }
+.profile-info h1 { margin-bottom: 12px; font-size: clamp(2.4rem, 5vw, 3.6rem); }
+.profile-favorite { width: 180px; }
+.profile-favorite h2 { margin-bottom: 12px; color: var(--text-soft); font-size: 1rem; }
+.profile-edit-current { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.form-box input[type="checkbox"] { width: auto; margin-right: 6px; accent-color: var(--lamp); }
+.form-box p:has(input[type="file"]) label[for$="clear_id"] { display: inline; color: var(--muted); }
+
+
 /* ===== 20. Animations & page transitions ===== */
 /* Pages cross-fade instead of flashing white. The navbar stays still,
    and posters / actor photos glide to their place on the next page
@@ -910,6 +933,8 @@ input[type="file"]::file-selector-button {
     .toast { min-width: 0; max-width: none; }
 
     .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    .profile-head { gap: 24px; }
+    .avatar-xl { width: 120px; height: 120px; font-size: 3rem; }
     .screen { min-height: 440px; }
     .detail .poster-case, .portrait-frame { width: 100%; max-width: 340px; }
     .movie-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px 14px; }
