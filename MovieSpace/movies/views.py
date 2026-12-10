@@ -9,7 +9,7 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 from django.views.decorators.cache import never_cache
 
-from .models import Movie, MovieImage
+from .models import Movie, MovieImage, Review
 from .forms import MovieForm, ReviewForm, GalleryForm
 
 
@@ -100,7 +100,7 @@ def detail_view(request, pk):
 @never_cache
 @login_required
 def add_view(request):
-    if not request.user.is_superuser:
+    if not request.user.has_perm('movies.add_movie'):
         raise PermissionDenied
 
     form = MovieForm(
@@ -127,7 +127,7 @@ def add_view(request):
 @never_cache
 @login_required
 def edit_view(request, pk):
-    if not request.user.is_superuser:
+    if not request.user.has_perm('movies.change_movie'):
         raise PermissionDenied
 
     movie = get_object_or_404(Movie, pk=pk)
@@ -181,7 +181,7 @@ def edit_view(request, pk):
 @login_required
 @require_POST
 def remove_image_view(request, pk, image_pk):
-    if not request.user.is_superuser:
+    if not request.user.has_perm('movies.change_movie'):
         raise PermissionDenied
 
     image = get_object_or_404(
@@ -203,7 +203,7 @@ def remove_image_view(request, pk, image_pk):
 @never_cache
 @login_required
 def delete_view(request, pk):
-    if not request.user.is_superuser:
+    if not request.user.has_perm('movies.delete_movie'):
         raise PermissionDenied
 
     movie = get_object_or_404(Movie, pk=pk)
@@ -255,4 +255,15 @@ def favorite_view(request, pk):
     ):
         return redirect(next_url)
 
+    return redirect('movies:detail', pk=pk)
+
+@login_required
+@require_POST
+def delete_review_view(request, pk, review_pk):
+    if not request.user.has_perm('movies.delete_review'):
+        raise PermissionDenied
+
+    review = get_object_or_404(Review, pk=review_pk, movie_id=pk)
+    review.delete()
+    messages.success(request, 'Review deleted successfully.')
     return redirect('movies:detail', pk=pk)

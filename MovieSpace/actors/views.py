@@ -45,7 +45,7 @@ def detail_view(request, pk):
 @never_cache
 @login_required
 def add_view(request):
-    if not request.user.is_superuser:
+    if not request.user.has_perm('actors.add_actor'):
         raise PermissionDenied
 
     form = ActorForm(
@@ -72,7 +72,7 @@ def add_view(request):
 @never_cache
 @login_required
 def edit_view(request, pk):
-    if not request.user.is_superuser:
+    if not request.user.has_perm('actors.change_actor'):
         raise PermissionDenied
 
     actor = get_object_or_404(Actor, pk=pk)
@@ -103,7 +103,7 @@ def edit_view(request, pk):
 @never_cache
 @login_required
 def delete_view(request, pk):
-    if not request.user.is_superuser:
+    if not request.user.has_perm('actors.delete_actor'):
         raise PermissionDenied
 
     actor = get_object_or_404(Actor, pk=pk)

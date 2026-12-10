@@ -6,7 +6,7 @@ class MovieForm(forms.ModelForm):
 
     class Meta:
         model = Movie
-        fields = '__all__'
+        exclude = ['liked_by']
         widgets = {
             'cast': forms.CheckboxSelectMultiple(),
             'description': forms.Textarea(

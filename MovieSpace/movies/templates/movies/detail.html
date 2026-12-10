@@ -30,11 +30,13 @@
             </div>
             <div class="actions">
                 {% include 'favorite_button.html' with show_label=True %}
-                {% if user.is_superuser %}
+                {% if perms.movies.change_movie %}
                     <a class="button subtle"
                        href="{% url 'movies:edit' movie.pk %}">
                         Edit movie
                     </a>
+                    {% endif %}
+                    {% if perms.movies.delete_movie %}
                     <a class="button danger-outline"
                        href="{% url 'movies:delete' movie.pk %}">
                         Delete
@@ -148,7 +150,7 @@
     <section>
         <div class="section-head">
             <h2>Gallery</h2>
-            {% if user.is_superuser %}
+            {% if perms.movies.change_movie %}
                 <a href="{% url 'movies:edit' movie.pk %}">
                     Manage gallery →
                 </a>

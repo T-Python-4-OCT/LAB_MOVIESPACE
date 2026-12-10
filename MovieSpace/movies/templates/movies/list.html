@@ -17,7 +17,7 @@
                 Find your next favorite film.
             </p>
         </div>
-        {% if user.is_superuser %}
+        {% if perms.movies.add_movie %}
             <a class="button"
                href="{% url 'movies:add' %}">
                 + Add Movie

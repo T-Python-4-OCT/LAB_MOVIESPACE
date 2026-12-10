@@ -20,18 +20,20 @@
             <p>
                 {{ actor.bio|linebreaksbr }}
             </p>
-            {% if user.is_superuser %}
-                <div class="actions">
+            <div class="actions">
+                {% if perms.actors.change_actor %}
                     <a class="button subtle"
                        href="{% url 'actors:edit' actor.pk %}">
                         Edit actor
                     </a>
+                    {% endif %}
+                    {% if perms.actors.delete_actor %}
                     <a class="button danger-outline"
                        href="{% url 'actors:delete' actor.pk %}">
                         Delete
                     </a>
-                </div>
-            {% endif %}
+                {% endif %}
+            </div>
         </div>
     </div>
     <section>

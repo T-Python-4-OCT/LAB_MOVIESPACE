@@ -9,7 +9,7 @@
     </div>
     <div class="section-head">
         <h1>All actors</h1>
-        {% if user.is_superuser %}
+        {% if perms.actors.add_actor %}
             <a class="button"
                href="{% url 'actors:add' %}">
                 + Add Actor

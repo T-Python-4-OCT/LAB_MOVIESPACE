@@ -5,6 +5,11 @@ from .models import Movie, MovieImage, Review
 
 @admin.register(Movie)
 class MovieAdmin(admin.ModelAdmin):
+    def get_exclude(self, request, obj=None):
+        if not request.user.is_superuser:
+            return ['liked_by']
+        return super().get_exclude(request, obj)
+
     list_display = [
         'id',
         'poster_preview',
