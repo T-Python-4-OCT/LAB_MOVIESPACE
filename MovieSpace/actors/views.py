@@ -6,6 +6,7 @@ from django.core.paginator import Paginator
 from django.contrib import messages
 from django.db.models import Count, Avg
 from django.http import HttpResponseForbidden
+from django.contrib.auth.decorators import login_required, permission_required
 
 from .form import ActorForm
 from actors.models import Actor
@@ -54,7 +55,8 @@ def home(request):
 
 
 # Add Actor
-@superuser_required
+@login_required
+@permission_required('actors.add_actor', raise_exception=True)
 def add_actor(request):
 
     if request.method == 'POST':
@@ -120,7 +122,8 @@ def actor_detail(request, actor_id):
 
 
 # Edit Actor
-@superuser_required
+@login_required
+@permission_required('actors.change_actor', raise_exception=True)
 def edit_actor(request, actor_id):
 
     actor = get_object_or_404(Actor, id=actor_id)
@@ -145,7 +148,8 @@ def edit_actor(request, actor_id):
 
 
 # Delete Actor
-@superuser_required
+@login_required
+@permission_required('actors.delete_actor', raise_exception=True)
 def delete_actor(request, actor_id):
 
     actor = get_object_or_404(Actor, id=actor_id)

@@ -19,9 +19,11 @@
             <h2>Movie Collection</h2>
         </div>
 
-        <a href="{% url 'add_movie' %}" class="btn-primary">
-            + Add New Movie
-        </a>
+        {% if perms.movies.add_movie or user.is_superuser %}
+            <a href="{% url 'add_movie' %}" class="btn-primary">
+                + Add New Movie
+            </a>
+        {% endif %}
     </div>
 
     <form method="GET" class="filter-form">

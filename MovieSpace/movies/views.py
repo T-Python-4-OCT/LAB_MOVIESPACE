@@ -6,6 +6,7 @@ from django.core.paginator import Paginator
 from django.db.models import Avg, Count
 from django.contrib import messages
 from django.http import HttpResponseForbidden
+from django.contrib.auth.decorators import login_required, permission_required
 
 from .form import MovieForm, ReviewForm, MovieImageForm
 from .models import Movie, Review, MovieImage
@@ -74,7 +75,8 @@ def all_movies(request):
 
 
 # Add Movie
-@superuser_required
+@login_required
+@permission_required('movies.add_movie', raise_exception=True)
 def add_movie(request):
 
     if request.method == 'POST':
@@ -205,7 +207,8 @@ def delete_movie_image(request, movie_id, image_id):
 
 
 # Edit Movie
-@superuser_required
+@login_required
+@permission_required('movies.change_movie', raise_exception=True)
 def edit_movie(request, movie_id):
 
     movie = get_object_or_404(Movie, id=movie_id)
@@ -230,7 +233,9 @@ def edit_movie(request, movie_id):
 
 
 # Delete Movie
-@superuser_required
+# Delete Movie
+@login_required
+@permission_required('movies.delete_movie', raise_exception=True)
 def delete_movie(request, movie_id):
 
     movie = get_object_or_404(Movie, id=movie_id)

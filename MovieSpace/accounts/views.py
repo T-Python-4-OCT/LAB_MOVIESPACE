@@ -10,7 +10,7 @@ from django.core.exceptions import ValidationError
 
 from .models import Profile
 from .forms import ProfileForm
-from movies.models import Movie
+from movies.models import Movie, Review
 
 
 # Register
@@ -258,3 +258,34 @@ def toggle_favorite(request, movie_id):
         )
 
     return redirect('all_movies')
+
+
+# Delete Review
+@login_required
+def delete_review(request, review_id):
+
+    review = get_object_or_404(Review, id=review_id)
+
+    # Check if user owns the review or has permission
+    is_owner = review.user == request.user
+    can_delete_all = request.user.has_perm('movies.delete_review')
+
+    if not (is_owner or can_delete_all):
+        return HttpResponseForbidden(
+            'You do not have permission to delete this review.'
+        )
+
+    if request.method == 'POST':
+
+        movie_id = review.movie.id
+
+        review.delete()
+
+        messages.success(
+            request,
+            'Review deleted successfully!'
+        )
+
+        return redirect('movie_detail', movie_id=movie_id)
+
+    return redirect('movie_detail', movie_id=review.movie.id)

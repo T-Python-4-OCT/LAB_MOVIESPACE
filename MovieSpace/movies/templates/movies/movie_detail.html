@@ -15,16 +15,20 @@
             <h1>{{ movie.title }}</h1>
         </div>
 
-        {% if user.is_superuser %}
+        {% if perms.movies.change_movie or perms.movies.delete_movie %}
         <div class="movie-actions">
 
-            <a href="{% url 'edit_movie' movie.id %}" class="btn-primary">
-                Edit Movie
-            </a>
+            {% if perms.movies.change_movie %}
+                <a href="{% url 'edit_movie' movie.id %}" class="btn-primary">
+                    Edit Movie
+                </a>
+            {% endif %}
 
-            <a href="{% url 'delete_movie' movie.id %}" class="btn-secondary">
-                Delete Movie
-            </a>
+            {% if perms.movies.delete_movie %}
+                <a href="{% url 'delete_movie' movie.id %}" class="btn-secondary">
+                    Delete Movie
+                </a>
+            {% endif %}
 
         </div>
         {% endif %}
@@ -274,6 +278,24 @@
                     <span>Rating: {{ review.score }}/5</span>
                     <span>{{ review.created_at }}</span>
                 </div>
+
+                {% if user.is_authenticated %}
+                    {% if review.user == user or perms.movies.delete_review %}
+
+                        <form method="POST"
+                              action="{% url 'delete_review' review.id %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="delete-review-btn">
+                                Delete Review
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+                {% endif %}
 
             </div>
 

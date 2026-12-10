@@ -13,15 +13,21 @@
             <h1>{{ actor.name }}</h1>
         </div>
 
-        {% if user.is_superuser %}
+        {% if perms.actors.change_actor or perms.actors.delete_actor %}
             <div>
-                <a href="{% url 'edit_actor' actor.id %}" class="btn-primary">
-                    Edit Actor
-                </a>
 
-                <a href="{% url 'delete_actor' actor.id %}" class="btn-secondary">
-                    Delete Actor
-                </a>
+                {% if perms.actors.change_actor %}
+                    <a href="{% url 'edit_actor' actor.id %}" class="btn-primary">
+                        Edit Actor
+                    </a>
+                {% endif %}
+
+                {% if perms.actors.delete_actor %}
+                    <a href="{% url 'delete_actor' actor.id %}" class="btn-secondary">
+                        Delete Actor
+                    </a>
+                {% endif %}
+
             </div>
         {% endif %}
     </div>
