@@ -1554,8 +1554,44 @@ button {
 }
 
 .nav-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     color: #c9ccd4;
     font-size: 14px;
+}
+
+.nav-user:hover {
+    color: var(--white);
+}
+
+.nav-avatar,
+.review-avatar,
+.avatar-preview {
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--line);
+}
+
+.nav-avatar {
+    width: 32px;
+    height: 32px;
+}
+
+.review-avatar {
+    width: 28px;
+    height: 28px;
+}
+
+.avatar-preview {
+    width: 72px;
+    height: 72px;
+}
+
+.avatar-field {
+    display: flex;
+    align-items: center;
+    gap: 16px;
 }
 
 .review-author {
@@ -1588,4 +1624,70 @@ button {
     display: grid;
     align-content: start;
     gap: 12px;
+}
+
+.profile-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 40px;
+    align-items: start;
+}
+
+.profile-card {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.profile-avatar {
+    width: 160px;
+    height: 160px;
+    margin-bottom: 8px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--line);
+}
+
+.profile-name {
+    font-size: 24px;
+}
+
+.profile-about {
+    margin: 8px 0;
+    line-height: 1.7;
+}
+
+.profile-page .section-title {
+    margin-bottom: 14px;
+}
+
+@media (max-width: 700px) {
+    .profile-page {
+        grid-template-columns: 1fr;
+    }
+}
+
+.not-found {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    max-width: 520px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.detail-actions .bi {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.social-link {
+    color: var(--ink);
+    font-size: 22px;
+    line-height: 1;
+}
+
+.social-link:hover {
+    color: var(--crimson);
 }

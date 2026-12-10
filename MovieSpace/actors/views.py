@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import render, redirect
 from django.http import HttpRequest
 from django.core.paginator import Paginator
 from django.contrib import messages
@@ -22,7 +22,11 @@ def all_actors_view(request: HttpRequest):
 
 def actor_detail_view(request: HttpRequest, actor_id: int):
 
-    actor = get_object_or_404(Actor, pk=actor_id)
+    try:
+        actor = Actor.objects.get(pk=actor_id)
+    except Actor.DoesNotExist:
+        return render(request, "404.html", status=404)
+
     movies = actor.movies.annotate(avg_score=Avg("reviews__score")).order_by("-release_year")
 
     return render(request, "actors/actor_detail.html", {"actor": actor, "movies": movies})
@@ -53,7 +57,10 @@ def update_actor_view(request: HttpRequest, actor_id: int):
         messages.warning(request, "Only admins can edit actors.")
         return redirect("actors:actor_detail_view", actor_id=actor_id)
 
-    actor = get_object_or_404(Actor, pk=actor_id)
+    try:
+        actor = Actor.objects.get(pk=actor_id)
+    except Actor.DoesNotExist:
+        return render(request, "404.html", status=404)
 
     if request.method == "POST":
         form = ActorForm(request.POST, request.FILES, instance=actor)
@@ -74,11 +81,14 @@ def delete_actor_view(request: HttpRequest, actor_id: int):
         messages.warning(request, "Only the super admin can delete actors.")
         return redirect("actors:actor_detail_view", actor_id=actor_id)
 
-    actor = get_object_or_404(Actor, pk=actor_id)
+    try:
+        actor = Actor.objects.get(pk=actor_id)
+    except Actor.DoesNotExist:
+        return render(request, "404.html", status=404)
 
     if request.method == "POST":
         actor.delete()
         messages.success(request, f"{actor.name} was deleted.")
         return redirect("actors:all_actors_view")
 
-    return render(request, "actors/actor_confirm_delete.html", {"actor": actor})
+    return render(request, "actors/actor_confirm_delete.html", {"actor": actor})

@@ -63,7 +63,7 @@
                     {% include 'movies/stars.html' with score=review.score %}
                 </div>
                 <p class="review-text">{{ review.text|truncatewords:30 }}</p>
-                <p class="muted review-date">By {{ review.user.username }} on <time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:"M j, Y" }}</time></p>
+                <p class="muted review-date">By <a href="{% url 'accounts:user_profile_view' review.user.username %}">{{ review.user.username }}</a> on <time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:"M j, Y" }}</time></p>
             </article>
         {% empty %}
             <p class="empty">No reviews yet.</p>

@@ -1,0 +1,59 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ user.username }} | MovieSpace{% endblock %}
+
+{% block content %}
+
+<div class="profile-page">
+    <aside class="panel profile-card">
+        <img src="{{ user.profile.avatar.url }}" alt="{{ user.username }}" class="profile-avatar">
+        <h1 class="profile-name">{{ user.get_full_name|default:user.username }}</h1>
+        <p class="muted">@{{ user.username }}</p>
+
+        {% if user.profile.about %}
+            <p class="profile-about">{{ user.profile.about|linebreaksbr }}</p>
+        {% endif %}
+
+        {% if user.profile.x_link %}
+            <a href="{{ user.profile.x_link }}" target="_blank" rel="noopener" class="social-link" title="X profile" aria-label="X profile"><i class="bi bi-twitter-x"></i></a>
+        {% endif %}
+
+        {% if request.user == user %}
+            <a href="{% url 'accounts:update_profile_view' %}" class="btn btn-small">Edit profile</a>
+        {% endif %}
+    </aside>
+
+    <div>
+        <section class="section">
+            <h2 class="section-title">{{ user.username }}'s reviews</h2>
+
+            {% for review in user.reviews.all %}
+                <article class="review">
+                    <div class="review-head">
+                        <a href="{% url 'movies:movie_detail_view' review.movie.id %}" class="review-movie">{{ review.movie.title }}</a>
+                        {% include 'movies/stars.html' with score=review.score %}
+                    </div>
+                    <p class="review-text">{{ review.text|linebreaksbr }}</p>
+                    <p class="muted review-date"><time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:"M j, Y" }}</time></p>
+                </article>
+            {% empty %}
+                <p class="empty">No reviews yet.</p>
+            {% endfor %}
+        </section>
+
+        {% if request.user == user %}
+            <section class="section">
+                <h2 class="section-title">My bookmarks</h2>
+                <div class="poster-grid">
+                    {% for bookmark in request.user.bookmark_set.all %}
+                        {% include 'movies/movie_card.html' with movie=bookmark.movie %}
+                    {% empty %}
+                        <p class="empty">No bookmarks yet. Open a movie and press Bookmark to save it here.</p>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

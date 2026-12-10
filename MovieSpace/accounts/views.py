@@ -4,6 +4,8 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
+from django.db import IntegrityError, transaction
+from .models import Profile
 
 
 def get_next_url(request: HttpRequest):
@@ -26,15 +28,31 @@ def sign_up_view(request: HttpRequest):
         elif User.objects.filter(username__iexact=username).exists():
             messages.error(request, "This username is already taken. Try another one.")
         else:
-            User.objects.create_user(
-                username=username,
-                password=request.POST["password"],
-                email=request.POST["email"],
-                first_name=request.POST["first_name"],
-                last_name=request.POST["last_name"],
-            )
-            messages.success(request, "Your account was created. Sign in to continue.")
-            return redirect("accounts:sign_in_view")
+            try:
+                with transaction.atomic():
+                    new_user = User.objects.create_user(
+                        username=username,
+                        password=request.POST["password"],
+                        email=request.POST["email"],
+                        first_name=request.POST["first_name"],
+                        last_name=request.POST["last_name"],
+                    )
+
+                    profile = Profile(
+                        user=new_user,
+                        about=request.POST["about"],
+                        x_link=request.POST["x_link"],
+                        avatar=request.FILES.get("avatar", Profile.avatar.field.get_default()),
+                    )
+                    profile.save()
+
+                messages.success(request, "Your account was created. Sign in to continue.")
+                return redirect("accounts:sign_in_view")
+
+            except IntegrityError:
+                messages.error(request, "This username is already taken. Try another one.")
+            except Exception:
+                messages.error(request, "Your account was not created. Try again.")
 
     return render(request, "accounts/signup.html")
 
@@ -58,3 +76,49 @@ def log_out_view(request: HttpRequest):
     messages.success(request, "You signed out.")
 
     return redirect(get_next_url(request))
+
+
+def update_profile_view(request: HttpRequest):
+
+    if not request.user.is_authenticated:
+        messages.warning(request, "Sign in to edit your profile.")
+        return redirect("accounts:sign_in_view")
+
+    if not Profile.objects.filter(user=request.user).exists():
+        Profile(user=request.user).save()
+
+    if request.method == "POST":
+        try:
+            with transaction.atomic():
+                user = request.user
+                user.first_name = request.POST["first_name"]
+                user.last_name = request.POST["last_name"]
+                user.email = request.POST["email"]
+                user.save()
+
+                profile = user.profile
+                profile.about = request.POST["about"]
+                profile.x_link = request.POST["x_link"]
+                if "avatar" in request.FILES:
+                    profile.avatar = request.FILES["avatar"]
+                profile.save()
+
+            messages.success(request, "Your profile was updated.")
+            return redirect("accounts:user_profile_view", user_name=request.user.username)
+
+        except Exception:
+            messages.error(request, "Your profile was not updated. Try again.")
+
+    return render(request, "accounts/update_profile.html")
+
+
+def user_profile_view(request: HttpRequest, user_name: str):
+
+    try:
+        user = User.objects.get(username=user_name)
+        if not Profile.objects.filter(user=user).exists():
+            Profile(user=user).save()
+    except User.DoesNotExist:
+        return render(request, "404.html", status=404)
+
+    return render(request, "accounts/profile.html", {"user": user})

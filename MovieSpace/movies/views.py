@@ -1,10 +1,11 @@
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import render, redirect
 from django.http import HttpRequest
 from django.core.paginator import Paginator
 from django.contrib import messages
 from django.db.models import Avg, Count
 from .models import Movie, MovieImage, Review
 from .forms import MovieForm, ReviewForm, GalleryForm
+from accounts.models import Bookmark
 
 
 def all_movies_view(request: HttpRequest):
@@ -39,7 +40,10 @@ def all_movies_view(request: HttpRequest):
 
 def movie_detail_view(request: HttpRequest, movie_id: int):
 
-    movie = get_object_or_404(Movie, pk=movie_id)
+    try:
+        movie = Movie.objects.get(pk=movie_id)
+    except Movie.DoesNotExist:
+        return render(request, "404.html", status=404)
 
     if request.method == "POST":
         if not request.user.is_authenticated:
@@ -59,8 +63,9 @@ def movie_detail_view(request: HttpRequest, movie_id: int):
         form = ReviewForm()
 
     reviews = movie.reviews.order_by("-created_at")
+    is_bookmarked = Bookmark.objects.filter(user=request.user, movie=movie).exists() if request.user.is_authenticated else False
 
-    return render(request, "movies/movie_detail.html", {"movie": movie, "reviews": reviews, "form": form})
+    return render(request, "movies/movie_detail.html", {"movie": movie, "reviews": reviews, "form": form, "is_bookmarked": is_bookmarked})
 
 
 def add_movie_view(request: HttpRequest):
@@ -88,7 +93,10 @@ def update_movie_view(request: HttpRequest, movie_id: int):
         messages.warning(request, "Only admins can edit movies.")
         return redirect("movies:movie_detail_view", movie_id=movie_id)
 
-    movie = get_object_or_404(Movie, pk=movie_id)
+    try:
+        movie = Movie.objects.get(pk=movie_id)
+    except Movie.DoesNotExist:
+        return render(request, "404.html", status=404)
 
     if request.method == "POST":
         form = MovieForm(request.POST, request.FILES, instance=movie)
@@ -114,7 +122,10 @@ def delete_movie_view(request: HttpRequest, movie_id: int):
         messages.warning(request, "Only the super admin can delete movies.")
         return redirect("movies:movie_detail_view", movie_id=movie_id)
 
-    movie = get_object_or_404(Movie, pk=movie_id)
+    try:
+        movie = Movie.objects.get(pk=movie_id)
+    except Movie.DoesNotExist:
+        return render(request, "404.html", status=404)
 
     if request.method == "POST":
         movie.delete()
@@ -130,7 +141,10 @@ def add_movie_image_view(request: HttpRequest, movie_id: int):
         messages.warning(request, "Only admins can edit movies.")
         return redirect("movies:movie_detail_view", movie_id=movie_id)
 
-    movie = get_object_or_404(Movie, pk=movie_id)
+    try:
+        movie = Movie.objects.get(pk=movie_id)
+    except Movie.DoesNotExist:
+        return render(request, "404.html", status=404)
 
     if request.method != "POST":
         return redirect("movies:update_movie_view", movie_id=movie.id)
@@ -154,7 +168,11 @@ def add_movie_image_view(request: HttpRequest, movie_id: int):
 
 def delete_movie_image_view(request: HttpRequest, image_id: int):
 
-    movie_image = get_object_or_404(MovieImage, pk=image_id)
+    try:
+        movie_image = MovieImage.objects.get(pk=image_id)
+    except MovieImage.DoesNotExist:
+        return render(request, "404.html", status=404)
+
     movie_id = movie_image.movie.id
 
     if not request.user.is_staff:
@@ -170,7 +188,11 @@ def delete_movie_image_view(request: HttpRequest, image_id: int):
 
 def delete_review_view(request: HttpRequest, review_id: int):
 
-    review = get_object_or_404(Review, pk=review_id)
+    try:
+        review = Review.objects.get(pk=review_id)
+    except Review.DoesNotExist:
+        return render(request, "404.html", status=404)
+
     movie_id = review.movie.id
 
     if not (request.user.is_staff or request.user == review.user):
@@ -180,5 +202,27 @@ def delete_review_view(request: HttpRequest, review_id: int):
     if request.method == "POST":
         review.delete()
         messages.success(request, "The review was deleted.")
+
+    return redirect("movies:movie_detail_view", movie_id=movie_id)
+
+
+def bookmark_movie_view(request: HttpRequest, movie_id: int):
+
+    if not request.user.is_authenticated:
+        messages.error(request, "Only registered users can bookmark movies. Sign in first.")
+        return redirect("accounts:sign_in_view")
+
+    if request.method == "POST":
+        try:
+            movie = Movie.objects.get(pk=movie_id)
+            bookmark = Bookmark.objects.filter(user=request.user, movie=movie).first()
+            if bookmark:
+                bookmark.delete()
+                messages.warning(request, f'"{movie.title}" was removed from your bookmarks.')
+            else:
+                Bookmark(user=request.user, movie=movie).save()
+                messages.success(request, f'"{movie.title}" was added to your bookmarks.')
+        except Movie.DoesNotExist:
+            return render(request, "404.html", status=404)
 
     return redirect("movies:movie_detail_view", movie_id=movie_id)
