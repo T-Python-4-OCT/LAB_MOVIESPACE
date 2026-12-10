@@ -159,7 +159,7 @@ def movie_edit(request, movie_id):
 
 def movie_detail(request, movie_id):
     movie = get_object_or_404(
-        Movie.objects.prefetch_related("cast", "gallery", "reviews"),
+        Movie.objects.prefetch_related("cast", "gallery", "reviews__user__profile"),
         pk=movie_id,
     )
 

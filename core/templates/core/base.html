@@ -15,7 +15,7 @@
             document.documentElement.dataset.theme = "light";
         }
     </script>
-    <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=3">
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=8">
 </head>
 <body>
     <header class="site-header">
@@ -33,11 +33,11 @@
                 <a href="{% url 'all_movies' %}">Movies</a>
                 <a href="{% url 'all_actors' %}">Actors</a>
                 {% if request.user.is_authenticated %}
-    <span>{{ request.user.username }}</span>
-    <form method="post" action="{% url 'accounts:logout' %}">
-        {% csrf_token %}
-        <button type="submit" class="site-nav-logout">Log out</button>
-    </form>
+                    <a href="{% url 'accounts:profile' %}">Profile</a>
+                    <form method="post" action="{% url 'accounts:logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="site-nav-logout">Log out</button>
+                    </form>
 {% else %}
     <a href="{% url 'accounts:signin' %}">Sign in</a>
     <a href="{% url 'accounts:signup' %}">Sign up</a>
@@ -50,6 +50,9 @@
     </header>
 
     <main class="site-main">
+        {% if request.user.is_authenticated %}
+            <p class="site-welcome">Welcome, {{ request.user.first_name|default:request.user.username }}</p>
+        {% endif %}
         {% if messages %}
             <div class="site-messages" aria-live="polite">
                 {% for message in messages %}

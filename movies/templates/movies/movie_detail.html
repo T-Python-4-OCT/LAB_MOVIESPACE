@@ -81,7 +81,18 @@
                 <article class="review-card">
                     <div class="review-card-heading">
                         {% if review.user %}
-                        <p class="review-author">Review by {{ review.user.username }}</p>
+                            <div class="review-author">
+                                <span class="review-author-avatar">
+                                    {% if review.user.profile.avatar %}
+                                        <img src="{{ review.user.profile.avatar.url }}" alt="{{ review.user.username }} profile image">
+                                    {% else %}
+                                        <span aria-hidden="true">{{ review.user.username|first|upper }}</span>
+                                    {% endif %}
+                                </span>
+                                <span>Review by {{ review.user.username }}</span>
+                            </div>
+                        {% else %}
+                            <span class="review-author">Movie fan</span>
                         {% endif %}
                         <span class="review-score">★ {{ review.score }} / 5</span>
                         <time>{{ review.created_at|date:"M d, Y" }}</time>
