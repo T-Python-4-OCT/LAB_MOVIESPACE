@@ -1,26 +1,45 @@
-"""Who may change the catalogue.
+"""Authorization with Django's built-in permissions and groups (Authorization & Permissions lab).
 
-Adding, editing and deleting movies (and their gallery, cast and the actors list) is for the Admin only:
-a user with is_staff (or a superuser). Create one with `python manage.py createsuperuser`.
-* A visitor who is not signed in is sent to the login page (and back here afterwards).
-* A signed-in regular user gets a 403 "admins only" page.
+Django creates 4 permissions for every model: view_<model>, add_<model>, change_<model>, delete_<model>.
+For example movies.Movie has:  movies.view_movie · movies.add_movie · movies.change_movie · movies.delete_movie
+
+Who has them (see accounts/roles.py):
+* Admin      -> the superuser: has every permission automatically.
+* Editors    -> group "Editors": view + add + change + delete on movies and actors only.
+* Moderators -> group "Moderators": delete reviews (comments) only — no change_review, so they cannot edit them.
+* Viewer     -> group "Viewer": view movies only. Everyone who signs up joins this group.
+* Any user can also get single permissions directly (Django admin -> Users -> "User permissions").
+
+Views check with request.user.has_perm("app_label.codename"); templates check with {% if perms.movies.add_movie %}.
 """
-from functools import wraps
-
 from django.contrib.auth.views import redirect_to_login
 from django.core.exceptions import PermissionDenied
 
+# Account types shown in the header badge
+ADMIN, EDITOR, MODERATOR, VIEWER = "Admin", "Editor", "Moderator", "Viewer"
 
-def is_admin(user):
-    return user.is_authenticated and user.is_active and (user.is_staff or user.is_superuser)
+# Group names in the database (Django admin -> Groups)
+EDITORS_GROUP, MODERATORS_GROUP, VIEWERS_GROUP = "Editors", "Moderators", "Viewer"
 
 
-def admin_required(view):
-    @wraps(view)
-    def wrapper(request, *args, **kwargs):
-        if not request.user.is_authenticated:
-            return redirect_to_login(request.get_full_path())
-        if not is_admin(request.user):
-            raise PermissionDenied("Only the site admin can add, edit or delete.")
-        return view(request, *args, **kwargs)
-    return wrapper
+def deny(request):
+    """Refuse a protected page: a signed-out visitor goes to the login page, a signed-in user gets the 403 page."""
+    if not request.user.is_authenticated:
+        return redirect_to_login(request.get_full_path())
+    raise PermissionDenied("You don't have permission to do this.")
+
+
+def user_role(user):
+    """The account type shown next to the username: Admin, Editor, Moderator or Viewer."""
+    if not user.is_authenticated:
+        return ""
+    if user.is_superuser or user.is_staff:
+        return ADMIN
+    groups = set(user.groups.values_list("name", flat=True))
+    if EDITORS_GROUP in groups:
+        return EDITOR
+    if MODERATORS_GROUP in groups:
+        return MODERATOR
+    if VIEWERS_GROUP in groups:
+        return VIEWER
+    return "Member"

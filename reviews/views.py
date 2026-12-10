@@ -1,12 +1,15 @@
 from django.contrib import messages
 from django.contrib.auth.views import redirect_to_login
 from django.db.models import Avg, Count
+from django.http import HttpResponseNotAllowed
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
+from core.permissions import deny
 from movies.models import Movie
 
 from .forms import ReviewForm
+from .models import Review
 
 
 @require_POST
@@ -34,6 +37,22 @@ def add_review(request, movie_id):
     context = movie_detail_context(movie, request.user)
     context["review_form"] = form
     return render(request, "movies/movie_detail.html", context, status=400)
+
+
+def delete_review(request, review_id):
+    """Moderators (and the Admin) delete a review — POST with CSRF only. There is no view to edit reviews."""
+    review = get_object_or_404(Review.objects.select_related("movie"), pk=review_id)
+    movie = review.movie
+    # Delete Permission on reviews: users without "reviews.delete_review" are refused (login page or 403)
+    if not request.user.is_authenticated:
+        return redirect_to_login(f"{movie.get_absolute_url()}#reviews")
+    if not request.user.has_perm("reviews.delete_review"):
+        return deny(request)
+    if request.method != "POST":
+        return HttpResponseNotAllowed(["POST"])  # deleting is never done by just opening a link
+    review.delete()
+    messages.success(request, f"The review by {review.author_name} was deleted.")
+    return redirect(f"{movie.get_absolute_url()}#reviews")
 
 
 def movie_rating(movie):

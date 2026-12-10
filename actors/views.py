@@ -4,7 +4,7 @@ from django.core.paginator import Paginator
 from django.db.models import Avg, Count, F, Prefetch
 from django.shortcuts import get_object_or_404, redirect, render
 
-from core.permissions import admin_required
+from core.permissions import deny
 from movies.models import Movie
 
 from .forms import ActorForm
@@ -53,8 +53,9 @@ def director_detail(request, director_id):
     return _person_page(request, get_object_or_404(Director, pk=director_id), "Director")
 
 
-@admin_required
 def actor_create(request):
+    if not request.user.has_perm("actors.add_actor"):
+        return deny(request)
     if request.method == "POST":
         form = ActorForm(request.POST, request.FILES)
         if form.is_valid():
@@ -67,8 +68,9 @@ def actor_create(request):
     return render(request, "actors/actor_form.html", {"form": form, "is_edit": False})
 
 
-@admin_required
 def actor_edit(request, actor_id):
+    if not request.user.has_perm("actors.change_actor"):
+        return deny(request)
     actor = get_object_or_404(Actor, pk=actor_id)
     if request.method == "POST":
         form = ActorForm(request.POST, request.FILES, instance=actor)
@@ -82,9 +84,10 @@ def actor_edit(request, actor_id):
     return render(request, "actors/actor_form.html", {"form": form, "actor": actor, "is_edit": True})
 
 
-@admin_required
 def actor_delete(request, actor_id):
     """GET shows the confirmation page; only POST deletes."""
+    if not request.user.has_perm("actors.delete_actor"):
+        return deny(request)
     actor = get_object_or_404(Actor.objects.annotate(movie_count=Count("movies")), pk=actor_id)
     if request.method == "POST":
         name = actor.name

@@ -90,7 +90,7 @@
   <div class="container page-layout">
     <div>
       <section class="section" id="photos">
-        <h2 class="ipc-title">Photos{% if gallery %}<span class="count">{{ gallery|length }}</span>{% endif %}<span class="spacer"></span>{% if is_admin %}<a class="view-all" href="{% url 'movies:movie_edit' movie.pk %}#gallery-manager">Manage gallery<svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></a>{% endif %}</h2>
+        <h2 class="ipc-title">Photos{% if gallery %}<span class="count">{{ gallery|length }}</span>{% endif %}<span class="spacer"></span>{% if perms.movies.change_movie %}<a class="view-all" href="{% url 'movies:movie_edit' movie.pk %}#gallery-manager">Manage gallery<svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></a>{% endif %}</h2>
         {% if gallery %}
           <div class="photo-grid">
             {% for item in gallery %}
@@ -101,12 +101,12 @@
             {% endfor %}
           </div>
         {% else %}
-          <p class="empty-inline">No gallery images yet.{% if is_admin %} Upload some from the Edit Movie page.{% endif %}</p>
+          <p class="empty-inline">No gallery images yet.{% if perms.movies.change_movie %} Upload some from the Edit Movie page.{% endif %}</p>
         {% endif %}
       </section>
 
       <section class="section" id="cast">
-        <h2 class="ipc-title">Top cast{% if cast %}<span class="count">{{ cast|length }}</span>{% endif %}<span class="spacer"></span>{% if is_admin %}<a class="view-all" href="{% url 'movies:movie_edit' movie.pk %}">Edit<svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></a>{% endif %}</h2>
+        <h2 class="ipc-title">Top cast{% if cast %}<span class="count">{{ cast|length }}</span>{% endif %}<span class="spacer"></span>{% if perms.movies.change_movie %}<a class="view-all" href="{% url 'movies:movie_edit' movie.pk %}">Edit<svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></a>{% endif %}</h2>
         {% if cast %}
           <div class="cast-grid">
             {% for actor in cast %}
@@ -117,7 +117,7 @@
             {% endfor %}
           </div>
         {% else %}
-          <p class="empty-inline">No cast added yet.{% if is_admin %} <a href="{% url 'movies:movie_edit' movie.pk %}">Add actors</a>{% endif %}</p>
+          <p class="empty-inline">No cast added yet.{% if perms.movies.change_movie %} <a href="{% url 'movies:movie_edit' movie.pk %}">Add actors</a>{% endif %}</p>
         {% endif %}
       </section>
 
@@ -140,6 +140,12 @@
               <span class="score-pill"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>{{ review.score }}<small>/5</small></span>
               {% include "partials/_stars.html" with score=review.score %}
               <time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|ago }}</time>
+              {% if perms.reviews.delete_review %}
+                <form class="review-delete" method="post" action="{% url 'reviews:delete_review' review.pk %}" data-confirm="Delete this review by {{ review.author_name }}?">
+                  {% csrf_token %}
+                  <button class="btn btn-danger-outline btn-sm" type="submit">Delete review</button>
+                </form>
+              {% endif %}
             </div>
             <p>{{ review.text|linebreaksbr }}</p>
           </article>
@@ -174,12 +180,16 @@
     </div>
 
     <aside>
-      {% if is_admin %}
+      {% if perms.movies.change_movie or perms.movies.delete_movie %}
       <div class="side-box">
         <h3>Contribute to this page</h3>
+        {% if perms.movies.change_movie %}
         <a class="btn btn-primary btn-block" href="{% url 'movies:movie_edit' movie.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Edit Movie</a>
         <a class="btn btn-secondary btn-block" href="{% url 'movies:movie_edit' movie.pk %}#gallery-manager"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>Manage gallery</a>
+        {% endif %}
+        {% if perms.movies.delete_movie %}
         <a class="btn btn-danger-outline btn-block" href="{% url 'movies:movie_delete' movie.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Delete Movie</a>
+        {% endif %}
       </div>
       {% endif %}
       {% if more_by_director %}

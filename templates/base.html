@@ -45,10 +45,10 @@
     <div class="header-right">
       <span class="hdr-divider"></span>
       <a class="hdr-btn" href="{{ watchlist_url }}"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg><span class="label">Watchlist</span><span class="watch-count" data-watch-count hidden>0</span></a>
-      {% if is_admin %}<a class="hdr-btn" href="{% url 'movies:movie_create' %}" title="Add a movie"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span class="label">Add</span></a>{% endif %}
+      {% if perms.movies.add_movie %}<a class="hdr-btn" href="{% url 'movies:movie_create' %}" title="Add a movie"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span class="label">Add</span></a>{% endif %}
       <span class="hdr-divider"></span>
       {% if user.is_authenticated %}
-        <a class="hdr-user" href="{% url 'accounts:my_profile' %}" title="Your profile"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span class="name">{{ user.username }}{% if is_admin %} · Admin{% endif %}</span></a>
+        <a class="hdr-user" href="{% url 'accounts:my_profile' %}" title="Your profile"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span class="name">{{ user.username }}</span><span class="role-badge role-{{ user_role|lower }}">{{ user_role }}</span></a>
         <form class="hdr-logout" method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="hdr-btn" type="submit">Sign out</button></form>
       {% else %}
         <a class="hdr-btn" href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span class="label">Sign in</span></a>
@@ -90,16 +90,14 @@
       <div>
         <h3><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>Your lists</h3>
         <a href="{{ watchlist_url }}">Your watchlist</a>
-        {% if is_admin %}
-        <a href="{% url 'movies:movie_create' %}">Add a movie</a>
-        <a href="{% url 'actors:actor_create' %}">Add an actor</a>
-        <a href="/admin/">Admin</a>
-        {% endif %}
+        {% if perms.movies.add_movie %}<a href="{% url 'movies:movie_create' %}">Add a movie</a>{% endif %}
+        {% if perms.actors.add_actor %}<a href="{% url 'actors:actor_create' %}">Add an actor</a>{% endif %}
+        {% if can_open_admin %}<a href="/admin/">Admin panel</a>{% endif %}
       </div>
       <div>
         <h3><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Account</h3>
         {% if user.is_authenticated %}
-        <span class="muted">Signed in as <b>{{ user.username }}</b></span>
+        <span class="muted">Signed in as <b>{{ user.username }}</b> · {{ user_role }}</span>
         <a href="{% url 'accounts:my_profile' %}">Your profile</a>
         <a href="{% url 'accounts:profile_edit' %}">Edit profile</a>
         <a href="{% url 'accounts:password_change' %}">Change password</a>
@@ -141,8 +139,8 @@
       <a href="{{ actors_url }}">Actors</a>
       <a href="{{ actors_url }}#directors">Directors</a>
       <a href="{{ watchlist_url }}">Watchlist</a>
-      {% if is_admin %}<a href="{% url 'movies:movie_create' %}">Add a movie</a>
-      <a href="{% url 'actors:actor_create' %}">Add an actor</a>{% endif %}
+      {% if perms.movies.add_movie %}<a href="{% url 'movies:movie_create' %}">Add a movie</a>{% endif %}
+      {% if perms.actors.add_actor %}<a href="{% url 'actors:actor_create' %}">Add an actor</a>{% endif %}
       {% if not user.is_authenticated %}<a href="{% url 'accounts:signup' %}">Create an account</a>{% endif %}
     </nav>
     <a class="brand footer-brand" href="{{ home_url }}">H<small>&amp;</small>HMDb</a>

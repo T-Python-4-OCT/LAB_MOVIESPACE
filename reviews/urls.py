@@ -6,4 +6,5 @@ app_name = "reviews"
 
 urlpatterns = [
     path("movie/<int:movie_id>/add/", views.add_review, name="add_review"),
+    path("<int:review_id>/delete/", views.delete_review, name="delete_review"),
 ]

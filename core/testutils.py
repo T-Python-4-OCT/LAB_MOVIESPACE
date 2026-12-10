@@ -36,8 +36,8 @@ class MediaTestCase(TestCase):
 
     # --- users -------------------------------------------------------------------------------------------
     def make_admin(self, username="admin"):
-        """The site admin (is_staff): the only one allowed to add / edit / delete movies and actors."""
-        return User.objects.create_user(username, password="Admin-pass-123", is_staff=True)
+        """The site Admin (a superuser, like `createsuperuser`): has every permission."""
+        return User.objects.create_superuser(username, password="Admin-pass-123")
 
     def make_member(self, username="sara"):
         """A regular signed-up user: can rate and review, cannot change the catalogue."""

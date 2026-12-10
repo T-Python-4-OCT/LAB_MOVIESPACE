@@ -18,7 +18,7 @@
         <h1>{{ profile.display_name }}</h1>
         <div class="role-line">
           <span>@{{ person.username }}</span>
-          {% if person.is_staff %}<span class="profile-badge">Admin</span>{% endif %}
+          <span class="profile-badge">{{ person_role }}</span>
           <span>·</span><span>Member since {{ person.date_joined|date:"F Y" }}</span>
           {% if profile.location %}<span>·</span><span>{{ profile.location }}</span>{% endif %}
         </div>
@@ -105,7 +105,7 @@
           <div><dt>Last review</dt><dd>{% if last_review %}{{ last_review.created_at|ago }}{% else %}—{% endif %}</dd></div>
           {% if is_owner %}
             <div><dt>Email</dt><dd>{{ person.email|default:"Not set" }} <small class="muted">(only you)</small></dd></div>
-            <div><dt>Role</dt><dd>{% if is_admin %}Admin — can add, edit and delete{% else %}Member — can rate and review{% endif %}</dd></div>
+            <div><dt>Account type</dt><dd>{{ user_role }} — can browse, rate and review{% if perms.movies.add_movie or perms.movies.change_movie or perms.movies.delete_movie %} · movies:{% if perms.movies.add_movie %} add{% endif %}{% if perms.movies.change_movie %} edit{% endif %}{% if perms.movies.delete_movie %} delete{% endif %}{% endif %}{% if perms.actors.add_actor or perms.actors.change_actor or perms.actors.delete_actor %} · actors:{% if perms.actors.add_actor %} add{% endif %}{% if perms.actors.change_actor %} edit{% endif %}{% if perms.actors.delete_actor %} delete{% endif %}{% endif %}{% if perms.reviews.delete_review %} · delete reviews{% endif %}</dd></div>
           {% endif %}
         </dl>
       </div>

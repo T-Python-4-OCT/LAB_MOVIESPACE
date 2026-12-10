@@ -62,12 +62,12 @@
           <div><dt>Movies</dt><dd>{{ movies|length }} movie{{ movies|length|pluralize }}</dd></div>
         </dl>
       </div>
-      {% if role == "Actor" and is_admin %}
+      {% if role == "Actor" %}{% if perms.actors.change_actor or perms.actors.delete_actor %}
         <div class="side-box">
           <h3>Contribute to this page</h3>
-          <a class="btn btn-primary btn-block" href="{% url 'actors:actor_edit' person.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Edit Actor</a>
-          <a class="btn btn-danger-outline btn-block" href="{% url 'actors:actor_delete' person.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Delete Actor</a>
-        </div>
+          {% if perms.actors.change_actor %}<a class="btn btn-primary btn-block" href="{% url 'actors:actor_edit' person.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Edit Actor</a>{% endif %}
+          {% if perms.actors.delete_actor %}<a class="btn btn-danger-outline btn-block" href="{% url 'actors:actor_delete' person.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Delete Actor</a>{% endif %}
+        </div>{% endif %}
       {% endif %}
     </aside>
   </div>

@@ -15,10 +15,12 @@ from django.db.models import Avg, Count
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 
+from core.permissions import user_role
 from movies.models import Movie
 
 from .forms import AccountForm, LoginForm, ProfileForm, SignUpForm
 from .models import Profile
+from .roles import make_viewer
 
 
 def safe_next(request, fallback="core:home"):
@@ -35,7 +37,8 @@ def signup(request):
     if request.method == "POST":
         form = SignUpForm(request.POST)
         if form.is_valid():
-            user = form.save()
+            user = form.save()   # a normal user: not staff, not superuser, no permissions of its own
+            make_viewer(user)    # every new account joins the "Viewer" group automatically
             login(request, user)
             messages.success(request, f"Welcome to H&HMDb, {user.username}! Your account was created.")
             return redirect(safe_next(request))
@@ -99,7 +102,8 @@ def profile_detail(request, username):
             break
     page_obj = Paginator(reviews, REVIEWS_PER_PAGE).get_page(request.GET.get("page"))
     return render(request, "accounts/profile_detail.html", {
-        "person": person, "profile": profile, "is_owner": request.user == person, "stats": stats,
+        "person": person, "person_role": user_role(person), "profile": profile, "is_owner": request.user == person,
+        "stats": stats,
         "distribution": distribution, "top_genre": top_genre, "top_rated": top_rated,
         "reviews": page_obj, "page_obj": page_obj,
         "last_review": reviews.first(),

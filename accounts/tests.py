@@ -140,7 +140,7 @@ class AdminOnlyTests(MediaTestCase):
             method = self.client.post if url in self.post_urls else self.client.get
             self.assertEqual(method(url).status_code, 403, url)
         res = self.client.post(reverse("movies:movie_delete", args=[self.movie.pk]))
-        self.assertContains(res, "Admins only", status_code=403)
+        self.assertContains(res, "have permission for this.", status_code=403)
         self.assertTrue(Movie.objects.filter(pk=self.movie.pk).exists())
         self.assertTrue(MovieImage.objects.filter(pk=self.image.pk).exists())
         self.client.post(reverse("movies:movie_create"), {"title": "Sneaky", "description": "x", "release_year": 2020,

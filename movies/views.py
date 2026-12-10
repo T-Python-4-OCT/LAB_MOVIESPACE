@@ -5,7 +5,7 @@ from django.db.models import Avg, Count, F, Prefetch
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
-from core.permissions import admin_required
+from core.permissions import deny
 from reviews.forms import ReviewForm
 
 from .forms import GalleryUploadForm, MovieForm
@@ -98,8 +98,10 @@ def movie_detail(request, movie_id):
     return render(request, "movies/movie_detail.html", movie_detail_context(movie, request.user))
 
 
-@admin_required
 def movie_create(request):
+    # Add Permission: users without "movies.add_movie" are refused (login page or 403)
+    if not request.user.has_perm("movies.add_movie"):
+        return deny(request)
     if request.method == "POST":
         form = MovieForm(request.POST, request.FILES)  # request.FILES carries the poster
         if form.is_valid():
@@ -112,9 +114,11 @@ def movie_create(request):
     return render(request, "movies/movie_form.html", {"form": form, "is_edit": False})
 
 
-@admin_required
 def movie_edit(request, movie_id):
     """Edit all movie information. The gallery (upload / remove) lives on the same page."""
+    # Change Permission: users without "movies.change_movie" are refused (login page or 403)
+    if not request.user.has_perm("movies.change_movie"):
+        return deny(request)
     movie = get_object_or_404(Movie, pk=movie_id)
     if request.method == "POST":
         form = MovieForm(request.POST, request.FILES, instance=movie)
@@ -131,10 +135,12 @@ def movie_edit(request, movie_id):
     })
 
 
-@admin_required
 @require_POST
 def gallery_upload(request, movie_id):
     """Upload one or more gallery images for an existing movie."""
+    # Change Permission (the gallery is part of editing a movie): users without "movies.change_movie" are refused (login page or 403)
+    if not request.user.has_perm("movies.change_movie"):
+        return deny(request)
     movie = get_object_or_404(Movie, pk=movie_id)
     form = GalleryUploadForm(request.POST, request.FILES)
     if form.is_valid():
@@ -150,10 +156,12 @@ def gallery_upload(request, movie_id):
     }, status=400)
 
 
-@admin_required
 @require_POST
 def gallery_image_delete(request, image_id):
     """Remove one gallery image (POST only)."""
+    # Change Permission (removing a gallery photo edits the movie, it does not delete it): users without "movies.change_movie" are refused (login page or 403)
+    if not request.user.has_perm("movies.change_movie"):
+        return deny(request)
     image = get_object_or_404(MovieImage.objects.select_related("movie"), pk=image_id)
     movie = image.movie
     image.delete()
@@ -161,9 +169,11 @@ def gallery_image_delete(request, image_id):
     return redirect("movies:movie_edit", movie_id=movie.pk)
 
 
-@admin_required
 def movie_delete(request, movie_id):
     """GET shows the confirmation page; only POST deletes."""
+    # Delete Permission (GET and POST): users without "movies.delete_movie" are refused (login page or 403)
+    if not request.user.has_perm("movies.delete_movie"):
+        return deny(request)
     movie = get_object_or_404(Movie, pk=movie_id)
     if request.method == "POST":
         title = movie.title

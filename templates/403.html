@@ -1,10 +1,17 @@
 {% extends "base.html" %}
-{% block title %}Admins only{% endblock %}
+{% block title %}Permission denied{% endblock %}
 {% block content %}
 <section class="container not-found">
   <b>403</b>
-  <h1>Admins only.</h1>
-  <p class="muted">Only the site admin can add, edit or delete movies and actors. You can still rate movies and write reviews.</p>
+  <h1>You don't have permission for this.</h1>
+  <p class="muted">
+    {% if user.is_authenticated %}You are signed in as <strong>{{ user.username }}</strong> ({{ user_role }}).
+      {% if user_role == "Editor" %}Editors manage movies and actors (add, edit, delete), but cannot delete reviews.
+      {% elif user_role == "Moderator" %}Moderators can delete reviews, but cannot edit them or change movies and actors.
+      {% else %}Viewers can browse movies, rate them and write reviews.{% endif %}
+    {% endif %}
+    Ask the site admin if you need more permissions.
+  </p>
   <a class="btn btn-primary" href="{% url 'movies:movie_list' %}"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg>Browse movies</a>
 </section>
 {% endblock %}

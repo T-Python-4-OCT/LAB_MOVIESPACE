@@ -2,8 +2,8 @@
 
 H&HMDb is a movie database website in the style of IMDb, built with **Django (MVT) and function-based views**
 for the LAB_MOVIEWSPACE assignment. Visitors browse, search and sort movies, explore their cast and director,
-keep a watchlist and browse freely. **Signed-in users** rate and review movies (1–5), and only the **Admin** adds,
-edits or deletes movies and actors (see *Accounts and permissions* below).
+keep a watchlist and browse freely. **Signed-in users** rate and review movies (1–5); **Editors** add, edit
+and delete movies and actors, **Moderators** delete reviews (see *Accounts and permissions* below).
 
 > **Academic project note:** accounts and permissions were added in the Authentication lab. A real production
 > website would also need a proper secret key, `DEBUG=False`, and a real web server for static and media files.
@@ -149,21 +149,26 @@ You can also put `Actors/<Name>.jpg` and `Directors/<Name>.jpg` next to the movi
 67 actors and 12 directors, and film stills for 10 movies (see CREDITS.md). Posters and stills are © their studios
 and are here for a private class demo only — don't push `db.sqlite3` and `media/` with them to a public repo.
 
-## Accounts and permissions (Authentication lab)
+## Accounts and permissions (Authentication + Authorization labs)
 
-| Who | Browse movies & actors | Rate / write a review | Add · edit · delete movies, gallery and actors |
-|---|---|---|---|
-| Visitor (not signed in) | ✔ | ✘ — sees “Sign in or create a free account to add your review” | ✘ — sent to the sign-in page |
-| Signed-in user | ✔ | ✔ — the review is saved with their username | ✘ — “Admins only” page (403) |
-| Admin (`is_staff`, e.g. from `createsuperuser`) | ✔ | ✔ | ✔ |
+| Account type | How | Browse / rate / review | Movies (add · edit · delete) | Actors (add · edit · delete) | Delete reviews | Django admin |
+|---|---|---|---|---|---|---|
+| Visitor | not signed in | browse only (invited to sign up) | ✘ → sign-in page | ✘ → sign-in page | ✘ | ✘ |
+| **Viewer** | group `Viewer` (every new sign-up) | ✔ | ✘ → 403 | ✘ → 403 | ✘ → 403 | ✘ |
+| **Moderator** | group `Moderators` | ✔ | ✘ → 403 | ✘ → 403 | ✔ (cannot edit reviews) | ✘ |
+| **Editor** | group `Editors` | ✔ | ✔ ✔ ✔ | ✔ ✔ ✔ | ✘ → 403 | ✘ |
+| **Admin** | your superuser | ✔ | ✔ ✔ ✔ | ✔ ✔ ✔ | ✔ | ✔ |
 
-* **Sign up:** `/accounts/signup/` — creates a regular user and signs them in; they return to the page they came from.
-* **Sign in / Sign out:** `/accounts/login/` and the *Sign out* button in the header (log out is POST only).
-* **Reviews belong to users:** `Review.user` (ForeignKey to `User`). The author is taken from the signed-in
-  user, never from the form. Reviews written before accounts existed have no user and show as “Visitor”.
-* **Admin only:** the `@admin_required` decorator in `core/permissions.py` protects create / edit / delete for movies,
-  the gallery and actors. The Add / Edit / Delete buttons are hidden for everyone else (`is_admin` in templates).
-* To make an existing user an admin: Django admin → Users → tick **Staff status**.
+* Built only with Django's own **permissions** (`movies.*_movie`, `actors.*_actor`, `reviews.delete_review`) and
+  **groups** (created by `accounts/migrations/0003_editor_viewer_groups.py` and `0004_editors_moderators_groups.py`).
+* Views check `request.user.has_perm("movies.add_movie")` etc. (`movies/views.py`, `actors/views.py`); templates show
+  buttons with `{% if perms.movies.delete_movie %}`. Hidden buttons are also protected in the backend (403 page).
+* The header shows the username and the account type badge (Admin / Editor / Moderator / Viewer).
+* Manage users, groups and single permissions in Django admin (`/admin/` → Users / Groups).
+* Demo accounts: `python manage.py create_demo_users --password "Demo-pass-2026"` → `editor_demo`, `moderator_demo`, `viewer_demo`.
+* Full Arabic report and demo steps: **`PERMISSIONS_LAB_AR.md`**.
+* Sign up: `/accounts/signup/` · Sign in / out: `/accounts/login/` and the header button (log out is POST only).
+* Reviews belong to users (`Review.user`); old reviews without a user show as “Visitor”.
 
 ## User profiles (Profiles lab)
 
@@ -185,8 +190,9 @@ Every user has a public profile at `/accounts/users/<username>/` (click your nam
 python manage.py test
 ```
 
-73 automated tests (15 for the Authentication lab in `accounts/tests.py`, 11 for the Profiles lab in
-`accounts/test_profiles.py`) cover the checklist: user profiles (stats, breakdown, privacy, editing, photo,
+90 automated tests (15 for the Authentication lab in `accounts/tests.py`, 11 for the Profiles lab in
+`accounts/test_profiles.py`, 17 for the Authorization lab in `accounts/test_permissions.py`) cover the checklist:
+Admin / Editor / Moderator / Viewer permissions including direct URL access, user profiles (stats, breakdown, privacy, editing, photo,
 password change), sign up,
 sign in / out, reviews saved with their author, admin-only create / edit / delete (visitor → sign-in page,
 regular user → 403), the sign-up invitation for visitors, home page sections, search, category and age-rating filters
