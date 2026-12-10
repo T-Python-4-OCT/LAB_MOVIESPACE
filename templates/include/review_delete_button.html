@@ -1,0 +1,7 @@
+{% if perms.reviews.delete_review %}
+<form class="review-delete-form" method="post" action="{% url 'reviews:delete' review.pk %}">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.path }}">
+    <button class="review-delete-button" type="submit">Delete comment</button>
+</form>
+{% endif %}

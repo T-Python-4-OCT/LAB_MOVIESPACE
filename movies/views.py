@@ -1,6 +1,6 @@
 from django.shortcuts import get_object_or_404, redirect, render
 from django.contrib import messages
-from django.contrib.admin.views.decorators import staff_member_required
+from django.contrib.auth.decorators import permission_required
 from django.core.paginator import Paginator
 from django.db.models import Avg, Count, Q
 from actors.models import Actor
@@ -70,7 +70,7 @@ def movie_detail(request, pk):
     })
 
 
-@staff_member_required
+@permission_required("movies.add_movie", raise_exception=True)
 def movie_create(request):
     form = MovieForm(request.POST or None, request.FILES or None)
     if request.method == "POST" and form.is_valid():
@@ -79,7 +79,7 @@ def movie_create(request):
         return redirect("movies:detail", pk=movie.pk)
     return render(request, "movies/movie_form.html", {"form": form, "page_title": "Add Movie"})
 
-@staff_member_required
+@permission_required("movies.change_movie", raise_exception=True)
 def movie_edit(request, pk):
     movie = get_object_or_404(Movie, pk=pk)
     movie_form = MovieForm(request.POST or None, request.FILES or None, instance=movie)
@@ -95,7 +95,7 @@ def movie_edit(request, pk):
         "page_title": f"Edit {movie.title}",
     })
 
-@staff_member_required
+@permission_required("movies.delete_movie", raise_exception=True)
 def movie_delete(request, pk):
     movie = get_object_or_404(Movie, pk=pk)
     if request.method == "POST":
@@ -105,7 +105,7 @@ def movie_delete(request, pk):
         return redirect("movies:list")
     return render(request, "movies/movie_confirm_delete.html", {"movie": movie})
 
-@staff_member_required
+@permission_required("movies.change_movie", raise_exception=True)
 def gallery_image_add(request, pk):
     movie = get_object_or_404(Movie, pk=pk)
     if request.method == "POST":
@@ -125,7 +125,7 @@ def gallery_image_add(request, pk):
         })
     return redirect("movies:edit", pk=movie.pk)
 
-@staff_member_required
+@permission_required("movies.change_movie", raise_exception=True)
 def gallery_image_delete(request, pk, image_pk):
     movie = get_object_or_404(Movie, pk=pk)
     if request.method == "POST":

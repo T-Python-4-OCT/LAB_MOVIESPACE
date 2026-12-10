@@ -3,7 +3,7 @@
 {% block title %}All Actors — MovieSpace{% endblock %}
 {% block content %}
         <h2>All Actors</h2>
-        <p class="crud-actions"><a class="action-link" href="{% url 'actors:create' %}">Add Actor</a></p>
+        {% if perms.actors.add_actor %}<p class="crud-actions"><a class="action-link" href="{% url 'actors:create' %}">Add Actor</a></p>{% endif %}
         <form class="filter-form actor-search" method="get">
             <label>Search actor name
                 <input type="search" name="q" value="{{ query }}" placeholder="Type part of a name">

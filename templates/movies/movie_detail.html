@@ -23,10 +23,14 @@
         {% else %}
         <a class="bookmark-login-link" href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">Log in to bookmark</a>
         {% endif %}
-        {% if user.is_staff %}
+        {% if perms.movies.change_movie or perms.movies.delete_movie %}
         <div class="crud-actions">
+            {% if perms.movies.change_movie %}
             <a class="action-link" href="{% url 'movies:edit' movie.pk %}">Edit movie</a>
+            {% endif %}
+            {% if perms.movies.delete_movie %}
             <a class="danger-link" href="{% url 'movies:delete' movie.pk %}">Delete movie</a>
+            {% endif %}
         </div>
         {% endif %}
     </div>
@@ -130,6 +134,7 @@
                         <div class="review-item-heading"><strong>★ {{ review.score }}/5</strong><small>{{ review.created_at|date:"M j, Y" }}</small></div>
                         {% if review.user %}<p class="review-author">By {{ review.user.username }}</p>{% endif %}
                         <p>{{ review.text }}</p>
+                        {% include 'include/review_delete_button.html' with review=review %}
                     </article>
                 {% empty %}
                     <p class="empty-review">No reviews yet. Share your thoughts about this film.</p>

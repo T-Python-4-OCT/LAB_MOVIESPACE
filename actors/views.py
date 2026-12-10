@@ -1,5 +1,6 @@
 from django.shortcuts import get_object_or_404, redirect, render
 from django.contrib import messages
+from django.contrib.auth.decorators import permission_required
 from django.core.paginator import Paginator
 from .forms import ActorForm
 from .models import Actor
@@ -30,6 +31,7 @@ def actor_detail(request, pk):
     })
 
 
+@permission_required("actors.add_actor", raise_exception=True)
 def actor_create(request):
     form = ActorForm(request.POST or None, request.FILES or None)
     if request.method == "POST" and form.is_valid():
@@ -38,6 +40,7 @@ def actor_create(request):
         return redirect("actors:detail", pk=actor.pk)
     return render(request, "actors/actor_form.html", {"form": form, "page_title": "Add Actor"})
 
+@permission_required("actors.change_actor", raise_exception=True)
 def actor_edit(request, pk):
     actor = get_object_or_404(Actor, pk=pk)
     form = ActorForm(request.POST or None, request.FILES or None, instance=actor)
@@ -51,6 +54,7 @@ def actor_edit(request, pk):
         "page_title": f"Edit {actor.name}",
     })
 
+@permission_required("actors.delete_actor", raise_exception=True)
 def actor_delete(request, pk):
     actor = get_object_or_404(Actor, pk=pk)
     if request.method == "POST":

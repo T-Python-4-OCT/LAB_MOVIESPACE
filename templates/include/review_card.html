@@ -4,4 +4,5 @@
     {% if review.user %}<p class="review-author">By {{ review.user.username }}</p>{% endif %}
     <p>{{ review.text }}</p>
     <small>{{ review.created_at|date:"M j, Y" }}</small>
+    {% include 'include/review_delete_button.html' with review=review %}
 </article>

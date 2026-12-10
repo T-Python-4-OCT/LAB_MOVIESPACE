@@ -3,7 +3,12 @@
 {% block title %}{{ actor.name }} — MovieSpace{% endblock %}
 {% block content %}
         <p class="back-link"><a href="{% url 'movies:home' %}">← Back to films</a></p>
-        <p class="crud-actions"><a class="action-link" href="{% url 'actors:edit' actor.pk %}">Edit Actor</a><a class="danger-link" href="{% url 'actors:delete' actor.pk %}">Delete Actor</a></p>
+        {% if perms.actors.change_actor or perms.actors.delete_actor %}
+        <p class="crud-actions">
+            {% if perms.actors.change_actor %}<a class="action-link" href="{% url 'actors:edit' actor.pk %}">Edit Actor</a>{% endif %}
+            {% if perms.actors.delete_actor %}<a class="danger-link" href="{% url 'actors:delete' actor.pk %}">Delete Actor</a>{% endif %}
+        </p>
+        {% endif %}
         <section class="actor-profile">
             {% if actor.image_url %}
                 <img class="actor-avatar" src="{{ actor.image_url }}" alt="{{ actor.name }}" data-placeholder="{% static 'images/avatar-placeholder.svg' %}" onerror="this.onerror=null; this.src=this.dataset.placeholder;">
