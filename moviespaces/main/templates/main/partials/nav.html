@@ -11,7 +11,7 @@
         <a class="menu-link {% if app == 'movies' %}active{% endif %}" href="{% url 'movies:all' %}">Movies <i class="caret"></i></a>
         <div class="dropdown-menu">
           <a href="{% url 'movies:all' %}"><i class="bi bi-collection-play"></i> All Movies</a>
-          {% if user.is_staff or user.is_superuser %}<a href="{% url 'movies:add' %}"><i class="bi bi-plus-circle"></i> Add Movie</a>{% endif %}
+          {% if perms.movies.add_movie %}<a href="{% url 'movies:add' %}"><i class="bi bi-plus-circle"></i> Add Movie</a>{% endif %}
           <span class="dropdown-label">Categories</span>
           <div class="dropdown-grid">
             {% for value, label in menu_categories %}
@@ -25,7 +25,7 @@
         <a class="menu-link {% if app == 'actors' %}active{% endif %}" href="{% url 'actors:all' %}">Actors <i class="caret"></i></a>
         <div class="dropdown-menu">
           <a href="{% url 'actors:all' %}"><i class="bi bi-people"></i> All Actors</a>
-          {% if user.is_staff or user.is_superuser %}<a href="{% url 'actors:add' %}"><i class="bi bi-person-plus"></i> Add Actor</a>{% endif %}
+          {% if perms.actors.add_actor %}<a href="{% url 'actors:add' %}"><i class="bi bi-person-plus"></i> Add Actor</a>{% endif %}
         </div>
       </div>
     </nav>

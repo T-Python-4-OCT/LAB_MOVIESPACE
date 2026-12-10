@@ -41,7 +41,7 @@
     <section class="section" id="gallery">
       <div class="section-head">
         <h2>Gallery <small>{{ gallery|length }} photo{{ gallery|length|pluralize }}</small></h2>
-        {% if user.is_staff or user.is_superuser %}<a class="view-all" href="{% url 'movies:edit' movie.id %}#gallery">Manage gallery <i class="bi bi-arrow-right-circle-fill"></i></a>{% endif %}
+        {% if perms.movies.change_movie %}<a class="view-all" href="{% url 'movies:edit' movie.id %}#gallery">Manage gallery <i class="bi bi-arrow-right-circle-fill"></i></a>{% endif %}
       </div>
       {% if gallery %}
         <div class="gallery-grid">
@@ -75,7 +75,7 @@
           </div>
         {% endfor %}
       {% else %}
-        <p class="empty">No gallery images yet.{% if user.is_staff or user.is_superuser %} <a href="{% url 'movies:edit' movie.id %}#gallery">Add images from Edit Movie</a>.{% endif %}</p>
+        <p class="empty">No gallery images yet.{% if perms.movies.change_movie %} <a href="{% url 'movies:edit' movie.id %}#gallery">Add images from Edit Movie</a>.{% endif %}</p>
       {% endif %}
     </section>
 

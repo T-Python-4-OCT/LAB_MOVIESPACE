@@ -2,7 +2,7 @@
 
 from django.contrib import messages
 from django.contrib.auth.views import redirect_to_login
-from main.access import admin_required
+from django.contrib.auth.decorators import login_required, permission_required
 from django.core.paginator import Paginator
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -93,7 +93,8 @@ def movie_detail(request: HttpRequest, movie_id: int) -> HttpResponse:
     })
 
 
-@admin_required
+@login_required
+@permission_required("movies.add_movie", raise_exception=True)
 def add_movie(request: HttpRequest) -> HttpResponse:
     # request.FILES has the uploaded image (the <form> needs enctype="multipart/form-data")
     form = MovieForm(request.POST or None, request.FILES or None)
@@ -104,7 +105,8 @@ def add_movie(request: HttpRequest) -> HttpResponse:
     return render(request, "movies/movie_form.html", {"form": form})
 
 
-@admin_required
+@login_required
+@permission_required("movies.change_movie", raise_exception=True)
 def edit_movie(request: HttpRequest, movie_id: int) -> HttpResponse:
     movie = get_object_or_404(Movie, id=movie_id)
     old_image = movie.featured_image.name
@@ -128,7 +130,8 @@ def render_edit_page(request, movie, form, gallery_form):
     })
 
 
-@admin_required
+@login_required
+@permission_required("movies.change_movie", raise_exception=True)
 @require_POST
 def add_gallery_images(request: HttpRequest, movie_id: int) -> HttpResponse:
     movie = get_object_or_404(Movie, id=movie_id)
@@ -143,7 +146,8 @@ def add_gallery_images(request: HttpRequest, movie_id: int) -> HttpResponse:
     return render_edit_page(request, movie, MovieForm(instance=movie), gallery_form)
 
 
-@admin_required
+@login_required
+@permission_required("movies.change_movie", raise_exception=True)
 @require_POST
 def remove_gallery_image(request: HttpRequest, image_id: int) -> HttpResponse:
     picture = get_object_or_404(MovieImage, id=image_id)
@@ -154,7 +158,8 @@ def remove_gallery_image(request: HttpRequest, image_id: int) -> HttpResponse:
     return redirect(reverse("movies:edit", args=[movie_id]) + "#gallery")
 
 
-@admin_required
+@login_required
+@permission_required("movies.delete_movie", raise_exception=True)
 def delete_movie(request: HttpRequest, movie_id: int) -> HttpResponse:
     """GET: the confirmation page.  POST: delete the movie (its reviews and gallery go with it: CASCADE)."""
     movie = get_object_or_404(Movie, id=movie_id)
@@ -165,3 +170,21 @@ def delete_movie(request: HttpRequest, movie_id: int) -> HttpResponse:
         messages.success(request, f"“{title}” was deleted.")
         return redirect("movies:all")
     return render(request, "movies/movie_delete.html", {"movie": movie})
+
+
+@login_required
+@permission_required("movies.delete_review", raise_exception=True)
+@require_POST
+def delete_review(request: HttpRequest, review_id: int) -> HttpResponse:
+    """Delete a review only when the user has the delete_review permission.
+
+    Permissions can be assigned to a user or through an Auth Group in Django Admin.
+    No movie-editing permission is needed.
+    """
+    from movies.models import Review
+
+    review = get_object_or_404(Review, pk=review_id)
+    movie_id = review.movie_id
+    review.delete()
+    messages.success(request, "The review was deleted.")
+    return redirect(reverse("movies:detail", args=[movie_id]) + "#reviews")
