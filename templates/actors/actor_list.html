@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}All Actors — MovieSpace{% endblock %}
+{% block content %}
+        <h2>All Actors</h2>
+        <p class="crud-actions"><a class="action-link" href="{% url 'actors:create' %}">Add Actor</a></p>
+        <form class="filter-form actor-search" method="get">
+            <label>Search actor name
+                <input type="search" name="q" value="{{ query }}" placeholder="Type part of a name">
+            </label>
+            <button type="submit">Search</button>
+            <a class="reset-link" href="{% url 'actors:list' %}">Reset</a>
+        </form>
+        <section class="actor-grid">
+            {% for actor in actors %}
+                {% include 'include/actor_card.html' with actor=actor film_count=actor.movies.count %}
+            {% empty %}<p class="empty-message">No actors match that name.</p>{% endfor %}
+        </section>
+        {% include 'include/pagination.html' with page_obj=actors item_name="actors" pagination_query=pagination_query %}
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_title }} — MovieSpace{% endblock %}
+{% block content %}
+<h2>{{ page_title }}</h2>
+<form class="data-form" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save Movie</button>
+    <a class="reset-link" href="{% if movie %}{% url 'movies:detail' movie.pk %}{% else %}{% url 'movies:list' %}{% endif %}">Cancel</a>
+</form>
+
+{% if movie %}
+<section class="detail-section gallery-management">
+    <h3>Manage Photo Gallery</h3>
+    <div class="gallery-grid">
+        {% for photo in movie.gallery.all %}
+        <figure>
+            {% if photo.external_url %}<img src="{{ photo.external_url }}" alt="{{ photo.caption|default:movie.title }}">{% else %}<img src="{{ photo.image.url }}" alt="{{ photo.caption|default:movie.title }}">{% endif %}
+            {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+            <form method="post" action="{% url 'movies:gallery_delete' movie.pk photo.pk %}">
+                {% csrf_token %}
+                <button class="danger-button" type="submit">Remove photo</button>
+            </form>
+        </figure>
+        {% empty %}<p>No gallery photos yet.</p>{% endfor %}
+    </div>
+    <h3>Add a Gallery Photo</h3>
+    <form class="data-form" method="post" enctype="multipart/form-data" action="{% url 'movies:gallery_add' movie.pk %}">
+        {% csrf_token %}
+        {{ gallery_form.as_p }}
+        <button type="submit">Add Photo</button>
+    </form>
+</section>
+{% endif %}
+{% endblock %}

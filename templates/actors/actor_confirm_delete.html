@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Delete {{ actor.name }} — MovieSpace{% endblock %}
+{% block content %}
+<section class="confirm-card">
+    <h2>Delete Actor</h2>
+    <p>Are you sure you want to delete <strong>{{ actor.name }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button class="danger-button" type="submit">Yes, delete actor</button>
+        <a class="action-link" href="{% url 'actors:detail' actor.pk %}">Cancel</a>
+    </form>
+</section>
+{% endblock %}

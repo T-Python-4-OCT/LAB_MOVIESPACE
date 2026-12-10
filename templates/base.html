@@ -1,0 +1,26 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}MovieSpace{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+
+    {% include 'include/site_header.html' %}
+
+    <main>
+        {% if messages %}
+            <div class="site-messages" aria-live="polite">
+                {% for message in messages %}
+                    <p class="site-message {{ message.tags }}" role="status">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">MovieSpace · Discover films and the people behind them.</footer>
+</body>
+</html>

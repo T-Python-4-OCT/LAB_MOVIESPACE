@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Register — MovieSpace{% endblock %}
+{% block content %}
+<section class="auth-card">
+    <h2>Create your account</h2>
+    <p>Register to write film reviews and add ratings.</p>
+    <form class="data-form" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Create account</button>
+    </form>
+    <p>Already registered? <a href="{% url 'accounts:login' %}">Log in</a></p>
+</section>
+{% endblock %}

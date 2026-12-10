@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ movie.title }} — MovieSpace{% endblock %}
+{% block content %}
+<div class="detail-page">
+    <div class="detail-toolbar">
+        <a class="back-link" href="{% url 'movies:home' %}">← Back to movies</a>
+        {% if user.is_staff %}
+        <div class="crud-actions">
+            <a class="action-link" href="{% url 'movies:edit' movie.pk %}">Edit movie</a>
+            <a class="danger-link" href="{% url 'movies:delete' movie.pk %}">Delete movie</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <section class="movie-hero">
+        <div class="detail-poster-frame">
+            {% if movie.image_url %}
+                <img src="{{ movie.image_url }}" alt="{{ movie.title }} poster" data-placeholder="{% static 'images/poster-placeholder.svg' %}" onerror="this.onerror=null; this.src=this.dataset.placeholder;">
+            {% else %}
+                <div class="poster-placeholder">No poster available</div>
+            {% endif %}
+        </div>
+        <div class="film-overview">
+            <div class="film-tags">
+                <span>{{ movie.release_year }}</span>
+                <span>{{ movie.category }}</span>
+                <span>{{ movie.age_rating }}</span>
+            </div>
+            <h2>{{ movie.title }}</h2>
+            <p class="description">{{ movie.description }}</p>
+            <div class="score-panel">
+                <span class="score-star">★</span>
+                <span>{% if movie.average_score %}<strong>{{ movie.average_score }}</strong> / 5 viewer score{% else %}<strong>—</strong> No reviews yet{% endif %}</span>
+            </div>
+
+            <div class="crew-panel">
+                <p class="eyebrow">BEHIND THE FILM</p>
+                <div class="crew-list">
+                    {% for credit in movie.credits.all %}
+                        <p><span>{{ credit.role }}</span><strong>{{ credit.person_name }}</strong></p>
+                    {% empty %}
+                        <p class="muted-note">Film credits will be added soon.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="detail-section cast-section">
+        <div class="detail-section-heading">
+            <div><p class="eyebrow">THE PEOPLE ON SCREEN</p><h3>Cast</h3></div>
+            <span class="section-count">{{ movie.cast.count }} members</span>
+        </div>
+        <div class="cast-grid">
+            {% for actor in movie.cast.all %}
+                <a class="cast-card" href="{% url 'actors:detail' actor.pk %}">
+                    {% if actor.image_url %}
+                        <img src="{{ actor.image_url }}" alt="{{ actor.name }}" loading="lazy" data-placeholder="{% static 'images/avatar-placeholder.svg' %}" onerror="this.onerror=null; this.src=this.dataset.placeholder;">
+                    {% else %}
+                        <img src="{% static 'images/avatar-placeholder.svg' %}" alt="" loading="lazy">
+                    {% endif %}
+                    <span>{{ actor.name }}</span>
+                </a>
+            {% empty %}<p class="muted-note">Cast details will be added soon.</p>{% endfor %}
+        </div>
+    </section>
+
+    <section class="detail-section film-gallery-section">
+        <div class="detail-section-heading">
+            <div><p class="eyebrow">MOMENTS FROM THE FILM</p><h3>Photo gallery</h3></div>
+            {% if movie.gallery.all %}
+            <div class="gallery-navigation">
+                <span class="gallery-status" aria-live="polite">1 / {{ movie.gallery.count }}</span>
+                <button type="button" class="gallery-arrow" data-gallery-previous aria-label="Previous photo">←</button>
+                <button type="button" class="gallery-arrow" data-gallery-next aria-label="Next photo">→</button>
+            </div>
+            {% endif %}
+        </div>
+        {% if movie.gallery.all %}
+            <div class="film-gallery" data-film-gallery>
+                {% for photo in movie.gallery.all %}
+                    <figure class="gallery-slide">
+                        {% if photo.external_url %}
+                        <img src="{{ photo.external_url }}" alt="{{ photo.caption|default:movie.title }}" loading="lazy" data-placeholder="{{ movie.image_url }}" onerror="this.onerror=null; this.src=this.dataset.placeholder;">
+                        {% else %}
+                        <img src="{{ photo.image.url }}" alt="{{ photo.caption|default:movie.title }}" loading="lazy" data-placeholder="{{ movie.image_url }}" onerror="this.onerror=null; this.src=this.dataset.placeholder;">
+                        {% endif %}
+                        <figcaption><span>{{ forloop.counter|stringformat:"02d" }}</span>{{ photo.caption|default:movie.title }}</figcaption>
+                    </figure>
+                {% endfor %}
+            </div>
+            <div class="gallery-dots" aria-label="Choose a gallery photo">
+                {% for photo in movie.gallery.all %}
+                    <button type="button" data-gallery-index="{{ forloop.counter0 }}" aria-label="Show photo {{ forloop.counter }}" {% if forloop.first %}aria-current="true"{% endif %}></button>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="muted-note">No gallery photos have been added yet.</p>
+        {% endif %}
+    </section>
+
+    <section class="detail-section reviews-section">
+        <div class="detail-section-heading">
+            <div><p class="eyebrow">VIEWER NOTES</p><h3>Reviews</h3></div>
+            <a class="text-link" href="{% url 'reviews:list' %}">All reviews ↗</a>
+        </div>
+        <div class="review-layout">
+            <div class="review-feed">
+                {% for review in movie.reviews.all %}
+                    <article class="review-item">
+                        <div class="review-item-heading"><strong>★ {{ review.score }}/5</strong><small>{{ review.created_at|date:"M j, Y" }}</small></div>
+                        {% if review.user %}<p class="review-author">By {{ review.user.username }}</p>{% endif %}
+                        <p>{{ review.text }}</p>
+                    </article>
+                {% empty %}
+                    <p class="empty-review">No reviews yet. Share your thoughts about this film.</p>
+                {% endfor %}
+            </div>
+            {% if user.is_authenticated %}
+            <form class="review-form" method="post" action="{% url 'reviews:add' movie.pk %}">
+                <p class="eyebrow">YOUR TURN</p>
+                <h4>Write a review</h4>
+                {% csrf_token %}
+                {{ review_form.as_p }}
+                <button type="submit">Submit review</button>
+            </form>
+            {% else %}
+            <div class="review-login-prompt">
+                <p>Please log in to write a review and rate this film.</p>
+                <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">Log in to rate</a>
+                <a href="{% url 'accounts:register' %}">Create an account</a>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+</div>
+<script>
+(() => {
+    const gallery = document.querySelector('[data-film-gallery]');
+    if (!gallery) return;
+    const slides = Array.from(gallery.querySelectorAll('.gallery-slide'));
+    const dots = Array.from(document.querySelectorAll('[data-gallery-index]'));
+    const status = document.querySelector('.gallery-status');
+    let active = 0;
+
+    const paint = (index) => {
+        active = (index + slides.length) % slides.length;
+        const offset = slides[active].offsetLeft - slides[0].offsetLeft;
+        gallery.scrollTo({ left: offset, behavior: 'smooth' });
+        status.textContent = `${active + 1} / ${slides.length}`;
+        dots.forEach((dot, i) => dot.setAttribute('aria-current', i === active ? 'true' : 'false'));
+    };
+
+    document.querySelector('[data-gallery-previous]').addEventListener('click', () => paint(active - 1));
+    document.querySelector('[data-gallery-next]').addEventListener('click', () => paint(active + 1));
+    dots.forEach((dot) => dot.addEventListener('click', () => paint(Number(dot.dataset.galleryIndex))));
+    gallery.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') paint(active - 1);
+        if (event.key === 'ArrowRight') paint(active + 1);
+    });
+    gallery.addEventListener('scroll', () => {
+        window.requestAnimationFrame(() => {
+            let nearest = 0;
+            slides.forEach((slide, i) => {
+                const slideLeft = slide.offsetLeft - slides[0].offsetLeft;
+                if (Math.abs(slideLeft - gallery.scrollLeft) < Math.abs((slides[nearest].offsetLeft - slides[0].offsetLeft) - gallery.scrollLeft)) nearest = i;
+            });
+            active = nearest;
+            status.textContent = `${active + 1} / ${slides.length}`;
+            dots.forEach((dot, i) => dot.setAttribute('aria-current', i === active ? 'true' : 'false'));
+        });
+    });
+})();
+</script>
+{% endblock %}
