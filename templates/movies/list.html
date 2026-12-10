@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}All movies | MovieSpace{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <h1>All movies</h1>
+    {% if user.is_staff %}<a class="button primary" href="{% url 'movies:add' %}">{% include "shared/icon.html" with name="plus" %} Add movie</a>{% endif %}
+  </div>
+  <form class="filters movie-filters" method="get" role="search" aria-label="Find movies">
+    {% include "shared/field.html" with field=filters.q %}
+    {% include "shared/field.html" with field=filters.age_rating %}
+    {% include "shared/field.html" with field=filters.category %}
+    <div class="filter-actions">
+      <button class="button primary" type="submit">Apply filters</button>
+      <a class="button outline" href="{% url 'movies:list' %}">Reset</a>
+    </div>
+  </form>
+  {% if movies %}
+    <p class="result-count">{{ page.paginator.count }} film{{ page.paginator.count|pluralize }}</p>
+    <div class="movie-grid collection-grid">
+      {% for movie in movies %}{% include "movies/card.html" %}{% endfor %}
+    </div>
+    {% include "shared/pagination.html" with label="Movies pagination" %}
+  {% else %}
+    <div class="empty">
+      {% if request.GET %}
+        <h2>No matching movies</h2><p>Try another title or reset the filters to see the full catalog.</p>
+      {% else %}
+        <h2>The catalog is empty</h2><p>Add a movie to get started.</p>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endblock %}
