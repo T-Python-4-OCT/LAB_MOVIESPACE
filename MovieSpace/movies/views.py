@@ -1,6 +1,7 @@
 from io import StringIO
 
 from django.contrib import messages
+from django.contrib.auth.views import redirect_to_login
 from django.core.management import CommandError, call_command
 from django.core.paginator import Paginator
 from django.db.models import Avg, Count, Q
@@ -9,6 +10,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
+
+from accounts.decorators import admin_required
 
 from . import favorites
 from .forms import MovieForm, MovieImageForm, ReviewForm
@@ -53,10 +56,14 @@ def movie_detail_view(request: HttpRequest, movie_id: int) -> HttpResponse:
     movie = get_object_or_404(Movie, pk=movie_id)
 
     if request.method == "POST":
+        if not request.user.is_authenticated:
+            messages.info(request, _("Please sign up or log in to write a review."))
+            return redirect_to_login(request.get_full_path())
         review_form = ReviewForm(request.POST)
         if review_form.is_valid():
             review = review_form.save(commit=False)
             review.movie = movie
+            review.user = request.user
             review.save()
             messages.success(request, _("Thanks! Your review was posted."))
             return redirect("movies:movie_detail", movie_id=movie.id)
@@ -68,13 +75,14 @@ def movie_detail_view(request: HttpRequest, movie_id: int) -> HttpResponse:
         "movie": movie,
         "cast": movie.cast.all(),
         "gallery": movie.gallery.all(),
-        "reviews": movie.reviews.all(),
+        "reviews": movie.reviews.select_related("user"),
         "avg_score": movie.reviews.aggregate(avg=Avg("score"))["avg"],
         "review_form": review_form,
     }
     return render(request, "movies/movie_detail.html", context)
 
 
+@admin_required
 def movie_create_view(request: HttpRequest) -> HttpResponse:
     if request.method == "POST":
         form = MovieForm(request.POST, request.FILES)
@@ -89,6 +97,7 @@ def movie_create_view(request: HttpRequest) -> HttpResponse:
     return render(request, "movies/movie_form.html", {"form": form, "is_edit": False})
 
 
+@admin_required
 def movie_update_view(request: HttpRequest, movie_id: int) -> HttpResponse:
     movie = get_object_or_404(Movie, pk=movie_id)
 
@@ -115,6 +124,7 @@ def movie_update_view(request: HttpRequest, movie_id: int) -> HttpResponse:
     return render(request, "movies/movie_form.html", context)
 
 
+@admin_required
 def movie_delete_view(request: HttpRequest, movie_id: int) -> HttpResponse:
     movie = get_object_or_404(Movie, pk=movie_id)
 
@@ -131,6 +141,7 @@ def movie_delete_view(request: HttpRequest, movie_id: int) -> HttpResponse:
     return render(request, "movies/movie_confirm_delete.html", {"movie": movie})
 
 
+@admin_required
 @require_POST
 def gallery_add_view(request: HttpRequest, movie_id: int) -> HttpResponse:
     movie = get_object_or_404(Movie, pk=movie_id)
@@ -148,6 +159,7 @@ def gallery_add_view(request: HttpRequest, movie_id: int) -> HttpResponse:
     return redirect("movies:movie_update", movie_id=movie.id)
 
 
+@admin_required
 @require_POST
 def gallery_delete_view(request: HttpRequest, movie_id: int, image_id: int) -> HttpResponse:
     image = get_object_or_404(MovieImage, pk=image_id, movie_id=movie_id)
@@ -157,6 +169,7 @@ def gallery_delete_view(request: HttpRequest, movie_id: int, image_id: int) -> H
     return redirect("movies:movie_update", movie_id=movie_id)
 
 
+@admin_required
 @require_POST
 def imdb_refresh_view(request: HttpRequest) -> HttpResponse:
     try:

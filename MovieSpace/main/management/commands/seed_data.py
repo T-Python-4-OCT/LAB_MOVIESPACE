@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from django.contrib.auth.models import User
 from django.core.files import File
 from django.core.management.base import BaseCommand
 
@@ -99,6 +100,9 @@ IMDB = {
     "get-out": ("tt5052448", "7.8"),
 }
 
+REVIEWERS = ["ahmed", "omar", "faisal", "abdullah", "khalid"]
+REVIEWER_PASSWORD = "MovieSpace2026"
+
 REVIEWS = [
     ("the-shawshank-redemption", 5, "Hope is a good thing, maybe the best of things. A perfect film from start to finish."),
     ("the-shawshank-redemption", 5, "Morgan Freeman's narration alone makes it unforgettable. The ending is pure joy."),
@@ -188,8 +192,16 @@ class Command(BaseCommand):
                 stills += 1
             movies[key] = movie
 
-        for key, score, text in REVIEWS:
-            Review.objects.create(movie=movies[key], score=score, text=text)
+        reviewers = []
+        for username in REVIEWERS:
+            user, created = User.objects.get_or_create(username=username)
+            if created:
+                user.set_password(REVIEWER_PASSWORD)
+                user.save()
+            reviewers.append(user)
+
+        for index, (key, score, text) in enumerate(REVIEWS):
+            Review.objects.create(movie=movies[key], user=reviewers[index % len(reviewers)], score=score, text=text)
 
         self.stdout.write(self.style.SUCCESS(
             f"Seeded {len(actors)} actors, {len(movies)} movies, {len(REVIEWS)} reviews and {stills} gallery images."

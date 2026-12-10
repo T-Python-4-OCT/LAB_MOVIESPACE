@@ -56,8 +56,10 @@
           {% endif %}
         </form>
         <a class="btn" href="#reviews">★ {% translate "Write a review" %}</a>
-        <a class="btn" href="{% url 'movies:movie_update' movie.id %}">{% translate "Edit" %}</a>
-        <a class="btn btn-danger" href="{% url 'movies:movie_delete' movie.id %}">{% translate "Delete" %}</a>
+        {% if user.is_staff %}
+          <a class="btn" href="{% url 'movies:movie_update' movie.id %}">{% translate "Edit" %}</a>
+          <a class="btn btn-danger" href="{% url 'movies:movie_delete' movie.id %}">{% translate "Delete" %}</a>
+        {% endif %}
         {% if movie.trailer_id %}<button class="sound-toggle" type="button" data-sound hidden aria-pressed="false" aria-label="{% translate "Turn trailer sound on" %}"><span class="off">🔇</span><span class="on">🔊</span></button>{% endif %}
       </div>
     </div>
@@ -81,7 +83,7 @@
       {% endfor %}
     </ul>
   {% else %}
-    <div class="empty">{% translate "No cast added yet." %} <a href="{% url 'movies:movie_update' movie.id %}">{% translate "Edit the movie" %}</a> {% translate "to add actors." %}</div>
+    <div class="empty">{% translate "No cast added yet." %}{% if user.is_staff %} <a href="{% url 'movies:movie_update' movie.id %}">{% translate "Edit the movie" %}</a> {% translate "to add actors." %}{% endif %}</div>
   {% endif %}
 </section>
 
@@ -112,7 +114,7 @@
       {% endfor %}
     </div>
   {% else %}
-    <div class="empty">{% translate "No gallery images yet." %} <a href="{% url 'movies:movie_update' movie.id %}">{% translate "Add some on the Edit Movie page." %}</a></div>
+    <div class="empty">{% translate "No gallery images yet." %}{% if user.is_staff %} <a href="{% url 'movies:movie_update' movie.id %}">{% translate "Add some on the Edit Movie page." %}</a>{% endif %}</div>
   {% endif %}
 </section>
 
@@ -140,12 +142,25 @@
 
   <div class="panel sticky">
     <h3>{% translate "Write a review" %}</h3>
-    <form class="form" method="post" action="{% url 'movies:movie_detail' movie.id %}#reviews">
-      {% csrf_token %}
-      {{ review_form.non_field_errors }}
-      {% for field in review_form %}{% include "main/partials/form_field.html" %}{% endfor %}
-      <div class="actions"><button class="btn btn-gold" type="submit">{% translate "Post review" %}</button></div>
-    </form>
+    {% if user.is_authenticated %}
+      <p class="review-as">{% translate "Posting as" %} <strong>{{ user.username }}</strong></p>
+      <form class="form" method="post" action="{% url 'movies:movie_detail' movie.id %}#reviews">
+        {% csrf_token %}
+        {{ review_form.non_field_errors }}
+        {% for field in review_form %}{% include "main/partials/form_field.html" %}{% endfor %}
+        <div class="actions"><button class="btn btn-gold" type="submit">{% translate "Post review" %}</button></div>
+      </form>
+    {% else %}
+      <div class="auth-prompt">
+        <span class="auth-prompt-icon" aria-hidden="true">★</span>
+        <strong>{% translate "Want to rate this movie?" %}</strong>
+        <p>{% translate "Sign up for a free account to add your review and score." %}</p>
+        {% with next=request.path|add:"#reviews"|urlencode %}
+          <a class="btn btn-gold btn-block" href="{% url 'accounts:signup' %}?next={{ next }}">{% translate "Sign up to review" %}</a>
+          <small>{% translate "Already a member?" %} <a href="{% url 'accounts:login' %}?next={{ next }}">{% translate "Log in" %}</a></small>
+        {% endwith %}
+      </div>
+    {% endif %}
   </div>
 </section>
 {% endblock %}

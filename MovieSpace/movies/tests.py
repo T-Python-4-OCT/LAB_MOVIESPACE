@@ -2,6 +2,7 @@ import io
 import shutil
 import tempfile
 
+from django.contrib.auth.models import User
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
@@ -38,6 +39,8 @@ class MovieSpaceTests(TestCase):
         self.comedy = Movie.objects.create(title="Laugh Track", description="Funny.", release_year=2021,
                                            category="comedy", age_rating="PG")
         self.horror.cast.set([self.lena])
+        self.admin = User.objects.create_user("boss", password="test-pass-123", is_staff=True)
+        self.client.force_login(self.admin)
         self.romance.cast.set([self.lena, self.marcus])
 
 
@@ -216,6 +219,9 @@ class ImdbFieldTests(TestCase):
 
 
 class ImdbRefreshTests(TestCase):
+    def setUp(self):
+        self.client.force_login(User.objects.create_user("boss", password="test-pass-123", is_staff=True))
+
     def test_button_updates_ratings_from_the_imdb_file(self):
         import gzip
         from unittest import mock
@@ -412,3 +418,68 @@ class ListPagesTests(TestCase):
         detail = self.client.get(reverse("movies:movie_detail", args=[movie.id]))
         self.assertContains(detail, "Average rating")
         self.assertContains(detail, "Based on 2 reviews")
+
+
+class AuthTests(TestCase):
+    def setUp(self):
+        self.movie = Movie.objects.create(title="Night Shift", description="Scary.", release_year=2024,
+                                          category="horror", age_rating="16+")
+        self.member = User.objects.create_user("member", password="test-pass-123")
+
+    def test_signup_creates_user_and_logs_in(self):
+        response = self.client.post(reverse("accounts:signup"), {
+            "username": "newfan", "email": "", "password1": "Strong-pass-987", "password2": "Strong-pass-987",
+        }, follow=True)
+        self.assertTrue(User.objects.filter(username="newfan").exists())
+        self.assertTrue(response.context["user"].is_authenticated)
+        self.assertContains(response, "Your account is ready.")
+
+    def test_login_and_logout(self):
+        response = self.client.post(reverse("accounts:login"), {"username": "member", "password": "test-pass-123"}, follow=True)
+        self.assertTrue(response.context["user"].is_authenticated)
+        response = self.client.post(reverse("accounts:logout"), follow=True)
+        self.assertFalse(response.context["user"].is_authenticated)
+
+    def test_wrong_password_is_rejected(self):
+        response = self.client.post(reverse("accounts:login"), {"username": "member", "password": "nope"})
+        self.assertFalse(response.context["user"].is_authenticated)
+        self.assertContains(response, "Wrong username or password.")
+
+    def test_login_redirects_to_next(self):
+        url = reverse("movies:movie_detail", args=[self.movie.id])
+        response = self.client.post(reverse("accounts:login"), {"username": "member", "password": "test-pass-123", "next": url})
+        self.assertRedirects(response, url)
+
+    def test_guest_sees_signup_prompt_and_cannot_review(self):
+        url = reverse("movies:movie_detail", args=[self.movie.id])
+        page = self.client.get(url)
+        self.assertContains(page, "Want to rate this movie?")
+        self.assertNotContains(page, "Post review")
+        response = self.client.post(url, {"score": 5, "text": "Hi"})
+        self.assertEqual(response.status_code, 302)
+        self.assertIn(reverse("accounts:login"), response.url)
+        self.assertEqual(Review.objects.count(), 0)
+
+    def test_review_is_linked_to_the_user(self):
+        self.client.force_login(self.member)
+        url = reverse("movies:movie_detail", args=[self.movie.id])
+        response = self.client.post(url, {"score": 4, "text": "Great!"}, follow=True)
+        self.assertEqual(Review.objects.get().user, self.member)
+        self.assertContains(response, "member")
+
+    def test_only_admins_can_manage_movies(self):
+        urls = [reverse("movies:movie_create"), reverse("movies:movie_update", args=[self.movie.id]),
+                reverse("movies:movie_delete", args=[self.movie.id])]
+        for url in urls:
+            response = self.client.get(url)
+            self.assertIn(reverse("accounts:login"), response.url)
+        self.client.force_login(self.member)
+        for url in urls:
+            self.assertRedirects(self.client.get(url), reverse("movies:movie_list"))
+        self.client.post(reverse("movies:movie_delete", args=[self.movie.id]))
+        self.assertTrue(Movie.objects.filter(pk=self.movie.id).exists())
+        self.assertNotContains(self.client.get(reverse("movies:movie_detail", args=[self.movie.id])), "Delete")
+        admin = User.objects.create_user("boss", password="test-pass-123", is_staff=True)
+        self.client.force_login(admin)
+        self.assertEqual(self.client.get(urls[0]).status_code, 200)
+        self.assertContains(self.client.get(reverse("movies:movie_detail", args=[self.movie.id])), "Delete")

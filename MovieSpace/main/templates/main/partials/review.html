@@ -8,7 +8,10 @@
         {% if show_movie %}<br>{% translate "on" %} <a href="{% url 'movies:movie_detail' review.movie.id %}">{{ review.movie.title }}</a>{% endif %}
       </span>
     </span>
-    <time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:"M j, Y" }}</time>
+    <span class="review-meta">
+      <span class="review-author"><span class="review-avatar" aria-hidden="true">{% if review.user %}{{ review.user.username|first|upper }}{% else %}?{% endif %}</span>{% if review.user %}{{ review.user.username }}{% else %}{% translate "Guest" %}{% endif %}</span>
+      <time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:"M j, Y" }}</time>
+    </span>
   </div>
   <p>{{ review.text }}</p>
 </article>

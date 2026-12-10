@@ -7,6 +7,105 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
+#: accounts/decorators.py
+msgid "Please log in with an admin account to continue."
+msgstr "سجّل الدخول بحساب مشرف للمتابعة."
+
+#: accounts/decorators.py
+msgid "Only admins can add, edit or delete movies."
+msgstr "إضافة الأفلام وتعديلها وحذفها للمشرفين فقط."
+
+#: accounts/forms.py
+msgid "Email (optional)"
+msgstr "البريد الإلكتروني (اختياري)"
+
+#: accounts/forms.py
+msgid "e.g. movie_fan"
+msgstr "مثال: movie_fan"
+
+#: accounts/forms.py
+msgid "Your username"
+msgstr "اسم المستخدم"
+
+#: accounts/templates/accounts/login.html
+#: accounts/templates/accounts/signup.html
+#: main/templates/main/base.html
+#: movies/templates/movies/movie_detail.html
+msgid "Log in"
+msgstr "تسجيل الدخول"
+
+#: accounts/templates/accounts/login.html
+msgid "Welcome back"
+msgstr "أهلًا بعودتك"
+
+#: accounts/templates/accounts/login.html
+msgid "Log in to MovieSpace"
+msgstr "سجّل دخولك إلى MovieSpace"
+
+#: accounts/templates/accounts/login.html
+msgid "Log in to rate movies and share your reviews."
+msgstr "سجّل دخولك لتقييم الأفلام ومشاركة مراجعاتك."
+
+#: accounts/templates/accounts/login.html
+msgid "New to MovieSpace?"
+msgstr "جديد على MovieSpace؟"
+
+#: accounts/templates/accounts/login.html
+#: main/templates/main/base.html
+msgid "Create an account"
+msgstr "أنشئ حسابًا"
+
+#: accounts/templates/accounts/signup.html
+#: main/templates/main/base.html
+msgid "Sign up"
+msgstr "إنشاء حساب"
+
+#: accounts/templates/accounts/signup.html
+msgid "Join MovieSpace"
+msgstr "انضم إلى MovieSpace"
+
+#: accounts/templates/accounts/signup.html
+msgid "Create your account"
+msgstr "أنشئ حسابك"
+
+#: accounts/templates/accounts/signup.html
+msgid "Sign up to rate movies and share your reviews."
+msgstr "أنشئ حسابًا لتقييم الأفلام ومشاركة مراجعاتك."
+
+#: accounts/templates/accounts/signup.html
+msgid "Already have an account?"
+msgstr "لديك حساب بالفعل؟"
+
+#: accounts/views.py
+#, python-format
+msgid "Welcome to MovieSpace, %(name)s! Your account is ready."
+msgstr "أهلًا بك في MovieSpace يا %(name)s! حسابك جاهز."
+
+#: accounts/views.py
+#: actors/views.py
+#: movies/views.py
+msgid "Please fix the errors below."
+msgstr "يرجى تصحيح الأخطاء أدناه."
+
+#: accounts/views.py
+#, python-format
+msgid "Welcome back, %(name)s!"
+msgstr "أهلًا بعودتك يا %(name)s!"
+
+#: accounts/views.py
+msgid "Wrong username or password. Please try again."
+msgstr "اسم المستخدم أو كلمة المرور غير صحيحة. حاول مرة أخرى."
+
+#: accounts/views.py
+msgid "You have been logged out. See you soon!"
+msgstr "تم تسجيل خروجك. نراك قريبًا!"
+
+#: actors/apps.py
+#: main/context_processors.py
+#: main/templates/main/base.html
+msgid "Actors"
+msgstr "الممثلون"
+
 #: actors/forms.py
 msgid "e.g. Emma Stone"
 msgstr "مثال: إيما ستون"
@@ -27,6 +126,14 @@ msgstr "النبذة"
 #: actors/forms.py
 msgid "Avatar"
 msgstr "الصورة الشخصية"
+
+#: actors/models.py
+msgid "actor"
+msgstr "ممثل"
+
+#: actors/models.py
+msgid "actors"
+msgstr "الممثلون"
 
 #: actors/templates/actors/actor_confirm_delete.html
 #: actors/templates/actors/actor_detail.html
@@ -94,6 +201,7 @@ msgstr "الأعمال"
 #: actors/templates/actors/actor_detail.html
 #: main/context_processors.py
 #: main/templates/main/base.html
+#: movies/apps.py
 msgid "Movies"
 msgstr "الأفلام"
 
@@ -209,11 +317,6 @@ msgid "%(name)s was added."
 msgstr "تمت إضافة %(name)s."
 
 #: actors/views.py
-#: movies/views.py
-msgid "Please fix the errors below."
-msgstr "يرجى تصحيح الأخطاء أدناه."
-
-#: actors/views.py
 #, python-format
 msgid "%(name)s was updated."
 msgstr "تم تحديث %(name)s."
@@ -253,11 +356,6 @@ msgid "Start typing a movie title or an actor's name."
 msgstr "اكتب اسم فيلم أو ممثل."
 
 #: main/context_processors.py
-#: main/templates/main/base.html
-msgid "Actors"
-msgstr "الممثلون"
-
-#: main/context_processors.py
 msgid "1 movie on MovieSpace"
 msgstr "فيلم واحد على MovieSpace"
 
@@ -281,6 +379,15 @@ msgstr "الرئيسية"
 #: main/templates/main/base.html
 msgid "Favorites"
 msgstr "المفضلة"
+
+#: main/templates/main/base.html
+#: templates/admin/base_site.html
+msgid "Admin"
+msgstr "مشرف"
+
+#: main/templates/main/base.html
+msgid "Log out"
+msgstr "تسجيل الخروج"
 
 #: main/templates/main/base.html
 msgid "Every story deserves a"
@@ -540,6 +647,10 @@ msgstr "يشاهده الجميع؟"
 msgid "Add it to MovieSpace with its cast, poster and trailer — or write a review for one you just watched."
 msgstr "أضفه إلى MovieSpace مع أبطاله وملصقه وإعلانه — أو اكتب مراجعة لفيلم شاهدته للتو."
 
+#: main/templates/main/home.html
+msgid "Sign up to write reviews"
+msgstr "سجّل لكتابة المراجعات"
+
 #: main/templates/main/partials/imdb.html
 #: main/templates/main/partials/movie_card.html
 #: movies/forms.py
@@ -606,6 +717,10 @@ msgstr "الصفحة %(n)s من %(total)s"
 #: main/templates/main/partials/review.html
 msgid "on"
 msgstr "على"
+
+#: main/templates/main/partials/review.html
+msgid "Guest"
+msgstr "زائر"
 
 #: main/templates/main/partials/stars.html
 #, python-format
@@ -761,6 +876,14 @@ msgid "Thriller"
 msgstr "إثارة"
 
 #: movies/models.py
+msgid "movie"
+msgstr "فيلم"
+
+#: movies/models.py
+msgid "movies"
+msgstr "الأفلام"
+
+#: movies/models.py
 msgid "1 - Poor"
 msgstr "1 - ضعيف"
 
@@ -779,6 +902,22 @@ msgstr "4 - جيد جدًا"
 #: movies/models.py
 msgid "5 - Excellent"
 msgstr "5 - ممتاز"
+
+#: movies/models.py
+msgid "review"
+msgstr "مراجعة"
+
+#: movies/models.py
+msgid "reviews"
+msgstr "المراجعات"
+
+#: movies/models.py
+msgid "gallery image"
+msgstr "صورة معرض"
+
+#: movies/models.py
+msgid "gallery images"
+msgstr "صور المعرض"
 
 #: movies/templates/movies/favorites.html
 msgid "My Favorites"
@@ -955,8 +1094,28 @@ msgid "Be the first to share what you think."
 msgstr "كن أول من يشارك رأيه."
 
 #: movies/templates/movies/movie_detail.html
+msgid "Posting as"
+msgstr "تنشر باسم"
+
+#: movies/templates/movies/movie_detail.html
 msgid "Post review"
 msgstr "انشر المراجعة"
+
+#: movies/templates/movies/movie_detail.html
+msgid "Want to rate this movie?"
+msgstr "هل تريد تقييم هذا الفيلم؟"
+
+#: movies/templates/movies/movie_detail.html
+msgid "Sign up for a free account to add your review and score."
+msgstr "أنشئ حسابًا مجانيًا لإضافة مراجعتك وتقييمك."
+
+#: movies/templates/movies/movie_detail.html
+msgid "Sign up to review"
+msgstr "سجّل لكتابة مراجعة"
+
+#: movies/templates/movies/movie_detail.html
+msgid "Already a member?"
+msgstr "لديك حساب بالفعل؟"
 
 #: movies/templates/movies/movie_form.html
 #: movies/templates/movies/movie_list.html
@@ -1071,6 +1230,10 @@ msgid "There are no movies yet"
 msgstr "لا توجد أفلام بعد"
 
 #: movies/views.py
+msgid "Please sign up or log in to write a review."
+msgstr "سجّل أو ادخل بحسابك لكتابة مراجعة."
+
+#: movies/views.py
 msgid "Thanks! Your review was posted."
 msgstr "شكرًا! تم نشر مراجعتك."
 
@@ -1123,3 +1286,11 @@ msgstr "تمت إضافة “%(title)s” إلى مفضلتك."
 #, python-format
 msgid "“%(title)s” was removed from your favorites."
 msgstr "تمت إزالة “%(title)s” من مفضلتك."
+
+#: MovieSpace/urls.py
+msgid "MovieSpace admin"
+msgstr "إدارة MovieSpace"
+
+#: MovieSpace/urls.py
+msgid "Dashboard"
+msgstr "لوحة التحكم"

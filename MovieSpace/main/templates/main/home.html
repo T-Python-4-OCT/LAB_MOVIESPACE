@@ -67,7 +67,7 @@
       <span class="eyebrow">{% translate "Welcome" %}</span>
       <h1>{% translate "Your home for" %} <span class="gold-text">{% translate "great movies" %}</span></h1>
       <p>{% translate "Discover movies, explore their casts and share what you think." %}</p>
-      <div class="actions"><a class="btn btn-gold" href="{% url 'movies:movie_create' %}">{% translate "Add the first movie" %}</a></div>
+      {% if user.is_staff %}<div class="actions"><a class="btn btn-gold" href="{% url 'movies:movie_create' %}">{% translate "Add the first movie" %}</a></div>{% endif %}
     </div>
   </div>
 </section>
@@ -142,7 +142,7 @@
   {% if recent_movies %}
     {% include "main/partials/movie_row.html" with movies=recent_movies %}
   {% else %}
-    <div class="empty"><strong>{% translate "No movies yet" %}</strong><a href="{% url 'movies:movie_create' %}">{% translate "Add the first movie" %}</a></div>
+    <div class="empty"><strong>{% translate "No movies yet" %}</strong>{% if user.is_staff %}<a href="{% url 'movies:movie_create' %}">{% translate "Add the first movie" %}</a>{% endif %}</div>
   {% endif %}
 </section>
 
@@ -183,6 +183,7 @@
             <time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:"M j, Y" }}</time>
           </div>
           <blockquote>{{ review.text }}</blockquote>
+          {% if review.user %}<span class="quote-author">— {{ review.user.username }}</span>{% endif %}
           <a class="quote-movie" href="{% url 'movies:movie_detail' review.movie.id %}">
             {% if review.movie.featured_image %}<img src="{{ review.movie.featured_image.url }}" alt="">{% endif %}
             <span>{{ review.movie.title }}<small>{{ review.score }}/5 · {{ review.movie.release_year }}</small></span>
@@ -202,7 +203,11 @@
     <p class="muted">{% translate "Add it to MovieSpace with its cast, poster and trailer — or write a review for one you just watched." %}</p>
   </div>
   <div class="actions">
-    <a class="btn btn-gold" href="{% url 'movies:movie_create' %}">+ {% translate "Add a movie" %}</a>
+    {% if user.is_staff %}
+      <a class="btn btn-gold" href="{% url 'movies:movie_create' %}">+ {% translate "Add a movie" %}</a>
+    {% elif not user.is_authenticated %}
+      <a class="btn btn-gold" href="{% url 'accounts:signup' %}">{% translate "Sign up to write reviews" %}</a>
+    {% endif %}
     <a class="btn" href="{% url 'actors:actor_create' %}">+ {% translate "Add an actor" %}</a>
   </div>
 </section>

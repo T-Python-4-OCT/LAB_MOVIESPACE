@@ -1,5 +1,6 @@
 import re
 
+from django.conf import settings
 from django.core.validators import MaxValueValidator, MinValueValidator, RegexValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
@@ -46,6 +47,8 @@ class Movie(models.Model):
 
     class Meta:
         ordering = ["-release_year", "title"]
+        verbose_name = _("movie")
+        verbose_name_plural = _("movies")
 
     def __str__(self):
         return f"{self.title} ({self.release_year})"
@@ -105,12 +108,15 @@ class Review(models.Model):
         FIVE = 5, _("5 - Excellent")
 
     movie = models.ForeignKey(Movie, on_delete=models.CASCADE, related_name="reviews")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="reviews", null=True, blank=True)
     text = models.TextField()
     score = models.PositiveSmallIntegerField(choices=Score.choices)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ["-created_at"]
+        verbose_name = _("review")
+        verbose_name_plural = _("reviews")
 
     def __str__(self):
         return f"{self.movie.title} - {self.score}/5"
@@ -122,6 +128,8 @@ class MovieImage(models.Model):
 
     class Meta:
         ordering = ["id"]
+        verbose_name = _("gallery image")
+        verbose_name_plural = _("gallery images")
 
     def __str__(self):
         return f"Image for {self.movie.title}"

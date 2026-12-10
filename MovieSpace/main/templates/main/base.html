@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800{% if LANGUAGE_BIDI %}&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700;800{% endif %}&display=swap">
-  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=27">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=30">
   <script>
     document.documentElement.classList.add("js");
     try {
@@ -19,7 +19,7 @@
       }
     } catch (e) {}
   </script>
-  <script src="{% static 'js/main.js' %}?v=27" defer></script>
+  <script src="{% static 'js/main.js' %}?v=30" defer></script>
 </head>
 <body class="{% block body_class %}{% endblock %}"{% block body_attrs %}{% endblock %}>
   <div class="intro" aria-hidden="true">
@@ -55,6 +55,24 @@
           <button type="submit" name="language" value="ar" lang="ar" title="التبديل إلى العربية"><span class="lang-globe" aria-hidden="true">🌐</span>عربي</button>
         {% endif %}
       </form>
+
+      {% if user.is_authenticated %}
+        <div class="nav-user">
+          <span class="nav-avatar" aria-hidden="true">{{ user.username|first|upper }}</span>
+          <span class="nav-user-name">{{ user.username }}{% if user.is_staff %}<small class="admin-badge">{% translate "Admin" %}</small>{% endif %}</span>
+          <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button class="nav-logout" type="submit" title="{% translate "Log out" %}" aria-label="{% translate "Log out" %}">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </form>
+        </div>
+      {% else %}
+        <div class="nav-auth">
+          <a class="nav-login{% if page == 'login' %} active{% endif %}" href="{% url 'accounts:login' %}{% if page != 'login' and page != 'signup' %}?next={{ request.get_full_path|urlencode }}{% endif %}">{% translate "Log in" %}</a>
+          <a class="nav-signup" href="{% url 'accounts:signup' %}{% if page != 'login' and page != 'signup' %}?next={{ request.get_full_path|urlencode }}{% endif %}">{% translate "Sign up" %}</a>
+        </div>
+      {% endif %}
     </nav>
   </header>
   {% endwith %}
@@ -90,8 +108,9 @@
           </div>
           <div>
             <h4>{% translate "Contribute" %}</h4>
-            <a href="{% url 'movies:movie_create' %}">{% translate "Add a movie" %}</a>
+            {% if user.is_staff %}<a href="{% url 'movies:movie_create' %}">{% translate "Add a movie" %}</a>{% endif %}
             <a href="{% url 'actors:actor_create' %}">{% translate "Add an actor" %}</a>
+            {% if not user.is_authenticated %}<a href="{% url 'accounts:signup' %}">{% translate "Create an account" %}</a>{% endif %}
           </div>
         </div>
       </div>
