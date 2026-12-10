@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load language static %}
+{% block title %}{% tr "Your profile" %} · MovieSpace{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'profile.css' %}?v=1">{% endblock %}
+{% block body_class %}member-page{% endblock %}
+{% block content %}
+<section class="member-cover" aria-labelledby="member-title">
+  <div class="member-cover-copy"><p class="member-kicker">MOVIESPACE / {% tr "Your profile" %}</p><h1 id="member-title">{% tr "Every story has a person behind it." %}</h1><p>{% tr "This is your space in the world of cinema." %}</p></div>
+  <span class="member-cover-emblem" aria-hidden="true">M ✦</span>
+</section>
+<div class="member-layout">
+  <aside class="member-sidebar">
+    <section class="member-card">
+      <div class="member-portrait">{% if profile.avatar %}<img src="{{ profile.avatar.url }}" alt="{% tr 'Profile photo' %}">{% else %}<span>{{ user.username|first|upper }}</span>{% endif %}</div>
+      <span class="member-badge">{% if can_manage_movies %}{% tr "Administrator" %}{% else %}{% tr "Cinema lover" %}{% endif %}</span>
+      <h2>{{ user.get_full_name|default:user.username }}</h2><p class="member-handle" dir="ltr">@{{ user.username }}</p>
+      <p class="member-bio">{% if profile.bio %}{{ profile.bio }}{% else %}{% tr "Your stories, your collection." %}{% endif %}</p>
+      {% if profile.city %}<p class="member-city">⌖ {{ profile.city }}</p>{% endif %}
+      <div class="member-stats"><a href="{% url 'watchlist' %}"><strong>{{ saved_count }}</strong><span>{% tr "Saved films" %}</span></a><div><strong>{{ review_count }}</strong><span>{% tr "Reviews" %}</span></div></div>
+      <p class="member-since">{% tr "Member since" %} {{ user.date_joined|date:"M Y" }}</p>
+    </section>
+    <section class="member-collection"><div class="member-section-label"><h3>{% tr "Your next movie night" %}</h3><a href="{% url 'watchlist' %}" aria-label="{% tr 'Saved for later' %}">↗</a></div>
+      {% for bookmark in recent_bookmarks %}<a class="member-saved" href="{% url 'movie_detail' bookmark.movie.pk %}">{% if bookmark.movie.featured_image %}<img src="{{ bookmark.movie.featured_image.url }}" alt="" loading="lazy">{% endif %}<span><strong lang="en" dir="ltr">{{ bookmark.movie.title }}</strong><small>{{ bookmark.movie.release_year }} · {{ bookmark.movie.category|ui }}</small></span></a>{% empty %}<p class="member-empty">{% tr "Your next favorite film is waiting." %}</p><a class="member-explore" href="{% url 'movie_list' %}">{% tr "Explore movies" %} ↗</a>{% endfor %}
+    </section>
+  </aside>
+  <form method="post" enctype="multipart/form-data" class="member-editor">
+    {% csrf_token %}
+    <div class="member-editor-heading"><div><p class="member-kicker">{% tr "MAKE IT PERSONAL" %}</p><h2>{% tr "Edit your profile" %}</h2><p>{% tr "A few details that make this space yours." %}</p></div><span aria-hidden="true">✦</span></div>
+    {{ form.non_field_errors }}{{ details_form.non_field_errors }}
+    <fieldset class="member-fieldset"><legend><span>01</span> {% tr "Account details" %}</legend><div class="member-field-grid">{% for field in form %}<div class="member-field">{{ field.label_tag }}{{ field }}{{ field.errors }}{% if field.help_text %}<div class="member-help">{{ field.help_text }}</div>{% endif %}</div>{% endfor %}</div></fieldset>
+    <fieldset class="member-fieldset"><legend><span>02</span> {% tr "A little about you" %}</legend><div class="member-field-grid">{% for field in details_form %}<div class="member-field{% if field.name == 'bio' or field.name == 'avatar' %} member-field-wide{% endif %}">{{ field.label_tag }}<div{% if field.name == 'avatar' %} class="member-upload"{% endif %}>{{ field }}</div>{{ field.errors }}{% if field.name == 'avatar' %}<p class="member-help">{% tr "Choose a photo that feels like you. Up to 5 MB." %}</p>{% endif %}</div>{% endfor %}</div></fieldset>
+    <div class="member-savebar"><span>{% tr "Your profile details are only visible to you." %}</span><button type="submit" class="member-save">{% tr "Save changes" %} <span aria-hidden="true">↗</span></button></div>
+  </form>
+</div>
+{% endblock %}

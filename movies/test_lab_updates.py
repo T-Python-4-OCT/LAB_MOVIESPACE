@@ -9,7 +9,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from actors.models import Actor
-from movies.models import Movie, Review
+from movies.models import Bookmark, Movie, Review
 from movies.tests import upload
 
 
@@ -75,6 +75,7 @@ class LabUpdatesTests(TestCase):
 
     def test_review_average_is_visible_on_details_and_every_card_location(self):
         movie = self.film(imdb_rating=Decimal("8.9"))
+        Bookmark.objects.create(user=self.admin, movie=movie)
         other = self.film("Another drama")
         actor = Actor.objects.create(name="A performer", bio="A biography.", avatar="actors/test.jpg")
         movie.cast.add(actor)

@@ -6,7 +6,7 @@
     <div>
       <p class="eyebrow">{% tr "YOUR NEXT MOVIE NIGHT" %}</p>
       <h1>{% tr "Saved for later" %}<span>.</span></h1>
-      <p>{% tr "Your own collection, saved in this browser. No account needed." %}</p>
+      <p>{% if user.is_authenticated %}{% tr "Your collection, saved to your account wherever you sign in." %}{% else %}{% tr "Your own collection, saved in this browser. No account needed." %}{% endif %}</p>
     </div>
     <a class="button ghost" href="{% url 'movie_list' %}">{% tr "Discover more films" %}</a>
   </div>

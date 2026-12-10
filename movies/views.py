@@ -1,17 +1,21 @@
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+import json
 from django.core.paginator import Paginator
+from django.db import transaction
 from django.db.models import Avg, Count
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
-from django.views.decorators.http import require_GET, require_POST
+from django.views.decorators.http import require_GET, require_POST, require_http_methods
+from django.views.decorators.cache import never_cache
 
 from actors.models import Actor
 from accounts.permissions import movie_admin_required
 from django.contrib.auth.views import redirect_to_login
 
 from .forms import GalleryForm, MovieForm, ReviewForm
-from .models import Movie, MovieImage, Review
+from .models import Bookmark, Movie, MovieImage, Review
 from .localization import name_query, text
 from .ordering import SORT_FIELDS, SORT_OPTIONS
 from .presentation import build_editor_picks, build_spotlight_slides
@@ -69,9 +73,34 @@ def movie_preview(request, pk):
 
 @require_GET
 def watchlist(request):
-    """Render current catalog cards; the browser selects its saved movie IDs."""
+    """Use account bookmarks for members and browser storage for guests."""
     movies = Movie.objects.annotate(average_score=Avg("reviews__score"))
+    if request.user.is_authenticated:
+        movies = movies.filter(bookmarks__user=request.user)
     return render(request, "movies/watchlist.html", {"movies": movies})
+
+
+@login_required
+@never_cache
+@require_http_methods(["GET", "POST"])
+def bookmarks(request):
+    if request.method == "POST":
+        try:
+            data = json.loads(request.body)
+            movie_id = data.get("movie_id")
+            desired = data.get("saved")
+            if type(movie_id) is not int or type(desired) is not bool:
+                raise ValueError
+        except (ValueError, TypeError, AttributeError, UnicodeDecodeError):
+            return JsonResponse({"error": "Invalid bookmark request."}, status=400)
+        movie = get_object_or_404(Movie, pk=movie_id)
+        with transaction.atomic():
+            if desired:
+                Bookmark.objects.get_or_create(user=request.user, movie=movie)
+            else:
+                Bookmark.objects.filter(user=request.user, movie=movie).delete()
+    ids = Bookmark.objects.filter(user=request.user).values_list("movie_id", flat=True)
+    return JsonResponse({"saved": [str(pk) for pk in ids]})
 
 
 def movie_list(request):
@@ -203,7 +232,9 @@ def movie_form(request, pk=None):
     )
     if request.method == "POST" and form.is_valid():
         created = movie is None
-        movie = form.save()
+        # The movie and its many-to-many cast must succeed or roll back together.
+        with transaction.atomic():
+            movie = form.save()
         messages.success(
             request,
             text("Movie added successfully." if created else "Movie updated successfully."),
@@ -263,8 +294,12 @@ def gallery_add(request, pk):
 @require_POST
 @movie_admin_required
 def gallery_delete(request, pk, image_pk):
-    picture = get_object_or_404(MovieImage, pk=image_pk, movie_id=pk)
-    picture.image.delete(save=False)
-    picture.delete()
+    with transaction.atomic():
+        picture = get_object_or_404(MovieImage, pk=image_pk, movie_id=pk)
+        storage, name = picture.image.storage, picture.image.name
+        picture.delete()
+        # File storage cannot roll back: remove the file only after the DB commits.
+        if name:
+            transaction.on_commit(lambda: storage.delete(name))
     messages.success(request, text("Gallery image removed."))
     return redirect("movie_edit", pk=pk)
