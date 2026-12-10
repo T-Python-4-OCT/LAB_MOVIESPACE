@@ -1,0 +1,53 @@
+/* Poster-led cards: controls belong to the artwork, the caption stays quiet. */
+.movie-art { position: relative; overflow: hidden; border-radius: 12px; background: #191d20; isolation: isolate; }
+.movie-art .poster { border-radius: inherit; }
+.movie-art .poster::after { inset: 35% 0 0; background: linear-gradient(transparent, #070c1155); }
+.movie-art .poster .score { top: 10px; left: auto; right: auto; inset-inline-start: 10px; z-index: 4; display: flex; align-items: center; gap: 5px; min-height: 28px; padding: 5px 7px; border: 1px solid #ffffff1a; border-radius: 6px; background: #10151bdd; color: #f1e2bc; font-size: 11px; backdrop-filter: blur(8px); }
+.movie-art .score small { display: none; }
+.movie-art .score .imdb-label { padding: 1px 3px; font-size: 8px; border-radius: 2px; background: #d9bf82; }
+.card-save { position: absolute; z-index: 5; top: 8px; inset-inline-end: 8px; }
+.card-save .watch-toggle { display: grid; place-items: center; width: 44px; height: 44px; min-height: 44px; padding: 0; border: 1px solid #ffffff25; border-radius: 50%; background: #10151bc9; color: #e4e9e7; backdrop-filter: blur(10px); }
+.card-save .watch-toggle svg { width: 18px; height: 18px; }
+.card-save [data-watch-label] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.card-save .watch-toggle:hover, .card-save .watch-toggle:focus-visible { border-color: #d3be98; color: #f1e7d4; }
+.card-save .watch-toggle[aria-pressed="true"] { color: #d5ed91; border-color: #d5ed9150; background: #1b2519e8; }
+.card-preview { position: absolute; z-index: 5; bottom: 12px; inset-inline: 12px; }
+.card-preview .quick-open { width: 100%; min-height: 44px; margin: 0; padding: 10px 13px; border: 1px solid #ffffff30; border-radius: 7px; background: #10171de8; color: #efeee6; font-size: 12px; backdrop-filter: blur(12px); }
+.card-preview .quick-open:hover { background: #e8e4db; color: #151a1f; border-color: #e8e4db; }
+.movie-card .card-caption { padding-top: 13px; }
+.movie-card .card-caption .card-genre { margin: 0 0 5px; color: #909c9e; font-size: 10px; }
+.movie-card .card-caption h3 { margin: 0 0 5px; min-height: 2.8em; font-size: 14px; line-height: 1.4; font-weight: 600; }
+.movie-card .card-caption > p:not(.card-genre) { font-size: 11px; color: #929aa1; }
+.movie-card .card-caption .community-rating { font-size: 10px; color: #adba96; }
+.card-save .watch-toggle[hidden], .card-preview .quick-open[hidden] { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .card-preview { opacity: 0; transform: translateY(7px); pointer-events: none; transition: opacity 220ms ease, transform 220ms ease; }
+  .movie-card:hover .card-preview, .movie-card:focus-within .card-preview { opacity: 1; transform: none; pointer-events: auto; }
+  .movie-card:hover .poster img { transform: scale(1.035); }
+}
+.home-content > section { margin-block: 62px; }
+.home-content > section .section-heading { margin-top: 0; margin-bottom: 25px; align-items: flex-end; }
+.home-content .section-heading h2 { margin: 7px 0 9px; font-size: clamp(24px, 2.5vw, 31px); letter-spacing: -.035em; }
+.home-content .section-heading .eyebrow { color: #b7aa8d; font-size: 9px; }
+.home-content .section-heading p:not(.eyebrow) { margin: 0; color: #89959b; font-size: 12px; max-width: 55ch; }
+.home-content .section-heading .text-link { color: #b6c0c3; border-color: #ffffff25; font-size: 12px; }
+.site-footer { display: grid; grid-template-columns: 1fr auto; gap: 18px 40px; margin-top: 64px !important; padding-block: 34px 25px; border-top-color: #ffffff12; }
+.site-footer .footer-identity .brand { font-size: 20px; }
+.site-footer .footer-identity p { margin: 9px 0 0; font-size: 11px; color: #7b8890; }
+.site-footer .footer-links { height: auto; display: flex; flex-wrap: wrap; gap: 24px; justify-content: flex-end; align-items: center; }
+.footer-links a { color: #9aa5aa; font-size: 12px; }
+.footer-links a:hover { color: #e5d7b8; }
+.site-footer > span { grid-column: 1 / -1; padding-top: 15px; border-top: 1px solid #ffffff08; color: #5f6b74; font-size: 10px; }
+@media (max-width: 650px) {
+  .home-content > section { margin-block: 42px; }
+  .home-content > section .section-heading { gap: 14px; }
+  .home-content .section-heading h2 { font-size: 23px; }
+  .site-footer { grid-template-columns: 1fr; gap: 22px; padding-block: 28px 22px; }
+  .site-footer .footer-links { justify-content: flex-start; gap: 22px; }
+}
+@media (max-width: 400px) {
+  .movie-art .poster .score { font-size: 10px; padding: 5px; gap: 3px; }
+  .card-preview { inset-inline: 9px; bottom: 9px; }
+  .card-preview .quick-open { font-size: 11px; padding-inline: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .card-preview { transition: none; transform: none; } }

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load language %}
+{% load static %}
+{% block title %}{% tr "Top 10 · MovieSpace" %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'top-movies.css' %}?v=1">{% endblock %}
+{% block content %}
+  <section class="top-intro" aria-labelledby="top-title">
+    <p class="eyebrow">{% tr "THE COLLECTION'S HIGHEST RATED" %}</p>
+    <h1 id="top-title">{% tr "Great stories." %}<br>{% tr "Outstanding" %} <span>{% tr "ratings." %}</span></h1>
+    <p>{% tr "The top 10 films in MovieSpace, ranked by their saved IMDb ratings." %}</p>
+    <div class="top-method"><span class="top-imdb">IMDb</span><span>{% tr "Score out of 10 · More votes break a tie · Snapshot ratings" %}</span></div>
+  </section>
+  <ol class="top-list" aria-label="{% tr "Highest rated movies in MovieSpace" %}">
+    {% for movie in movies %}
+      <li class="top-film {% if forloop.counter <= 3 %}top-podium{% endif %}">
+        <span class="top-rank" aria-label="{% tr "Rank" %} {{ forloop.counter }}">{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</span>
+        <a class="top-poster" href="{% url 'movie_detail' movie.pk %}" tabindex="-1" aria-hidden="true">
+          {% if movie.featured_image %}<img src="{{ movie.featured_image.url }}" alt="" loading="lazy" width="90" height="135">{% endif %}
+        </a>
+        <div class="top-copy">
+          {% if forloop.first %}<span class="top-pick">{% tr "THE COLLECTION'S #1" %}</span>{% endif %}
+          <h2><a href="{% url 'movie_detail' movie.pk %}"><bdi class="film-title" lang="en" dir="ltr">{{ movie.display_title }}</bdi></a></h2>
+          <p class="top-meta">{{ movie.release_year }} &middot; {{ movie.category|ui }}{% if movie.runtime_minutes %} &middot; {{ movie.runtime_display }}{% endif %} &middot; {{ movie.age_rating }}</p>
+          <p class="top-story">{{ movie.display_description|truncatewords:26 }}</p>
+          <div class="top-actions">
+            <button class="quick-open" type="button" data-quick-open="{% url 'movie_preview' movie.pk %}" aria-label="{% tr "Quick look at" %} {{ movie.display_title }}" hidden>{% tr "Quick look" %} <span aria-hidden="true">&#8599;</span></button>
+            {% include "includes/watch_button.html" %}
+          </div>
+        </div>
+        <div class="top-score">
+          {% if movie.imdb_id %}<a href="https://www.imdb.com/title/{{ movie.imdb_id }}/" target="_blank" rel="noopener noreferrer" aria-label="{% tr "IMDb rating" %} {{ movie.imdb_rating }} {% tr "out of 10 for" %} {{ movie.display_title }}">{% endif %}
+            <span class="top-score-value"><span aria-hidden="true">&#9733;</span> {{ movie.imdb_rating }}<small>/ 10</small></span>
+          {% if movie.imdb_id %}</a>{% endif %}
+          {% if movie.imdb_votes %}<span class="top-votes">{{ movie.imdb_votes }} {% tr "votes" %}</span>{% endif %}
+          {% if movie.imdb_updated_at %}<span class="top-updated">{% tr "Updated" %} {{ movie.imdb_updated_at|date:'M j, Y' }}</span>{% endif %}
+        </div>
+      </li>
+    {% empty %}
+      <li class="empty"><h2>{% tr "The rankings are on their way." %}</h2><p>{% tr "Films appear here once an IMDb rating has been added." %}</p><a class="button ghost" href="{% url 'movie_list' %}">{% tr "Explore movies" %}</a></li>
+    {% endfor %}
+  </ol>
+{% endblock %}

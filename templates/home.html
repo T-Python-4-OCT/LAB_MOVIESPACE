@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% load language %}
+{% load static %}
+{% block body_class %}cinematic-home{% endblock %}
+{% block main_class %}home-main{% endblock %}
+{% block header_search %}
+  <details class="corner-search">
+    <summary aria-label="{% tr 'Search' %}" title="{% tr 'Search movies or actors...' %}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+    </summary>
+    <div class="corner-search-panel">{% include "includes/search_form.html" %}</div>
+  </details>
+{% endblock %}
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'home.css' %}?v=larger-spotlight">
+  <link rel="stylesheet" href="{% static 'discovery.css' %}?v=1">
+  <link rel="stylesheet" href="{% static 'editor-picks.css' %}?v=1">
+  <link rel="stylesheet" href="{% static 'luxury-home.css' %}?v=wide-cinema">
+{% endblock %}
+{% block content %}
+  {% include "includes/home_spotlight.html" %}
+  <div class="wrap home-content">
+  {% if editor_picks %}
+    <section class="editor-picks" aria-labelledby="editor-picks-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">{% tr "THE MOVIESPACE EDIT" %}</p>
+          <h2 id="editor-picks-title">{% tr "Three stories. Three escapes" %}<span>.</span></h2>
+          <p>{% tr "A little wonder. A little chaos. Something unforgettable." %}</p>
+        </div>
+        <span class="editor-signature">{% tr "Selected for your next movie night" %}</span>
+      </div>
+      <div class="editor-grid">
+        {% for pick in editor_picks %}
+          <a class="editor-card" href="{% url 'movie_detail' pick.movie.pk %}">
+            <img src="{{ pick.image }}" alt="" loading="lazy" width="720" height="480">
+            <div class="editor-topline"><span>{{ pick.mood|ui }}</span><span class="editor-number">{{ pick.number }}</span></div>
+            <div class="editor-copy">
+              <p class="editor-meta">{{ pick.movie.category|ui }} &middot; {{ pick.movie.release_year }}</p>
+              <h3><bdi class="film-title" lang="en" dir="ltr">{{ pick.movie.display_title }}</bdi></h3>
+            <p class="editor-tagline">{{ pick.tagline|ui }}</p>
+              <span class="editor-link">{% tr "Step into the story" %} <span aria-hidden="true">&#8599;</span></span>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+  <section data-discovery>
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">{% tr "THE GOOD STUFF" %}</p>
+        <h2>
+          {% tr "Worth the watch" %}<span>.</span>
+        </h2>
+        <p>{% tr "Audience favorites. Future obsessions." %}</p>
+      </div>
+      <a class="text-link" href="{% url 'movie_list' %}">{% tr "View all movies" %}</a>
+    </div>
+    <div class="discovery-tools" data-discovery-tools hidden>
+      <div class="mood-filters" role="group" aria-label="{% tr "Choose a film mood" %}">
+        <button type="button" class="is-selected" data-mood="all" aria-pressed="true">{% tr "All stories" %}</button>
+        <button type="button" data-mood="Science Fiction" aria-pressed="false">{% tr "Mind-bending" %}</button>
+        <button type="button" data-mood="Action,Adventure" aria-pressed="false">{% tr "An adventure" %}</button>
+        <button type="button" data-mood="Drama" aria-pressed="false">{% tr "A little drama" %}</button>
+        <button type="button" data-mood="Horror,Thriller" aria-pressed="false">{% tr "Keep me guessing" %}</button>
+        <button type="button" data-mood="Comedy" aria-pressed="false">{% tr "Something lighter" %}</button>
+      </div>
+      <div class="discovery-options">
+        <label class="runtime-toggle"><input type="checkbox" data-short-films> {% tr "Under 2 hours" %}</label>
+        <span class="discovery-count" data-discovery-count role="status" aria-live="polite"></span>
+        <button class="discovery-reset" type="button" data-discovery-reset hidden>{% tr "Reset" %}</button>
+      </div>
+    </div>
+    <details class="tonight-drawer">
+      <summary>{% tr "Need a recommendation?" %} <span>{% tr "Find tonight's film →" %}</span></summary>
+    <div class="tonight-pick" data-tonight hidden>
+      <div class="tonight-art"><img data-tonight-image alt=""></div>
+      <div class="tonight-copy">
+        <p class="eyebrow">{% tr "LET THE EVENING FIND ITS STORY" %}</p>
+        <h3>{% tr "Tonight's pick:" %} <span data-tonight-title lang="en" dir="ltr" class="film-title"></span></h3>
+        <p class="tonight-meta" data-tonight-meta></p>
+        <p class="tonight-description" data-tonight-description></p>
+        <div class="tonight-actions">
+          <a class="button" data-tonight-link>{% tr "Explore this film" %}</a>
+          <button class="button ghost" type="button" data-pick-another>{% tr "Surprise me" %}</button>
+        </div>
+      </div>
+      <span class="tonight-decoration" aria-hidden="true">M</span>
+    </div>
+    </details>
+    <div class="empty discovery-empty" data-discovery-empty hidden>
+      <h3>{% tr "A different mood, perhaps?" %}</h3>
+      <p>{% tr "No films match these choices yet. Try another mood or turn off the runtime filter." %}</p>
+      <button class="button ghost" type="button" data-discovery-show-all>{% tr "Show all films" %}</button>
+    </div>
+    <div class="movie-grid">
+      {% for movie in movies %}
+        {% include "includes/movie_card.html" %}
+      {% empty %}
+        <div class="empty">{% tr "Your cinema starts here." %} {% if can_manage_movies %}<a href="{% url 'movie_add' %}">{% tr "Add the first movie" %}</a>{% endif %}</div>
+      {% endfor %}
+    </div>
+  </section>
+  <section>
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">{% tr "THE PEOPLE BEHIND THE MAGIC" %}</p>
+        <h2>
+          {% tr "Familiar faces" %}<span>.</span>
+        </h2>
+        <p>{% tr "Meet the actors bringing our collection to life." %}</p>
+      </div>
+      <a class="text-link" href="{% url 'actor_list' %}">{% tr "View all actors" %}</a>
+    </div>
+    <div class="actor-grid">
+      {% for actor in actors %}
+        {% include "includes/actor_card.html" %}
+      {% empty %}
+        <p>{% tr "No actors yet." %} {% if can_manage_movies %}<a href="{% url 'actor_add' %}">{% tr "Introduce someone" %}</a>{% endif %}</p>
+      {% endfor %}
+    </div>
+  </section>
+  <section>
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">{% tr "AFTER THE CREDITS" %}</p>
+        <h2>
+          {% tr "The conversation" %}<span>.</span>
+        </h2>
+        <p>{% tr "Fresh perspectives from fellow movie lovers." %}</p>
+      </div>
+      <span class="muted">{% tr "Latest reviews" %}</span>
+    </div>
+    <div class="review-grid">
+      {% for review in reviews %}
+        <article class="review-card">
+          {% include "includes/review_author.html" %}
+          <span class="stars">★ {{ review.score }} / 5</span>
+          <blockquote>
+            {{ review.text|truncatewords:45 }}
+          </blockquote>
+          <a href="{% url 'movie_detail' review.movie.pk %}"><bdi class="film-title" lang="en" dir="ltr">{{ review.movie.display_title }}</bdi></a>
+          <small>{{ review.created_at|date:'M j, Y' }}</small>
+        </article>
+      {% empty %}
+        <p>{% tr "No reviews yet. Pick a film and start the conversation." %}</p>
+      {% endfor %}
+    </div>
+  </section>
+  </div>
+  <script src="{% static 'home.js' %}?v=cinema-focus" defer></script>
+  <script src="{% static 'discovery.js' %}?v=i18n-1" defer></script>
+{% endblock %}

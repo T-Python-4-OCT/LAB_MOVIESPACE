@@ -1,4 +1,10 @@
-# LAB_MOVIEWSPACE
+# MovieSpace
+
+The authentication lab adds registration and sign-in, associates new reviews with their signed-in author, and limits movie/actor creation, editing, deletion and gallery management to active staff/superusers. Public browsing remains available. Older anonymous reviews are preserved and labeled as legacy reviews. These requirements supersede the no-accounts rule in the original brief below.
+
+The original project requirements are preserved below.
+
+The GitHub submission includes the prepared SQLite database (`db.sqlite3`) and movie/actor artwork (`media/`).
 
 # Build a Movie Website named "MovieSpace"
 

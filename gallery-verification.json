@@ -1,0 +1,69 @@
+{
+  "checkedAt": "2026-12-03T15:08:33.002Z",
+  "addedImages": 36,
+  "movies": 12,
+  "brokenImages": 0,
+  "existingImagesPreserved": true,
+  "results": [
+    {
+      "movie": "Oppenheimer",
+      "added": 3,
+      "totalGalleryImages": 3
+    },
+    {
+      "movie": "Dune",
+      "added": 3,
+      "totalGalleryImages": 3
+    },
+    {
+      "movie": "Knives Out",
+      "added": 3,
+      "totalGalleryImages": 3
+    },
+    {
+      "movie": "A Quiet Place",
+      "added": 3,
+      "totalGalleryImages": 3
+    },
+    {
+      "movie": "Arrival",
+      "added": 3,
+      "totalGalleryImages": 3
+    },
+    {
+      "movie": "La La Land",
+      "added": 3,
+      "totalGalleryImages": 3
+    },
+    {
+      "movie": "Mad Max: Fury Road",
+      "added": 3,
+      "totalGalleryImages": 3
+    },
+    {
+      "movie": "The Martian",
+      "added": 3,
+      "totalGalleryImages": 3
+    },
+    {
+      "movie": "Interstellar",
+      "added": 3,
+      "totalGalleryImages": 4
+    },
+    {
+      "movie": "The Grand Budapest Hotel",
+      "added": 3,
+      "totalGalleryImages": 3
+    },
+    {
+      "movie": "Inception",
+      "added": 3,
+      "totalGalleryImages": 4
+    },
+    {
+      "movie": "The Dark Knight",
+      "added": 3,
+      "totalGalleryImages": 3
+    }
+  ]
+}

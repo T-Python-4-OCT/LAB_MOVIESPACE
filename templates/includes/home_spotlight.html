@@ -1,0 +1,51 @@
+{% load language %}
+<section class="hero cinema-hero luxury-hero" data-carousel aria-label="{% tr 'Movie spotlight' %}" aria-roledescription="carousel">
+  <h1 class="sr-only">{% tr "MovieSpace — A world of stories" %}</h1>
+  <div class="feature-masthead">
+    <span class="feature-label"><span aria-hidden="true"></span>{% tr "FEATURE PRESENTATION" %}</span>
+    <a href="{% url 'movie_list' %}">{% tr "THE MOVIESPACE COLLECTION" %} <span aria-hidden="true">&#8599;</span></a>
+  </div>
+  {% for slide in slides %}
+    <div class="cinema-slide {% if forloop.first %}is-active{% endif %} {% if not slide.wide %}poster-backdrop{% endif %}"
+         data-slide data-title="{{ slide.movie.display_title }}"
+         {% if slide.trailer %}data-trailer="{{ slide.trailer }}" data-start="{{ slide.start }}"{% endif %}
+         aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+         {% if not forloop.first %}inert{% endif %}>
+      <img class="cinema-background" src="{{ slide.image }}" alt="" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+      {% if slide.trailer %}
+        <div class="cinema-video" aria-hidden="true"><div data-video-player></div></div>
+        <span class="video-label">{% tr "TRAILER PREVIEW · MUTED" %}</span>
+      {% endif %}
+      <div class="cinema-shade"></div>
+      <div class="feature-copy">
+        <p class="feature-kicker">{{ slide.movie.category|ui }} <span aria-hidden="true">/</span> {{ slide.movie.release_year }}</p>
+        <h2><bdi class="film-title" lang="en" dir="ltr">{{ slide.movie.title }}</bdi></h2>
+        <div class="feature-metadata">
+          {% if slide.movie.imdb_rating %}<span class="feature-rating" dir="ltr"><span aria-hidden="true">&#9733;</span> {{ slide.movie.imdb_rating }} <small>IMDb</small></span>{% endif %}
+          {% if slide.movie.runtime_minutes %}<span>{{ slide.movie.runtime_display }}</span>{% endif %}
+          <span class="feature-age">{{ slide.movie.age_rating }}</span>
+        </div>
+        <p class="feature-story">{{ slide.movie.display_description }}</p>
+        <div class="feature-actions">
+          <a class="button feature-primary" href="{% url 'movie_detail' slide.movie.pk %}">{% tr "Discover this film" %} <span aria-hidden="true">&#8599;</span></a>
+          {% if slide.trailer %}<a class="feature-trailer" href="https://www.youtube.com/watch?v={{ slide.trailer }}" target="_blank" rel="noopener noreferrer"><span class="feature-play" aria-hidden="true">&#9655;</span>{% tr "Watch trailer" %}</a>{% endif %}
+        </div>
+      </div>
+      <a class="feature-poster" href="{% url 'movie_detail' slide.movie.pk %}" tabindex="-1" aria-hidden="true"><img src="{{ slide.movie.featured_image.url }}" alt="" loading="lazy" width="126" height="189"></a>
+    </div>
+  {% empty %}
+    <div class="feature-copy"><h2>{% tr "Your cinema starts here." %}</h2>{% if can_manage_movies %}<a class="button feature-primary" href="{% url 'movie_add' %}">{% tr "Add the first movie" %}</a>{% endif %}</div>
+  {% endfor %}
+  {% if slides|length > 1 %}
+    <div class="carousel-controls feature-controls">
+      <div class="feature-position" dir="ltr"><span data-carousel-current>01</span><span class="feature-slash">/</span><span>{{ slides|length|stringformat:"02d" }}</span></div>
+      <div class="feature-track" aria-hidden="true"><span data-carousel-progress style="width: calc(100% / {{ slides|length }})"></span></div>
+      <div class="carousel-actions feature-navigation">
+        <button class="feature-arrow" type="button" data-previous aria-label="{% tr 'Previous featured movie' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+        <button class="feature-arrow" type="button" data-next aria-label="{% tr 'Next featured movie' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+        <button class="feature-pause" type="button" data-pause aria-pressed="false" aria-label="{% tr 'Pause slideshow' %}">{% tr "Pause slideshow" %}</button>
+      </div>
+    </div>
+  {% endif %}
+  <span class="sr-only" aria-live="polite" aria-atomic="true" data-carousel-status></span>
+</section>

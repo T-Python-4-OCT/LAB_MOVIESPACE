@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "MovieSpace: Django",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "${workspaceFolder}/.venv-signed/Scripts/python.exe",
+      "program": "${workspaceFolder}/manage.py",
+      "args": ["runserver", "127.0.0.1:8002", "--noreload"],
+      "django": true,
+      "console": "internalConsole",
+      "justMyCode": true
+    }
+  ]
+}

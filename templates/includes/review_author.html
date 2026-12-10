@@ -1,0 +1,2 @@
+{% load language %}
+<span class="review-author">{% if review.user_id %}{{ review.user.get_username }}{% else %}{% tr "Legacy review" %}{% endif %}</span>

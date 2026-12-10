@@ -1,0 +1,33 @@
+{% load language %}
+<div class="film-ratings">
+  {% if movie.imdb_rating %}
+    <div class="film-rating">
+      <span class="rating-heading">{% tr "IMDb RATING" %}</span>
+      <a class="imdb-score"
+         href="https://www.imdb.com/title/{{ movie.imdb_id }}/"
+         target="_blank"
+         rel="noopener noreferrer">
+        <span class="rating-star">★</span>
+        <strong>{{ movie.imdb_rating }}</strong>
+        <span>/ 10</span>
+        <b class="imdb-label">IMDb</b>
+      </a>
+      <small>{{ movie.imdb_votes }} {% tr "votes · Updated" %} {{ movie.imdb_updated_at|date:'M j, Y' }}
+      </small>
+    </div>
+  {% endif %}
+  <div class="film-rating">
+    <span class="rating-heading">{% tr "MOVIESPACE COMMUNITY" %}</span>
+    <div class="community-score">
+      <span class="rating-star">★</span>
+      {% if movie.average_score %}
+        <strong>{{ movie.average_score|floatformat:1 }}</strong>
+        <span>/ 5</span>
+      {% else %}
+        <span>{% tr "No ratings yet" %}</span>
+      {% endif %}
+    </div>
+    <small>{{ movie.reviews.count }} {% tr "review" %}{{ movie.reviews.count|language_plural }} · <a href="#write-review">{% tr "Share your rating" %}</a>
+    </small>
+  </div>
+</div>

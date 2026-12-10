@@ -1,0 +1,157 @@
+{% load language %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ site_language }}" dir="{% if is_arabic %}rtl{% else %}ltr{% endif %}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {{ ui_messages|json_script:"site-translations" }}
+    <script src="{% static 'i18n.js' %}?v=i18n-1" defer></script>
+    <title>{% block title %}{% tr "MovieSpace — A world of stories" %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=discovery-suggestions">
+    <link rel="stylesheet" href="{% static 'search.css' %}?v=3-compact">
+    <link rel="stylesheet" href="{% static 'interactions.css' %}?v=1">
+    <link rel="stylesheet" href="{% static 'intro.css' %}?v=brand-v2">
+    <link rel="stylesheet" href="{% static 'mouse.css' %}?v=1">
+    <link rel="stylesheet" href="{% static 'watchlist.css' %}?v=1">
+    <script src="{% static 'watchlist.js' %}?v=account-bookmarks" defer></script>
+    <link rel="stylesheet" href="{% static 'quick-look.css' %}?v=1">
+    <link rel="stylesheet" href="{% static 'refinements.css' %}?v=multi-category">
+    <script src="{% static 'quick-look.js' %}?v=i18n-1" defer></script>
+    <script src="{% static 'mouse.js' %}?v=i18n-1" defer></script>
+    <script src="{% static 'intro.js' %}?v=brand-v2" defer></script>
+    {% block extra_css %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'language.css' %}?v=1">
+    <link rel="stylesheet" href="{% static 'header.css' %}?v=corner-search">
+    <link rel="stylesheet" href="{% static 'cards.css' %}?v=1">
+    <link rel="stylesheet" href="{% static 'brand.css' %}?v=1">
+    <link rel="stylesheet" href="{% static 'auth.css' %}?v=profile-details">
+    <script src="{% static 'header.js' %}?v=1" defer></script>
+  </head>
+  <body class="{% block body_class %}{% endblock %}" data-watch-account="{{ user.is_authenticated|yesno:'true,false' }}" data-watch-api="{% url 'bookmarks' %}">
+    <a class="skip" href="#main">{% tr "Skip to content" %}</a>
+    <header class="site-header">
+      <nav class="wrap">
+        <a class="brand" href="{% url 'home' %}">
+          {% include "includes/brand.html" %}
+        </a>
+        <div class="navlinks">
+          <a href="{% url 'home' %}"
+             {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>{% tr "Home" %}</a>
+          <a href="{% url 'movie_list' %}"
+             {% if '/movies/' in request.path %}aria-current="page"{% endif %}>{% tr "Movies" %}</a>
+          <a href="{% url 'actor_list' %}"
+             {% if '/actors/' in request.path %}aria-current="page"{% endif %}>{% tr "Actors" %}</a>
+          <a href="{% url 'top_movies' %}" {% if request.resolver_match.url_name == 'top_movies' %}aria-current="page"{% endif %}>{% tr "Top 10" %}</a>
+          <a href="{% url 'watchlist' %}" {% if request.resolver_match.url_name == 'watchlist' %}aria-current="page"{% endif %}>{% tr "Watchlist" %} <span class="watch-count" data-watch-count hidden>0</span></a>
+        </div>
+        <div class="header-tools">
+        {% block header_search %}{% endblock %}
+        <div class="account-control">
+          {% if user.is_authenticated %}
+            <details class="account-menu">
+              <summary aria-label="{% tr 'Your account' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></summary>
+              <div class="account-dropdown">
+                <strong>{{ user.get_username }}</strong>
+                <a href="{% url 'profile' %}">{% tr "Your profile" %}</a>
+                {% if can_manage_movies %}<span>{% tr "Administrator" %}</span><a href="{% url 'admin:index' %}">{% tr "Admin panel" %}</a>{% endif %}
+                <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">{% tr "Sign out" %}</button></form>
+              </div>
+            </details>
+          {% else %}<a class="account-signin" href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">{% tr "Sign in" %}</a>{% endif %}
+        </div>
+        <form class="language-switch" method="post" action="{% url 'set_language' %}" aria-label="{% tr 'Language' %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button type="submit" name="language" value="ar" lang="ar" {% if is_arabic %}aria-pressed="true"{% else %}aria-pressed="false"{% endif %}>العربية</button>
+          <span aria-hidden="true">/</span>
+          <button type="submit" name="language" value="en" lang="en" aria-label="English" {% if not is_arabic %}aria-pressed="true"{% else %}aria-pressed="false"{% endif %}><span class="language-full">English</span><span class="language-short" aria-hidden="true">EN</span></button>
+        </form>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="{% block main_class %}wrap{% endblock %}">
+      <p class="watch-feedback" data-watch-feedback role="status" aria-live="polite" hidden></p>
+      {% for message in messages %}
+        <div class="notice" role="status">{{ message }}</div>
+      {% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="wrap site-footer">
+      <div class="footer-identity">
+      <a class="brand" href="{% url 'home' %}">{% include "includes/brand.html" %}
+      </a>
+      <p>{% tr "A place for stories. A space for movie lovers." %}</p>
+      </div>
+      <nav class="footer-links" aria-label="{% tr 'KEEP EXPLORING' %}">
+        <a href="{% url 'movie_list' %}">{% tr "Movies" %}</a>
+        <a href="{% url 'actor_list' %}">{% tr "Actors" %}</a>
+        <a href="{% url 'top_movies' %}">{% tr "Top 10" %}</a>
+      </nav>
+      <span>{% tr "Made for the love of cinema ·" %} {% now "Y" %}</span>
+    </footer>
+    <button class="back-to-top" type="button" data-back-to-top hidden aria-label="{% tr "Back to top" %}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M4 5h16M4 10h16M4 15h11M4 20h6" />
+      </svg>
+      <span>{% tr "Top" %}</span>
+    </button>
+    <dialog class="gallery-lightbox" data-lightbox aria-labelledby="lightbox-title">
+      <div class="lightbox-panel">
+        <div class="lightbox-header">
+          <div>
+            <p class="eyebrow">{% tr "A CLOSER LOOK" %}</p>
+            <h2 id="lightbox-title">{% tr "Movie gallery" %}</h2>
+          </div>
+          <button type="button" class="lightbox-close" data-lightbox-close aria-label="{% tr "Close image viewer" %}">&times;</button>
+        </div>
+        <div class="lightbox-stage" data-lightbox-stage>
+          <img data-lightbox-image alt="">
+          <p class="lightbox-loading" data-lightbox-loading role="status">{% tr "Loading image..." %}</p>
+        </div>
+        <div class="lightbox-footer">
+          <button class="button ghost" type="button" data-lightbox-previous>{% tr "Previous" %}</button>
+          <span data-lightbox-counter role="status" aria-live="polite"></span>
+          <a data-lightbox-original target="_blank" rel="noopener noreferrer">{% tr "Open original" %}</a>
+          <button class="button ghost" type="button" data-lightbox-next>{% tr "Next" %}</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="quick-look" data-quick-dialog aria-labelledby="quick-title">
+      <div class="quick-scene" aria-hidden="true"><img data-quick-backdrop alt=""></div>
+      <button class="quick-close" type="button" data-quick-close aria-label="{% tr "Close quick look" %}">&times;</button>
+      <div class="quick-loading" data-quick-loading role="status">{% tr "Setting the scene..." %}</div>
+      <div class="quick-content" data-quick-content hidden>
+        <img class="quick-poster" data-quick-poster alt="">
+        <div class="quick-copy">
+          <p class="eyebrow">{% tr "A STORY WORTH YOUR EVENING" %}</p>
+          <h2 id="quick-title" lang="en" dir="ltr">{% tr "Movie preview" %}</h2>
+          <p class="original-title" data-quick-original dir="ltr" lang="en" hidden></p>
+          <p class="quick-meta" data-quick-meta></p>
+          <p class="quick-rating" data-quick-rating></p>
+          <p class="quick-description" data-quick-description></p>
+          <div class="quick-actions">
+            <a class="button" data-quick-details>{% tr "Explore film →" %}</a>
+            <a class="button ghost" data-quick-trailer target="_blank" rel="noopener noreferrer">{% tr "▷ Watch trailer" %}</a>
+            <button class="watch-toggle" type="button" data-watch-toggle="" data-watch-title="" aria-pressed="false" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z" /></svg><span data-watch-label>{% tr "Watch later" %}</span>
+            </button>
+          </div>
+          <p class="quick-note" data-quick-note role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="cinema-intro" data-intro aria-labelledby="intro-title">
+      <div class="intro-orbit" aria-hidden="true"></div>
+      <div class="intro-content">
+        <span class="intro-kicker">{% tr "EVERY STORY STARTS HERE" %}</span>
+        <img class="intro-symbol" src="{% static 'brand-mark.svg' %}" alt="" width="136" height="136">
+        <h2 id="intro-title">Movie<span>Space</span></h2>
+        <p>{% tr "Your next great story awaits." %}</p>
+        <span class="intro-line" aria-hidden="true"></span>
+      </div>
+      <button type="button" class="intro-skip" data-intro-skip>{% tr "Skip intro →" %}</button>
+    </dialog>
+    <script src="{% static 'interactions.js' %}?v=i18n-1" defer></script>
+  </body>
+</html>

@@ -1,0 +1,362 @@
+[
+  {
+    "movie": "Interstellar",
+    "movie_id": "7",
+    "source_page": "https://www.scenestill.com/films/157336",
+    "source": "https://www.scenestill.com/storage/film-stills/webp/Interstellar_screencap_040_webp.webp",
+    "filename": "interstellar-2014-scene-1.webp",
+    "local_url": "/media/gallery/interstellar-2014-scene-1.webp",
+    "sha256": "524830cddf13aef30636f9b03059c92d7e3b7c8ce002b27a9768273164c2f4d1",
+    "imported_at": "2026-12-03T15:07:43.111Z"
+  },
+  {
+    "movie": "Interstellar",
+    "movie_id": "7",
+    "source_page": "https://www.scenestill.com/films/157336",
+    "source": "https://www.scenestill.com/storage/film-stills/webp/Interstellar_screencap_041_webp.webp",
+    "filename": "interstellar-2014-scene-2.webp",
+    "local_url": "/media/gallery/interstellar-2014-scene-2.webp",
+    "sha256": "fe040dca06a9dc86d86950d95428388d1d54b13e6b2199f805049826954e3272",
+    "imported_at": "2026-12-03T15:07:43.219Z"
+  },
+  {
+    "movie": "Interstellar",
+    "movie_id": "7",
+    "source_page": "https://www.scenestill.com/films/157336",
+    "source": "https://www.scenestill.com/storage/film-stills/webp/Interstellar_screencap_081_webp.webp",
+    "filename": "interstellar-2014-scene-3.webp",
+    "local_url": "/media/gallery/interstellar-2014-scene-3.webp",
+    "sha256": "7b848b389cc7dfe48fed8b7c36c3f326772bdebf9154a0a7620049aee27ea05b",
+    "imported_at": "2026-12-03T15:07:43.302Z"
+  },
+  {
+    "movie": "Inception",
+    "movie_id": "8",
+    "source_page": "https://stillslab.com/gallery/inception",
+    "source": "https://cdn.stillslab.com/movies/inception_frames/inception_frame_1738665570.3427498.webp",
+    "filename": "inception-2010-scene-1.webp",
+    "local_url": "/media/gallery/inception-2010-scene-1.webp",
+    "sha256": "d92130ac28d5f3def6c9b9804516c977a392bfe4ecf014f7b55d0bdcfa4e5a55",
+    "imported_at": "2026-12-03T15:07:43.378Z"
+  },
+  {
+    "movie": "Inception",
+    "movie_id": "8",
+    "source_page": "https://stillslab.com/gallery/inception",
+    "source": "https://cdn.stillslab.com/movies/inception_frames/inception_frame_1738665583.7166407.webp",
+    "filename": "inception-2010-scene-2.webp",
+    "local_url": "/media/gallery/inception-2010-scene-2.webp",
+    "sha256": "117e131acbaaf00f448df34090368ff56906286d6d556b726f1de52f7f028adc",
+    "imported_at": "2026-12-03T15:07:43.458Z"
+  },
+  {
+    "movie": "Inception",
+    "movie_id": "8",
+    "source_page": "https://stillslab.com/gallery/inception",
+    "source": "https://cdn.stillslab.com/movies/inception_frames/inception_frame_1738665597.4720533.webp",
+    "filename": "inception-2010-scene-3.webp",
+    "local_url": "/media/gallery/inception-2010-scene-3.webp",
+    "sha256": "e71489cc81c299dd5ec7fb35b82fb7b8334ca285a6404c916cb0a4f4af6722fe",
+    "imported_at": "2026-12-03T15:07:43.533Z"
+  },
+  {
+    "movie": "The Dark Knight",
+    "movie_id": "9",
+    "source_page": "https://stillslab.com/gallery/the-dark-knight",
+    "source": "https://cdn.stillslab.com/movies/the-dark-knight_frames/the_dark_knight_frames_frame_102.webp",
+    "filename": "the-dark-knight-2008-scene-1.webp",
+    "local_url": "/media/gallery/the-dark-knight-2008-scene-1.webp",
+    "sha256": "eb04cc41c9dd02b1252d61033e415bbf959836cfe44ab125760694c993d7857f",
+    "imported_at": "2026-12-03T15:07:43.607Z"
+  },
+  {
+    "movie": "The Dark Knight",
+    "movie_id": "9",
+    "source_page": "https://stillslab.com/gallery/the-dark-knight",
+    "source": "https://cdn.stillslab.com/movies/the-dark-knight_frames/the_dark_knight_frames_frame_257.webp",
+    "filename": "the-dark-knight-2008-scene-2.webp",
+    "local_url": "/media/gallery/the-dark-knight-2008-scene-2.webp",
+    "sha256": "653d40d2184e1743a5b942917dfbf309520e3f5e0f4d675826df78ad6d286ac0",
+    "imported_at": "2026-12-03T15:07:43.678Z"
+  },
+  {
+    "movie": "The Dark Knight",
+    "movie_id": "9",
+    "source_page": "https://stillslab.com/gallery/the-dark-knight",
+    "source": "https://cdn.stillslab.com/movies/the-dark-knight_frames/the_dark_knight_frames_frame_415.webp",
+    "filename": "the-dark-knight-2008-scene-3.webp",
+    "local_url": "/media/gallery/the-dark-knight-2008-scene-3.webp",
+    "sha256": "1738bcc60e4b385516357c0d2db4a4f7fa321ead9998f3a01a7133473f5d7dfa",
+    "imported_at": "2026-12-03T15:07:43.747Z"
+  },
+  {
+    "movie": "Oppenheimer",
+    "movie_id": "10",
+    "source_page": "https://stillslab.com/gallery/oppenheimer",
+    "source": "https://cdn.stillslab.com/movies/oppenheimer_frames/oppenheimer_frame_1738859256.5209782.webp",
+    "filename": "oppenheimer-2023-scene-1.webp",
+    "local_url": "/media/gallery/oppenheimer-2023-scene-1.webp",
+    "sha256": "87000b5f5540c11a137ff7891fc767eeb3b402cb2a85a707e741251c7ebfaa95",
+    "imported_at": "2026-12-03T15:07:43.818Z"
+  },
+  {
+    "movie": "Oppenheimer",
+    "movie_id": "10",
+    "source_page": "https://stillslab.com/gallery/oppenheimer",
+    "source": "https://cdn.stillslab.com/movies/oppenheimer_frames/oppenheimer_frame_1738859272.7923648.webp",
+    "filename": "oppenheimer-2023-scene-2.webp",
+    "local_url": "/media/gallery/oppenheimer-2023-scene-2.webp",
+    "sha256": "f86603fe310a9edcf371ba3eb4bc7d2774f7afb4647890d7220819abb1511fbc",
+    "imported_at": "2026-12-03T15:07:43.893Z"
+  },
+  {
+    "movie": "Oppenheimer",
+    "movie_id": "10",
+    "source_page": "https://stillslab.com/gallery/oppenheimer",
+    "source": "https://cdn.stillslab.com/movies/oppenheimer_frames/oppenheimer_frame_1738859290.393336.webp",
+    "filename": "oppenheimer-2023-scene-3.webp",
+    "local_url": "/media/gallery/oppenheimer-2023-scene-3.webp",
+    "sha256": "45e37fbf07be21910789b818917fd954f4c2e9868bb7d365b611932c887cbbcd",
+    "imported_at": "2026-12-03T15:07:43.983Z"
+  },
+  {
+    "movie": "Dune",
+    "movie_id": "11",
+    "source_page": "https://www.scenestill.com/films/438631",
+    "source": "https://www.scenestill.com/storage/film-stills/webp/Dune_screencap_002_webp.webp",
+    "filename": "dune-2021-scene-1.webp",
+    "local_url": "/media/gallery/dune-2021-scene-1.webp",
+    "sha256": "483190a84322082317110f59242eaec3505df21ab873334e5cdeda101a557b33",
+    "imported_at": "2026-12-03T15:07:44.056Z"
+  },
+  {
+    "movie": "Dune",
+    "movie_id": "11",
+    "source_page": "https://www.scenestill.com/films/438631",
+    "source": "https://www.scenestill.com/storage/film-stills/webp/Dune_screencap_018_webp.webp",
+    "filename": "dune-2021-scene-2.webp",
+    "local_url": "/media/gallery/dune-2021-scene-2.webp",
+    "sha256": "dc9dde84dbf62ea9ff6f80b9b1aa846191f2059d11d0325e2926f14bd6fca314",
+    "imported_at": "2026-12-03T15:07:44.130Z"
+  },
+  {
+    "movie": "Dune",
+    "movie_id": "11",
+    "source_page": "https://www.scenestill.com/films/438631",
+    "source": "https://www.scenestill.com/storage/film-stills/webp/Dune_screencap_024_webp.webp",
+    "filename": "dune-2021-scene-3.webp",
+    "local_url": "/media/gallery/dune-2021-scene-3.webp",
+    "sha256": "56d6084e3f0ba432c7f9a469c5453bc74c776150e198295820b19e9a0006440f",
+    "imported_at": "2026-12-03T15:07:44.210Z"
+  },
+  {
+    "movie": "A Quiet Place",
+    "movie_id": "12",
+    "source_page": "https://film-grab.com/2019/07/05/a-quiet-place/",
+    "source": "https://film-grab.com/wp-content/uploads/photo-gallery/quietplace014.jpg",
+    "filename": "a-quiet-place-2018-scene-1.jpg",
+    "local_url": "/media/gallery/a-quiet-place-2018-scene-1.jpg",
+    "sha256": "b9d6124cc764bf1aad7695787e4e5db27a8318cac9aefa5d8fb554526992b3ab",
+    "imported_at": "2026-12-03T15:07:44.282Z"
+  },
+  {
+    "movie": "A Quiet Place",
+    "movie_id": "12",
+    "source_page": "https://film-grab.com/2019/07/05/a-quiet-place/",
+    "source": "https://film-grab.com/wp-content/uploads/photo-gallery/quietplace033.jpg",
+    "filename": "a-quiet-place-2018-scene-2.jpg",
+    "local_url": "/media/gallery/a-quiet-place-2018-scene-2.jpg",
+    "sha256": "16988972123855c87286fe0a7c809a43bd460de38ade00fdfbb1225b1c4fa023",
+    "imported_at": "2026-12-03T15:07:44.353Z"
+  },
+  {
+    "movie": "A Quiet Place",
+    "movie_id": "12",
+    "source_page": "https://film-grab.com/2019/07/05/a-quiet-place/",
+    "source": "https://film-grab.com/wp-content/uploads/photo-gallery/quietplace053.jpg",
+    "filename": "a-quiet-place-2018-scene-3.jpg",
+    "local_url": "/media/gallery/a-quiet-place-2018-scene-3.jpg",
+    "sha256": "0e6a644513d3563cfa07bfcdcccd4f88d3839de14c4ae5ec26e0644bd442b659",
+    "imported_at": "2026-12-03T15:07:44.422Z"
+  },
+  {
+    "movie": "The Martian",
+    "movie_id": "13",
+    "source_page": "https://stillslab.com/gallery/the-martian",
+    "source": "https://cdn.stillslab.com/movies/the-martian_frames/the-martian_frame_109.webp",
+    "filename": "the-martian-2015-scene-1.webp",
+    "local_url": "/media/gallery/the-martian-2015-scene-1.webp",
+    "sha256": "49a62a7d3f8db44d1bb6a989c3b5958322e73cfa49d05bcdad3b26559f8c477c",
+    "imported_at": "2026-12-03T15:07:44.488Z"
+  },
+  {
+    "movie": "The Martian",
+    "movie_id": "13",
+    "source_page": "https://stillslab.com/gallery/the-martian",
+    "source": "https://cdn.stillslab.com/movies/the-martian_frames/the-martian_frame_247.webp",
+    "filename": "the-martian-2015-scene-2.webp",
+    "local_url": "/media/gallery/the-martian-2015-scene-2.webp",
+    "sha256": "c5d845c04ef2b2daf00bf97920b7b0dd76075215ab3853032b7271f3599d170c",
+    "imported_at": "2026-12-03T15:07:44.549Z"
+  },
+  {
+    "movie": "The Martian",
+    "movie_id": "13",
+    "source_page": "https://stillslab.com/gallery/the-martian",
+    "source": "https://cdn.stillslab.com/movies/the-martian_frames/the-martian_frame_384.webp",
+    "filename": "the-martian-2015-scene-3.webp",
+    "local_url": "/media/gallery/the-martian-2015-scene-3.webp",
+    "sha256": "6a6dd3abf8e8cd7dddb3c18f46d9069cba3da66fe83be7b2af6a96a97559fd46",
+    "imported_at": "2026-12-03T15:07:44.637Z"
+  },
+  {
+    "movie": "Knives Out",
+    "movie_id": "14",
+    "source_page": "https://www.acmodasi.in/amdb/movie/546554-knives-out-2019/images",
+    "source": "https://www.acmodasi.in/amdb/images/movie/w1920/54/65/knives-out-2019-185003.webp",
+    "filename": "knives-out-2019-scene-1.webp",
+    "local_url": "/media/gallery/knives-out-2019-scene-1.webp",
+    "sha256": "c2f4bd649fc4a42865405921046506d8808fa2777249e296808d79fe592cadc0",
+    "imported_at": "2026-12-03T15:07:44.703Z"
+  },
+  {
+    "movie": "Knives Out",
+    "movie_id": "14",
+    "source_page": "https://www.acmodasi.in/amdb/movie/546554-knives-out-2019/images",
+    "source": "https://www.acmodasi.in/amdb/images/movie/w1920/54/65/knives-out-2019-185018.webp",
+    "filename": "knives-out-2019-scene-2.webp",
+    "local_url": "/media/gallery/knives-out-2019-scene-2.webp",
+    "sha256": "705510857534e5803678126ee309fbfb2c42593cf83d41c0e9581d4d998032df",
+    "imported_at": "2026-12-03T15:07:44.767Z"
+  },
+  {
+    "movie": "Knives Out",
+    "movie_id": "14",
+    "source_page": "https://www.acmodasi.in/amdb/movie/546554-knives-out-2019/images",
+    "source": "https://www.acmodasi.in/amdb/images/movie/w1920/54/65/knives-out-2019-185034.webp",
+    "filename": "knives-out-2019-scene-3.webp",
+    "local_url": "/media/gallery/knives-out-2019-scene-3.webp",
+    "sha256": "417216747fdcaed79a6182158b124f4173f3e18969eb94ceda683e94104f737c",
+    "imported_at": "2026-12-03T15:07:44.832Z"
+  },
+  {
+    "movie": "La La Land",
+    "movie_id": "15",
+    "source_page": "https://stillslab.com/gallery/la-la-land",
+    "source": "https://cdn.stillslab.com/movies/la-la-land_frames/la-la-land_frame_99.webp",
+    "filename": "la-la-land-2016-scene-1.webp",
+    "local_url": "/media/gallery/la-la-land-2016-scene-1.webp",
+    "sha256": "bebd3f4e9a5a6845fee8224b7bacd43d5c2aa95c772400b15b1a65ddc27be0b2",
+    "imported_at": "2026-12-03T15:07:44.895Z"
+  },
+  {
+    "movie": "La La Land",
+    "movie_id": "15",
+    "source_page": "https://stillslab.com/gallery/la-la-land",
+    "source": "https://cdn.stillslab.com/movies/la-la-land_frames/la-la-land_frame_235.webp",
+    "filename": "la-la-land-2016-scene-2.webp",
+    "local_url": "/media/gallery/la-la-land-2016-scene-2.webp",
+    "sha256": "8b689c38e65e2e3bb74a28dc18086d63be663623ee5cc9e7e2345b2d13ecb223",
+    "imported_at": "2026-12-03T15:07:44.962Z"
+  },
+  {
+    "movie": "La La Land",
+    "movie_id": "15",
+    "source_page": "https://stillslab.com/gallery/la-la-land",
+    "source": "https://cdn.stillslab.com/movies/la-la-land_frames/la-la-land_frame_375.webp",
+    "filename": "la-la-land-2016-scene-3.webp",
+    "local_url": "/media/gallery/la-la-land-2016-scene-3.webp",
+    "sha256": "be482eb16b8e1cf8cf859449b7182c12bd928a5528792677a00b9861d2390e85",
+    "imported_at": "2026-12-03T15:07:45.025Z"
+  },
+  {
+    "movie": "Mad Max: Fury Road",
+    "movie_id": "16",
+    "source_page": "https://www.scenestill.com/films/76341",
+    "source": "https://www.scenestill.com/storage/film-stills/webp/Mad_Max_Fury_Road_screencap_001_webp.webp",
+    "filename": "mad-max-fury-road-2015-scene-1.webp",
+    "local_url": "/media/gallery/mad-max-fury-road-2015-scene-1.webp",
+    "sha256": "d9288eb9a21641ef46cc1ae5f9a9100f115383a35417668cb4f2269a89fb66de",
+    "imported_at": "2026-12-03T15:07:45.091Z"
+  },
+  {
+    "movie": "Mad Max: Fury Road",
+    "movie_id": "16",
+    "source_page": "https://www.scenestill.com/films/76341",
+    "source": "https://www.scenestill.com/storage/film-stills/webp/Mad_Max_Fury_Road_screencap_003_webp.webp",
+    "filename": "mad-max-fury-road-2015-scene-2.webp",
+    "local_url": "/media/gallery/mad-max-fury-road-2015-scene-2.webp",
+    "sha256": "0bc30495755ab76b52ff53ae50a9968106f8ea471c31accfc3a03cd5329867a4",
+    "imported_at": "2026-12-03T15:07:45.161Z"
+  },
+  {
+    "movie": "Mad Max: Fury Road",
+    "movie_id": "16",
+    "source_page": "https://www.scenestill.com/films/76341",
+    "source": "https://www.scenestill.com/storage/film-stills/webp/Mad_Max_Fury_Road_screencap_012_webp.webp",
+    "filename": "mad-max-fury-road-2015-scene-3.webp",
+    "local_url": "/media/gallery/mad-max-fury-road-2015-scene-3.webp",
+    "sha256": "36e65bb82b5ca2e66bb998d8b436f6afdef153af55fa07e06ab82d9bf52c8a3e",
+    "imported_at": "2026-12-03T15:07:45.234Z"
+  },
+  {
+    "movie": "Arrival",
+    "movie_id": "17",
+    "source_page": "https://stillslab.com/gallery/arrival",
+    "source": "https://cdn.stillslab.com/movies/arrival_frames/arrival_frame_1738728925.2049103.webp",
+    "filename": "arrival-2016-scene-1.webp",
+    "local_url": "/media/gallery/arrival-2016-scene-1.webp",
+    "sha256": "7f8264ca5d67faee18ff6f014fe1a2958ff95fb584bbe98d824550af380bc200",
+    "imported_at": "2026-12-03T15:07:45.311Z"
+  },
+  {
+    "movie": "Arrival",
+    "movie_id": "17",
+    "source_page": "https://stillslab.com/gallery/arrival",
+    "source": "https://cdn.stillslab.com/movies/arrival_frames/arrival_frame_1738728930.5067115.webp",
+    "filename": "arrival-2016-scene-2.webp",
+    "local_url": "/media/gallery/arrival-2016-scene-2.webp",
+    "sha256": "f931bd72f49690f1ede4b62b7405b5c6d0627d4d044ddfff67daeb2585b74266",
+    "imported_at": "2026-12-03T15:07:45.402Z"
+  },
+  {
+    "movie": "Arrival",
+    "movie_id": "17",
+    "source_page": "https://stillslab.com/gallery/arrival",
+    "source": "https://cdn.stillslab.com/movies/arrival_frames/arrival_frame_1738728935.8205516.webp",
+    "filename": "arrival-2016-scene-3.webp",
+    "local_url": "/media/gallery/arrival-2016-scene-3.webp",
+    "sha256": "d719745d133b2dbcfbf448c80f8cc320410c937f3d628b0cfd1e11c89821384b",
+    "imported_at": "2026-12-03T15:07:45.480Z"
+  },
+  {
+    "movie": "The Grand Budapest Hotel",
+    "movie_id": "18",
+    "source_page": "https://www.scenestill.com/films/120467",
+    "source": "https://www.scenestill.com/storage/film-stills/webp/The_Grand_Budapest_Hotel_screencap_003_webp.webp",
+    "filename": "the-grand-budapest-hotel-2014-scene-1.webp",
+    "local_url": "/media/gallery/the-grand-budapest-hotel-2014-scene-1.webp",
+    "sha256": "0455c808160c15b0f52dc262bed4ff244de05ed6347566c556052e7146a57a1f",
+    "imported_at": "2026-12-03T15:07:45.563Z"
+  },
+  {
+    "movie": "The Grand Budapest Hotel",
+    "movie_id": "18",
+    "source_page": "https://www.scenestill.com/films/120467",
+    "source": "https://www.scenestill.com/storage/film-stills/webp/The_Grand_Budapest_Hotel_screencap_009_webp.webp",
+    "filename": "the-grand-budapest-hotel-2014-scene-2.webp",
+    "local_url": "/media/gallery/the-grand-budapest-hotel-2014-scene-2.webp",
+    "sha256": "fae90a8374c814b2fbee8aef36fa0904b77da883c794a775a91e37b53945c114",
+    "imported_at": "2026-12-03T15:07:45.642Z"
+  },
+  {
+    "movie": "The Grand Budapest Hotel",
+    "movie_id": "18",
+    "source_page": "https://www.scenestill.com/films/120467",
+    "source": "https://www.scenestill.com/storage/film-stills/webp/The_Grand_Budapest_Hotel_screencap_014_webp.webp",
+    "filename": "the-grand-budapest-hotel-2014-scene-3.webp",
+    "local_url": "/media/gallery/the-grand-budapest-hotel-2014-scene-3.webp",
+    "sha256": "111badf3132dde86f88306af18b043aa14d00854903ab8791e7e720746149ee3",
+    "imported_at": "2026-12-03T15:07:45.718Z"
+  }
+]
