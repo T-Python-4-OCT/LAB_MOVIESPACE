@@ -14,10 +14,10 @@
 
         <div class="description">{{ actor.bio|linebreaks }}</div>
 
-        {% if user.is_staff %}
+        {% if perms.actors.change_actor or perms.actors.delete_actor %}
             <div class="actions">
-                <a href="{% url 'actors:actor_update' actor.id %}" class="btn btn-secondary">Edit actor</a>
-                <a href="{% url 'actors:actor_delete' actor.id %}" class="btn btn-danger">Delete actor</a>
+                {% if perms.actors.change_actor %}<a href="{% url 'actors:actor_update' actor.id %}" class="btn btn-secondary">Edit actor</a>{% endif %}
+                {% if perms.actors.delete_actor %}<a href="{% url 'actors:actor_delete' actor.id %}" class="btn btn-danger">Delete actor</a>{% endif %}
             </div>
         {% endif %}
     </div>

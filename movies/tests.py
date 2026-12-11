@@ -48,7 +48,7 @@ class MovieTestCase(TestCase):
         return {movie.title for movie in self.client.get(url).context['movies']}
 
     def login_admin(self):
-        admin = User.objects.create_user('boss', password='Secret!234', is_staff=True)
+        admin = User.objects.create_superuser('boss', password='Secret!234')
         self.client.force_login(admin)
         return admin
 

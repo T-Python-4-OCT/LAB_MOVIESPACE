@@ -6,7 +6,7 @@
 <section class="section">
     <div class="section-header">
         <h1 class="section-title">All Movies</h1>
-        {% if user.is_staff %}
+        {% if perms.movies.add_movie %}
             <a href="{% url 'movies:movie_create' %}" class="btn btn-primary">+ Add Movie</a>
         {% endif %}
     </div>

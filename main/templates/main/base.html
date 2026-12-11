@@ -1,4 +1,4 @@
-{% load static %}
+{% load static roles %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -54,7 +54,7 @@
                     <a href="{% url 'accounts:profile' user.username %}" class="nav-user" title="Your profile">
                         {% include 'accounts/_avatar.html' with who=user size='avatar-sm' %}
                         {{ user.username }}
-                        {% if user.is_staff %}<span class="nav-role">Admin</span>{% endif %}
+                        {% with user_role=user|role %}{% if user_role %}<span class="nav-role">{{ user_role }}</span>{% endif %}{% endwith %}
                     </a>
                     <form method="post" action="{% url 'accounts:logout' %}">
                         {% csrf_token %}

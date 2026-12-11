@@ -1,10 +1,12 @@
 import shutil
 import tempfile
 
-from django.contrib.auth.models import User
+from django.contrib.auth.models import Group, User
+from django.contrib.messages import get_messages
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
+from actors.models import Actor
 from movies.models import Movie, Review
 from movies.tests import make_image
 from .models import Profile
@@ -164,3 +166,102 @@ class ProfileTests(TestCase):
         Review.objects.create(movie=self.movie, user=self.omar, score=4, text='Good')
         response = self.client.get(reverse('movies:movie_detail', args=[self.movie.id]))
         self.assertContains(response, f'href="{reverse("accounts:profile", args=["omar"])}"')
+
+
+# ---------- Groups & permissions: Editors and Moderators ----------
+
+@override_settings(MEDIA_ROOT=TEMP_MEDIA)
+class GroupPermissionTests(TestCase):
+
+    def setUp(self):
+        self.movie = Movie.objects.create(
+            title='Inception', description='Dreams', release_year=2010,
+            category='Sci-Fi', age_rating='PG-13', featured_image=make_image())
+        self.actor = Actor.objects.create(name='Tom Hardy', bio='Actor', avatar=make_image())
+        self.author = User.objects.create_user('omar', password='Popcorn!2026')
+        self.review = Review.objects.create(movie=self.movie, user=self.author, score=4, text='Good')
+
+    def login_as(self, group_name):
+        user = User.objects.create_user(f'{group_name.lower()}_user', password='Popcorn!2026')
+        user.groups.add(Group.objects.get(name=group_name))
+        self.client.force_login(user)
+        return user
+
+    def detail(self):
+        return self.client.get(reverse('movies:movie_detail', args=[self.movie.id]))
+
+    # The groups are created by a migration, with exactly these permissions
+    def test_groups_have_the_right_permissions(self):
+        editors = set(Group.objects.get(name='Editors').permissions.values_list('codename', flat=True))
+        moderators = set(Group.objects.get(name='Moderators').permissions.values_list('codename', flat=True))
+        self.assertEqual(editors, {f'{action}_{model}' for action in ('view', 'add', 'change', 'delete')
+                                   for model in ('movie', 'actor')})
+        self.assertEqual(moderators, {'view_review', 'delete_review'})
+
+    # ----- Editors -----
+    def test_editor_can_add_change_and_delete_movies(self):
+        self.login_as('Editors')
+        self.assertEqual(self.client.get(reverse('movies:movie_create')).status_code, 200)
+        self.assertEqual(self.client.get(reverse('movies:movie_update', args=[self.movie.id])).status_code, 200)
+        self.client.post(reverse('movies:movie_delete', args=[self.movie.id]))
+        self.assertFalse(Movie.objects.exists())
+
+    def test_editor_can_add_change_and_delete_actors(self):
+        self.login_as('Editors')
+        self.assertEqual(self.client.get(reverse('actors:actor_create')).status_code, 200)
+        self.assertEqual(self.client.get(reverse('actors:actor_update', args=[self.actor.id])).status_code, 200)
+        self.client.post(reverse('actors:actor_delete', args=[self.actor.id]))
+        self.assertFalse(Actor.objects.exists())
+
+    def test_editor_sees_movie_buttons_and_role(self):
+        self.login_as('Editors')
+        response = self.detail()
+        self.assertContains(response, 'Edit movie')
+        self.assertContains(response, 'Delete movie')
+        self.assertContains(response, '<span class="nav-role">Editor</span>')
+
+    def test_editor_cannot_delete_reviews(self):
+        self.login_as('Editors')
+        self.assertNotContains(self.detail(), 'review-delete')
+        self.client.post(reverse('movies:review_delete', args=[self.review.id]))
+        self.assertTrue(Review.objects.filter(id=self.review.id).exists())
+
+    # ----- Moderators -----
+    def test_moderator_can_delete_any_review(self):
+        self.login_as('Moderators')
+        self.assertContains(self.detail(), 'review-delete')
+        self.client.post(reverse('movies:review_delete', args=[self.review.id]))
+        self.assertFalse(Review.objects.filter(id=self.review.id).exists())
+
+    def test_moderator_cannot_change_reviews(self):
+        moderator = self.login_as('Moderators')
+        self.assertTrue(moderator.has_perm('movies.delete_review'))
+        self.assertFalse(moderator.has_perm('movies.change_review'))
+
+    def test_moderator_cannot_manage_movies_or_actors(self):
+        self.login_as('Moderators')
+        response = self.client.get(reverse('movies:movie_create'))
+        self.assertRedirects(response, reverse('movies:movie_list'))
+        self.assertIn("You don't have permission to do that.", [str(m) for m in get_messages(response.wsgi_request)])
+        self.client.post(reverse('actors:actor_delete', args=[self.actor.id]))
+        self.assertTrue(Actor.objects.exists())
+        response = self.detail()
+        self.assertNotContains(response, 'Edit movie')
+        self.assertContains(response, '<span class="nav-role">Moderator</span>')
+
+    # ----- Everyone else stays as before -----
+    def test_normal_user_cannot_delete_others_reviews_or_add_movies(self):
+        self.client.force_login(User.objects.create_user('sara', password='Popcorn!2026'))
+        self.client.post(reverse('movies:review_delete', args=[self.review.id]))
+        self.assertTrue(Review.objects.filter(id=self.review.id).exists())
+        self.assertRedirects(self.client.get(reverse('movies:movie_create')), reverse('movies:movie_list'))
+
+    def test_staff_flag_alone_gives_no_permissions(self):
+        self.client.force_login(User.objects.create_user('staff', password='Popcorn!2026', is_staff=True))
+        self.assertRedirects(self.client.get(reverse('movies:movie_create')), reverse('movies:movie_list'))
+
+    def test_admin_still_can_do_everything(self):
+        self.client.force_login(User.objects.create_superuser('boss', password='Popcorn!2026'))
+        self.assertEqual(self.client.get(reverse('movies:movie_create')).status_code, 200)
+        self.assertContains(self.detail(), 'review-delete')
+        self.assertContains(self.detail(), '<span class="nav-role">Admin</span>')

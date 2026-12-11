@@ -49,8 +49,8 @@
 </section>
 {% else %}
 <section class="empty-screen">
-    <p>The screen is dark. {% if user.is_staff %}Add a movie to start the show.{% else %}Movies are coming soon.{% endif %}</p>
-    {% if user.is_staff %}<a href="{% url 'movies:movie_create' %}" class="btn btn-primary">Add a movie</a>{% endif %}
+    <p>The screen is dark. {% if perms.movies.add_movie %}Add a movie to start the show.{% else %}Movies are coming soon.{% endif %}</p>
+    {% if perms.movies.add_movie %}<a href="{% url 'movies:movie_create' %}" class="btn btn-primary">Add a movie</a>{% endif %}
 </section>
 {% endif %}
 

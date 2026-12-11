@@ -62,7 +62,7 @@ class ActorTests(TestCase):
         self.assertContains(response, '★ 4.0')
 
     def login_admin(self):
-        self.client.force_login(User.objects.create_user('boss', password='Secret!234', is_staff=True))
+        self.client.force_login(User.objects.create_superuser('boss', password='Secret!234'))
 
     def test_messages(self):
         self.login_admin()
@@ -133,6 +133,6 @@ class ActorAdminOnlyTests(TestCase):
         self.assertNotContains(self.client.get('/actors/'), '+ Add Actor')
         self.assertNotContains(self.client.get(detail), 'Delete actor')
 
-        self.client.force_login(User.objects.create_user('boss', password='Secret!234', is_staff=True))
+        self.client.force_login(User.objects.create_superuser('boss', password='Secret!234'))
         self.assertContains(self.client.get('/actors/'), '+ Add Actor')
         self.assertContains(self.client.get(detail), 'Delete actor')
