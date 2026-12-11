@@ -681,3 +681,7 @@ input[type="url"]:focus {
 
 
 .bookmark-form { margin: 16px 0 0; }
+
+
+.btn-sm { padding: 6px 12px; font-size: 13px; }
+.review-delete { margin-top: 12px; }

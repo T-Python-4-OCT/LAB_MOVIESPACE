@@ -5,7 +5,7 @@
 {% block content %}
 <div class="page-header">
     <h1>Actors</h1>
-    {% if user.is_staff %}
+    {% if perms.actors.add_actor %}
     <a href="{% url 'actors:add' %}" class="btn">Add Actor</a>
     {% endif %}
 </div>

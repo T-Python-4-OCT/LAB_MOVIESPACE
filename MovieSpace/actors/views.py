@@ -6,13 +6,12 @@ from .models import Actor
 from .forms import ActorForm
 
 
-def admin_only(request, action):
-
+def check_permission(request, perm, action):
     if not request.user.is_authenticated:
-        messages.error(request, "Please sign in with an admin account to continue.")
+        messages.error(request, "Please sign in to continue.")
         return redirect(f"{reverse('accounts:sign_in')}?next={request.path}")
-    if not request.user.is_staff:
-        messages.error(request, f"Only admins can {action}.")
+    if not request.user.has_perm(perm):
+        messages.error(request, f"You don't have permission to {action}.")
         return redirect("actors:list")
     return None
 
@@ -43,7 +42,7 @@ def actor_detail(request, actor_id):
 
 
 def actor_add(request):
-    denied = admin_only(request, "add actors")
+    denied = check_permission(request, "actors.add_actor", "add actors")
     if denied:
         return denied
 
@@ -64,7 +63,7 @@ def actor_add(request):
 
 
 def actor_edit(request, actor_id):
-    denied = admin_only(request, "edit actors")
+    denied = check_permission(request, "actors.change_actor", "edit actors")
     if denied:
         return denied
 
@@ -87,7 +86,7 @@ def actor_edit(request, actor_id):
 
 
 def actor_delete(request, actor_id):
-    denied = admin_only(request, "delete actors")
+    denied = check_permission(request, "actors.delete_actor", "delete actors")
     if denied:
         return denied
 

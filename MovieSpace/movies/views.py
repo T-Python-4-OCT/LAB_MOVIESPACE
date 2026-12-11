@@ -3,17 +3,16 @@ from django.core.paginator import Paginator
 from django.db.models import Avg, Q
 from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
-from .models import Movie, MovieImage
+from .models import Movie, MovieImage, Review
 from .forms import MovieForm, ReviewForm, GalleryImageForm
 
 
-def admin_only(request, action):
-
+def check_permission(request, perm, action):
     if not request.user.is_authenticated:
-        messages.error(request, "Please sign in with an admin account to continue.")
+        messages.error(request, "Please sign in to continue.")
         return redirect(f"{reverse('accounts:sign_in')}?next={request.path}")
-    if not request.user.is_staff:
-        messages.error(request, f"Only admins can {action}.")
+    if not request.user.has_perm(perm):
+        messages.error(request, f"You don't have permission to {action}.")
         return redirect("movies:list")
     return None
 
@@ -60,7 +59,6 @@ def movie_list(request):
 def movie_detail(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
     average_rating = movie.reviews.aggregate(avg=Avg('score'))['avg']
-
     is_bookmarked = (
         request.user.is_authenticated
         and request.user.bookmark_set.filter(movie=movie).exists()
@@ -100,7 +98,7 @@ def add_review(request, movie_id):
 
 
 def movie_add(request):
-    denied = admin_only(request, "add movies")
+    denied = check_permission(request, "movies.add_movie", "add movies")
     if denied:
         return denied
 
@@ -132,7 +130,7 @@ def edit_context(movie, form, gallery_form):
 
 
 def movie_edit(request, movie_id):
-    denied = admin_only(request, "edit movies")
+    denied = check_permission(request, "movies.change_movie", "edit movies")
     if denied:
         return denied
 
@@ -151,7 +149,7 @@ def movie_edit(request, movie_id):
 
 
 def movie_delete(request, movie_id):
-    denied = admin_only(request, "delete movies")
+    denied = check_permission(request, "movies.delete_movie", "delete movies")
     if denied:
         return denied
 
@@ -165,7 +163,7 @@ def movie_delete(request, movie_id):
 
 
 def gallery_add(request, movie_id):
-    denied = admin_only(request, "manage the gallery")
+    denied = check_permission(request, "movies.change_movie", "manage the gallery")
     if denied:
         return denied
 
@@ -185,7 +183,7 @@ def gallery_add(request, movie_id):
 
 
 def gallery_delete(request, image_id):
-    denied = admin_only(request, "manage the gallery")
+    denied = check_permission(request, "movies.change_movie", "manage the gallery")
     if denied:
         return denied
 
@@ -195,3 +193,26 @@ def gallery_delete(request, image_id):
         image.delete()
         messages.success(request, 'Gallery image removed.')
     return redirect('movies:edit', movie_id=movie_id)
+
+
+
+
+def delete_review(request, review_id):
+    review = get_object_or_404(Review, id=review_id)
+    movie_id = review.movie.id
+
+    if not request.user.is_authenticated:
+        messages.error(request, "Please sign in to continue.")
+        next_url = reverse('movies:detail', args=[movie_id])
+        return redirect(f"{reverse('accounts:sign_in')}?next={next_url}")
+
+    is_owner = review.user_id == request.user.id
+    if not (is_owner or request.user.has_perm("movies.delete_review")):
+        messages.error(request, "You don't have permission to delete this review.")
+        return redirect('movies:detail', movie_id=movie_id)
+
+    if request.method == 'POST':
+        review.delete()
+        messages.success(request, 'Review deleted.')
+
+    return redirect('movies:detail', movie_id=movie_id)

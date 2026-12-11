@@ -35,10 +35,14 @@
             <p class="card-meta"><a href="{% url 'accounts:sign_in' %}?next={{ request.path }}">Sign in</a> to bookmark this movie.</p>
         {% endif %}
 
-        {% if user.is_staff %}
+        {% if perms.movies.change_movie or perms.movies.delete_movie %}
         <div class="actions">
+            {% if perms.movies.change_movie %}
             <a href="{% url 'movies:edit' movie.id %}" class="btn btn-outline">Edit</a>
+            {% endif %}
+            {% if perms.movies.delete_movie %}
             <a href="{% url 'movies:delete' movie.id %}" class="btn btn-danger">Delete</a>
+            {% endif %}
         </div>
         {% endif %}
     </div>
@@ -80,6 +84,13 @@
         <span class="review-date">{{ review.created_at|date:"M d, Y" }}</span>
     </div>
     <p>{{ review.text }}</p>
+
+    {% if user == review.user or perms.movies.delete_review %}
+    <form method="post" action="{% url 'movies:delete_review' review.id %}" class="review-delete" onsubmit="return confirm('Delete this review?')">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+    </form>
+    {% endif %}
 </div>
 {% empty %}
 <p class="card-meta">No reviews yet.</p>
