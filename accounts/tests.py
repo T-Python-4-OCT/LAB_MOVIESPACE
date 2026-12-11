@@ -265,3 +265,101 @@ class GroupPermissionTests(TestCase):
         self.assertEqual(self.client.get(reverse('movies:movie_create')).status_code, 200)
         self.assertContains(self.detail(), 'review-delete')
         self.assertContains(self.detail(), '<span class="nav-role">Admin</span>')
+
+
+# ---------- Team page: admins give roles ----------
+
+class TeamPageTests(TestCase):
+
+    def setUp(self):
+        self.admin = User.objects.create_superuser('boss', password='Popcorn!2026')
+        self.sara = User.objects.create_user('sara', password='Popcorn!2026')
+        self.editors = Group.objects.get(name='Editors')
+        self.moderators = Group.objects.get(name='Moderators')
+
+    def set_role(self, member, role):
+        return self.client.post(reverse('accounts:team_set_role', args=[member.id]), {'role': role})
+
+    def test_only_admins_can_open_the_team_page(self):
+        self.assertRedirects(self.client.get(reverse('accounts:team')),
+                             f"{reverse('accounts:login')}?next={reverse('accounts:team')}")
+        self.client.force_login(self.sara)
+        self.assertRedirects(self.client.get(reverse('accounts:team')), reverse('main:home'))
+        self.client.force_login(self.admin)
+        self.assertContains(self.client.get(reverse('accounts:team')), 'sara')
+
+    def test_team_link_only_for_admins(self):
+        self.client.force_login(self.sara)
+        self.assertNotContains(self.client.get('/'), reverse('accounts:team'))
+        self.client.force_login(self.admin)
+        self.assertContains(self.client.get('/'), reverse('accounts:team'))
+
+    def test_admin_gives_and_changes_a_role(self):
+        self.client.force_login(self.admin)
+        response = self.set_role(self.sara, 'editor')
+        self.assertRedirects(response, reverse('accounts:team'))
+        self.assertEqual(list(self.sara.groups.all()), [self.editors])
+        self.assertIn('sara is now an Editor.', [str(m) for m in get_messages(response.wsgi_request)])
+
+        # Changing the role replaces the old one: never both at once
+        self.set_role(self.sara, 'moderator')
+        self.assertEqual(list(self.sara.groups.all()), [self.moderators])
+
+        self.set_role(self.sara, 'user')
+        self.assertFalse(self.sara.groups.exists())
+
+    def test_role_change_keeps_other_groups(self):
+        other = Group.objects.create(name='Beta testers')
+        self.sara.groups.add(other)
+        self.client.force_login(self.admin)
+        self.set_role(self.sara, 'editor')
+        self.assertEqual(set(self.sara.groups.all()), {other, self.editors})
+
+    def test_cannot_change_an_admin_or_use_a_fake_role(self):
+        self.client.force_login(self.admin)
+        self.set_role(self.admin, 'moderator')
+        self.assertFalse(self.admin.groups.exists())
+        self.set_role(self.sara, 'superstar')
+        self.assertFalse(self.sara.groups.exists())
+
+    def test_non_admins_cannot_change_roles(self):
+        self.client.force_login(self.sara)
+        self.set_role(self.sara, 'editor')
+        self.assertFalse(self.sara.groups.exists())
+
+    def test_get_request_changes_nothing(self):
+        self.client.force_login(self.admin)
+        self.client.get(reverse('accounts:team_set_role', args=[self.sara.id]), {'role': 'editor'})
+        self.assertFalse(self.sara.groups.exists())
+
+    def test_search_and_role_filter(self):
+        omar = User.objects.create_user('omar', password='Popcorn!2026')
+        omar.groups.add(self.moderators)
+        self.client.force_login(self.admin)
+        self.assertEqual(self.names({'q': 'sar'}), ['sara'])
+        self.assertEqual(self.names({'role': 'moderator'}), ['omar'])
+        self.assertEqual(self.names({'role': 'admin'}), ['boss'])
+
+    def names(self, params):
+        response = self.client.get(reverse('accounts:team'), params)
+        return [member.username for member in response.context['members']]
+
+    def test_current_role_is_highlighted(self):
+        self.sara.groups.add(self.editors)
+        self.client.force_login(self.admin)
+        self.assertContains(self.client.get(reverse('accounts:team')),
+                            'class="role-option current" aria-pressed="true">Editor</button>')
+
+
+class ProfileAdminTests(TestCase):
+
+    def test_profiles_list_shows_roles(self):
+        admin = User.objects.create_superuser('boss', password='Popcorn!2026')
+        sara = User.objects.create_user('sara', password='Popcorn!2026')
+        sara.groups.add(Group.objects.get(name='Moderators'))
+        Profile.objects.create(user=admin)
+        Profile.objects.create(user=sara)
+        self.client.force_login(admin)
+        response = self.client.get('/admin/accounts/profile/')
+        self.assertContains(response, '<td class="field-role">Moderators</td>', html=True)
+        self.assertContains(response, '<td class="field-role">Admin</td>', html=True)

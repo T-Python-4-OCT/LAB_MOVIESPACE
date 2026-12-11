@@ -1,0 +1,61 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Team | MovieSpace{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="section-header">
+        <h1 class="section-title">Team</h1>
+    </div>
+    <p class="team-lead">Give people a role. Editors manage movies and actors. Moderators can delete any review.</p>
+
+    <form method="get" class="search-form">
+        <div class="search-field">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" name="q" value="{{ query }}" placeholder="Search people by username...">
+            <span class="search-kbd">/</span>
+            <button type="button" class="search-clear" aria-label="Clear search">✕</button>
+        </div>
+        {% if role_filter %}<input type="hidden" name="role" value="{{ role_filter }}">{% endif %}
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    <nav class="team-filters" aria-label="Filter by role">
+        {% for key, label in filters %}
+            <a href="?{% if query %}q={{ query|urlencode }}&amp;{% endif %}role={{ key }}"
+               class="team-filter{% if key == role_filter %} current{% endif %}">{{ label }}</a>
+        {% endfor %}
+    </nav>
+
+    <div class="team-list">
+        {% for member in members %}
+            <article class="team-row">
+                <a href="{% url 'accounts:profile' member.username %}" class="team-person">
+                    {% include 'accounts/_avatar.html' with who=member size='' %}
+                    <span>
+                        <span class="team-name">{{ member.username }}{% if member == user %} (you){% endif %}</span>
+                        <span class="muted">{{ member.review_count }} review{{ member.review_count|pluralize }} / joined {{ member.date_joined|date:"M Y" }}</span>
+                    </span>
+                </a>
+
+                {% if member.role == 'admin' %}
+                    <span class="team-admin">Admin, has every permission</span>
+                {% else %}
+                    {# Each role is its own submit button: one click saves it #}
+                    <form method="post" action="{% url 'accounts:team_set_role' member.id %}" class="role-switch">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                        {% for key, label in roles %}
+                            <button type="submit" name="role" value="{{ key }}" class="role-option{% if key == member.role %} current{% endif %}" aria-pressed="{% if key == member.role %}true{% else %}false{% endif %}">{{ label }}</button>
+                        {% endfor %}
+                    </form>
+                {% endif %}
+            </article>
+        {% empty %}
+            <p class="empty">{% if query %}No one matches "{{ query }}".{% else %}No one has this role yet.{% endif %}</p>
+        {% endfor %}
+    </div>
+
+    {% include 'main/_pagination.html' %}
+</section>
+{% endblock %}

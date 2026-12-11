@@ -47,6 +47,12 @@
                     <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5c2.6 0 4.6 1.6 5.3 4.5"/></svg>
                     Actors
                 </a>
+                {% if user.is_superuser %}
+                    <a href="{% url 'accounts:team' %}">
+                        <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+                        Team
+                    </a>
+                {% endif %}
             </nav>
 
             <div class="nav-account">

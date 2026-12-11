@@ -27,3 +27,17 @@ def permission_required(perm, redirect_to):
             return view_func(request, *args, **kwargs)
         return wrapper
     return decorator
+
+
+def admin_only(view_func):
+    """Allow a view only for superusers (the site admins)."""
+    @wraps(view_func)
+    def wrapper(request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            messages.error(request, 'Please log in to continue.')
+            return redirect_to_login(request.get_full_path())
+        if not request.user.is_superuser:
+            messages.error(request, 'Only admins can manage the team.')
+            return redirect('main:home')
+        return view_func(request, *args, **kwargs)
+    return wrapper

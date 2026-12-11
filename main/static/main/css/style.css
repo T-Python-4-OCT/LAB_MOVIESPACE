@@ -845,6 +845,48 @@ input[type="file"]::file-selector-button {
 .form-box p:has(input[type="file"]) label[for$="clear_id"] { display: inline; color: var(--muted); }
 
 
+/* Team page (admins give roles) */
+.team-lead { margin: -14px 0 24px; color: var(--muted); }
+.team-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -12px 0 22px; }
+.team-filter {
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--text-soft); font-size: 0.9rem; font-weight: 600;
+    transition: border-color 0.2s, background 0.2s;
+}
+.team-filter:hover { border-color: var(--line-strong); color: #fff; }
+.team-filter.current { border-color: transparent; background: var(--text); color: var(--night-deep); }
+
+.team-list { display: grid; gap: 10px; }
+.team-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--panel);
+}
+.team-person { display: flex; align-items: center; gap: 12px; color: var(--text); }
+.team-person:hover { color: #fff; }
+.team-person:hover .avatar { box-shadow: 0 0 0 2px var(--lamp); }
+.team-person > span:not(.avatar) { display: flex; flex-direction: column; line-height: 1.35; }
+.team-name { font-weight: 700; }
+.team-admin { color: var(--lamp); font-size: 0.9rem; font-weight: 600; }
+
+/* Three buttons joined together; the current role is lit */
+.role-switch { display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--field-bg); }
+.role-option {
+    padding: 6px 14px;
+    border: none; border-radius: 999px;
+    background: none; color: var(--muted);
+    font: inherit; font-size: 0.86rem; font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.role-option:hover { color: var(--text); background: var(--panel-strong); }
+.role-option.current { background: var(--lamp); color: var(--night-deep); cursor: default; }
+
+
 /* ===== 20. Animations & page transitions ===== */
 /* Pages cross-fade instead of flashing white. The navbar stays still,
    and posters / actor photos glide to their place on the next page
