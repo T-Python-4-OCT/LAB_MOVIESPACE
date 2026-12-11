@@ -3,7 +3,7 @@ from django.core.paginator import Paginator
 from django.db.models import Avg, Count
 from django.shortcuts import render, redirect, get_object_or_404
 
-from accounts.decorators import admin_required
+from accounts.decorators import permission_required
 from .forms import ActorForm
 from .models import Actor
 
@@ -38,7 +38,7 @@ def actor_detail(request, actor_id):
     })
 
 
-@admin_required('actors:actor_list')
+@permission_required('actors.add_actor', 'actors:actor_list')
 def actor_create(request):
     if request.method == 'POST':
         form = ActorForm(request.POST, request.FILES)
@@ -56,7 +56,7 @@ def actor_create(request):
     })
 
 
-@admin_required('actors:actor_list')
+@permission_required('actors.change_actor', 'actors:actor_list')
 def actor_update(request, actor_id):
     actor = get_object_or_404(Actor, id=actor_id)
     old_avatar = actor.avatar.name
@@ -81,7 +81,7 @@ def actor_update(request, actor_id):
     })
 
 
-@admin_required('actors:actor_list')
+@permission_required('actors.delete_actor', 'actors:actor_list')
 def actor_delete(request, actor_id):
     actor = get_object_or_404(Actor, id=actor_id)
 
