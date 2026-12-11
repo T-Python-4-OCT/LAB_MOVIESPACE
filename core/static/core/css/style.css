@@ -778,6 +778,36 @@ label {
     object-fit: cover;
 }
 
+.review-delete-form {
+    margin-top: 10px;
+}
+
+.review-delete-button {
+    min-height: 38px;
+    padding: 8px 13px;
+    border-color: #c62828;
+    background: transparent;
+    color: #a32121;
+    font-size: 0.86rem;
+}
+
+.review-delete-button:hover {
+    border-color: #a32121;
+    background: #a32121;
+    color: #fff;
+}
+
+[data-theme="dark"] .review-delete-button {
+    border-color: #a84a4a;
+    color: #ffc2c2;
+}
+
+[data-theme="dark"] .review-delete-button:hover {
+    border-color: #c44242;
+    background: #c44242;
+    color: #fff;
+}
+
 .review-card-heading time {
     color: var(--muted);
     font-size: 0.88rem;

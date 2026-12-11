@@ -26,8 +26,12 @@
             <h2>Story</h2>
             <p>{{ movie.description }}</p>
             <div class="movie-detail-actions">
-                <a class="button button-gold" href="{% url 'movie_edit' movie.id %}">Edit Movie</a>
-                <a class="button button-outline-dark" href="{% url 'movie_delete' movie.id %}">Delete Movie</a>
+                {% if perms.movies.change_movie %}
+                    <a class="button button-gold" href="{% url 'movie_edit' movie.id %}">Edit Movie</a>
+                {% endif %}
+                {% if perms.movies.delete_movie %}
+                    <a class="button button-outline-dark" href="{% url 'movie_delete' movie.id %}">Delete Movie</a>
+                {% endif %}
             </div>
         </article>
     </div>
@@ -98,6 +102,12 @@
                         <time>{{ review.created_at|date:"M d, Y" }}</time>
                     </div>
                     <p>{{ review.text }}</p>
+                    {% if perms.reviews.delete_review %}
+                        <form method="post" action="{% url 'reviews:review_delete' review.id %}" class="review-delete-form">
+                            {% csrf_token %}
+                            <button class="button button-outline-dark review-delete-button" type="submit">Delete Review</button>
+                        </form>
+                    {% endif %}
                 </article>
             {% empty %}
                 <p class="empty-state">No reviews have been posted yet.</p>

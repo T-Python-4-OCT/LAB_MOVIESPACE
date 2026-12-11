@@ -1,12 +1,13 @@
 # Handle movie listings and submissions.
 from django.shortcuts import get_object_or_404, redirect, render
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
 from django.db.models import Avg, Count, F, Q
 from .forms import MovieForm, MovieImageForm
 from django.core.paginator import Paginator
 from reviews.forms import ReviewForm
 from .models import Movie, MovieImage
-from django.contrib.admin.views.decorators import staff_member_required
 
 
 
@@ -72,8 +73,11 @@ def all_movies(request):
 
     return render(request, "movies/all_movies.html", context)
 
-@staff_member_required(login_url="home")
+@login_required(login_url="accounts:signin")
 def movie_create(request):
+    if not request.user.has_perm("movies.add_movie"):
+        raise PermissionDenied
+
     if request.method == "POST":
         form = MovieForm(request.POST, request.FILES)
         if form.is_valid():
@@ -86,8 +90,11 @@ def movie_create(request):
     return render(request, "movies/movie_form.html", {"form": form})
 
 
-@staff_member_required(login_url="home")
+@login_required(login_url="accounts:signin")
 def movie_edit(request, movie_id):
+    if not request.user.has_perm("movies.change_movie"):
+        raise PermissionDenied
+
     movie = get_object_or_404(Movie, id=movie_id)
 
     if request.method == "POST":
@@ -191,8 +198,11 @@ def movie_detail(request, movie_id):
             "average_score": average_score,
         },
     )
-@staff_member_required(login_url="home")
+@login_required(login_url="accounts:signin")
 def movie_delete(request, movie_id):
+    if not request.user.has_perm("movies.delete_movie"):
+        raise PermissionDenied
+
     movie = get_object_or_404(Movie, pk=movie_id)
 
     if request.method == "POST":

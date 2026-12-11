@@ -10,7 +10,9 @@
             <h1>All Movies</h1>
             <p class="page-intro">Search the catalog and narrow it down by category or age rating.</p>
         </div>
-        <a class="button button-gold" href="{% url 'movie_create' %}">Add Movie <span aria-hidden="true">＋</span></a>
+        {% if perms.movies.add_movie %}
+            <a class="button button-gold" href="{% url 'movie_create' %}">Add Movie <span aria-hidden="true">＋</span></a>
+        {% endif %}
     </div>
 
     <form class="movie-filter-panel" method="get" data-live-search>
@@ -91,7 +93,9 @@
                     </p>
                     <div class="movie-card-bottom">
                         <span class="rating-pill">{{ movie.age_rating }}</span>
-                        <a class="card-action" href="{% url 'movie_edit' movie.id %}">Edit</a>
+                        {% if perms.movies.change_movie %}
+                            <a class="card-action" href="{% url 'movie_edit' movie.id %}">Edit</a>
+                        {% endif %}
                     </div>
                 </div>
             </article>

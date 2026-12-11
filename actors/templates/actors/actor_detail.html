@@ -16,8 +16,12 @@
             <p class="actor-bio">{{ actor.bio }}</p>
             <p class="actor-film-count">{{ movies.count }} {% if movies.count == 1 %}film{% else %}films{% endif %} in MovieSpace</p>
             <div class="detail-actions">
-                <a class="button button-gold" href="{% url 'actor_update' actor.id %}">Edit Actor</a>
-                <a class="button button-outline-dark" href="{% url 'actor_delete' actor.id %}">Delete Actor</a>
+                {% if perms.actors.change_actor %}
+                    <a class="button button-gold" href="{% url 'actor_update' actor.id %}">Edit Actor</a>
+                {% endif %}
+                {% if perms.actors.delete_actor %}
+                    <a class="button button-outline-dark" href="{% url 'actor_delete' actor.id %}">Delete Actor</a>
+                {% endif %}
             </div>
         </div>
     </div>

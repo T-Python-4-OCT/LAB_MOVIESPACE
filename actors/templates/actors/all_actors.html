@@ -10,7 +10,9 @@
             <h1>All Actors</h1>
             <p class="page-intro">Explore the people behind the movies.</p>
         </div>
-        <a class="button button-gold" href="{% url 'actor_create' %}">Add Actor <span aria-hidden="true">＋</span></a>
+        {% if perms.actors.add_actor %}
+            <a class="button button-gold" href="{% url 'actor_create' %}">Add Actor <span aria-hidden="true">＋</span></a>
+        {% endif %}
     </div>
 
     <form class="actor-search-panel" method="get" data-live-search>

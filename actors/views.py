@@ -1,4 +1,5 @@
 from django.core.paginator import Paginator
+from django.core.exceptions import PermissionDenied
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 
@@ -30,6 +31,11 @@ def all_actors(request):
 
 
 def actor_create(request):
+    if not request.user.is_authenticated:
+        return redirect("accounts:signin")
+    if not request.user.has_perm("actors.add_actor"):
+        raise PermissionDenied
+
     if request.method == "POST":
         form = ActorForm(request.POST, request.FILES)
         if form.is_valid():
@@ -57,6 +63,11 @@ def actor_detail(request, actor_id):
 
 
 def actor_update(request, actor_id):
+    if not request.user.is_authenticated:
+        return redirect("accounts:signin")
+    if not request.user.has_perm("actors.change_actor"):
+        raise PermissionDenied
+
     actor = get_object_or_404(Actor, id=actor_id)
 
     if request.method == "POST":
@@ -76,6 +87,11 @@ def actor_update(request, actor_id):
 
 
 def actor_delete(request, actor_id):
+    if not request.user.is_authenticated:
+        return redirect("accounts:signin")
+    if not request.user.has_perm("actors.delete_actor"):
+        raise PermissionDenied
+
     actor = get_object_or_404(Actor, id=actor_id)
 
     if request.method == "POST":
