@@ -1,0 +1,17 @@
+{% extends "main/base.html" %}
+
+{% block title %}Delete {{ actor.name }} | MovieSpace{% endblock %}
+
+{% block content %}
+    <div class="confirm-card">
+        <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+        <h1>Delete Actor</h1>
+        <p>Are you sure you want to delete <strong>{{ actor.name }}</strong>?<br>This can't be undone.</p>
+
+        <form method="POST" class="confirm-actions">
+            {% csrf_token %}
+            <a href="{% url 'actors:actor_detail_view' actor.id %}" class="btn btn-outline">Cancel</a>
+            <button type="submit" class="btn btn-danger">Yes, delete</button>
+        </form>
+    </div>
+{% endblock %}

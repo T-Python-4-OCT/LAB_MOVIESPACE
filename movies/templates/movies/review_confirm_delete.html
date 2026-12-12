@@ -1,0 +1,26 @@
+{% extends "main/base.html" %}
+
+{% block title %}Delete Review | MovieSpace{% endblock %}
+
+{% block content %}
+    <div class="confirm-card">
+        <h1>Delete Review</h1>
+        <p>Are you sure you want to delete this review on <strong>{{ review.movie.title }}</strong>?</p>
+
+        <div class="confirm-review">
+            <p class="confirm-meta">
+                <strong>{% if review.user %}{{ review.user.username }}{% else %}Anonymous{% endif %}</strong>
+            </p>
+            <span class="stars">
+                {% for i in "12345" %}{% if forloop.counter <= review.score %}★{% else %}☆{% endif %}{% endfor %}
+            </span>
+            <p>{{ review.text|linebreaksbr }}</p>
+        </div>
+
+        <form method="POST" class="confirm-actions">
+            {% csrf_token %}
+            <a href="{% url 'movies:movie_detail_view' review.movie.id %}#reviews" class="btn btn-outline">Cancel</a>
+            <button type="submit" class="btn btn-danger">Yes, delete</button>
+        </form>
+    </div>
+{% endblock %}

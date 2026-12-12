@@ -1,0 +1,5 @@
+{% if person.profile.avatar %}
+    <img src="{{ person.profile.avatar.url }}" alt="{{ person.username }}" class="avatar avatar-{{ size|default:'sm' }}">
+{% else %}
+    <span class="avatar avatar-{{ size|default:'sm' }} avatar-letter">{{ person.username|first|upper }}</span>
+{% endif %}

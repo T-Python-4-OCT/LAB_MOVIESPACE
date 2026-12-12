@@ -1,0 +1,59 @@
+{% extends "main/base.html" %}
+
+{% block title %}Movies | MovieSpace{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <div>
+            <h1>Movies</h1>
+            <p class="muted">{{ total }} movie{{ total|pluralize }}</p>
+        </div>
+        {% if perms.movies.add_movie %}
+            <a href="{% url 'movies:add_movie_view' %}" class="btn">+ Add Movie</a>
+        {% endif %}
+    </div>
+
+    <form method="GET" action="{% url 'movies:all_movies_view' %}" class="filters-form">
+        <div class="search-bar">
+            <input type="text" name="q" value="{{ query }}" placeholder="Search movies by title...">
+
+            <select name="age">
+                <option value="">All age ratings</option>
+                {% for value, label in age_ratings %}
+                    <option value="{{ value }}" {% if age == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" class="btn">Search</button>
+
+            {% if query or selected_categories or age %}
+                <a href="{% url 'movies:all_movies_view' %}" class="btn btn-outline">Reset</a>
+            {% endif %}
+        </div>
+
+        <div class="category-pills">
+            <span class="muted">Categories:</span>
+            {% for value, label in categories %}
+                <label class="category-pill">
+                    <input type="checkbox" name="category" value="{{ value }}"
+                           {% if value in selected_categories %}checked{% endif %}>
+                    {{ label }}
+                </label>
+            {% endfor %}
+        </div>
+    </form>
+
+    <div class="movies-grid">
+        {% for movie in page_obj %}
+            {% include "movies/partials/movie_card.html" %}
+        {% empty %}
+            {% if query or selected_categories or age %}
+                <p class="empty">No movies match your search 🎬 Try different filters.</p>
+            {% else %}
+                <p class="empty">No movies yet. Add the first one! 🎬</p>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    {% include "main/partials/pagination.html" %}
+{% endblock %}

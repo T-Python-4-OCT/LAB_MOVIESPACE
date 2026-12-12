@@ -1,0 +1,33 @@
+{% extends "main/base.html" %}
+
+{% block title %}Actors | MovieSpace{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <h1>Actors</h1>
+        {% if perms.actors.add_actor %}
+            <a href="{% url 'actors:add_actor_view' %}" class="btn">+ Add Actor</a>
+        {% endif %}
+    </div>
+
+    <form method="GET" action="{% url 'actors:all_actors_view' %}" class="search-bar">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search actors by name...">
+        <button type="submit" class="btn">Search</button>
+        {% if query %}
+            <a href="{% url 'actors:all_actors_view' %}" class="btn btn-outline">Reset</a>
+        {% endif %}
+    </form>
+
+    <div class="actors-grid">
+        {% for actor in page_obj %}
+            {% include "actors/partials/actor_card.html" %}
+        {% empty %}
+            {% if query %}
+                <p class="empty">No actors match "{{ query }}" 🎭 Try another name.</p>
+            {% else %}
+                <p class="empty">No actors yet. Add the first one! 🎭</p>
+            {% endif %}
+        {% endfor %}
+    </div>
+    {% include "main/partials/pagination.html" %}
+{% endblock %}

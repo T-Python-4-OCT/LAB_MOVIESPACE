@@ -1,0 +1,54 @@
+{% extends "main/base.html" %}
+
+{% block title %}Edit Profile | MovieSpace{% endblock %}
+
+{% block content %}
+<section class="form-card auth-card">
+    <div class="form-card auth-card">
+        <h1>Edit Profile</h1>
+
+        <form method="POST" class="app-form" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="first_name">First name</label>
+                    <input type="text" id="first_name" name="first_name" value="{{ user.first_name }}">
+                </div>
+                <div class="form-group">
+                    <label for="last_name">Last name</label>
+                    <input type="text" id="last_name" name="last_name" value="{{ user.last_name }}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" value="{{ user.email }}">
+            </div>
+
+            <div class="form-group">
+                <label for="birth_date">Birth date</label>
+                <input type="date" id="birth_date" name="birth_date" value="{{ profile.birth_date|date:'Y-m-d' }}" max="{{ today }}" required>
+                {% if errors.birth_date %}<p class="field-error">{{ errors.birth_date }}</p>{% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="avatar">Profile picture</label>
+                {% if profile.avatar %}
+                    <div class="current-avatar">
+                        <img src="{{ profile.avatar.url }}" alt="Current avatar">
+                        <label class="remove-avatar">
+                            <input type="checkbox" name="remove_avatar"> Remove picture
+                        </label>
+                    </div>
+                {% endif %}
+                <input type="file" id="avatar" name="avatar" accept="image/*">
+                {% if errors.avatar %}<p class="field-error">{{ errors.avatar }}</p>{% endif %}
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Save Changes</button>
+            <a href="{% url 'accounts:profile_view' user.username %}" class="btn btn-outline btn-block">Cancel</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

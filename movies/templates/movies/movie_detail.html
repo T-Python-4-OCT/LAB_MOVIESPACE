@@ -1,0 +1,139 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ movie.title }} | MovieSpace{% endblock %}
+
+{% block content %}
+    <section class="movie-detail">
+        <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}" class="movie-detail-poster">
+
+        <div class="movie-detail-info">
+            <h1>{{ movie.title }}</h1>
+
+            <div class="movie-tags">
+                <span>{{ movie.release_year }}</span>
+                <span>{{ movie.get_category_display }}</span>
+                <span class="tag-accent">{{ movie.get_age_rating_display }}</span>
+            </div>
+
+            <p class="movie-description">{{ movie.description|linebreaksbr }}</p>
+
+            <h3>Cast</h3>
+            {% if cast %}
+                <div class="cast-list">
+                    {% for actor in cast %}
+                        <a href="{% url 'actors:actor_detail_view' actor.id %}" class="cast-item">
+                            <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+                            <span>{{ actor.name }}</span>
+                        </a>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="muted">No cast added yet.</p>
+            {% endif %}
+
+        {% if perms.movies.change_movie or perms.movies.delete_movie %}
+            <div class="detail-actions">
+                {% if perms.movies.change_movie %}
+                    <a href="{% url 'movies:update_movie_view' movie.id %}" class="btn btn-outline"><i class="fa-solid fa-pen"></i>Edit</a>
+                {% endif %}
+                {% if perms.movies.delete_movie %}
+                    <a href="{% url 'movies:delete_movie_view' movie.id %}" class="btn btn-danger"><i class="fa-solid fa-trash"></i>Delete</a>
+                {% endif %}
+            </div>
+        {% endif %}
+        </div>
+    </section>
+
+    {% with gallery=movie.gallery.all %}
+        {% if gallery %}
+            <section class="gallery-section">
+                <h2><i class="fa-solid fa-images"></i> Gallery</h2>
+
+                <div class="slider-track">
+                    {% for item in gallery %}
+                        <div class="slide" id="slide-{{ forloop.counter }}">
+                            <img src="{{ item.image.url }}" alt="Gallery image {{ forloop.counter }} of {{ movie.title }}">
+
+                            <span class="slide-counter">{{ forloop.counter }} / {{ gallery|length }}</span>
+
+                            {% if not forloop.first %}
+                                <a href="#slide-{{ forloop.counter|add:-1 }}" class="slider-arrow prev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></a>
+                            {% endif %}
+                            {% if not forloop.last %}
+                                <a href="#slide-{{ forloop.counter|add:1 }}" class="slider-arrow next" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></a>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    {% endwith %}
+
+    <section class="reviews-section" id="reviews">
+        <div class="reviews-header">
+            <h2>Reviews ({{ reviews|length }})</h2>
+            {% if average_score %}
+                <p class="average-score"><i class="fa-solid fa-star"></i> {{ average_score|floatformat:1 }} <span>/ 5</span></p>
+            {% endif %}
+        </div>
+
+        {% if user.is_authenticated %}
+            <form method="POST" class="app-form review-form">
+                {% csrf_token %}
+                {% for field in review_form %}
+                    <div class="form-group">
+                        <label>{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <p class="field-error">{{ field.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn">Post Review</button>
+            </form>
+        {% else %}
+            <div class="login-prompt">
+                <i class="fa-solid fa-lock"></i>
+                <p>Want to share your opinion about <strong>{{ movie.title }}</strong>?</p>
+                <div class="login-prompt-actions">
+                    <a href="{% url 'accounts:login_view' %}?next={{ request.path|urlencode }}" class="btn btn-outline btn-sm">Log in</a>
+                    <a href="{% url 'accounts:signup_view' %}?next={{ request.path|urlencode }}" class="btn btn-sm">Sign up to review</a>
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="review-list">
+            {% for review in reviews %}
+                <div class="review-card">
+                    <div class="review-top">
+                        {% if review.user %}
+                            <a href="{% url 'accounts:profile_view' review.user.username %}" class="review-author">
+                                {% include "accounts/avatar.html" with person=review.user size="md" %}
+                                {{ review.user.username }}
+                            </a>
+                        {% else %}
+                            <span class="review-author">
+                                <span class="avatar avatar-md avatar-letter">?</span>
+                                Anonymous
+                            </span>
+                        {% endif %}
+                        <span class="muted">{{ review.created_at|timesince }} ago</span>
+                    </div>
+                    <span class="stars">
+                        {% for i in "12345" %}{% if forloop.counter <= review.score %}★{% else %}☆{% endif %}{% endfor %}
+                    </span>
+                    <p>{{ review.text|linebreaksbr }}</p>
+                    {% if perms.movies.delete_review %}
+                        <div class="review-delete-form">
+                            <a href="{% url 'movies:delete_review_view' review.id %}" class="btn btn-danger btn-sm">
+                                <i class="fa-solid fa-trash"></i> Delete
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            {% empty %}
+                <p class="muted">No reviews yet. Be the first to review {{ movie.title }}! 🍿</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

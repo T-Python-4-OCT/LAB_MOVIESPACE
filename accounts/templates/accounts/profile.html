@@ -1,0 +1,52 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ profile_user.username }} | MovieSpace{% endblock %}
+
+{% block content %}
+<section class="profile-page">
+
+    <div class="profile-header">
+        {% if profile.avatar %}
+            <img src="{{ profile.avatar.url }}" alt="{{ profile_user.username }}" class="profile-avatar">
+        {% else %}
+            <div class="profile-avatar profile-avatar-letter">{{ profile_user.username|first|upper }}</div>
+        {% endif %}
+
+        <div class="profile-info">
+            <h1>{{ profile_user.get_full_name|default:profile_user.username }}</h1>
+            <p class="muted">@{{ profile_user.username }}</p>
+
+            <div class="profile-stats">
+
+                {% if is_owner %}
+                    <a href="{% url 'accounts:edit_profile_view' %}" class="btn btn-outline profile-edit-btn">
+                        <i class="fa-solid fa-pen"></i> Edit Profile
+                    </a>
+                {% endif %}
+
+                {% if profile.age is not None %}
+                    <span><i class="fa-solid fa-cake-candles"></i> {{ profile.age }} years</span>
+                {% endif %}
+                <span><i class="fa-solid fa-calendar"></i> Joined {{ profile_user.date_joined|date:"M Y" }}</span>
+                <span><i class="fa-solid fa-star"></i> {{ reviews|length }} review{{ reviews|length|pluralize }}</span>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Reviews</h2>
+
+    {% for review in reviews %}
+        <div class="profile-review">
+            <a href="{% url 'movies:movie_detail_view' review.movie.id %}" class="profile-review-movie">
+                {{ review.movie.title }}
+            </a>
+            <span class="profile-review-score">{{ review.score }}/5 <i class="fa-solid fa-star"></i></span>
+            <p>{{ review.text }}</p>
+            <small class="muted">{{ review.created_at|date:"d M Y" }}</small>
+        </div>
+    {% empty %}
+        <p class="muted">No reviews yet.</p>
+    {% endfor %}
+
+</section>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ page_title }} | MovieSpace{% endblock %}
+
+{% block content %}
+    <div class="form-card">
+        <h1>{{ page_title }}</h1>
+
+        <form method="POST" enctype="multipart/form-data" class="app-form">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <p class="field-error">{{ field.errors.0 }}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <div class="form-actions">
+                {% if movie %}
+                    <a href="{% url 'movies:movie_detail_view' movie.id %}" class="btn btn-outline">Cancel</a>
+                {% else %}
+                    <a href="{% url 'movies:all_movies_view' %}" class="btn btn-outline">Cancel</a>
+                {% endif %}
+                <button type="submit" class="btn">Save</button>
+            </div>
+        </form>
+        {% if movie %}
+            <section class="gallery-manage">
+                <h2><i class="fa-solid fa-images"></i> Gallery</h2>
+
+                <div class="gallery-thumbs">
+                    {% for item in gallery %}
+                        <div class="gallery-thumb">
+                            <img src="{{ item.image.url }}" alt="Gallery image of {{ movie.title }}">
+                            <form method="POST" action="{% url 'movies:delete_gallery_image_view' item.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="thumb-remove" title="Remove image">✕</button>
+                            </form>
+                        </div>
+                    {% empty %}
+                        <p class="muted">No gallery images yet.</p>
+                    {% endfor %}
+                </div>
+
+                <form method="POST" action="{% url 'movies:add_gallery_image_view' movie.id %}"
+                      enctype="multipart/form-data" class="app-form gallery-upload">
+                    {% csrf_token %}
+                    {% for field in gallery_form %}
+                        <div class="form-group">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <p class="field-error">{{ field.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                    <button type="submit" class="btn">Upload</button>
+                </form>
+            </section>
+        {% endif %}
+    </div>
+{% endblock %}

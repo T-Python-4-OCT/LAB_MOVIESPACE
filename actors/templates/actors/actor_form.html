@@ -1,0 +1,32 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ page_title }} | MovieSpace{% endblock %}
+
+{% block content %}
+    <div class="form-card">
+        <h1>{{ page_title }}</h1>
+
+        <form method="POST" enctype="multipart/form-data" class="app-form">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <p class="field-error">{{ field.errors.0 }}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <div class="form-actions">
+                {% if actor %}
+                    <a href="{% url 'actors:actor_detail_view' actor.id %}" class="btn btn-outline">Cancel</a>
+                {% else %}
+                     <a href="{% url 'actors:all_actors_view' %}" class="btn btn-outline">Cancel</a>
+                {% endif %}
+                <button type="submit" class="btn">Save</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

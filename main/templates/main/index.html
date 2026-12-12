@@ -1,0 +1,77 @@
+{% extends "main/base.html" %}
+
+{% block title %}MovieSpace | Discover Movies{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h1>Welcome to Movie<span>Space</span></h1>
+        <p>Discover movies, explore their casts and share your reviews.</p>
+        <div class="hero-actions">
+            <a href="{% url 'movies:all_movies_view' %}" class="btn">Browse Movies</a>
+            <a href="{% url 'actors:all_actors_view' %}" class="btn btn-outline">Explore Actors</a>
+        </div>
+    </section>
+
+    <section class="home-section">
+        <div class="section-header">
+            <h2><i class="fa-solid fa-star"></i> Top Rated Movies</h2>
+            <a href="{% url 'movies:all_movies_view' %}" class="see-all">See all →</a>
+        </div>
+        <div class="movies-grid">
+            {% for movie in top_movies %}
+                {% include "movies/partials/movie_card.html" %}
+            {% empty %}
+                <p class="empty">No movies yet 🎬</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="home-section">
+        <div class="section-header">
+            <h2><i class="fa-solid fa-masks-theater"></i> Top Actors</h2>
+            <a href="{% url 'actors:all_actors_view' %}" class="see-all">See all →</a>
+        </div>
+        <div class="actors-grid">
+            {% for actor in top_actors %}
+                {% include "actors/partials/actor_card.html" %}
+            {% empty %}
+                <p class="empty">No actors yet 🎭</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="home-section">
+        <div class="section-header">
+            <h2><i class="fa-solid fa-comments"></i> Latest Reviews</h2>
+        </div>
+        <div class="latest-reviews">
+            {% for review in latest_reviews %}
+                <div class="review-card">
+                    <div class="review-top">
+                        <span class="stars">
+                            {% for i in "12345" %}{% if forloop.counter <= review.score %}★{% else %}☆{% endif %}{% endfor %}
+                        </span>
+                        <span class="muted">{{ review.created_at|timesince }} ago</span>
+                    </div>
+                    <p>{{ review.text|truncatewords:25 }}</p>
+                    <p class="muted review-by">
+                        by
+                        {% if review.user %}
+                            <a href="{% url 'accounts:profile_view' review.user.username %}" class="review-author">
+                                {% include "accounts/avatar.html" with person=review.user size="sm" %}
+                                {{ review.user.username }}
+                            </a>
+                        {% else %}
+                            Anonymous
+                        {% endif %}
+                    </p>
+                    <a href="{% url 'movies:movie_detail_view' review.movie.id %}" class="review-movie-link">
+                        <i class="fa-solid fa-clapperboard"></i>{{ review.movie.title }}
+                    </a>
+                </div>
+            {% empty %}
+                <p class="muted">No reviews yet. Be the first to review a movie! 🍿</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

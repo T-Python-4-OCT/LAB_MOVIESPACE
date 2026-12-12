@@ -1,0 +1,39 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ actor.name }} | MovieSpace{% endblock %}
+
+{% block content %}
+    <section class="actor-detail">
+        <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}" class="actor-detail-avatar">
+
+        <div class="actor-detail-info">
+            <h1>{{ actor.name }}</h1>
+            <p class="actor-bio">{{ actor.bio|linebreaksbr }}</p>
+
+            <h3>Movies</h3>
+            {% if movies %}
+                <ul class="actor-movies">
+                    {% for movie in movies %}
+                        <li>
+                            <a href="{% url 'movies:movie_detail_view' movie.id %}"><i class="fa-solid fa-clapperboard"></i>{{ movie.title }}</a>
+                            <span>({{ movie.release_year }})</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="muted">No movies yet.</p>
+            {% endif %}
+
+        {% if perms.actors.change_actor or perms.actors.delete_actor %}
+            <div class="detail-actions">
+                {% if perms.actors.change_actor %}
+                    <a href="{% url 'actors:update_actor_view' actor.id %}" class="btn btn-outline"><i class="fa-solid fa-pen"></i>Edit</a>
+                {% endif %}
+                {% if perms.actors.delete_actor %}
+                    <a href="{% url 'actors:delete_actor_view' actor.id %}" class="btn btn-danger"><i class="fa-solid fa-trash"></i>Delete</a>
+                {% endif %}
+            </div>
+        {% endif %}
+        </div>
+    </section>
+{% endblock %}
