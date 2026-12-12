@@ -22,18 +22,21 @@
         <a href="{% url 'main:home' %}" {% if request.resolver_match.app_name == 'main' %}class="active"{% endif %}>Home</a>
         <a href="{% url 'movies:all_movies' %}" {% if request.resolver_match.app_name == 'movies' %}class="active"{% endif %}>Movies</a>
         <a href="{% url 'actors:all_actors' %}" {% if request.resolver_match.app_name == 'actors' %}class="active"{% endif %}>Actors</a>
+        {% if user.is_superuser %}
+          <a href="{% url 'accounts:all_users' %}" {% if request.resolver_match.url_name == 'all_users' %}class="active"{% endif %}>Users</a>
+        {% endif %}
       </div>
 
       <div class="nav-account">
         {% if user.is_authenticated %}
-                    <a href="{% url 'accounts:profile' user.username %}" class="nav-user">
+          <a href="{% url 'accounts:profile' user.username %}" class="nav-user">
             {% if user.profile.avatar %}
               <img src="{{ user.profile.avatar.url }}" alt="" class="nav-avatar">
             {% else %}
               <i class="ti ti-user-circle" aria-hidden="true"></i>
             {% endif %}
             <span class="nav-user-name">{{ user.username }}</span>
-            {% if user.is_staff %}<span class="nav-badge">Admin</span>{% endif %}
+            {% if user.is_superuser %}<span class="nav-badge">Admin</span>{% endif %}
           </a>
           <form method="post" action="{% url 'accounts:logout' %}">
             {% csrf_token %}

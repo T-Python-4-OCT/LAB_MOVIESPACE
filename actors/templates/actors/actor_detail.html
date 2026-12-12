@@ -9,17 +9,21 @@
 
   <section class="actor-profile">
     <img src="{{ actor.avatar.url }}" alt="Photo of {{ actor.name }}" class="actor-profile-avatar">
-        <div class="actor-profile-info">
+    <div class="actor-profile-info">
       <div class="profile-head">
         <h1 class="page-title">{{ actor.name }}</h1>
-               {% if user.is_staff %}
+        {% if perms.actors.change_actor or perms.actors.delete_actor %}
           <div class="profile-actions">
-            <a href="{% url 'actors:update_actor' actor.id %}" class="btn btn-secondary btn-sm">
-              <i class="ti ti-edit" aria-hidden="true"></i> Edit
-            </a>
-            <a href="{% url 'actors:delete_actor' actor.id %}" class="btn btn-danger-soft btn-sm">
-              <i class="ti ti-trash" aria-hidden="true"></i> Delete
-            </a>
+            {% if perms.actors.change_actor %}
+              <a href="{% url 'actors:update_actor' actor.id %}" class="btn btn-secondary btn-sm">
+                <i class="ti ti-edit" aria-hidden="true"></i> Edit
+              </a>
+            {% endif %}
+            {% if perms.actors.delete_actor %}
+              <a href="{% url 'actors:delete_actor' actor.id %}" class="btn btn-danger-soft btn-sm">
+                <i class="ti ti-trash" aria-hidden="true"></i> Delete
+              </a>
+            {% endif %}
           </div>
         {% endif %}
       </div>

@@ -45,7 +45,7 @@
   {% else %}
     <section class="empty home-welcome">
       <p class="empty-title">Welcome to MovieSpace</p>
-      {% if user.is_staff %}
+      {% if perms.movies.add_movie %}
         <p>Add your first movie to fill the home page.</p>
         <a href="{% url 'movies:add_movie' %}" class="btn">Add a movie</a>
       {% else %}
@@ -82,7 +82,7 @@
     {% else %}
       <div class="empty">
         <p class="empty-title">No actors yet</p>
-        {% if user.is_staff %}<p><a href="{% url 'actors:add_actor' %}">Add the first actor</a>.</p>{% endif %}
+        {% if perms.actors.add_actor %}<p><a href="{% url 'actors:add_actor' %}">Add the first actor</a>.</p>{% endif %}
       </div>
     {% endif %}
   </section>

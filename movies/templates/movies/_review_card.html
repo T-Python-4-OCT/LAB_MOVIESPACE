@@ -20,7 +20,19 @@
   </div>
   <p class="review-text">{{ review.text|linebreaksbr }}</p>
   <p class="review-meta">
-    {% if show_movie %}on <a href="{% url 'movies:movie_detail' review.movie.id %}">{{ review.movie.title }}</a> · {% endif %}
+    {% if show_movie %}on <a href="{% url 'movies:movie_detail' review.movie_id %}">{{ review.movie.title }}</a> · {% endif %}
     {{ review.created_at|timesince }} ago
   </p>
+
+  {% if perms.movies.delete_review %}
+    <details class="review-delete">
+      <summary><i class="ti ti-trash" aria-hidden="true"></i> Delete review</summary>
+      <form method="post" action="{% url 'movies:delete_review' review.movie_id review.id %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <span class="muted">This can't be undone.</span>
+        <button type="submit" class="btn btn-danger-soft btn-sm">Yes, delete</button>
+      </form>
+    </details>
+  {% endif %}
 </article>

@@ -10,13 +10,13 @@ from .forms import ActorForm
 ACTORS_PER_PAGE = 6
 
 
-def deny_non_admin(request: HttpRequest):
+def deny_without_perm(request: HttpRequest, perm: str, message: str):
     if not request.user.is_authenticated:
-        messages.error(request, "Log in with an admin account to manage actors.")
+        messages.error(request, "Log in to continue.")
         return redirect_to_login(request.get_full_path())
 
-    if not request.user.is_staff:
-        messages.error(request, "Only admins can add, edit or delete actors.")
+    if not request.user.has_perm(perm):
+        messages.error(request, message)
         return redirect("actors:all_actors")
 
     return None
@@ -58,7 +58,7 @@ def actor_detail(request: HttpRequest, actor_id: int):
 
 
 def add_actor(request: HttpRequest):
-    denied = deny_non_admin(request)
+    denied = deny_without_perm(request, "actors.add_actor", "You don't have permission to add actors.")
     if denied:
         return denied
 
@@ -79,7 +79,7 @@ def add_actor(request: HttpRequest):
 
 
 def update_actor(request: HttpRequest, actor_id: int):
-    denied = deny_non_admin(request)
+    denied = deny_without_perm(request, "actors.change_actor", "You don't have permission to edit actors.")
     if denied:
         return denied
 
@@ -106,7 +106,7 @@ def update_actor(request: HttpRequest, actor_id: int):
 
 
 def delete_actor(request: HttpRequest, actor_id: int):
-    denied = deny_non_admin(request)
+    denied = deny_without_perm(request, "actors.delete_actor", "You don't have permission to delete actors.")
     if denied:
         return denied
 

@@ -26,7 +26,9 @@
 
       <p class="muted">
         @{{ profile_user.username }}
-        {% if profile_user.is_staff %}<span class="nav-badge">Admin</span>{% endif %}
+        {% if profile_user.is_superuser %}<span class="nav-badge">Admin</span>{% endif %}
+        {% if "Editors" in group_names %}<span class="role-badge">Editor</span>{% endif %}
+        {% if "Moderators" in group_names %}<span class="role-badge">Moderator</span>{% endif %}
       </p>
 
       <ul class="profile-facts">
@@ -57,6 +59,26 @@
           <span class="stat-label">Average score given</span>
         </div>
       </div>
+
+      {% if user.is_superuser and not profile_user.is_superuser %}
+        <div class="roles-panel">
+          <span class="roles-title"><i class="ti ti-shield" aria-hidden="true"></i> Roles</span>
+          {% for group_name, label in roles %}
+            <form method="post" action="{% url 'accounts:toggle_role' profile_user.username group_name %}">
+              {% csrf_token %}
+              {% if group_name in group_names %}
+                <button type="submit" class="role-toggle is-on" aria-pressed="true" title="Remove {{ label }} role">
+                  <i class="ti ti-check" aria-hidden="true"></i> {{ label }}
+                </button>
+              {% else %}
+                <button type="submit" class="role-toggle" aria-pressed="false" title="Make {{ label }}">
+                  <i class="ti ti-plus" aria-hidden="true"></i> {{ label }}
+                </button>
+              {% endif %}
+            </form>
+          {% endfor %}
+        </div>
+      {% endif %}
     </div>
   </section>
 

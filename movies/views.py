@@ -4,19 +4,20 @@ from django.contrib import messages
 from django.contrib.auth.views import redirect_to_login
 from django.core.paginator import Paginator
 from django.db.models import Avg, Count, Q
+from django.utils.http import url_has_allowed_host_and_scheme
 from .models import Movie, MovieImage, Review
 from .forms import MovieForm, ReviewForm, GalleryUploadForm
 
 MOVIES_PER_PAGE = 4
 
 
-def deny_non_admin(request: HttpRequest):
+def deny_without_perm(request: HttpRequest, perm: str, message: str):
     if not request.user.is_authenticated:
-        messages.error(request, "Log in with an admin account to manage movies.")
+        messages.error(request, "Log in to continue.")
         return redirect_to_login(request.get_full_path())
 
-    if not request.user.is_staff:
-        messages.error(request, "Only admins can add, edit or delete movies.")
+    if not request.user.has_perm(perm):
+        messages.error(request, message)
         return redirect("movies:all_movies")
 
     return None
@@ -93,7 +94,7 @@ def movie_detail(request: HttpRequest, movie_id: int):
     else:
         review_form = ReviewForm()
 
-    reviews = movie.reviews.select_related("user").order_by("-created_at")
+    reviews = movie.reviews.select_related("user__profile").order_by("-created_at")
 
     return render(request, "movies/movie_detail.html", {
         "movie": movie,
@@ -107,7 +108,7 @@ def movie_detail(request: HttpRequest, movie_id: int):
 
 
 def add_movie(request: HttpRequest):
-    denied = deny_non_admin(request)
+    denied = deny_without_perm(request, "movies.add_movie", "You don't have permission to add movies.")
     if denied:
         return denied
 
@@ -128,7 +129,7 @@ def add_movie(request: HttpRequest):
 
 
 def update_movie(request: HttpRequest, movie_id: int):
-    denied = deny_non_admin(request)
+    denied = deny_without_perm(request, "movies.change_movie", "You don't have permission to edit movies.")
     if denied:
         return denied
 
@@ -157,7 +158,7 @@ def update_movie(request: HttpRequest, movie_id: int):
 
 
 def add_gallery_image(request: HttpRequest, movie_id: int):
-    denied = deny_non_admin(request)
+    denied = deny_without_perm(request, "movies.change_movie", "You don't have permission to edit movies.")
     if denied:
         return denied
 
@@ -188,7 +189,7 @@ def add_gallery_image(request: HttpRequest, movie_id: int):
 
 
 def delete_gallery_image(request: HttpRequest, movie_id: int, image_id: int):
-    denied = deny_non_admin(request)
+    denied = deny_without_perm(request, "movies.change_movie", "You don't have permission to edit movies.")
     if denied:
         return denied
 
@@ -203,7 +204,7 @@ def delete_gallery_image(request: HttpRequest, movie_id: int, image_id: int):
 
 
 def delete_movie(request: HttpRequest, movie_id: int):
-    denied = deny_non_admin(request)
+    denied = deny_without_perm(request, "movies.delete_movie", "You don't have permission to delete movies.")
     if denied:
         return denied
 
@@ -221,3 +222,24 @@ def delete_movie(request: HttpRequest, movie_id: int):
     return render(request, "movies/movie_confirm_delete.html", {
         "movie": movie,
     })
+
+
+def delete_review(request: HttpRequest, movie_id: int, review_id: int):
+    denied = deny_without_perm(request, "movies.delete_review", "You don't have permission to delete reviews.")
+    if denied:
+        return denied
+
+    if request.method == "POST":
+        review = Review.objects.filter(id=review_id, movie_id=movie_id).first()
+        if review is not None:
+            review.delete()
+            messages.success(request, "The review was deleted.")
+
+    next_url = request.POST.get("next")
+    if next_url and url_has_allowed_host_and_scheme(
+        next_url,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        return redirect(next_url)
+    return redirect("movies:movie_detail", movie_id=movie_id)

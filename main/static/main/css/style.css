@@ -1408,3 +1408,141 @@ a.review-author:hover { color: var(--accent-text); }
 @media (prefers-reduced-motion: reduce) {
   .message { animation: none; }
 }
+
+.review-delete { margin-top: 10px; }
+
+.review-delete summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.review-delete summary::-webkit-details-marker { display: none; }
+.review-delete summary:hover { color: var(--accent-text); }
+
+.review-delete form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.role-badge {
+  margin-inline-start: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(245, 197, 24, 0.14);
+  color: var(--star);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.roles-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.roles-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-end: 4px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.roles-panel form { margin: 0; }
+
+.role-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.role-toggle:hover { border-color: var(--star); color: var(--text); }
+
+.role-toggle.is-on {
+  border-color: rgba(245, 197, 24, 0.5);
+  background: rgba(245, 197, 24, 0.14);
+  color: var(--star);
+}
+
+.user-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.user-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.user-row:hover { border-color: var(--line-2); }
+
+.user-avatar {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  color: var(--text-soft);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.user-main { flex: 1; min-width: 180px; }
+
+.user-name { color: var(--text); font-weight: 600; }
+.user-name:hover { color: var(--accent-text); }
+
+.user-sub { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+
+.user-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.user-stats strong { color: var(--text); }

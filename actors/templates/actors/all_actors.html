@@ -5,7 +5,7 @@
 {% block content %}
   <div class="page-head">
     <h1 class="page-title">All Actors</h1>
-        {% if user.is_staff %}
+    {% if perms.actors.add_actor %}
       <a href="{% url 'actors:add_actor' %}" class="btn">
         <i class="ti ti-plus" aria-hidden="true"></i> Add Actor
       </a>
@@ -38,12 +38,12 @@
   {% else %}
     <div class="empty">
       {% if q %}
-              <p class="empty-title">No actors yet</p>
-        {% if user.is_staff %}<p>Add the first actor to start building the cast list.</p>{% endif %}
+        <p class="empty-title">No actors match "{{ q }}"</p>
+        <p>Check the spelling or try part of the name.</p>
         <a href="{% url 'actors:all_actors' %}" class="btn btn-secondary">Show all actors</a>
       {% else %}
         <p class="empty-title">No actors yet</p>
-        <p>Add the first actor to start building the cast list.</p>
+        {% if perms.actors.add_actor %}<p>Add the first actor to start building the cast list.</p>{% endif %}
       {% endif %}
     </div>
   {% endif %}

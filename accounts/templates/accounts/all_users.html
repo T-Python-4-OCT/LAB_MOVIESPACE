@@ -1,0 +1,77 @@
+{% extends "main/base.html" %}
+
+{% block title %}MovieSpace | Users{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <h1 class="page-title">Users</h1>
+    <a href="/admin/auth/user/" class="btn btn-secondary">
+      <i class="ti ti-settings" aria-hidden="true"></i> Open in admin
+    </a>
+  </div>
+
+  <form method="get" action="{% url 'accounts:all_users' %}" class="filter-bar" role="search">
+    <div class="field">
+      <label for="q">Search</label>
+      <input type="search" id="q" name="q" value="{{ q }}" class="input" placeholder="Name or email">
+    </div>
+
+    <div class="field">
+      <label for="role">Role</label>
+      <select id="role" name="role" class="input">
+        <option value="">All roles</option>
+        {% for value, label in role_choices %}
+          <option value="{{ value }}" {% if role == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="filter-actions">
+      <button type="submit" class="btn"><i class="ti ti-search" aria-hidden="true"></i> Search</button>
+      {% if is_filtered %}
+        <a href="{% url 'accounts:all_users' %}" class="btn btn-secondary">Reset</a>
+      {% endif %}
+    </div>
+  </form>
+
+  <p class="result-count">{{ page_obj.paginator.count }} user{{ page_obj.paginator.count|pluralize }}</p>
+
+  {% if page_obj.object_list %}
+    <ul class="user-list">
+      {% for member in page_obj %}
+        <li class="user-row">
+          {% if member.profile.avatar %}
+            <img src="{{ member.profile.avatar.url }}" alt="" class="user-avatar">
+          {% else %}
+            <span class="user-avatar user-avatar-placeholder" aria-hidden="true">{{ member.username|first|upper }}</span>
+          {% endif %}
+
+          <div class="user-main">
+            <a href="{% url 'accounts:profile' member.username %}" class="user-name">{{ member.username }}</a>
+            {% if member.is_superuser %}<span class="nav-badge">Admin</span>{% endif %}
+            {% for group in member.groups.all %}
+              <span class="role-badge">{% if group.name == "Editors" %}Editor{% elif group.name == "Moderators" %}Moderator{% else %}{{ group.name }}{% endif %}</span>
+            {% endfor %}
+            <p class="user-sub">
+              {% if member.get_full_name %}{{ member.get_full_name }} · {% endif %}
+              {% if member.email %}{{ member.email }}{% else %}No email{% endif %}
+            </p>
+          </div>
+
+          <div class="user-stats">
+            <span><strong>{{ member.review_count }}</strong> review{{ member.review_count|pluralize }}</span>
+            <span>Joined {{ member.date_joined|date:"M Y" }}</span>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+
+    {% include "main/_pagination.html" %}
+  {% else %}
+    <div class="empty">
+      <p class="empty-title">No users match your search</p>
+      <p>Try another name, or clear the filters.</p>
+      <a href="{% url 'accounts:all_users' %}" class="btn btn-secondary">Show all users</a>
+    </div>
+  {% endif %}
+{% endblock %}
